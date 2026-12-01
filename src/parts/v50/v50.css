@@ -1,0 +1,31 @@
+/* ================= v50 · Trazabilidad, Finca a la taza, Predio y cumplimiento ================= */
+/* Integridad de la trazabilidad */
+.t50 { margin:0 0 14px; }
+.t50-sc { flex:none; font-size:12px; color:var(--text-faint); padding:4px 10px; border-radius:8px; background:var(--surface-2); } .t50-sc b { font:700 15px var(--f-mono); color:var(--text); }
+.t50-sc.ok b { color:var(--good); } .t50-sc.md b { color:var(--warn); } .t50-sc.bj b { color:var(--danger); }
+.t50-bar { height:6px; border-radius:3px; background:var(--surface-2); overflow:hidden; margin:4px 0 12px; } .t50-bar i { display:block; height:100%; } .t50-bar i.ok { background:var(--good); } .t50-bar i.md { background:var(--warn); } .t50-bar i.bj { background:var(--danger); }
+.t50-g { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.t50-g > div { background:var(--surface); display:grid; grid-template-columns:20px 18px 1fr; gap:6px; align-items:start; padding:8px 10px; }
+.t50-g > div.no { cursor:pointer; } .t50-g > div.no:hover { background:var(--surface-2); }
+.t50-n { font:600 10.5px var(--f-mono); color:var(--text-faint); padding-top:2px; }
+.t50-i { font-weight:700; font-size:12px; padding-top:1px; } .t50-g .ok .t50-i { color:var(--good); } .t50-g .no .t50-i { color:var(--danger); }
+.t50-g b { font-size:12.5px; display:block; } .t50-g .ok b { color:var(--text-soft); font-weight:600; } .t50-g small { display:block; font-size:11px; color:var(--text-faint); line-height:1.4; margin-top:1px; }
+@media (max-width: 900px) { .t50-g { grid-template-columns:1fr 1fr; } } @media (max-width: 560px) { .t50-g { grid-template-columns:1fr; } }
+/* Franja oscura de «La historia de este café» → resumen claro */
+.h32-acc { background:var(--surface) !important; color:var(--text) !important; border:1px solid var(--border); border-left:3px solid var(--pergamino); box-shadow:none !important; border-radius:12px !important; } .h32-acc span { color:var(--text-faint) !important; }
+/* Cabecera de la venta en Trazabilidad: franja con divisiones finas */
+.tz-cab { gap:1px !important; background:var(--border); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.tz-cab > div { background:var(--surface) !important; border-radius:0 !important; }
+.tz-cab span { font-size:10px !important; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint) !important; }
+/* Cifras de Finca a la taza y Predio: mismo lenguaje que el resto */
+.md24-fin { box-shadow:none !important; border:1px solid var(--border) !important; border-radius:12px !important; background:var(--border) !important; }
+.md24-fin span { font-size:10px !important; font-weight:650; letter-spacing:.06em; text-transform:uppercase; }
+.md24-fin b { font:700 17px var(--f-body) !important; }
+#view-legal .md24-g, #view-legal .md24-hero > div:first-child { box-shadow:none !important; border:1px solid var(--border); border-radius:12px; }
+/* Historias de cada café: fichas claras con regla de color pergamino */
+.h34-c { background:var(--surface) !important; color:var(--text) !important; border:1px solid var(--border) !important; border-top:3px solid var(--pergamino) !important; border-radius:12px !important; box-shadow:none !important; }
+.h34-c * { color:inherit; } .h34-c i { color:var(--text-faint) !important; opacity:1 !important; }
+.h34-c:hover { border-color:var(--border-strong) !important; transform:none !important; }
+.h34-c .h34-e, .h34-c .h34-v { color:#9A7334 !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .h34-c .h34-e, :root:not([data-theme="light"]) .h34-c .h34-v { color:var(--pergamino) !important; } }
+:root[data-theme="dark"] .h34-c .h34-e, :root[data-theme="dark"] .h34-c .h34-v { color:var(--pergamino) !important; }
