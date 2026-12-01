@@ -2296,6 +2296,26 @@ html.j44-on, html.j44-on body { overflow:hidden; }
 .f48-s.ok { background:var(--good-soft); color:var(--good); } .f48-s.md { background:var(--warn-soft); color:var(--warn); } .f48-s.bj { background:var(--danger-soft); color:var(--danger); }
 .c48 { margin-bottom:12px; } .c48 .t42-kpis { margin-top:0; background:var(--surface); } .c48 .c47-lec { margin-top:12px; } .c48 .a45-hz li[onclick=""] { cursor:default; }
 
+/* ================= v49 · Labores, Beneficio, Comercial y Reportes ================= */
+.l49 { margin:0 0 14px; }
+/* Tarjetas antiguas de cifras (Planeación y otras): franja continua */
+.stat-cards { display:grid !important; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)) !important; gap:0 !important; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface); margin-bottom:12px !important; }
+.stat-cards > .sc { border:0 !important; border-right:1px solid var(--border) !important; border-radius:0 !important; box-shadow:none !important; padding:10px 12px 11px !important; display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:2px; background:transparent !important; }
+.stat-cards > .sc:last-child { border-right:0 !important; }
+.stat-cards > .sc .n { font-size:20px !important; font-weight:700 !important; } .stat-cards > .sc .l { margin:0 !important; }
+/* Reportes: sin franja de color ni íconos en degradé */
+.rep29-hero { background:var(--surface) !important; color:var(--text) !important; box-shadow:none !important; border:1px solid var(--border); border-top:3px solid var(--accent); border-radius:12px !important; padding:12px 16px !important; }
+.rep29-hero b { font:700 16px var(--f-body) !important; letter-spacing:0 !important; } .rep29-hero span { color:var(--text-faint); opacity:1 !important; font-size:12.5px !important; }
+.rep29-hero::before, .rep29-hero::after { display:none !important; }
+.rep29-l { box-shadow:none !important; border:1px solid var(--border); border-radius:12px !important; }
+.rep29-i { background:transparent !important; border:1px solid var(--border); color:var(--accent) !important; width:34px !important; height:34px !important; border-radius:9px !important; }
+.rep29-i svg { stroke:var(--accent) !important; width:17px !important; height:17px !important; }
+.rep29-i.xl { color:#107C41 !important; } .rep29-i.xl svg { stroke:#107C41 !important; }
+.rep29-gt { font-size:10.5px !important; font-weight:650 !important; letter-spacing:.08em !important; margin-left:2px !important; }
+.rep29-go { border:1px solid var(--border) !important; background:transparent !important; border-radius:8px !important; font-size:12px !important; height:28px !important; }
+.rep29-go:hover { background:var(--accent) !important; border-color:var(--accent) !important; color:#fff !important; }
+.rep29-t b { font-size:14px !important; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2974,7 +2994,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '48.0';
+const APP_VERSION = '49.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -3422,7 +3442,7 @@ function renderOperacion() {
   // Beneficio
   document.getElementById('tabla-beneficios').innerHTML = `<thead><tr><th>Fecha</th><th>Lote</th><th>Método</th><th class="num">Kg cereza</th><th class="num">Kg pergamino</th><th class="num">Rendimiento</th><th></th></tr></thead>
     <tbody>${beneficios.slice().sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')).map(b=>{
-      const rend = b.kgEntrada>0 ? (b.kgSalida/b.kgEntrada*100).toFixed(1)+'%' : '—';
+      const rend = b.kgEntrada>0 && b.kgSalida>0 ? num(redondear(b.kgSalida/b.kgEntrada*100,1))+' % · factor '+num(redondear(b.kgEntrada/b.kgSalida,2)) : '—';
       return `<tr><td>${b.fecha}</td><td>${nombreLote(b.loteId)}</td><td>${b.metodo}</td><td class="num">${num(b.kgEntrada)}</td><td class="num">${num(b.kgSalida)}</td><td class="num">${rend}</td><td class="actions"><button class="btn danger-ghost" onclick="eliminarBeneficio('${b.id}')">Eliminar</button></td></tr>`;
     }).join('') || '<tr><td colspan="7" style="color:var(--text-faint);">Sin lotes de beneficio registrados</td></tr>'}</tbody>`;
 
@@ -27963,6 +27983,52 @@ function panelCultivo48() { const E = estadoCultivo48(); const s = (tp) => { con
   return `<div id="c48" class="c48">${k}<section class="t42-p a45-p c47-lec"><header><div><h4>Estado del cultivo</h4><span>sanidad, plan, suelo, clima y carencias · prioridades ordenadas</span></div><button type="button" class="a45-dat" onclick="ir('mapa')">Maqueta</button></header><div class="c47-g"><p class="c47-txt">${txt}</p><ol class="a45-hz">${E.H.slice(0, 6).map((x, i) => `<li class="${x.sev}" onclick="${x.fn || ''}"><span class="a45-hn">${String(i + 1).padStart(2, '0')}</span><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></li>`).join('') || '<li class="ok"><span class="a45-hn">—</span><div><b>Todo en orden</b><span>Sin alertas agronómicas.</span></div></li>'}</ol></div></section></div>`; }
 
 const _renderCampo48 = renderCampo; renderCampo = function () { _renderCampo48.apply(this, arguments); try { const v = document.getElementById('view-campo'); if (!v) return; const old = document.getElementById('c48'); if (old) old.remove(); v.insertAdjacentHTML('afterbegin', panelCultivo48()); } catch (e) { dlog('✗ cultivo 48: ' + e.message, 'err'); } };
+
+/* ================= v49 · Labores, Beneficio y Comercial con lectura y hallazgos =================
+   Mismo bloque en las tres pantallas: un párrafo que resume y los hallazgos ordenados por importancia. */
+function bloqueLectura49(id, titulo, sub, txt, H, boton) { return `<section class="t42-p a45-p c47-lec l49" id="${id}"><header><div><h4>${titulo}</h4><span>${sub}</span></div>${boton || ''}</header><div class="c47-g"><p class="c47-txt">${txt}</p><ol class="a45-hz">${H.slice(0, 5).map((x, i) => `<li class="${x.sev}" ${x.fn ? `onclick="${x.fn}"` : ''}><span class="a45-hn">${String(i + 1).padStart(2, '0')}</span><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></li>`).join('') || '<li class="ok"><span class="a45-hn">—</span><div><b>Todo en orden</b><span>No hay asuntos pendientes.</span></div></li>'}</ol></div></section>`; }
+const ordenH49 = H => H.sort((a, b) => b.peso - a.peso);
+
+/* ---------- Labores: plan semanal ---------- */
+function lecturaLabores49() { const h = hoyLocal(); const an = h.slice(0, 4), mes = h.slice(0, 7); const H = [], add = (peso, sev, t, d, fn) => H.push({ peso, sev, t, d, fn });
+  const ab = ordenes.filter(o => !['Cerrada', 'Cancelada'].includes(o.estado)); const venc = ab.filter(o => o.fechaProgramada && o.fechaProgramada < h); const lu = lunes46(h), do_ = sumaDias46(lu, 6);
+  const sem = ordenes.filter(o => o.fechaProgramada >= lu && o.fechaProgramada <= do_ && o.estado !== 'Cancelada'); const sinResp = sem.filter(o => !o.responsable && o.estado !== 'Cerrada');
+  const cerrAn = ordenes.filter(o => o.estado === 'Cerrada' && String(o.fechaProgramada || '').startsWith(an)); const pres = cerrAn.reduce((s, o) => s + n0(o.presupuesto && o.presupuesto.total), 0); const real = cerrAn.reduce((s, o) => s + n0(o.costoReal != null ? o.costoReal : o.ejecutado != null ? o.ejecutado : 0), 0);
+  const labAn = labores.filter(l => String(l.fecha || '').startsWith(an)); const costoLab = labAn.reduce((s, l) => s + n0(l.costo), 0); const labMes = labores.filter(l => String(l.fecha || '').startsWith(mes)).reduce((s, l) => s + n0(l.costo), 0);
+  const ha = lotesActivos().reduce((s, l) => s + n0(l.hectareas), 0); const porTipo = {}; labAn.forEach(l => { porTipo[l.tipo || 'Otra'] = (porTipo[l.tipo || 'Otra'] || 0) + n0(l.costo); }); const top = Object.entries(porTipo).sort((a, b) => b[1] - a[1]);
+  if (venc.length) add(90, venc.length > 2 ? 'bj' : 'md', `${venc.length} ${venc.length === 1 ? 'orden' : 'órdenes'} vencida${venc.length === 1 ? '' : 's'} sin cerrar`, venc.slice(0, 3).map(o => (o.numero || '') + ' ' + o.tipo + ' (desde ' + fechaCorta(o.fechaProgramada) + ')').join(' · ') + '. Ciérrelas con lo ejecutado o reprográmelas.', "ir('planeacion');showPl('ordenes')");
+  if (sinResp.length) add(70, 'md', `${sinResp.length} ${sinResp.length === 1 ? 'orden' : 'órdenes'} de esta semana sin responsable`, 'Asigne a alguien para que reciba el aviso por WhatsApp y cargue la evidencia.', "ir('planeacion');showPl('ordenes')");
+  if (!sem.length) add(55, 'md', 'Semana sin labores programadas', 'Programe desde el plan agronómico o con una nueva orden; el plan semanal en PDF sale vacío.', 'abrirNuevaOT()');
+  if (pres && real) { const d = (real / pres - 1) * 100; add(Math.abs(d) > 15 ? 65 : 30, d > 15 ? 'bj' : d > 5 ? 'md' : 'ok', `Órdenes cerradas en ${an}: ${d >= 0 ? '+' : ''}${num(Math.round(d))} % frente a lo presupuestado`, `${fmt(real)} ejecutado frente a ${fmt(pres)} presupuestado en ${cerrAn.length} órdenes.`, "ir('planeacion');showPl('presupuesto')"); }
+  if (top.length && costoLab) add(40, 'info', `${top[0][0]} es el ${num(Math.round(top[0][1] / costoLab * 100))} % del gasto en labores del año`, `${fmt(top[0][1])} de ${fmt(costoLab)}${top[1] ? '; le sigue ' + top[1][0] + ' con ' + fmtCorto(top[1][1]) : ''}.`, "ir('operacion');showOp('labores')");
+  if (ha && costoLab) add(35, 'info', `Labores: ${fmt(costoLab / ha)} por hectárea en ${an}`, `${fmt(costoLab)} en ${labAn.length} labores sobre ${num(redondear(ha, 2))} ha.`, '');
+  const txt = `Hay <b>${ab.length} órdenes abiertas</b>${venc.length ? ', <b>' + venc.length + ' vencidas</b>' : ', ninguna vencida'}. Esta semana hay <b>${sem.length} programadas</b>${sinResp.length ? ' (' + sinResp.length + ' sin responsable)' : ''}. En ${an} se han registrado <b>${labAn.length} labores</b> por <b>${fmt(costoLab)}</b>${labMes ? ', ' + fmt(labMes) + ' en este mes' : ''}${ha && costoLab ? ' (' + fmtCorto(costoLab / ha) + ' por hectárea)' : ''}.`;
+  return bloqueLectura49('l49-lab', 'Lectura de labores', 'órdenes, presupuesto y gasto del año · prioridades ordenadas', txt, ordenH49(H), `<button type="button" class="a45-dat" onclick="exportarPlanSemanalPDF()">Plan semanal PDF</button>`); }
+const _renderPlaneacion49 = renderPlaneacion; renderPlaneacion = function () { _renderPlaneacion49.apply(this, arguments); try { const st = document.getElementById('semana-stats'); if (!st) return; const o = document.getElementById('l49-lab'); if (o) o.remove(); st.insertAdjacentHTML('afterend', lecturaLabores49()); } catch (e) { dlog('✗ labores 49: ' + e.message, 'err'); } };
+
+/* ---------- Beneficio ---------- */
+function lecturaBeneficio49() { const MT = metas(); const meta = n0(MT.metaFactor) || 5; const B = beneficios.filter(b => n0(b.kgEntrada) > 0 && n0(b.kgSalida) > 0).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha))); const H = [], add = (peso, sev, t, d, fn) => H.push({ peso, sev, t, d, fn });
+  const kc = B.reduce((s, b) => s + n0(b.kgEntrada), 0), kp = B.reduce((s, b) => s + n0(b.kgSalida), 0); const fac = kp ? kc / kp : null; const fs = B.map(b => n0(b.kgEntrada) / n0(b.kgSalida));
+  const sinB = registros.filter(r => !r.beneficioId && !(typeof beneficioDeRegistro === 'function' && beneficioDeRegistro(r))); const kgSin = sinB.reduce((s, r) => s + n0(r.kg), 0);
+  if (fac != null) add(fac > meta * 1.05 ? 70 : 40, fac > meta * 1.05 ? 'md' : 'ok', `Factor de conversión ${num(redondear(fac, 2))} kg de cereza por kg de pergamino`, `${fac > meta ? 'Peor' : 'Mejor o igual'} que la referencia de ${num(meta)}. Un factor alto indica cereza verde o vana, pérdidas en el despulpado o pergamino sobresecado.`, '');
+  if (fs.length >= 3) { const mx = Math.max(...fs), mn = Math.min(...fs); const bm = B[fs.indexOf(mx)]; if (mx - mn > 0.3) add(50, 'md', `El factor varió entre ${num(redondear(mn, 2))} y ${num(redondear(mx, 2))}`, `El peor bache fue el del ${fechaCorta(bm.fecha)} (${num(redondear(mx, 2))}). Revise el % de verdes y flotes de esa cosecha.`, ''); const rg = S45.reg(fs.map((_, i) => i), fs); if (rg && rg.p < 0.1) add(45, rg.b > 0 ? 'md' : 'ok', `El factor viene ${rg.b > 0 ? 'empeorando' : 'mejorando'} bache a bache`, `${rg.b > 0 ? '+' : ''}${num(redondear(rg.b, 3))} por bache (p ${fp45(rg.p)}).`, ''); }
+  if (kgSin > 0.5) add(75, 'md', `${num(Math.round(kgSin))} kg de cereza sin beneficio registrado`, 'Sin el beneficio no se conoce el pergamino, el factor ni la trazabilidad de esa cereza.', "ir('panel')");
+  const txt = B.length ? `Se han registrado <b>${B.length} baches</b>: <b>${num(Math.round(kc))} kg de cereza</b> que dieron <b>${num(Math.round(kp))} kg de pergamino</b> (${num(redondear(kp / 125, 1))} cargas), un rendimiento de <b>${num(redondear(kp / kc * 100, 1))} %</b> y un factor de <b>${num(redondear(fac, 2))}</b> frente a la referencia de ${num(meta)}.` : 'Aún no hay baches de beneficio con kilos de entrada y salida.';
+  return bloqueLectura49('l49-ben', 'Lectura del beneficio', 'conversión de cereza a pergamino · prioridades ordenadas', txt, ordenH49(H)); }
+const _renderOperacion49 = renderOperacion; renderOperacion = function () { _renderOperacion49.apply(this, arguments); try { const t = document.getElementById('tabla-beneficios'); if (!t) return; const sv = t.closest('.subview') || t.closest('.card').parentElement; const o = document.getElementById('l49-ben'); if (o) o.remove(); sv.insertAdjacentHTML('afterbegin', lecturaBeneficio49()); } catch (e) { dlog('✗ beneficio 49: ' + e.message, 'err'); } };
+
+/* ---------- Comercial ---------- */
+function lecturaComercial49() { const an = coSt.anio || hoyLocal().slice(0, 4); const V = ventas.filter(v => String(v.fecha).startsWith(an)); const H = [], add = (peso, sev, t, d, fn) => H.push({ peso, sev, t, d, fn }); const C = typeof CARGA !== 'undefined' ? CARGA : 125;
+  const kg = V.reduce((s, v) => s + n0(v.kg), 0), neto = V.reduce((s, v) => s + valorVenta(v).neto, 0); const pc = kg ? neto / kg * C : null; const ref = precioRefCarga(); const prod = beneficios.filter(b => String(b.fecha).startsWith(an)).reduce((s, b) => s + n0(b.kgSalida), 0);
+  let costo = null; try { costo = indicadores({ desde: an + '-01-01', hasta: an + '-12-31' }).costoCargaProd; } catch (e) {}
+  if (pc && costo) { const m = pc - costo; add(70, m < 0 ? 'bj' : m / pc < 0.2 ? 'md' : 'ok', `Precio promedio ${fmt(pc)} por carga: ${m >= 0 ? 'deja' : 'pierde'} ${fmt(Math.abs(m))} sobre el costo`, `Costo de producción ${fmt(costo)} por carga en ${an}.`, "finSt.tab='resumen';ir('finanzas')"); }
+  if (pc && ref && ref.v && ref.fuente && !/última venta/.test(ref.fuente)) { const d = (pc / ref.v - 1) * 100; add(45, d < -5 ? 'md' : 'ok', `Se vendió ${d >= 0 ? num(Math.round(d)) + ' % por encima' : num(Math.round(-d)) + ' % por debajo'} del precio de referencia`, `Referencia ${fmt(ref.v)} (${ref.fuente}).`, ''); }
+  if (prod) { const p = kg / prod * 100; add(50, p < 60 ? 'md' : 'info', `Se ha vendido el ${num(Math.round(p))} % del pergamino producido en ${an}`, `${num(Math.round(kg))} kg vendidos de ${num(Math.round(prod))} kg producidos; ${num(Math.round(Math.max(0, prod - kg)))} kg siguen disponibles o en proceso.`, "coSt.tab='partidas';renderComercial()"); }
+  const comp = {}; V.forEach(v => { const k = typeof terceroNombre === 'function' ? terceroNombre(v.terceroId, v.comprador) : (v.comprador || '—'); comp[k] = (comp[k] || 0) + valorVenta(v).neto; }); const cs = Object.entries(comp).sort((a, b) => b[1] - a[1]); if (cs.length && neto) { const sh = cs[0][1] / neto * 100; if (sh > 70) add(55, 'md', `${num(Math.round(sh))} % de las ventas a un solo comprador`, `${cs[0][0]}. Depender de un comprador debilita la negociación del precio.`, ''); }
+  try { const ct = cartera(); const ven = ct.cxc.filter(x => x.dias > 0); if (ven.length) add(80, 'bj', `${fmt(ven.reduce((s, x) => s + x.saldo, 0))} por cobrar vencidos`, `${ven.length} venta(s) vencida(s), la más antigua con ${Math.max(...ven.map(x => x.dias))} días.`, "finSt.tab='cartera';ir('finanzas')"); } catch (e) {}
+  const txt = V.length ? `En ${an} se han vendido <b>${num(redondear(kg / C, 1))} cargas</b> (${num(Math.round(kg))} kg) por <b>${fmt(neto)}</b> netos, a un precio promedio de <b>${pc ? fmt(pc) : '—'}</b> por carga${costo ? ', frente a un costo de producción de <b>' + fmt(costo) + '</b>' : ''}. ${cs.length ? 'Se le vendió a ' + cs.length + ' comprador' + (cs.length === 1 ? '' : 'es') + '.' : ''}` : `Aún no hay ventas registradas en ${an}.`;
+  return bloqueLectura49('l49-com', 'Lectura comercial', an + ' · precio, margen, ventas y cartera · prioridades ordenadas', txt, ordenH49(H)); }
+const _renderComercial49 = renderComercial; renderComercial = function () { _renderComercial49.apply(this, arguments); try { if (coSt.tab !== 'ventas') return; const root = document.getElementById('co-root'); if (!root) return; const g = root.querySelector('.k19-grid'); if (!g) return; const o = document.getElementById('l49-com'); if (o) o.remove(); g.insertAdjacentHTML('afterend', lecturaComercial49()); } catch (e) { dlog('✗ comercial 49: ' + e.message, 'err'); } };
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {

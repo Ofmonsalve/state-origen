@@ -1,0 +1,19 @@
+/* ================= v49 · Labores, Beneficio, Comercial y Reportes ================= */
+.l49 { margin:0 0 14px; }
+/* Tarjetas antiguas de cifras (Planeación y otras): franja continua */
+.stat-cards { display:grid !important; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)) !important; gap:0 !important; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface); margin-bottom:12px !important; }
+.stat-cards > .sc { border:0 !important; border-right:1px solid var(--border) !important; border-radius:0 !important; box-shadow:none !important; padding:10px 12px 11px !important; display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:2px; background:transparent !important; }
+.stat-cards > .sc:last-child { border-right:0 !important; }
+.stat-cards > .sc .n { font-size:20px !important; font-weight:700 !important; } .stat-cards > .sc .l { margin:0 !important; }
+/* Reportes: sin franja de color ni íconos en degradé */
+.rep29-hero { background:var(--surface) !important; color:var(--text) !important; box-shadow:none !important; border:1px solid var(--border); border-top:3px solid var(--accent); border-radius:12px !important; padding:12px 16px !important; }
+.rep29-hero b { font:700 16px var(--f-body) !important; letter-spacing:0 !important; } .rep29-hero span { color:var(--text-faint); opacity:1 !important; font-size:12.5px !important; }
+.rep29-hero::before, .rep29-hero::after { display:none !important; }
+.rep29-l { box-shadow:none !important; border:1px solid var(--border); border-radius:12px !important; }
+.rep29-i { background:transparent !important; border:1px solid var(--border); color:var(--accent) !important; width:34px !important; height:34px !important; border-radius:9px !important; }
+.rep29-i svg { stroke:var(--accent) !important; width:17px !important; height:17px !important; }
+.rep29-i.xl { color:#107C41 !important; } .rep29-i.xl svg { stroke:#107C41 !important; }
+.rep29-gt { font-size:10.5px !important; font-weight:650 !important; letter-spacing:.08em !important; margin-left:2px !important; }
+.rep29-go { border:1px solid var(--border) !important; background:transparent !important; border-radius:8px !important; font-size:12px !important; height:28px !important; }
+.rep29-go:hover { background:var(--accent) !important; border-color:var(--accent) !important; color:#fff !important; }
+.rep29-t b { font-size:14px !important; }
