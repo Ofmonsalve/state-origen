@@ -1,0 +1,6 @@
+/* ================= v48 · Finanzas ================= */
+.f48-lec { margin:0 0 14px; }
+.f48-t td { vertical-align:top; } .f48-q { display:block; font-size:11px; font-weight:400; color:var(--text-faint); margin-top:1px; line-height:1.35; }
+.f48-s { display:inline-block; font-size:11px; font-weight:650; padding:2px 8px; border-radius:6px; background:var(--surface-2); color:var(--text-faint); white-space:nowrap; }
+.f48-s.ok { background:var(--good-soft); color:var(--good); } .f48-s.md { background:var(--warn-soft); color:var(--warn); } .f48-s.bj { background:var(--danger-soft); color:var(--danger); }
+.c48 { margin-bottom:12px; } .c48 .t42-kpis { margin-top:0; background:var(--surface); } .c48 .c47-lec { margin-top:12px; } .c48 .a45-hz li[onclick=""] { cursor:default; }
