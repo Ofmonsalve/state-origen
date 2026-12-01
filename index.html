@@ -2272,6 +2272,23 @@ html.j44-on, html.j44-on body { overflow:hidden; }
 #view-tablero .tb-maq-card { box-shadow:none !important; }
 @media (max-width: 760px) { #tb-kpis .kpi { border-bottom:1px solid var(--border) !important; } }
 
+/* ================= v47 · Cosecha y Personal ================= */
+.k19-grid.c47-k8 { grid-template-columns:repeat(4, minmax(0,1fr)) !important; }
+.c47-lec { margin-bottom:12px; border-top:3px solid var(--accent) !important; }
+.c47-g { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr); gap:6px 22px; align-items:start; }
+.c47-txt { margin:4px 0 0; font-size:13.5px; line-height:1.7; color:var(--text-soft); } .c47-txt b { color:var(--text); }
+/* Personal: el rendimiento de cada persona en su fila */
+.p47-top { margin:0 0 12px !important; background:var(--surface); }
+#lista-trabajadores .worker-head { flex-wrap:wrap; }
+.p47-m { display:grid; grid-template-columns:62px 82px minmax(150px, 1fr) 82px 64px; gap:0 14px; align-items:center; flex:1 1 520px; margin:0 12px; min-width:0; }
+.p47-m > div > span:first-child { display:block; font-size:9.5px; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint); white-space:nowrap; }
+.p47-m b { font:600 13px var(--f-mono); }
+.p47-m .t42-blc { display:flex; align-items:center; gap:8px; } .p47-m .t42-blc .t42-bl { flex:1; }
+.p47-m.vacio { display:flex; font-size:12px; color:var(--text-faint); }
+@media (max-width: 1000px) { .c47-g { grid-template-columns:1fr; } .p47-top.t42-kpis { grid-template-columns:repeat(4, minmax(0,1fr)); } }
+@media (max-width: 760px) { .k19-grid.c47-k8 { grid-template-columns:repeat(2, minmax(0,1fr)) !important; } .p47-top.t42-kpis { grid-template-columns:repeat(2, minmax(0,1fr)); } .p47-m { order:5; flex-basis:100%; margin:10px 0 0; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px 12px; } .p47-m .p47-kh { grid-column:1 / -1; } }
+#lista-trabajadores .worker-head > * { order:3; } #lista-trabajadores .worker-head > .who { order:1; } #lista-trabajadores .worker-head > .p47-m { order:2; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2950,7 +2967,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '46.0';
+const APP_VERSION = '47.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -27671,10 +27688,10 @@ function hallazgos45(C) { const H = []; const add = (peso, sev, t, d, tab) => H.
   return H.sort((a, b) => b.peso - a.peso); }
 
 /* ---------- Vista ---------- */
-function ctx45() { const R = regs45(); const D = dias45(R); const MT = metas(); const factor = n0(MT.metaFactor) || 5; const kg = D.reduce((s, d) => s + d.kg, 0), h = D.reduce((s, d) => s + d.h, 0), costo = D.reduce((s, d) => s + d.costo, 0);
+function ctx45(Rx) { const R = Rx || regs45(); const D = dias45(R); const MT = metas(); const factor = n0(MT.metaFactor) || 5; const kg = D.reduce((s, d) => s + d.kg, 0), h = D.reduce((s, d) => s + d.h, 0), costo = D.reduce((s, d) => s + d.costo, 0);
   const ks = D.map(d => d.kg); const q1 = S45.q(ks, .25), q3 = S45.q(ks, .75); if (D.length >= 5) D.forEach(d => { d.out = d.kg < q1 - 1.5 * (q3 - q1) || d.kg > q3 + 1.5 * (q3 - q1); });
-  const tipo = A45.cos !== 'all' ? A45.cos.split('|')[1] : 'Principal'; const e = estandar22(tipo, 'Normal'); const P = personas45(R); const rg = D.length >= 3 ? S45.reg(D.map((_, i) => i), ks) : null; const ctl = control45(D);
-  const anual = A45.cos !== 'all'; const L = lotesActivos().concat(lotes.filter(l => !activo(l) && R.some(r => r.loteId === l.id))).map(l => { const rs = R.filter(r => r.loteId === l.id); const k = rs.reduce((s, r) => s + n0(r.kg), 0), hh = rs.reduce((s, r) => s + n0(r.horas), 0), co = rs.reduce((s, r) => s + costoRegistro(r), 0); const ha = ha45(l);
+  const tipo = Rx ? ((R.filter(r => r.tipo === 'Secundaria').length > R.length / 2) ? 'Secundaria' : 'Principal') : A45.cos !== 'all' ? A45.cos.split('|')[1] : 'Principal'; const e = estandar22(tipo, 'Normal'); const P = personas45(R); const rg = D.length >= 3 ? S45.reg(D.map((_, i) => i), ks) : null; const ctl = control45(D);
+  const anual = Rx ? new Set(R.map(r => String(r.fecha).slice(0, 4))).size === 1 : A45.cos !== 'all'; const L = lotesActivos().concat(lotes.filter(l => !activo(l) && R.some(r => r.loteId === l.id))).map(l => { const rs = R.filter(r => r.loteId === l.id); const k = rs.reduce((s, r) => s + n0(r.kg), 0), hh = rs.reduce((s, r) => s + n0(r.horas), 0), co = rs.reduce((s, r) => s + costoRegistro(r), 0); const ha = ha45(l);
     const pas = [...new Set(rs.map(r => (r.tipo || 'Principal') + '|' + (r.pasada || 1)))]; const fs = [...new Set(rs.map(r => r.fecha))].sort(); return { id: l.id, n: l.nombre, ha, kg: k, h: hh, costo: co, kgh: hh ? k / hh : null, ck: k ? co / k : null, kha: ha ? k / ha : null, pha: ha ? k / factor / ha : null, pases: pas.length, dias: fs.length, ult: fs[fs.length - 1], rs }; }).filter(l => l.kg > 0 || A45.lote === l.id);
   return { R, D, P, L, MT, factor, kg, h, costo, kgh: h ? kg / h : null, ck: kg ? costo / kg : null, perg: kg / factor, pr: precioRefCarga(), e, rg, ctl: ctl.st, ctlSvg: ctl.svg, anual, mean: S45.mean(ks), sd: S45.sd(ks), cvd: S45.cv(ks) }; }
 
@@ -27847,6 +27864,39 @@ function pintarHoy46() { const v = document.getElementById('view-hoy'); if (!v |
   const bot = `<div class="a45-g2 h46-bot">${pan45('h46j', 'Últimas jornadas de cosecha', D.length ? 'kilos por día y productividad frente a la meta · toque Cosecha para el detalle' : '', jornadas46(D, MT.metaKgH), D.length ? `En las últimas ${D.length} jornadas se recogieron ${num(Math.round(D.reduce((s, d) => s + d.kg, 0)))} kg, con ${C.kh != null ? num(redondear(C.kh, 1)) + ' kg/h' : 'productividad sin calcular'}${C.kh != null && MT.metaKgH ? ' (' + (C.kh >= MT.metaKgH ? 'sobre' : 'bajo') + ' la meta de ' + num(MT.metaKgH) + ')' : ''}. El mejor día fue el ${fechaCorta(best.f)} con ${num(Math.round(best.kg))} kg.` : '')}${pan45('h46p', 'Próximo pase por lote', 'según el intervalo con que se ha pasado cada lote', pasesH, P.some(x => x.activo && x.falta <= 0) ? 'Los lotes en rojo ya cumplieron su intervalo: la cereza madura que se quede en el árbol se sobremadura o cae y alimenta la broca.' : '')}</div>`;
   let b = document.getElementById('hoy46-bot'); if (!b) { b = document.createElement('div'); b.id = 'hoy46-bot'; const g = v.querySelector('.grid.g2'); if (g) g.after(b); else v.appendChild(b); } b.innerHTML = bot; }
 const _renderHoy46 = renderHoy; renderHoy = function () { _renderHoy46.apply(this, arguments); try { pintarHoy46(); } catch (e) { dlog('✗ hoy 46: ' + e.message, 'err'); } };
+
+/* ================= v47 · Cosecha y Personal con el lenguaje de los informes =================
+   Cosecha: franja de ocho cifras, lectura y hallazgos del filtro (mismo motor de Análisis).
+   Personal: cifras de la cuadrilla, lectura, y en cada persona su rendimiento de la cosecha (jornadas, kilos, kg/h frente a la meta, constancia, última jornada). */
+
+function lecturaCosecha47(rs) { if (!rs.length) return ''; const C = ctx45(rs); const H = hallazgos45(C).filter(x => x.tab !== 'control' || x.sev !== 'info').slice(0, 4); const MT = C.MT; const D = C.D; const ult = D[D.length - 1]; const best = D.slice().sort((a, b) => b.kg - a.kg)[0];
+  const txt = `Se recogieron <b>${num(Math.round(C.kg))} kg</b> de cereza en <b>${D.length} días</b> (${num(Math.round(C.mean || 0))} kg por día en promedio), equivalentes a unos <b>${num(Math.round(C.perg))} kg de pergamino</b>. La cuadrilla rindió <b>${C.kgh != null ? num(redondear(C.kgh, 1)) + ' kg/h' : 'sin horas registradas'}</b>${C.kgh != null && MT.metaKgH ? ', ' + (C.kgh >= MT.metaKgH ? 'sobre' : num(Math.round((1 - C.kgh / MT.metaKgH) * 100)) + ' % bajo') + ' la meta de ' + num(MT.metaKgH) : ''}, y cada kilo costó <b>${C.ck ? fmt(C.ck) : '—'}</b>. El mejor día fue el ${fechaCorta(best.f)} con ${num(Math.round(best.kg))} kg; el último registro es del ${fechaCorta(ult.f)}.`;
+  return `<section class="t42-p a45-p c47-lec"><header><div><h4>Lectura de la cosecha</h4><span>según los filtros de arriba · hallazgos ordenados por importancia</span></div><button type="button" class="a45-dat" onclick="A45.cos=csSt.anio+'|'+(csSt.ciclo==='Todos'?'Principal':csSt.ciclo);A45.elegida=true;A45.lote='all';A45.tab='resumen';ir('analisis')">Análisis completo</button></header>
+    <div class="c47-g"><p class="c47-txt">${txt}</p><ol class="a45-hz">${H.map((x, i) => `<li class="${x.sev}" onclick="A45.cos=csSt.anio+'|'+(csSt.ciclo==='Todos'?'Principal':csSt.ciclo);A45.elegida=true;A45.tab='${x.tab}';ir('analisis')"><span class="a45-hn">${String(i + 1).padStart(2, '0')}</span><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></li>`).join('')}</ol></div></section>`; }
+
+function extraCosecha47() { const root = document.getElementById('cs-root'); if (!root || (csSt.tab && csSt.tab !== 'registros')) return; const row = root.querySelector('#stat-row'); if (!row || row.dataset.c47) return; row.dataset.c47 = '1';
+  const rs = regsFiltrados(); if (!rs.length) return; const MT = metas(); const f = n0(MT.metaFactor) || 5; const kg = rs.reduce((a, r) => a + n0(r.kg), 0); const fs = [...new Set(rs.map(r => r.fecha))].sort(); const per = new Set(rs.map(r => r.trabajadorId)).size; const jor = new Set(rs.map(r => r.trabajadorId + '|' + r.fecha)).size;
+  const hace = Math.round((parseFecha(hoyLocal()) - parseFecha(fs[fs.length - 1])) / 864e5); const kd = fs.length ? kg / fs.length : 0;
+  row.classList.remove('k4'); row.classList.add('k8', 'c47-k8');
+  row.insertAdjacentHTML('beforeend', kpi19('Pergamino estimado', num(Math.round(kg / f)) + ' <small>kg</small>', 'cereza ÷ ' + num(f) + ' · ' + num(redondear(kg / f / 125, 1)) + ' cargas', '', 'i-cosecha') + kpi19('Kg por día', num(Math.round(kd)) + ' <small>kg</small>', fs.length + ' días con cosecha', '', 'i-analisis') + kpi19('Recolectores', String(per), num(redondear(jor ? kg / jor : 0, 1)) + ' kg por persona-día', '', 'i-personal') + kpi19('Última recolección', hace === 0 ? 'hoy' : hace + ' <small>días</small>', fechaCorta(fs[fs.length - 1]), hace > 20 ? 'medio' : '', 'i-calendario'));
+  try { row.insertAdjacentHTML('afterend', lecturaCosecha47(rs)); } catch (e) { dlog('✗ lectura cosecha: ' + e.message, 'err'); } }
+const _renderCosecha47 = renderCosecha; renderCosecha = function () { _renderCosecha47.apply(this, arguments); try { extraCosecha47(); } catch (e) { dlog('✗ cosecha 47: ' + e.message, 'err'); } };
+
+/* ---------- Personal ---------- */
+function rendPersona47(tid, anio) { const rs = registros.filter(r => r.trabajadorId === tid && String(r.fecha).slice(0, 4) === anio); const P = personas45(rs)[0]; if (!P) return null; return Object.assign(P, { ult: P.D[P.D.length - 1].f }); }
+function extraPersonal47() { const host = document.getElementById('lista-trabajadores'); if (!host) return; const MT = metas(); const anio = (registros.slice().sort((a, b) => b.fecha.localeCompare(a.fecha))[0] || { fecha: hoyLocal() }).fecha.slice(0, 4);
+  const R = trabajadores.map(t => ({ t, r: rendPersona47(t.id, anio) })); const mx = Math.max(MT.metaKgH || 0, ...R.map(x => x.r && x.r.kgh || 0)) * 1.15 || 1;
+  host.querySelectorAll('.worker-card').forEach(card => { const b = card.querySelector('[onclick*="editarEntidad(\'trabajador\'"]'); const m = b && b.getAttribute('onclick').match(/'trabajador','([^']+)'/); const x = m && R.find(z => z.t.id === m[1]); const head = card.querySelector('.worker-head'); if (!x || !head || head.querySelector('.p47-m')) return;
+    const r = x.r; const html = r ? `<div class="p47-m" title="Cosecha ${anio}"><div><span>Jornadas</span><b>${r.dias}</b></div><div><span>Kilos ${anio}</span><b>${num(Math.round(r.kg))}</b></div><div class="p47-kh"><span>Kg/h frente a la meta</span><span class="t42-blc">${bala42(r.kgh, MT.metaKgH, mx)}<b>${r.kgh != null ? num(redondear(r.kgh, 1)) : '—'}</b></span></div><div><span>Constancia</span><b><span class="fr22 ${r.cv == null ? '' : r.cv < 15 ? 'bien' : r.cv < 30 ? 'medio' : 'mal'}">${r.cv != null ? num(Math.round(r.cv)) + ' %' : '—'}</span></b></div><div><span>Última</span><b>${fechaCorta(r.ult)}</b></div></div>` : `<div class="p47-m vacio"><span>Sin cosecha en ${anio}</span></div>`;
+    const who = head.querySelector('.who'); if (who) who.insertAdjacentHTML('afterend', html); });
+  if (host.previousElementSibling && host.previousElementSibling.classList.contains('p47-top')) host.previousElementSibling.remove();
+  const con = R.filter(x => x.r); const kgT = con.reduce((s, x) => s + x.r.kg, 0), hT = con.reduce((s, x) => s + x.r.h, 0); const kh = hT ? kgT / hT : null; const sinDoc = trabajadores.filter(t => !docPersona(t)).length; const sinTel = trabajadores.filter(t => !t.telefono).length;
+  let neto = 0, ant = 0; trabajadores.forEach(t => { neto += pendientesPago(t.id).reduce((a, r) => a + pagoRegistro(r), 0); try { ant += movsPendientes(t.id).filter(a => RESTA_NETO.has(tipoMov(a))).reduce((a, x) => a + n0(x.valor), 0); } catch (e) {} });
+  const sobre = con.filter(x => x.r.kgh != null && x.r.kgh >= MT.metaKgH).length; const best = con.slice().sort((a, b) => (b.r.kgh || 0) - (a.r.kgh || 0))[0];
+  const k = `<div class="t42-kpis p47-top">${kpi42('Personas', String(trabajadores.length), '', con.length + ' recogieron en ' + anio)}${kpi42('Kg/h cuadrilla', kh != null ? num(redondear(kh, 1)) : '—', 'kg/h', 'meta ' + num(MT.metaKgH), '', kh == null ? '' : kh >= MT.metaKgH ? 'ok' : kh >= MT.metaKgH * .8 ? 'md' : 'bj')}${kpi42('En la meta', String(sobre), 'de ' + con.length, best ? 'mejor: ' + best.t.nombre.split(' ')[0] : '')}${kpi42('Kilos ' + anio, num(Math.round(kgT)), 'kg', num(Math.round(hT)) + ' horas')}
+    ${kpi42('Por pagar', fmtCorto(neto), '', 'recolección sin liquidar', '', neto ? 'md' : 'ok')}${kpi42('Anticipos', fmtCorto(ant), '', 'por descontar', '', ant ? 'md' : '')}${kpi42('Sin cédula', String(sinDoc), '', 'código y trazabilidad incompletos', '', sinDoc ? 'bj' : 'ok')}${kpi42('Sin celular', String(sinTel), '', 'no reciben su reporte', '', sinTel ? 'md' : 'ok')}</div>`;
+  host.insertAdjacentHTML('beforebegin', k); }
+const _renderTrab47 = renderTrabajadores; renderTrabajadores = function () { _renderTrab47.apply(this, arguments); try { extraPersonal47(); } catch (e) { dlog('✗ personal 47: ' + e.message, 'err'); } };
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
