@@ -1,0 +1,37 @@
+/* ================= v51 · Ventanas de registro, plantillas y formatos con el mismo lenguaje ================= */
+/* Marco de la ventana: borde fino, regla de color arriba, esquinas de 14 px */
+.modal-box { border-radius:14px !important; border:1px solid var(--border) !important; border-top:3px solid var(--accent) !important; counter-reset:sec51; }
+/* Encabezado: ícono de línea, título sobrio */
+.modal-box > h3.mh31, .modal-box > div > h3.mh31, .modal-box > h3 { font:700 18px/1.25 var(--f-body) !important; letter-spacing:-.005em !important; border-bottom:1px solid var(--border); padding-bottom:12px !important; }
+.mh31-i { background:transparent !important; border:1px solid var(--border); width:32px !important; height:32px !important; border-radius:8px !important; }
+.mh31-i svg { stroke:var(--accent) !important; width:17px !important; height:17px !important; }
+/* Secciones numeradas, como la planilla de jornada y los informes */
+.modal-box .sec-label { display:flex; align-items:center; gap:8px; margin:18px 0 8px !important; font-size:10.5px !important; font-weight:650 !important; letter-spacing:.08em !important; color:var(--text-soft) !important; }
+.modal-box .sec-label::before { counter-increment:sec51; content:counter(sec51, decimal-leading-zero); font:600 11px var(--f-mono); color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius:5px; padding:1px 5px; letter-spacing:0; }
+.modal-box .sec-label::after { content:""; flex:1; height:1px; background:var(--border); }
+/* Grupos de campos: sin relleno gris, con borde fino */
+.modal-box .grupo31 { background:transparent !important; border:1px solid var(--border); border-radius:10px !important; padding:12px !important; }
+.modal-box label.f, .modal-box .grupo31 label.f { font-size:12px !important; font-weight:600 !important; color:var(--text-soft) !important; }
+.modal-box input:not([type=checkbox]):not([type=radio]), .modal-box select, .modal-box textarea { border-radius:8px !important; background:var(--surface) !important; border:1px solid var(--border-strong) !important; min-height:40px; }
+.modal-box input:focus, .modal-box select:focus, .modal-box textarea:focus { border-color:var(--accent) !important; }
+/* Totales y presupuestos: franja de cifras */
+.budget-box { gap:1px !important; background:var(--border) !important; border:1px solid var(--border) !important; border-radius:10px !important; padding:0 !important; overflow:hidden; }
+.budget-box > div { background:var(--surface); padding:9px 12px; display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:2px; }
+.budget-box .l { font-size:10px !important; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint); }
+.budget-box .n { font:700 16px var(--f-body) !important; }
+/* Avisos dentro de la ventana: regla lateral en lugar de caja de color */
+.modal-box > .hint, .modal-box > div > .hint { background:color-mix(in srgb, var(--info-soft) 55%, transparent) !important; border-left:3px solid var(--info); border-radius:0 8px 8px 0 !important; padding:8px 12px 8px 14px !important; font-size:12.5px !important; }
+.modal-box > .hint::before, .modal-box > div > .hint::before { display:none !important; }
+.modal-box .kv31 { background:transparent !important; border:1px solid var(--border); border-radius:10px !important; }
+/* Tablas dentro de ventanas */
+.modal-box .dtable thead th { font-size:10px !important; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint) !important; border-bottom:1px solid var(--text) !important; }
+/* Botonera */
+.modal-box .modal-actions { border-top:1px solid var(--border); }
+.modal-box .modal-actions .btn, .modal-box .btn { border-radius:8px !important; }
+/* Plantillas de labor: fichas claras con borde fino y costo destacado */
+.tpl-card { background:var(--surface) !important; border:1px solid var(--border) !important; border-radius:12px !important; border-left:3px solid var(--accent) !important; box-shadow:none !important; }
+.tpl-card .h b { font-size:14px !important; } .tpl-card .cost { color:var(--text) !important; font-weight:700 !important; }
+.tpl-card .btn { border-radius:8px !important; }
+/* Teclado numérico y hojas de acción con el mismo marco */
+.keypad-box { border-radius:14px 14px 0 0 !important; border-top:3px solid var(--accent) !important; }
+.stat-cards > .sc > .d { font-size:11.5px; color:var(--text-faint); }

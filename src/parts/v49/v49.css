@@ -2,7 +2,8 @@
 .l49 { margin:0 0 14px; }
 /* Tarjetas antiguas de cifras (Planeación y otras): franja continua */
 .stat-cards { display:grid !important; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)) !important; gap:0 !important; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface); margin-bottom:12px !important; }
-.stat-cards > .sc { border:0 !important; border-right:1px solid var(--border) !important; border-radius:0 !important; box-shadow:none !important; padding:10px 12px 11px !important; display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:2px; background:transparent !important; }
+.stat-cards > .sc { border:0 !important; border-right:1px solid var(--border) !important; border-radius:0 !important; box-shadow:none !important; padding:10px 12px 11px !important; display:flex; flex-direction:column; justify-content:flex-start; gap:2px; background:transparent !important; }
+.stat-cards > .sc > * { order:3; } .stat-cards > .sc > .l { order:1; } .stat-cards > .sc > .n { order:2; }
 .stat-cards > .sc:last-child { border-right:0 !important; }
 .stat-cards > .sc .n { font-size:20px !important; font-weight:700 !important; } .stat-cards > .sc .l { margin:0 !important; }
 /* Reportes: sin franja de color ni íconos en degradé */

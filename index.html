@@ -2300,7 +2300,8 @@ html.j44-on, html.j44-on body { overflow:hidden; }
 .l49 { margin:0 0 14px; }
 /* Tarjetas antiguas de cifras (Planeación y otras): franja continua */
 .stat-cards { display:grid !important; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)) !important; gap:0 !important; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface); margin-bottom:12px !important; }
-.stat-cards > .sc { border:0 !important; border-right:1px solid var(--border) !important; border-radius:0 !important; box-shadow:none !important; padding:10px 12px 11px !important; display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:2px; background:transparent !important; }
+.stat-cards > .sc { border:0 !important; border-right:1px solid var(--border) !important; border-radius:0 !important; box-shadow:none !important; padding:10px 12px 11px !important; display:flex; flex-direction:column; justify-content:flex-start; gap:2px; background:transparent !important; }
+.stat-cards > .sc > * { order:3; } .stat-cards > .sc > .l { order:1; } .stat-cards > .sc > .n { order:2; }
 .stat-cards > .sc:last-child { border-right:0 !important; }
 .stat-cards > .sc .n { font-size:20px !important; font-weight:700 !important; } .stat-cards > .sc .l { margin:0 !important; }
 /* Reportes: sin franja de color ni íconos en degradé */
@@ -2347,6 +2348,44 @@ html.j44-on, html.j44-on body { overflow:hidden; }
 .h34-c .h34-e, .h34-c .h34-v { color:#9A7334 !important; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .h34-c .h34-e, :root:not([data-theme="light"]) .h34-c .h34-v { color:var(--pergamino) !important; } }
 :root[data-theme="dark"] .h34-c .h34-e, :root[data-theme="dark"] .h34-c .h34-v { color:var(--pergamino) !important; }
+
+/* ================= v51 · Ventanas de registro, plantillas y formatos con el mismo lenguaje ================= */
+/* Marco de la ventana: borde fino, regla de color arriba, esquinas de 14 px */
+.modal-box { border-radius:14px !important; border:1px solid var(--border) !important; border-top:3px solid var(--accent) !important; counter-reset:sec51; }
+/* Encabezado: ícono de línea, título sobrio */
+.modal-box > h3.mh31, .modal-box > div > h3.mh31, .modal-box > h3 { font:700 18px/1.25 var(--f-body) !important; letter-spacing:-.005em !important; border-bottom:1px solid var(--border); padding-bottom:12px !important; }
+.mh31-i { background:transparent !important; border:1px solid var(--border); width:32px !important; height:32px !important; border-radius:8px !important; }
+.mh31-i svg { stroke:var(--accent) !important; width:17px !important; height:17px !important; }
+/* Secciones numeradas, como la planilla de jornada y los informes */
+.modal-box .sec-label { display:flex; align-items:center; gap:8px; margin:18px 0 8px !important; font-size:10.5px !important; font-weight:650 !important; letter-spacing:.08em !important; color:var(--text-soft) !important; }
+.modal-box .sec-label::before { counter-increment:sec51; content:counter(sec51, decimal-leading-zero); font:600 11px var(--f-mono); color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius:5px; padding:1px 5px; letter-spacing:0; }
+.modal-box .sec-label::after { content:""; flex:1; height:1px; background:var(--border); }
+/* Grupos de campos: sin relleno gris, con borde fino */
+.modal-box .grupo31 { background:transparent !important; border:1px solid var(--border); border-radius:10px !important; padding:12px !important; }
+.modal-box label.f, .modal-box .grupo31 label.f { font-size:12px !important; font-weight:600 !important; color:var(--text-soft) !important; }
+.modal-box input:not([type=checkbox]):not([type=radio]), .modal-box select, .modal-box textarea { border-radius:8px !important; background:var(--surface) !important; border:1px solid var(--border-strong) !important; min-height:40px; }
+.modal-box input:focus, .modal-box select:focus, .modal-box textarea:focus { border-color:var(--accent) !important; }
+/* Totales y presupuestos: franja de cifras */
+.budget-box { gap:1px !important; background:var(--border) !important; border:1px solid var(--border) !important; border-radius:10px !important; padding:0 !important; overflow:hidden; }
+.budget-box > div { background:var(--surface); padding:9px 12px; display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:2px; }
+.budget-box .l { font-size:10px !important; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint); }
+.budget-box .n { font:700 16px var(--f-body) !important; }
+/* Avisos dentro de la ventana: regla lateral en lugar de caja de color */
+.modal-box > .hint, .modal-box > div > .hint { background:color-mix(in srgb, var(--info-soft) 55%, transparent) !important; border-left:3px solid var(--info); border-radius:0 8px 8px 0 !important; padding:8px 12px 8px 14px !important; font-size:12.5px !important; }
+.modal-box > .hint::before, .modal-box > div > .hint::before { display:none !important; }
+.modal-box .kv31 { background:transparent !important; border:1px solid var(--border); border-radius:10px !important; }
+/* Tablas dentro de ventanas */
+.modal-box .dtable thead th { font-size:10px !important; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint) !important; border-bottom:1px solid var(--text) !important; }
+/* Botonera */
+.modal-box .modal-actions { border-top:1px solid var(--border); }
+.modal-box .modal-actions .btn, .modal-box .btn { border-radius:8px !important; }
+/* Plantillas de labor: fichas claras con borde fino y costo destacado */
+.tpl-card { background:var(--surface) !important; border:1px solid var(--border) !important; border-radius:12px !important; border-left:3px solid var(--accent) !important; box-shadow:none !important; }
+.tpl-card .h b { font-size:14px !important; } .tpl-card .cost { color:var(--text) !important; font-weight:700 !important; }
+.tpl-card .btn { border-radius:8px !important; }
+/* Teclado numérico y hojas de acción con el mismo marco */
+.keypad-box { border-radius:14px 14px 0 0 !important; border-top:3px solid var(--accent) !important; }
+.stat-cards > .sc > .d { font-size:11.5px; color:var(--text-faint); }
 
 </style>
 
@@ -3026,7 +3065,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '50.0';
+const APP_VERSION = '51.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -3574,7 +3613,7 @@ function calcPresupuesto(o) { const jornales = n0(o.jornales); const manoObra = 
 function costoPlantillaHa(p) { return n0(p.jornalesHa) * costoJornalTotal() + (p.insumos||[]).reduce((a,i)=>a + n0(i.cantHa)*n0(i.costoUnit), 0); }
 function siguienteNumeroOT() { const max = ordenes.reduce((m,o)=>Math.max(m, parseInt(String(o.numero||'').replace(/\D/g,''),10)||0), 0); return 'OT-' + String(max+1).padStart(4,'0'); }
 function pillEstado(e) { return `<span class="pill ${CLASE_ESTADO[e]||'programada'}">${esc(e)}</span>`; }
-function desvTxt(real, presu) { if (!presu) return '—'; const d = (real-presu)/presu*100; return `<span class="${d>5?'neg':(d<-5?'pos':'')}">${d>0?'+':''}${d.toFixed(1)}%</span>`; }
+function desvTxt(real, presu) { if (!presu) return '—'; const d = (real-presu)/presu*100; return `<span class="${d>5?'neg':(d<-5?'pos':'')}">${d>0?'+':''}${num(redondear(d,1))} %</span>`; }
 function redondear(v, dec) { const f = Math.pow(10, dec==null?2:dec); return Math.round(n0(v)*f)/f; }
 
 let semanaBase = lunesDe(hoyLocal());
@@ -13664,7 +13703,7 @@ function otLinks31(root) { if (typeof ordenes === 'undefined' || !ordenes.length
 
 /* ---------- Formato de los campos: moneda con $, números con separador de miles, texto como texto ---------- */
 const RE_MONEDA31 = /(\(\$\)|\$|valor|costo|precio|tarifa|salario|monto|maquila|flete|presupuesto|aval[uú]o|impuesto|ingreso|egreso|abono|cuota|descuento|bonificaci|anticipo|pr[eé]stamo|saldo|capital|inter[eé]s|pagad|pago|neto|bruto|ventas?\b|gasto|jornal|alimentaci|cobro|deuda|comisi[oó]n)/i;
-const RE_NO_MONEDA31 = /(%|\bkg\b|kilos|horas|\bha\b|hect[aá]rea|cantidad|unidades|d[ií]as|meses|\bg\b|gramos|metros|°c|\blb\b|usd|trm|n\.º|n[uú]mero|plantas|densidad|altitud|msnm|factor|puntaje|merma|humedad|tasa|cuotas|a[ñn]o\b|ph\b|mm\b)/i;
+const RE_NO_MONEDA31 = /(jornales\b|trabajadores|personas|%|\bkg\b|kilos|horas|\bha\b|hect[aá]rea|cantidad|unidades|d[ií]as|meses|\bg\b|gramos|metros|°c|\blb\b|usd|trm|n\.º|n[uú]mero|plantas|densidad|altitud|msnm|factor|puntaje|merma|humedad|tasa|cuotas|a[ñn]o\b|ph\b|mm\b)/i;
 function etiqueta31(i) { const l = i.closest('label'); if (l) return l.textContent || ''; const id = i.id && document.querySelector('label[for="' + i.id + '"]'); return (id && id.textContent) || i.getAttribute('aria-label') || i.placeholder || ''; }
 function parse31(s) { s = String(s == null ? '' : s).replace(/[$\s]/g, '').replace(/[^\d.,\-]/g, ''); if (!s) return ''; const neg = s.startsWith('-'); s = s.replace(/-/g, '');
   if (s.includes(',') && s.includes('.')) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
@@ -28094,6 +28133,9 @@ function panelIntegridad50() { const X = eslabones50(); if (!X) return ''; const
     <div class="t50-g">${X.E.map((e, i) => `<div class="${e.ok ? 'ok' : 'no'}" ${!e.ok && e.fn ? `onclick="${e.fn}" role="button" tabindex="0"` : ''}><span class="t50-n">${String(i + 1).padStart(2, '0')}</span><span class="t50-i">${e.ok ? '✓' : '✕'}</span><div><b>${e.t}</b>${e.ok ? '' : `<small>${esc(e.falta)} ${esc(e.como)}</small>`}</div></div>`).join('')}</div>
     <p class="a45-lec"><b>Lectura.</b> ${faltan.length ? `La cadena está documentada en un ${num(Math.round(p))} %. Completar ${faltan.slice(0, 3).map(e => e.t.toLowerCase()).join(', ')}${faltan.length > 3 ? ' y ' + (faltan.length - 3) + ' más' : ''} la deja lista para un certificado de origen sin vacíos.` : 'La cadena está completa: cada kilo vendido se puede seguir hasta la planta, con su clima, su suelo, su sanidad, su beneficio y su taza.'}</p></section>`; }
 const _renderComercial50 = renderComercial; renderComercial = function () { _renderComercial50.apply(this, arguments); try { if (coSt.tab !== 'traza') return; const tz = document.querySelector('#co-cuerpo .card.tz'); if (!tz) return; const o = document.getElementById('t50'); if (o) o.remove(); tz.insertAdjacentHTML('beforebegin', panelIntegridad50()); } catch (e) { dlog('✗ traza 50: ' + e.message, 'err'); } };
+
+/* ================= v51 · Formatos: el antiguo «Informe de cosecha» usa el motor de informes ================= */
+exportarInformePDF = function () { try { generarReporte('cosecha'); } catch (e) { toast('No se pudo generar el informe: ' + e.message, 'err'); } };
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
