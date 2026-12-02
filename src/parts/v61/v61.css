@@ -1,0 +1,27 @@
+/* ================= v61 · Diálogos y formularios ================= */
+.dlg61 { position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:20px; background:rgba(4,6,5,.6); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); opacity:0; transition:opacity .15s; }
+.dlg61.on { opacity:1; }
+.dlg61-c { width:min(440px, 100%); padding:22px 22px 18px; border-radius:14px; background:var(--surface-2); box-shadow:0 0 0 1px var(--border-strong), 0 30px 80px -20px #000; transform:translateY(8px) scale(.98); transition:transform .2s cubic-bezier(.2,.8,.2,1); }
+.dlg61.on .dlg61-c { transform:none; }
+.dlg61 h3 { margin:0; font:550 17px/1.3 var(--f-display); letter-spacing:-.02em; color:var(--text); }
+.dlg61 p { margin:8px 0 0; font-size:13.5px; line-height:1.5; color:var(--text-soft); }
+.dlg61 textarea { width:100%; margin-top:14px; resize:vertical; }
+.dlg61-a { display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
+.btn.danger61 { background:var(--danger) !important; color:#1A0C0A !important; border:0 !important; }
+.btn.danger61:hover { filter:brightness(1.08); }
+.fch61 { display:inline-flex; gap:4px; margin-top:6px; }
+.fch61 button { border:0; border-radius:6px; padding:3px 9px; background:var(--fill); color:var(--text-soft); font:500 11.5px var(--f-body); cursor:pointer; }
+.fch61 button:hover { background:var(--accent-soft); color:var(--accent); }
+label.f .fch61 { align-self:flex-start; }
+.pes61 { display:block; min-height:15px; margin-top:4px; font:500 11.5px var(--f-mono); color:var(--accent); letter-spacing:-.02em; }
+.pes61:empty { min-height:0; margin:0; }
+.req61 { position:relative; }
+.falta61 input, .falta61 select, .falta61 textarea, input.falta61 { box-shadow:inset 0 0 0 1px var(--danger), 0 0 0 3px var(--danger-soft) !important; }
+.falta61 { color:var(--danger) !important; }
+@media (prefers-reduced-motion: no-preference) { .falta61 { animation:sac61 .3s; } }
+@keyframes sac61 { 25% { transform:translateX(-4px); } 75% { transform:translateX(4px); } }
+/* Atajos y lectura en la línea del rótulo, sin descuadrar la rejilla */
+#modal-box label.f:has(.fch61), #modal-box label.f:has(.pes61) { position:relative; }
+#modal-box label.f > .fch61 { position:absolute; top:-3px; right:0; margin:0; }
+#modal-box label.f > .fch61 button { padding:2px 7px; font-size:11px; }
+#modal-box label.f > .pes61 { position:absolute; top:0; right:0; margin:0; min-height:0; }
