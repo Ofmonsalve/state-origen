@@ -9,7 +9,7 @@ const tick = (ms = 80) => new Promise(r => setTimeout(r, ms));
   await tick(1600); const w = dom.window, d = w.document, E = s => w.eval(s);
   const P0 = E('pasos30().map(p => p.k)'); ok(P0.length >= 10 && P0[0].startsWith('ced:'), 'La guía detecta ' + P0.length + ' pasos y empieza por las cédulas (orden lógico)');
   ok(E("pasos30().every((p, i, a) => !i || FASES30.indexOf(a[i-1].fase) <= FASES30.indexOf(p.fase))"), 'Los pasos van por etapas: finca → personas → cosecha → beneficio → pagos → control');
-  ok(d.querySelector('#hoy-setup .pd30-hoy') && d.getElementById('hoy-setup').nextElementSibling.classList.contains('quick'), 'Hoy muestra «Complete sus datos» arriba, con el siguiente paso');
+  ok(d.querySelector('#hoy-setup .pd30-hoy'), 'Hoy muestra «Complete sus datos» con el siguiente paso (v65: en el pie de seguimiento)');
   w.ir('pendientes'); await tick(200); ok(d.querySelector('#pd30-root .pd30-hero') && d.querySelectorAll('.pd30-i').length === P0.length, 'Página «Puesta al día» con el avance y todos los pasos');
   w.ir('tablero'); await tick(300); ok(d.querySelector('.v43-mas button[onclick="ir(\'pendientes\')"]'), 'Se abre desde el Tablero (v43) y desde la tarjeta de Hoy'); w.ir('hoy'); await tick(200);
   w.iniciarGuia30(); await tick(150); const g = d.getElementById('guia30'); ok(g && /Cédula de/.test(g.textContent) && /paso 1 de/.test(g.textContent), 'La guía flotante muestra el paso 1');
