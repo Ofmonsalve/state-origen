@@ -1,0 +1,11 @@
+rep("const APP_VERSION = '79.0';", "const APP_VERSION = '80.0';")
+# Cosecha y Personal como áreas separadas; Bodega y activos como área nueva
+rep("  { k: 'cosecha', t: 'Cosecha y personal', ic: 'i-cosecha', d: 'Pesadas, pases, beneficio, liquidación y pagos', v: ['panel', 'personal'] },\n  { k: 'labores', t: 'Labores', ic: 'i-plan', d: 'Plan semanal, órdenes de trabajo y labores', v: ['planeacion', 'operacion'] },",
+    "  { k: 'cosecha', t: 'Cosecha', ic: 'i-cosecha', d: 'Pesadas, pases, productividad, liquidación y beneficio', v: ['panel'] },\n  { k: 'personal', t: 'Personal', ic: 'i-personal', d: 'Recolectores, empleados fijos, adelantos y pagos', v: ['personal'] },\n  { k: 'labores', t: 'Labores', ic: 'i-plan', d: 'Plan semanal, órdenes de trabajo y labores', v: ['planeacion', 'operacion'] },\n  { k: 'bodega', t: 'Bodega y activos', ic: 'i-bodega', d: 'Insumos, existencias, kardex, activos y verificación', v: ['inventario'] },")
+rep("const CORTO27 = { hoy: 'Hoy',", "const CORTO27 = { inventario: 'Bodega y activos', hoy: 'Hoy',")
+rep("const ICONO27 = { hoy: 'i-hoy',", "const ICONO27 = { inventario: 'i-bodega', hoy: 'i-hoy',")
+rep("  legal:      { t:'Predio y cumplimiento'", "  inventario: { t:'Bodega y activos', s:'Insumos en bodega, lo que pide el plan, kardex, activos de la finca y su verificación física' },\n  legal:      { t:'Predio y cumplimiento'")
+rep('<section class="view" id="view-taza"><div id="tz-root"></div></section>', '<section class="view" id="view-taza"><div id="tz-root"></div></section><section class="view" id="view-inventario"><div id="bg80-root"></div></section>')
+rep('<button class="nav-item" data-nav="taza" onclick="ir(\'taza\')"><svg><use href="#i-tablero"/></svg>De la finca a la taza</button>', '<button class="nav-item" data-nav="taza" onclick="ir(\'taza\')"><svg><use href="#i-tablero"/></svg>De la finca a la taza</button><button class="nav-item" data-nav="inventario" onclick="ir(\'inventario\')"><svg><use href="#i-bodega"/></svg>Bodega y activos</button>')
+rep("legal:renderLegal, taza:renderTaza,", "legal:renderLegal, taza:renderTaza, inventario:() => renderInventario80(),")
+rep('<symbol id="i-venta" viewBox="0 0 24 24">', '<symbol id="i-bodega" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5V20H3Z"/><path d="M7 20v-6h10v6M7 17h10"/></symbol><symbol id="i-venta" viewBox="0 0 24 24">')

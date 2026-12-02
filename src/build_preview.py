@@ -1,6 +1,7 @@
 import json
-s=open('state-origen-v78.html',encoding='utf-8').read()
+s=open('state-origen-v80.html',encoding='utf-8').read()
 exec(open('demo26.py',encoding='utf-8').read()); _d=json.load(open('demo20.json',encoding='utf-8')); exec(open('demo70.py',encoding='utf-8').read()); _d.update(demo26()); _d.update(demo70())
+_d.setdefault('climaConfig', {})['inv80'] = INV80; _d['activos'] = list(_d.get('activos', [])) + ACT80
 demo=json.dumps(_d, ensure_ascii=False)
 def rep(a,b):
     global s
