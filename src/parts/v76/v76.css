@@ -1,0 +1,18 @@
+/* ================= v76 · Ficha de la finca ================= */
+#f76 { display:flex; flex-direction:column; gap:14px; margin-bottom:14px; }
+.f76 { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:22px; padding:16px !important; }
+.f76-img img { width:100%; height:100%; max-height:340px; object-fit:cover; border-radius:11px; display:block; box-shadow:inset 0 0 0 1px var(--border); }
+.f76-d header span { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); } .f76-d header h3 { margin:2px 0 12px; font:500 24px var(--f-display, var(--f-body)); letter-spacing:-.02em; color:var(--text); }
+.f76-d dl { margin:0; display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+.f76-d dl > div { padding:8px 0; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:2px; }
+.f76-d dt { font-size:11.5px; color:var(--text-faint); } .f76-d dd { margin:0; font:500 13px var(--f-mono); letter-spacing:-.02em; color:var(--text); }
+.f76-f { margin-top:14px; padding:12px 14px; border-radius:10px; background:rgba(242,182,97,.08); box-shadow:inset 3px 0 0 var(--warn); display:flex; flex-direction:column; gap:4px; }
+.f76-f.ok { background:rgba(95,212,166,.08); box-shadow:inset 3px 0 0 var(--good); }
+.f76-f b { font-size:13px; font-weight:550; color:var(--text); } .f76-f span { font-size:12px; color:var(--text-soft); } .f76-f .btn { align-self:flex-start; margin-top:6px; }
+.f76-a { display:flex; gap:8px; margin-top:12px; }
+@media (max-width: 900px) { .f76 { grid-template-columns:1fr; } }
+/* Reportes: el botón del libro de Excel con el mismo trato que los PDF */
+.rep-card .btn[onclick*="xlsx"], .rep-card .btn[onclick*="Excel"], .rep-card .btn.xl, .rep-card button[class*="excel"] { background:var(--surface-3) !important; color:var(--text) !important; }
+.rep29-go.xl { background:rgba(95,212,166,.12) !important; color:var(--good) !important; } .rep29-go.xl:hover { background:var(--good) !important; color:var(--accent-ink) !important; }
+.v76 { display:inline-flex; flex-direction:column; align-items:flex-end; gap:3px; min-width:70px; font:500 12px var(--f-mono); color:var(--text-soft); }
+.v76 i { display:block; height:3px; border-radius:2px; background:rgba(95,212,166,.6); } .v76 i.n { background:rgba(240,124,108,.6); }

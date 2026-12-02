@@ -3580,6 +3580,25 @@ ul.ay75 code, details.ayuda code { font:500 12px var(--f-mono); letter-spacing:-
 details.ayuda > .ay75-p, details.ayuda[open] > .hint, details.ayuda[open] > p { font-size:12.8px !important; line-height:1.6 !important; color:var(--text-soft) !important; margin:10px 0 0 6px !important; max-width:92ch; }
 .ay75-src { display:block; font:400 10px var(--f-body); color:var(--text-faint); }
 
+/* ================= v76 · Ficha de la finca ================= */
+#f76 { display:flex; flex-direction:column; gap:14px; margin-bottom:14px; }
+.f76 { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:22px; padding:16px !important; }
+.f76-img img { width:100%; height:100%; max-height:340px; object-fit:cover; border-radius:11px; display:block; box-shadow:inset 0 0 0 1px var(--border); }
+.f76-d header span { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); } .f76-d header h3 { margin:2px 0 12px; font:500 24px var(--f-display, var(--f-body)); letter-spacing:-.02em; color:var(--text); }
+.f76-d dl { margin:0; display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+.f76-d dl > div { padding:8px 0; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:2px; }
+.f76-d dt { font-size:11.5px; color:var(--text-faint); } .f76-d dd { margin:0; font:500 13px var(--f-mono); letter-spacing:-.02em; color:var(--text); }
+.f76-f { margin-top:14px; padding:12px 14px; border-radius:10px; background:rgba(242,182,97,.08); box-shadow:inset 3px 0 0 var(--warn); display:flex; flex-direction:column; gap:4px; }
+.f76-f.ok { background:rgba(95,212,166,.08); box-shadow:inset 3px 0 0 var(--good); }
+.f76-f b { font-size:13px; font-weight:550; color:var(--text); } .f76-f span { font-size:12px; color:var(--text-soft); } .f76-f .btn { align-self:flex-start; margin-top:6px; }
+.f76-a { display:flex; gap:8px; margin-top:12px; }
+@media (max-width: 900px) { .f76 { grid-template-columns:1fr; } }
+/* Reportes: el botón del libro de Excel con el mismo trato que los PDF */
+.rep-card .btn[onclick*="xlsx"], .rep-card .btn[onclick*="Excel"], .rep-card .btn.xl, .rep-card button[class*="excel"] { background:var(--surface-3) !important; color:var(--text) !important; }
+.rep29-go.xl { background:rgba(95,212,166,.12) !important; color:var(--good) !important; } .rep29-go.xl:hover { background:var(--good) !important; color:var(--accent-ink) !important; }
+.v76 { display:inline-flex; flex-direction:column; align-items:flex-end; gap:3px; min-width:70px; font:500 12px var(--f-mono); color:var(--text-soft); }
+.v76 i { display:block; height:3px; border-radius:2px; background:rgba(95,212,166,.6); } .v76 i.n { background:rgba(240,124,108,.6); }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4258,7 +4277,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '75.0';
+const APP_VERSION = '76.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -29003,7 +29022,7 @@ function pintarAnalisis45() { const v = document.getElementById('view-analisis')
 
 function tabResumen45(C) { const { D, MT, e, rg } = C; const sMeta = (x, m) => x == null || !m ? '' : x >= m ? 'ok' : x >= m * 0.8 ? 'md' : 'bj'; const cc = C.ck ? C.ck * C.factor * 125 : null;
   const k = `<div class="t42-kpis">${kpi42('Cereza', n45(C.kg, 0), 'kg', D.length + ' días')}${kpi42('Pergamino est.', n45(C.perg, 0), 'kg', 'factor ' + num(C.factor) + ' : 1')}${kpi42('Kg por día', n45(C.mean, 0), 'kg', 'σ ' + n45(C.sd, 0) + ' · CV ' + n45(C.cvd, 0) + ' %', '', C.cvd == null ? '' : C.cvd < 35 ? 'ok' : C.cvd < 60 ? 'md' : 'bj')}${kpi42('Productividad', n45(C.kgh), 'kg/h', 'meta ' + num(MT.metaKgH), '', sMeta(C.kgh, MT.metaKgH))}
-    ${kpi42('Tendencia', rg ? (rg.b > 0 ? '+' : '') + n45(rg.b) : '—', rg ? 'kg/día' : '', rg ? 'R² ' + n45(rg.r2, 2) + ' · p ' + fp45(rg.p) : 'pocos días', '', rg && rg.p < 0.1 ? (rg.b > 0 ? 'ok' : 'md') : '')}${kpi42('Costo por kg', C.ck ? fmt(C.ck) : '—', '', 'de cereza recolectada')}${kpi42('Costo / carga', cc ? fmtCorto(cc) : '—', '', C.pr && C.pr.v && cc ? n45(cc / C.pr.v * 100, 0) + ' % del precio' : 'sin precio de referencia', '', C.pr && C.pr.v && cc ? (cc / C.pr.v < 0.3 ? 'ok' : cc / C.pr.v < 0.4 ? 'md' : 'bj') : '')}${kpi42('Valor estimado', C.pr && C.pr.v ? fmtCorto(C.perg * C.pr.v / 125) : '—', '', C.pr && C.pr.v ? fmt(C.pr.v) + '/carga' : '')}</div>`;
+    ${kpi42('Tendencia', rg ? (rg.b > 0 ? '+' : '') + n45(rg.b) : '—', rg ? 'kg/día' : '', rg ? 'R² ' + n45(rg.r2, 2) + ' · p ' + fp45(rg.p) : 'pocos días', '', rg && rg.p < 0.1 ? (rg.b > 0 ? 'ok' : 'md') : '')}${kpi42('Costo por kg', C.ck ? fmt(C.ck) : '—', '', 'de cereza recolectada')}${kpi42('Recolección / carga', cc ? fmtCorto(cc) : '—', '', C.pr && C.pr.v && cc ? n45(cc / C.pr.v * 100, 0) + ' % del precio' : 'sin precio de referencia', '', C.pr && C.pr.v && cc ? (cc / C.pr.v < 0.3 ? 'ok' : cc / C.pr.v < 0.4 ? 'md' : 'bj') : '')}${kpi42('Valor estimado', C.pr && C.pr.v ? fmtCorto(C.perg * C.pr.v / 125) : '—', '', C.pr && C.pr.v ? fmt(C.pr.v) + '/carga' : '')}</div>`;
   _datos45.serie = { tit: 'Cereza por día', cols: ['Fecha', 'Kg', 'Horas', 'Kg/h', 'Personas', 'Costo', 'Costo/kg', 'Lluvia mm', 'Atípico'], filas: D.map(d => [d.f, n45(d.kg), n45(d.h), n45(d.kgh), String(d.n), fmt(d.costo), d.ck ? fmt(d.ck) : '', d.lluvia != null ? n45(d.lluvia) : '', d.out ? 'sí' : '']) };
   const ac = acum45(); const best = D.slice().sort((a, b) => b.kg - a.kg)[0];
   const lecS = rg ? `Promedio de ${n45(C.mean, 0)} kg por día con desviación de ${n45(C.sd, 0)} kg. ${rg.p < 0.1 ? `La tendencia es ${rg.b > 0 ? 'creciente' : 'decreciente'} y${rg.p < 0.05 ? '' : ' apenas'} significativa: de seguir así, los próximos 7 días sumarían unos ${n45([...Array(7)].reduce((s, _, i) => s + Math.max(0, rg.y(D.length + i)), 0), 0)} kg.` : 'No hay una tendencia que se pueda distinguir del azar; la proyección es solo orientativa.'} El mejor día fue el ${fechaCorta(best.f)} con ${n45(best.kg, 0)} kg.` : '';
@@ -30783,6 +30802,34 @@ function graficaVentas75() { const an = String(coSt.anio); const vs = ventas.fil
     ${MESC69.map((m, i) => `<text x="${(L + i * bw + bw / 2).toFixed(1)}" y="${H - 9}" text-anchor="middle" class="g-ax">${m}</text>`).join('')}</svg>
     <div class="p69-ley"><span><i style="background:#C9D7A8;width:9px;height:9px;border-radius:50%"></i>Precio obtenido por carga</span><span><i style="border-top:2px dashed #7FB4E8;width:14px"></i>Precio FNC (promedio del mes)</span><span><i style="border-top:2px dashed #F2B661;width:14px"></i>Costo por carga del año</span><span><i style="background:rgba(201,215,168,.25);width:10px;height:10px;border-radius:2px"></i>Cargas vendidas</span></div>`; }
 (function () { const _v = coVentas; coVentas = function () { const r = _v.apply(this, arguments); try { const card = [...document.querySelectorAll('#co-cuerpo .card')].find(c => /^Ventas por mes/.test(((c.querySelector('.title') || {}).textContent || '').trim())); if (card) { const t = card.querySelector('.title'); t.querySelector('.sub') && (t.querySelector('.sub').textContent = 'precio obtenido frente a la FNC y al costo · cargas vendidas'); [...card.children].forEach(ch => { if (ch !== t) ch.remove(); }); card.insertAdjacentHTML('beforeend', graficaVentas75()); } } catch (e) { dlog('✗ ventas 75: ' + e.message, 'err'); } return r; }; })();
+
+/* ================= v76 · Pantallas y gráficas: segunda pasada ================= */
+/* 1 · El tablero también usa el costo por carga del año completo cuando el periodo es el año en curso. Lo que da
+       dividir solo por lo producido queda en costoCargaProducido. */
+let guard76 = false;
+(function () { const _t = tbMetricas; tbMetricas = function (r) { const m = _t.apply(this, arguments); if (guard76) return m; try { const an = hoyLocal().slice(0, 4); if (r && r.desde === an + '-01-01' && r.hasta >= hoyLocal()) { guard76 = true; let c = 0; try { c = costoCargaAnio71(an); } finally { guard76 = false; } if (c) { m.costoCargaProducido = m.costoCarga; m.costoCarga = c; } } } catch (e) { guard76 = false; } return m; }; })();
+(function () { const _d = datosMargen68; datosMargen68 = function () { const g = guard76; guard76 = true; try { return _d.apply(this, arguments); } finally { guard76 = g; } }; })();
+/* 2 · Finca y lotes › Fincas: una ficha de cada finca con su maqueta, sus cifras y lo que le falta a su información legal */
+function fichaFinca76(f) { const ls = lotes.filter(l => l.fincaId === f.id && activo(l)); const ha = ls.reduce((s, l) => s + n0(l.hectareas), 0); let pv = 0; ls.forEach(l => { try { pv += n0(plantasVivas(l).n); } catch (e) {} });
+  const pr = (typeof LEG !== 'undefined' && LEG.predios || []).filter(p => p.fincaId === f.id && p.estado !== 'Histórico'); const p0 = pr[0] || {}; const av = (typeof LEG !== 'undefined' && LEG.avaluos || []).filter(a => pr.some(p => p.id === a.predioId)).sort((a, b) => n0(b.anio) - n0(a.anio))[0];
+  const edad = ls.length ? ls.map(l => l.fechaSiembra).filter(Boolean).sort()[0] : null; let img = null; try { img = imagenMaquetaFinca(f.id, 'estructura', 720, 440); } catch (e) {}
+  const falta = [[!pr.length, 'predio registrado'], [pr.length && !p0.matricula, 'matrícula inmobiliaria'], [pr.length && !p0.npn, 'número predial'], [pr.length && !p0.escritura, 'escritura'], [!av, 'avalúo catastral'], [!(f.geoRef && f.geoRef.lat), 'coordenadas']].filter(x => x[0]).map(x => x[1]);
+  const kv = [['Ubicación', [f.vereda && 'vereda ' + f.vereda, f.municipio, f.departamento].filter(Boolean).join(' · ') || '—'], ['Área total', num(n0(f.areaTotal)) + ' ha'], ['Área en café', num(redondear(ha, 2)) + ' ha en ' + ls.length + ' lote' + (ls.length === 1 ? '' : 's')], ['Plantas vivas', num(pv)], ['Altitud', f.altitud ? num(f.altitud) + ' msnm' : '—'], ['Coordenadas', f.geoRef && f.geoRef.lat ? num(redondear(f.geoRef.lat, 5)) + ', ' + num(redondear(f.geoRef.lon, 5)) : '—'], ['Siembra más antigua', edad ? fechaCorta(edad) + ' ' + edad.slice(0, 4) : '—'], ['Matrícula', p0.matricula || '—'], ['Avalúo catastral', av ? fmt(av.avaluo) + ' (' + av.anio + ')' : '—']];
+  return `<section class="t42-p f76"><div class="f76-img">${img ? `<img src="${img}" alt="Maqueta de ${esc(f.nombre)}">` : '<div class="empty">Sin forma dibujada.</div>'}</div><div class="f76-d"><header><span>${esc(f.propietario || 'Finca')}</span><h3>${esc(f.nombre)}</h3></header>
+    <dl>${kv.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>
+    ${falta.length ? `<div class="f76-f"><b>Falta en la información legal</b><span>${falta.join(' · ')}</span><button class="btn ghost small" onclick="ir('legal')">Completar en Finca y legal</button></div>` : '<div class="f76-f ok"><b>Información legal completa</b></div>'}
+    <div class="f76-a"><button class="btn ghost small" onclick="editarEntidad('finca','${f.id}')">Editar datos</button><button class="btn ghost small" onclick="ir('mapa')">Abrir la maqueta</button></div></div></section>`; }
+(function () { const _r = renderGestionTablas; renderGestionTablas = function () { const r = _r.apply(this, arguments); try { const t = document.getElementById('tabla-fincas'); const card = t && t.closest('.card'); if (!card) return r; let h = document.getElementById('f76'); if (!h) { h = document.createElement('div'); h.id = 'f76'; card.before(h); } h.innerHTML = fincasActivas().map(fichaFinca76).join(''); } catch (e) { dlog('✗ ficha finca 76: ' + e.message, 'err'); } return r; }; })();
+/* 3 · Reportes: el estudio de compra de finca también se descarga desde el centro de informes */
+try { if (!REPORTES.some(r => r.id === 'compra')) { const ds = REPORTES.find(r => r.id === 'disenos') || {}; REPORTES.push({ id: 'compra', cat: ds.cat || 'Estrategia', t: 'Estudio de compra de finca', d: 'Factibilidad técnica, legal y financiera de la finca candidata: inversión, flujo, escenarios y verificación legal.', p: [], fn: () => repCompra71(), ic: ds.ic, pag: '7' }); } } catch (e) {}
+/* 4 · Estado de resultados: cuando no hay periodo anterior con datos, las columnas «Anterior» y «Variación» se cambian
+       por el peso de cada renglón sobre los ingresos (análisis vertical), que sí dice algo. */
+function vertical76() { const host = document.getElementById('fin-cuerpo'); if (!host || finSt.tab !== 'estados') return; host.querySelectorAll('table').forEach(tb => { const hs = [...tb.querySelectorAll('thead th')]; const iA = hs.findIndex(h => /^Anterior$/i.test(h.textContent.trim())); const iV = hs.findIndex(h => /^Variaci/i.test(h.textContent.trim())); const iR = hs.findIndex(h => /^Actual$/i.test(h.textContent.trim())); if (iA < 0 || iR < 0) return;
+  const filas = [...tb.querySelectorAll('tbody tr')]; const val = td => { const t = (td && td.textContent || '').replace(/[^\d,\-−]/g, '').replace(/\./g, '').replace('−', '-').replace(',', '.'); return Number(t) || 0; };
+  if (filas.some(tr => Math.abs(val(tr.cells[iA])) > 0)) return; const base = filas.map(tr => [tr, (tr.cells[0] || {}).textContent || '']).find(([, t]) => /^Ingresos operacionales/i.test(t.trim())) || filas.map(tr => [tr, (tr.cells[0] || {}).textContent || '']).find(([, t]) => /^Ventas/i.test(t.trim())); const B = base ? Math.abs(val(base[0].cells[iR])) : 0; if (!B) return;
+  hs[iA].textContent = '% de ingresos'; const card = tb.closest('.card, section'); card && card.querySelectorAll('*').forEach(e => { if (e.children.length === 0 && /frente al periodo anterior/.test(e.textContent)) e.textContent = e.textContent.replace(/frente al periodo anterior/, '· peso de cada renglón sobre los ingresos (sin periodo anterior con datos)'); }); if (iV >= 0) hs[iV].textContent = '';
+  filas.forEach(tr => { const v = val(tr.cells[iR]); const c = tr.cells[iA]; if (!c) return; const p = v / B * 100; c.innerHTML = v ? `<span class="v76">${num(redondear(Math.abs(p), 1))} %<i style="width:${Math.min(100, Math.abs(p)).toFixed(0)}%" class="${p < 0 ? 'n' : ''}"></i></span>` : ''; if (iV >= 0 && tr.cells[iV]) tr.cells[iV].textContent = ''; }); }); }
+(function () { const _r = renderFinanzas; renderFinanzas = function () { const r = _r.apply(this, arguments); try { vertical76(); } catch (e) {} return r; }; })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
