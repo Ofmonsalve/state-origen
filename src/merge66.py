@@ -11,6 +11,6 @@ def rep(a, b, cnt=1):
 exec(P('ajustes66.py'))
 rep("</style>", P('v66.css') + "\n</style>")
 M = "/* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */"
-rep(M, P('formas66.js') + "\n" + M)
+rep(M, 'const PRECIO_FNC_SEMILLA66 = ' + P('precio_fnc.json').strip() + ';\n' + P('formas66.js') + "\n" + M)
 open(os.path.join(B, 'state-origen-v66.html'), 'w', encoding='utf-8').write(s)
 print('v66 ok', len(s))

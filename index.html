@@ -3339,6 +3339,8 @@ svg.e65 circle { stroke-width:calc(1.6px * var(--k65, 1)); }
 @media (max-width: 980px) { .fx66 { grid-template-columns:1fr; } .fx66-side { position:static; max-height:none; } }
 #modal-box label.f:has(> .fch61) { padding-right:96px; }
 #modal-box label.f:has(> .fch61) > input { margin-right:-96px; width:calc(100% + 96px); }
+.cinta60 { overflow-x:auto !important; justify-content:space-between !important; gap:0 !important; }
+.cinta60 button { flex:0 0 auto !important; min-width:auto !important; padding:3px 14px !important; }
 
 </style>
 
@@ -30022,6 +30024,7 @@ function bodegaCartera65() { const card = [...document.querySelectorAll('#co-cue
     <section><h5>Cartera</h5><b class="mono">${fmtCorto(totCx)}</b><span>${pend.length ? pend.length + ' venta' + (pend.length === 1 ? '' : 's') + ' con saldo' : 'todo cobrado'}</span>${tramos.map(([t, v]) => `<div class="c65-l"><span>${t}</span><b class="mono ${v && t !== 'Al día' ? 'wa' : ''}">${v ? fmt(v) : '—'}</b></div>`).join('')}</section></div>`); }
 (function () { const base = renderComercial; renderComercial = function () { base.apply(this, arguments); try { bodegaCartera65(); } catch (e) { dlog('✗ comercial 65: ' + e.message, 'err'); } }; })();
 
+const PRECIO_FNC_SEMILLA66 = {"v": 2070000, "fecha": "2026-12-01", "bolsaNY": 263.45, "fuente": "Federación Nacional de Cafeteros"};
 /* ================= v66 · Formularios con panel vivo =================
    Las ventanas de registro principales pasan a dos columnas: a la izquierda lo que se escribe, ordenado por secciones;
    a la derecha un panel que se actualiza mientras escribe y muestra lo que el registro va a producir:
@@ -30072,6 +30075,17 @@ function ladoTer66() { const g = k => (document.getElementById(k) || {}).value |
     <h5>NIT</h5>${calc == null ? '<p class="fx66-n">Escriba el NIT o la cédula para calcular el dígito de verificación.</p>' : `${fil66('Dígito de verificación', String(calc))}${okDv === false ? `<p class="fx66-n wa">El dígito escrito (${esc(dv)}) no coincide con el calculado (${calc}). Revise el número.</p>` : okDv ? '<p class="fx66-n up">El dígito coincide.</p>' : `<button type="button" class="btn ghost small" onclick="const e=document.getElementById('te-nit');e.value=e.value.replace(/-.*$/,'')+'-${calc}';ladoTer66()">Agregar -${calc}</button>`}`}
     <h5>Se usa en</h5><p class="fx66-n">${/Proveedor/.test(g('te-t')) ? 'Compras, cuentas por pagar y certificados de retención.' : /financiera/i.test(g('te-t')) ? 'Préstamos, abonos e intereses.' : 'Ventas, cuentas por cobrar y trazabilidad de cada partida.'}</p>`); }
 (function () { const base = abrirTercero; abrirTercero = function (id, editar) { const r = base.apply(this, arguments); try { if (document.getElementById('te-n')) { ladoTer66(); document.querySelectorAll('#modal-box input, #modal-box select').forEach(e => e.addEventListener('input', ladoTer66)); } } catch (e) {} return r; }; })();
+
+/* ---------- Precio FNC automático: la app lee el documento «mercado/fnc» de su base en la nube, que una tarea programada
+   actualiza con el precio interno de referencia publicado por la Federación. Se escucha en vivo: si cambia, la cinta,
+   los formularios y los informes se actualizan sin recargar. Lo anotado a mano solo se usa si es más reciente. */
+let mercado66 = (typeof PRECIO_FNC_SEMILLA66 !== 'undefined') ? PRECIO_FNC_SEMILLA66 : null;
+(function () { let tries = 0; const go = () => { if (typeof dbNS !== 'undefined' && dbNS) { try { dbNS.doc('mercado/fnc').onSnapshot(s => { if (s && s.exists) { mercado66 = s.data(); try { pintarCinta60(); } catch (e) {} } }, () => {}); } catch (e) {} return; } if (++tries < 40) setTimeout(go, 500); }; setTimeout(go, 800); })();
+precioFNC64 = function () { const man = (climaConfig && climaConfig.precioFNC && n0(climaConfig.precioFNC.v) > 0) ? climaConfig.precioFNC : null; const au = mercado66 && n0(mercado66.v) > 0 ? Object.assign({}, mercado66, { auto: true }) : null;
+  if (au && (!man || String(au.fecha) >= String(man.fecha))) return au; return man; };
+(function () { const base = datosCinta60; datosCinta60 = function () { const L = base.apply(this, arguments); const p = precioFNC64(); const it = L.find(x => x.t === 'Precio FNC'); if (it && p) { it.tip = 'Precio interno de referencia de la Federación del ' + fechaLarga(p.fecha) + (p.bolsaNY ? ' · Bolsa de Nueva York ' + num(p.bolsaNY) + ' ¢/lb' : '') + (p.auto ? ' · se actualiza solo' : ' · anotado a mano'); if (p.auto) it.ir = "window.open('https://federaciondecafeteros.org/wp-content/uploads/2026/03/precio_cafe.pdf','_blank')"; }
+    if (p && p.bolsaNY) { const i = L.indexOf(it); L.splice(i + 1, 0, { t: 'Bolsa NY', v: num(p.bolsaNY), s: '¢/lb', ir: it ? it.ir : '', tip: 'Contrato C, cierre del ' + fechaCorta(p.fecha) }); } return L; }; })();
+setTimeout(() => { try { pintarCinta60(); } catch (e) {} }, 300);
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
