@@ -70,3 +70,7 @@ const _showView60 = showView; showView = function () { const r = _showView60.app
 (function () { let t = null; const obs = new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { try { iniciales60(); } catch (e) {} }, 80); });
   const go = () => { const c = document.getElementById('content'); if (c) obs.observe(c, { childList: true, subtree: true }); try { pintarCinta60(); ficha60(); iniciales60(); } catch (e) {} };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else setTimeout(go, 0); if (!/jsdom/i.test(navigator.userAgent || '')) setInterval(() => { if (!document.hidden) try { pintarCinta60(); } catch (e) {} }, 60000); setTimeout(go, 1500); })();
+
+/* Altura viva de la cabecera para lo que se pega debajo de ella */
+(function () { let raf = 0; const mide = () => { raf = 0; const t = document.getElementById('topbar'); if (t) document.documentElement.style.setProperty('--top60', t.offsetHeight + 'px'); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(mide); }, { passive: true }); addEventListener('resize', mide, { passive: true }); setTimeout(mide, 300); setTimeout(mide, 1600); })();

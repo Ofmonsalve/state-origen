@@ -3151,6 +3151,16 @@ td.con-av60 > b, td.con-av60 > strong { vertical-align:middle; }
 @media (max-width: 1100px) { .pulso60 { grid-template-columns:1fr; } }
 @media (max-width: 900px) { .cinta60 { margin-top:0; } .p60-n { font-size:42px; } .ficha60 { display:none; } }
 @media (max-width: 480px) { .p60-k > div { padding:13px; } .p60-k > div > b { font-size:21px; } .spk60 { width:54px; } }
+/* Pestañas fijas del tablero: siguen pegadas bajo la cabecera, que ahora mide distinto según la cinta */
+.tb-nav, .tb-nav.con-ind58 { position:sticky !important; top:calc(env(safe-area-inset-top, 0px) + var(--top60, 74px)) !important; }
+.a45-bar { fill:var(--accent) !important; fill-opacity:.55 !important; } .a45-bar:hover { fill-opacity:.9 !important; } .a45-bar.out { fill:var(--warn) !important; fill-opacity:.9 !important; }
+/* Avatares de personas: el mismo tono apagado que las iniciales de las tablas */
+.av32 { background:hsl(var(--h) 22% 20%) !important; color:hsl(var(--h) 45% 82%) !important; box-shadow:inset 0 0 0 1px hsl(var(--h) 30% 32%) !important; }
+.av32 b { color:hsl(var(--h) 45% 82%) !important; font-weight:600 !important; }
+/* Hoy: la franja de abajo sin repetir lo que ya dice el pulso de la cosecha */
+#view-hoy .h46-kpis.t42-kpis { grid-template-columns:repeat(5, minmax(0,1fr)) !important; }
+#view-hoy .h46-kpis > .t42-kpi:nth-child(-n+3) { display:none !important; }
+@media (max-width: 900px) { #view-hoy .h46-kpis.t42-kpis { grid-template-columns:repeat(2, minmax(0,1fr)) !important; } }
 
 </style>
 
@@ -29643,6 +29653,10 @@ const _showView60 = showView; showView = function () { const r = _showView60.app
 (function () { let t = null; const obs = new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { try { iniciales60(); } catch (e) {} }, 80); });
   const go = () => { const c = document.getElementById('content'); if (c) obs.observe(c, { childList: true, subtree: true }); try { pintarCinta60(); ficha60(); iniciales60(); } catch (e) {} };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else setTimeout(go, 0); if (!/jsdom/i.test(navigator.userAgent || '')) setInterval(() => { if (!document.hidden) try { pintarCinta60(); } catch (e) {} }, 60000); setTimeout(go, 1500); })();
+
+/* Altura viva de la cabecera para lo que se pega debajo de ella */
+(function () { let raf = 0; const mide = () => { raf = 0; const t = document.getElementById('topbar'); if (t) document.documentElement.style.setProperty('--top60', t.offsetHeight + 'px'); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(mide); }, { passive: true }); addEventListener('resize', mide, { passive: true }); setTimeout(mide, 300); setTimeout(mide, 1600); })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
