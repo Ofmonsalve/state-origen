@@ -51,3 +51,7 @@ ACT80 = [
   {'id': 'a6', 'nombre': 'Báscula digital 150 kg', 'categoria': 'Maquinaria y equipo', 'fecha': '2024-08-01', 'costo': 650000, 'vidaUtil': 6, 'valorResidual': 50000, 'serial': 'BD-150-2291', 'ubicacion': 'Beneficiadero', 'mantenimiento': '2027-01-15'},
   {'id': 'a7', 'nombre': 'Celular para registro en campo', 'categoria': 'Tecnología y cómputo', 'fecha': '2025-11-01', 'costo': 900000, 'vidaUtil': 3, 'valorResidual': 0, 'marca': 'Android gama media', 'responsable': 'Administración'},
   {'id': 'a8', 'nombre': 'Medidor de humedad de grano', 'categoria': 'Maquinaria y equipo', 'fecha': '2026-04-10', 'costo': 1150000, 'vidaUtil': 5, 'valorResidual': 0, 'ubicacion': 'Beneficiadero'}]
+EMP81 = [
+  {'id': 'emp1', 'nombre': 'Hernando Patiño', 'cedula': '1.098.455.210', 'telefono': '310 000 0001', 'cargo': 'Mayordomo', 'area': 'campo', 'contrato': 'Término indefinido', 'fechaIngreso': '2023-02-01', 'salario': 1750905, 'eps': 'Nueva EPS', 'pension': 'Colpensiones', 'cesantias': 'Porvenir', 'riesgo': 'II', 'vacTomadas': 30},
+  {'id': 'emp2', 'nombre': 'Gloria Cárdenas', 'cedula': '1.101.230.778', 'telefono': '310 000 0002', 'cargo': 'Auxiliar de beneficio', 'area': 'campo', 'contrato': 'Término fijo', 'fechaIngreso': '2026-08-01', 'fechaFin': '2027-01-31', 'salario': 1750905, 'eps': 'Sanitas', 'pension': 'Protección', 'cesantias': 'Protección', 'riesgo': 'I'}]
+NOM81 = {'nov': {'2026-11': {'emp1': {'hed': 6, 'desc': 100000, 'nota': 'Adelanto del 15'}, 'emp2': {'ausencias': 1}}}, 'pagos': {'2026-11': {'fecha': '2026-11-30', 'neto': 0}}}
