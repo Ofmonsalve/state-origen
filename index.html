@@ -2463,6 +2463,115 @@ html.j44-on, html.j44-on body { overflow:hidden; }
 .c54-t td, .c54-t th { white-space:nowrap; }
 @media (max-width: 1000px) { .c54-fac { grid-template-columns:1fr; } .c54-leg { grid-template-columns:1fr; } }
 
+/* ================= v55 · Recorrido surco a surco ================= */
+.r55 { --r-ok:var(--good); --r-md:var(--warn); --r-bj:var(--danger); --r-info:var(--info, #3f7fbf); }
+.r55 .j44-top .btn { flex:none; }
+.r55-prog { margin-left:auto; display:grid; grid-template-columns:auto; gap:3px; min-width:220px; max-width:340px; flex:1; }
+.r55-prog span { font:600 12px var(--f-mono); color:var(--text); }
+.r55-prog i { display:block; height:5px; border-radius:3px; background:var(--surface-2); overflow:hidden; }
+.r55-prog u { display:block; height:100%; background:var(--accent); transition:width .2s; }
+.r55-prog small { font-size:11px; color:var(--text-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.r55-body { flex:1; min-height:0; display:grid; grid-template-rows:auto auto minmax(0,1fr); grid-template-columns:minmax(0,1fr); }
+
+/* Surcos */
+.r55-sur { display:flex; align-items:center; gap:6px; padding:10px 20px; border-bottom:1px solid var(--border); background:var(--surface); }
+.r55-nav { flex:none; min-width:36px; height:34px; border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--text); font:600 15px var(--f-body); cursor:pointer; padding:0 10px; }
+.r55-nav:disabled { opacity:.35; cursor:default; }
+.r55-nav:not(:disabled):hover { border-color:var(--border-strong); }
+.r55-chips { flex:1; min-width:0; display:flex; gap:5px; overflow-x:auto; scrollbar-width:thin; padding:2px 0; }
+.r55-chips button { flex:none; font:600 11.5px var(--f-mono); padding:7px 9px; border-radius:8px; border:1px solid var(--border); background:transparent; color:var(--text-soft); cursor:pointer; position:relative; }
+.r55-chips button.par { border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); color:var(--text); }
+.r55-chips button.okk { background:color-mix(in srgb, var(--r-ok) 14%, transparent); border-color:color-mix(in srgb, var(--r-ok) 40%, transparent); color:var(--text); }
+.r55-chips button.conf { background:color-mix(in srgb, var(--r-md) 14%, transparent); border-color:color-mix(in srgb, var(--r-md) 45%, transparent); color:var(--text); }
+.r55-chips button.on { background:var(--text); border-color:var(--text); color:var(--surface); }
+
+/* Pincel */
+.r55-pin { padding:12px 20px 10px; border-bottom:1px solid var(--border); }
+.r55-pb { display:flex; flex-wrap:wrap; gap:6px; }
+.r55-pb button { display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); font:600 13px var(--f-body); cursor:pointer; }
+.r55-pb button i { width:10px; height:10px; border-radius:50%; background:var(--c); }
+.r55-pb .ok { --c:var(--r-ok); } .r55-pb .md { --c:var(--r-md); } .r55-pb .bj { --c:var(--r-bj); } .r55-pb .info { --c:var(--r-info); }
+.r55-pb button.on { border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c); background:color-mix(in srgb, var(--c) 12%, var(--surface)); }
+.r55-probs { display:none; flex-wrap:wrap; gap:5px; margin-top:8px; }
+.r55-probs.vis { display:flex; }
+.r55-probs button { font:500 12px var(--f-body); padding:6px 10px; border-radius:999px; border:1px dashed color-mix(in srgb, var(--r-md) 55%, var(--border)); background:transparent; color:var(--text-soft); cursor:pointer; }
+.r55-probs button.on { border-style:solid; background:color-mix(in srgb, var(--r-md) 18%, transparent); color:var(--text); }
+.r55-ayuda { margin:8px 0 0; font-size:11.5px; color:var(--text-faint); }
+
+/* Surco actual */
+.r55-cur { min-height:0; display:flex; flex-direction:column; padding:14px 20px 0; overflow:hidden; }
+.r55-sh { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
+.r55-sh h3 { margin:2px 0 0; font:700 20px/1.1 var(--f-mono); letter-spacing:-.01em; }
+.r55-ss { display:flex; flex-wrap:wrap; gap:4px 16px; }
+.r55-ss span { display:flex; flex-direction:column; font-size:10.5px; color:var(--text-faint); text-transform:lowercase; position:relative; padding-left:9px; }
+.r55-ss span::before { content:''; position:absolute; left:0; top:5px; width:4px; height:14px; border-radius:2px; background:var(--border-strong); }
+.r55-ss span.ok::before { background:var(--r-ok); } .r55-ss span.md::before { background:var(--r-md); } .r55-ss span.bj::before { background:var(--r-bj); } .r55-ss span.info::before { background:var(--r-info); }
+.r55-ss b { font:700 17px/1.2 var(--f-mono); color:var(--text); }
+
+.r55-grid { flex:1; min-height:0; overflow-y:auto; display:grid; grid-template-columns:repeat(auto-fill, minmax(74px,1fr)); gap:6px; align-content:start; padding-bottom:12px; }
+.r55-p { --c:var(--border-strong); position:relative; min-height:62px; border-radius:10px; border:1px solid var(--border); border-top:4px solid var(--c); background:var(--surface); color:var(--text); cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:2px; padding:6px 7px 6px; text-align:left; font-family:var(--f-body); transition:transform .06s, background .12s; -webkit-tap-highlight-color:transparent; user-select:none; }
+.r55-p:active { transform:scale(.96); }
+.r55-p b { font:700 13px var(--f-mono); }
+.r55-p span { font-size:10.5px; font-weight:600; color:var(--text-soft); line-height:1.15; }
+.r55-p em { font-style:normal; font-size:9.5px; color:var(--text-faint); line-height:1.15; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.r55-p i { position:absolute; top:5px; right:6px; font-style:normal; font-size:8px; color:var(--accent); }
+.r55-p.eS, .r55-p.eY { --c:var(--r-ok); background:color-mix(in srgb, var(--r-ok) 8%, var(--surface)); }
+.r55-p.eP, .r55-p.eN { --c:var(--r-md); background:color-mix(in srgb, var(--r-md) 11%, var(--surface)); }
+.r55-p.eA, .r55-p.eM { --c:var(--r-bj); background:color-mix(in srgb, var(--r-bj) 10%, var(--surface)); }
+.r55-p.eA b, .r55-p.eM b { text-decoration:line-through; text-decoration-thickness:1px; }
+.r55-p.eR { --c:var(--r-info); background:color-mix(in srgb, var(--r-info) 10%, var(--surface)); }
+.r55-p.eX { border-style:dashed; border-top-style:solid; }
+.r55-p.eX span { color:var(--text-faint); font-weight:500; }
+.r55-p.skip { min-height:62px; opacity:.32; cursor:default; border-top-width:1px; background:transparent; }
+.r55-p.sel { outline:2px solid var(--accent); outline-offset:1px; }
+.r55-p.add { border-style:dashed; border-top:1px dashed var(--border-strong); align-items:center; justify-content:center; color:var(--text-soft); background:transparent; }
+.r55-p.add b { font-size:20px; }
+.r55-acc { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; padding:12px 0 16px; border-top:1px solid var(--border); flex:none; }
+.r55-acc .btn.primary { min-width:170px; }
+
+/* Medición */
+.r55-mf { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px 14px; }
+.r55-mf .f { width:170px; }
+.r55-mf input, .r55-mf select { font:600 16px var(--f-mono); min-height:40px; }
+.r55-mb { display:flex; gap:6px; flex-wrap:wrap; }
+
+/* Inicio y lista */
+.r55-cont { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:8px; margin-bottom:6px; }
+.r55-cont button { text-align:left; display:flex; flex-direction:column; gap:3px; padding:10px 12px; border-radius:10px; border:1px solid var(--border); border-left:3px solid var(--accent); background:var(--surface); color:var(--text); cursor:pointer; font-family:var(--f-body); }
+.r55-cont button:hover { border-color:var(--border-strong); border-left-color:var(--accent); }
+.r55-cont b { font-size:13.5px; }
+.r55-cont span { font-size:12px; color:var(--text-soft); }
+.r55-card .actions { white-space:nowrap; }
+
+/* Resumen */
+.r55-k { margin:6px 0 10px; }
+.r55-strip { display:flex; gap:1px; }
+.r55-strip i { flex:none; width:4px; height:12px; border-radius:1px; background:var(--surface-2); }
+.r55-strip i.eS, .r55-strip i.eY { background:var(--good); }
+.r55-strip i.eP, .r55-strip i.eN { background:var(--warn); }
+.r55-strip i.eA, .r55-strip i.eM { background:var(--danger); }
+.r55-strip i.eR { background:var(--info, #3f7fbf); }
+
+@media (max-width: 760px) {
+  .r55 .j44-top { flex-wrap:wrap; gap:8px 12px; padding:8px 12px; }
+  .r55-prog { order:5; flex-basis:100%; max-width:none; min-width:0; margin-left:0; }
+  .r55-sur, .r55-pin { padding-left:12px; padding-right:12px; }
+  .r55-cur { padding:12px 12px 0; }
+  .r55-grid { grid-template-columns:repeat(auto-fill, minmax(62px,1fr)); }
+  .r55-p { min-height:58px; }
+  .r55 .j44-tt { flex:1; }
+  .r55 .j44-tt h2 small { display:none; }
+  .r55-body { display:block; overflow-y:auto; }
+  .r55-cur { overflow:visible; display:block; }
+  .r55-grid { overflow:visible; }
+  .r55-acc { position:sticky; bottom:0; background:var(--bg); padding:10px 0 12px; z-index:2; }
+  .r55-ayuda { display:none; }
+  .r55-pb { gap:5px; }
+  .r55-pb button { min-height:42px; flex:1 1 calc(33% - 5px); justify-content:center; padding:0 8px; font-size:12.5px; }
+  .r55-acc .btn { flex:1; }
+  .r55-mf .f { width:calc(50% - 7px); }
+}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -3141,7 +3250,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '54.0';
+const APP_VERSION = '55.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -28567,6 +28676,123 @@ vistaEscenarios53 = function (root) { if (es53.tab !== 'compra') { _vistaEsc54(r
   const tabs = [['diseno', 'Diseños de siembra'], ['renovacion', 'Renovación de la finca'], ['siembra', 'Siembra nueva: escenarios'], ['compra', 'Compra de finca']];
   const bar = `<div class="cs-tabs e53-tabs" role="tablist">${tabs.map(([k, t]) => `<button role="tab" class="${es53.tab === k ? 'on' : ''}" onclick="es53.tab='${k}';renderDisenos()">${t}</button>`).join('')}<button type="button" class="btn ghost small e53-sup" onclick="abrirSupuestos53()">Supuestos del modelo</button></div>`;
   try { root.innerHTML = bar + vistaCompra54(); } catch (e) { root.innerHTML = bar + `<div class="a45-vacio">No se pudo calcular: ${esc(e.message)}</div>`; dlog('✗ compra 54: ' + e.message, 'err'); } };
+
+/* ================= v55 · Recorrido surco a surco y planta a planta =================
+   Para el levantamiento inicial del lote y para cada verificación periódica o sanitaria: se recorre el surco 1, sus plantas
+   P001, P002…, luego el surco 2, y se marca cada planta (sana, con problema, ausente, muerta o resembrada) con sus problemas.
+   Usa la numeración del diseño de siembra del lote; si no hay diseño, los surcos y las plantas se crean al avanzar.
+   Al terminar, actualiza el censo, las marcas de la maqueta y el plan de resiembra. */
+let recorridos = [];
+const _estadoActual55 = estadoActual; estadoActual = function () { return Object.assign(_estadoActual55(), { recorridos }); };
+const _aplicarAgro55 = aplicarAgro; aplicarAgro = function (d) { _aplicarAgro55(d); recorridos = clonar((d || {}).recorridos || []); };
+const _dividirEstado55 = dividirEstado; dividirEstado = function (est) { const docs = _dividirEstado55(est); docs[DOC_AGRO].recorridos = est.recorridos || []; return docs; };
+
+const EST55 = { S: { t: 'Sana', c: 'ok' }, P: { t: 'Con problema', c: 'md' }, A: { t: 'Ausente', c: 'bj' }, M: { t: 'Muerta', c: 'bj' }, R: { t: 'Resembrada', c: 'info' }, Y: { t: 'Aplicada', c: 'ok' }, N: { t: 'No aplicada', c: 'md' } };
+const PROB55 = ['Roya', 'Broca', 'Mancha de hierro', 'Llaga o pudrición de raíz', 'Deficiencia nutricional', 'Bajo vigor', 'Daño mecánico', 'Competencia de arvenses', 'Otro'];
+const TIPOS55 = ['Levantamiento inicial', 'Verificación periódica', 'Revisión sanitaria'];
+let RC = null; /* { id, pincel, probs:[], s (índice de surco), obs } */
+
+function rec55(id) { return recorridos.find(r => r.id === id); }
+function surcosDiseno55(l) { const g = l && geomLote(l); if (!g || !g.plantas) return null; const m = new Map(); g.plantas.forEach(p => m.set(p.i, Math.max(m.get(p.i) || 0, p.j))); return { cod: g.cod, surcos: [...m.entries()].sort((a, b) => a[0] - b[0]).map(([s, n]) => ({ s, n })) }; }
+function codSurco55(r, s, p) { return r.cod + '-S' + String(s).padStart(2, '0') + (p ? '-P' + String(p).padStart(3, '0') : ''); }
+function stats55(r, sur) { const L = sur ? [sur] : r.surcos; const o = { tot: 0, hechas: 0, S: 0, P: 0, A: 0, M: 0, R: 0, Y: 0, N: 0, probs: {}, med: 0, vals: [] }; L.forEach(x => { for (let i = 0; i < x.n; i++) { if (r.modo === 'medicion' && !muestra55(r, i)) continue; o.tot++; const e = x.e[i]; if (e && e !== '·') { o.hechas++; o[e]++; } } Object.values(x.v || {}).forEach(v => { if (v && v.c != null) { o.med++; o.vals.push(v.c); } }); Object.values(x.pr || {}).forEach(v => String(v).split('|').filter(Boolean).forEach(p => { o.probs[p] = (o.probs[p] || 0) + 1; })); }); o.vivas = o.S + o.P + o.R + o.Y + o.N; o.falla = o.hechas ? (o.A + o.M) / o.hechas * 100 : 0; return o; }
+
+/* ---------- Iniciar o continuar ---------- */
+function nuevoRecorrido55(loteId) { const enCurso = recorridos.filter(r => r.estado === 'en curso'); const L = lotesActivos();
+  openModal(`<h3>Recorrido surco a surco</h3><p class="hint">Recorra el lote surco por surco y marque cada planta. Si el lote tiene diseño de siembra, los surcos y las plantas ya están numerados; si no, se crean a medida que avanza.</p>
+    ${enCurso.length ? `<div class="sec-label">Recorridos sin terminar</div><div class="r55-cont">${enCurso.map(r => { const s = stats55(r); return `<button type="button" onclick="closeModal();abrirRecorrido55('${r.id}')"><b>${esc(nombreLote(r.loteId))} · ${esc(r.tipo)}</b><span>${fechaCorta(r.fecha)} · ${num(s.hechas)} de ${num(s.tot)} plantas · surco ${r.surcos.findIndex(x => x.e.includes('·')) + 1 || r.surcos.length}</span></button>`; }).join('')}</div>` : ''}
+    <div class="sec-label">Nuevo recorrido</div><div class="fgrid c4"><label class="f">Lote<select id="r55-l">${L.map(l => `<option value="${l.id}" ${l.id === loteId ? 'selected' : ''}>${esc(l.nombre)}</option>`).join('')}</select></label><label class="f">Tipo<select id="r55-t">${TIPOS55.map((t, i) => `<option ${i === (recorridos.some(r => r.estado === 'cerrado') ? 1 : 0) ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="f">Fecha<input id="r55-f" type="date" value="${hoyLocal()}"></label><label class="f">Responsable<input id="r55-r" placeholder="Quién recorre"></label></div><div class="fgrid c4"><label class="f">Qué va a registrar<select id="r55-m" onchange="modo55()"><option value="estado">Estado de cada planta (censo)</option>${Object.keys(TIPOS_MUESTREO).map(k => `<option value="med:${k}">Muestreo: ${esc(k)}</option>`).join('')}<option value="control">Control fitosanitario: plantas aplicadas</option></select></label><label class="f">Plantas a evaluar<select id="r55-n"><option value="1">Todas</option><option value="5">1 de cada 5</option><option value="10">1 de cada 10</option><option value="20">1 de cada 20</option></select></label><label class="f r55-ctl" hidden>Producto aplicado<input id="r55-pr" placeholder="Ej. Sphere Max 535 SC"></label><label class="f r55-ctl" hidden>Dosis<input id="r55-do" placeholder="Ej. 1,1 cm³/L"></label></div><p class="hint" id="r55-mh"></p>
+    <div id="r55-info" class="hint"></div><div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="crearRecorrido55()">Empezar en el surco 1</button></div>`, true);
+  const sel = document.getElementById('r55-l'); const info = () => { const l = lotes.find(x => x.id === sel.value); const d = surcosDiseno55(l); document.getElementById('r55-info').innerHTML = d ? `${esc(l.nombre)}: ${d.surcos.length} surcos y ${num(d.surcos.reduce((s, x) => s + x.n, 0))} sitios según su diseño de siembra (códigos ${esc(d.cod)}-S01-P001 en adelante).` : `${esc(l ? l.nombre : '')} no tiene diseño de siembra: usted irá creando cada surco y sus plantas. Defínalo en Maqueta si quiere los sitios numerados de antemano.`; }; sel.onchange = info; info(); modo55(); }
+function modo55() { const m = (document.getElementById('r55-m') || {}).value || 'estado'; document.querySelectorAll('.r55-ctl').forEach(e => e.hidden = m !== 'control'); const n = document.getElementById('r55-n'); if (n && m === 'estado') n.value = '1'; if (n && m.startsWith('med:') && n.value === '1') n.value = '10'; const t = m.startsWith('med:') && TIPOS_MUESTREO[m.slice(4)]; const h = document.getElementById('r55-mh'); if (h) h.textContent = t ? t.desc + ' Se mide: ' + t.campos.join(' y ') + '.' : m === 'control' ? 'Marque cada planta como aplicada o no aplicada para saber la cobertura real de la aplicación.' : 'Marque cada planta como sana, con problema, ausente, muerta o resembrada.'; }
+function crearRecorrido55() { const g = k => document.getElementById(k).value; const l = lotes.find(x => x.id === g('r55-l')); if (!l) return; const d = surcosDiseno55(l); const prev = recorridos.filter(r => r.loteId === l.id && r.estado === 'cerrado').sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
+  const surcos = d ? d.surcos.map(x => ({ s: x.s, n: x.n, e: '·'.repeat(x.n), pr: {}, ob: {}, v: {} })) : prev ? prev.surcos.map(x => ({ s: x.s, n: x.n, e: '·'.repeat(x.n), pr: {}, ob: {}, v: {} })) : [{ s: 1, n: 0, e: '', pr: {}, ob: {} }];
+  const md = g('r55-m') || 'estado'; const r = { id: uid('rc'), loteId: l.id, cod: d ? d.cod : codigoLote(l), modo: md === 'control' ? 'control' : md.startsWith('med:') ? 'medicion' : 'estado', variable: md.startsWith('med:') ? md.slice(4) : null, cada: Number(g('r55-n')) || 1, producto: (document.getElementById('r55-pr') || {}).value || '', dosis: (document.getElementById('r55-do') || {}).value || '', tipo: g('r55-t'), fecha: g('r55-f') || hoyLocal(), responsable: g('r55-r').trim(), conDiseno: !!d, surcos, estado: 'en curso', creado: ahoraISO() };
+  recorridos.push(r); guardarEstado(); closeModal(); abrirRecorrido55(r.id); }
+function abrirRecorrido55(id) { const r = rec55(id); if (!r) return; const si = Math.max(0, r.surcos.findIndex(x => x.e.includes('·') || x.n === 0)); RC = { id, pincel: r.modo === 'control' ? 'Y' : 'S', probs: [], s: si < 0 ? 0 : si, sel: null };
+  let o = document.getElementById('r55'); if (!o) { o = document.createElement('div'); o.id = 'r55'; o.className = 'j44 r55'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Recorrido surco a surco'); document.body.appendChild(o); } o.classList.add('open'); document.documentElement.classList.add('j44-on'); pintar55(); }
+function cerrar55() { const o = document.getElementById('r55'); if (o) o.classList.remove('open'); document.documentElement.classList.remove('j44-on'); guardarEstado(); try { renderCampo(); } catch (e) {} }
+let _t55 = null; function guardarLuego55() { clearTimeout(_t55); _t55 = setTimeout(() => guardarEstado(), 1500); }
+
+/* ---------- Marcar ---------- */
+function pincel55(k) { RC.pincel = k; if (k !== 'P') RC.probs = []; pintar55(); }
+function prob55(p) { const s = new Set(RC.probs); s.has(p) ? s.delete(p) : s.add(p); RC.probs = [...s]; RC.pincel = 'P'; pintar55(); }
+function marcar55(i) { const r = rec55(RC.id); const x = r.surcos[RC.s]; if (!x) return; if (RC.pincel === 'P' && !RC.probs.length) { toast('Elija al menos un problema para marcar la planta.', 'err'); return; }
+  const cur = x.e[i]; const nuevo = cur === RC.pincel && RC.pincel !== 'P' ? '·' : RC.pincel; x.e = x.e.slice(0, i) + nuevo + x.e.slice(i + 1); if (nuevo === 'P') x.pr[i] = RC.probs.join('|'); else delete x.pr[i]; guardarLuego55(); pintar55(true); }
+function obs55(i) { const r = rec55(RC.id); const x = r.surcos[RC.s]; const t = prompt('Observación de ' + codSurco55(r, x.s, i + 1), x.ob[i] || ''); if (t == null) return; if (t.trim()) x.ob[i] = t.trim(); else delete x.ob[i]; guardarLuego55(); pintar55(true); }
+function resto55() { const r = rec55(RC.id); const x = r.surcos[RC.s]; const k = RC.pincel === 'P' ? 'S' : RC.pincel; x.e = x.e.replace(/·/g, k); guardarLuego55(); pintar55(true); }
+function masPlanta55(n) { const r = rec55(RC.id); const x = r.surcos[RC.s]; for (let k = 0; k < (n || 1); k++) { x.e += RC.pincel === 'P' ? 'S' : RC.pincel; x.n++; } guardarLuego55(); pintar55(true); setTimeout(() => { const g = document.querySelector('#r55 .r55-grid'); if (g) g.scrollTop = g.scrollHeight; }, 20); }
+function menosPlanta55() { const r = rec55(RC.id); const x = r.surcos[RC.s]; if (!x.n) return; x.n--; x.e = x.e.slice(0, x.n); delete x.pr[x.n]; delete x.ob[x.n]; guardarLuego55(); pintar55(true); }
+function irSurco55(k) { const r = rec55(RC.id); if (k >= r.surcos.length) { if (r.conDiseno) { toast('Era el último surco del diseño. Puede terminar el recorrido.'); return; } r.surcos.push({ s: r.surcos.length + 1, n: 0, e: '', pr: {}, ob: {} }); } RC.s = Math.max(0, Math.min(k, r.surcos.length - 1)); guardarLuego55(); pintar55(); const c = document.querySelector('#r55 .r55-sur button.on'); if (c) c.scrollIntoView({ inline: 'center', block: 'nearest' }); }
+
+function pintar55(soloSurco) { const o = document.getElementById('r55'); const r = rec55(RC && RC.id); if (!o || !r) return; const x = r.surcos[RC.s]; const st = stats55(r), ss = stats55(r, x);
+  const grid = `<div class="r55-grid">${Array.from({ length: x.n }, (_, i) => { const e = x.e[i] || '·'; if (r.modo === 'medicion') return celdaMed55(r, x, i); return `<button type="button" class="r55-p e${e === '·' ? 'X' : e}" onclick="marcar55(${i})" oncontextmenu="event.preventDefault();obs55(${i})" title="${esc(codSurco55(r, x.s, i + 1))}${x.pr[i] ? ' · ' + esc(x.pr[i].replace(/\|/g, ', ')) : ''}${x.ob[i] ? ' · ' + esc(x.ob[i]) : ''}"><b>${i + 1}</b><span>${e === '·' ? '' : EST55[e].t}</span>${x.pr[i] ? `<em>${esc(x.pr[i].split('|').map(p => p.split(' ')[0]).join(', '))}</em>` : ''}${x.ob[i] ? '<i>●</i>' : ''}</button>`; }).join('')}${!r.conDiseno ? `<button type="button" class="r55-p add" onclick="masPlanta55()"><b>+</b><span>planta</span></button>` : ''}</div>`;
+  const cab = `<div class="r55-sh"><div><span class="j44-l" style="margin:0">Surco ${x.s} de ${r.surcos.length}${r.conDiseno ? '' : ' (abierto)'}</span><h3>${esc(codSurco55(r, x.s))}</h3></div><div class="r55-ss">${r.modo === 'medicion' ? `<span class="info"><b>${ss.med}</b>medidas</span><span><b>${ss.vals.length ? num(redondear(ss.vals.reduce((a, b) => a + b, 0) / ss.vals.length, 1)) : '—'}</b>promedio${TIPOS_MUESTREO[r.variable].unidad ? ' ' + esc(TIPOS_MUESTREO[r.variable].unidad) : ''}</span>` : ''}${(r.modo === 'medicion' ? [] : r.modo === 'control' ? ['Y', 'N', 'A'] : ['S', 'P', 'A', 'M', 'R']).map(k => `<span class="${EST55[k].c}"><b>${ss[k]}</b>${EST55[k].t.toLowerCase()}</span>`).join('')}<span><b>${x.n - ss.hechas}</b>pendientes</span></div></div>`;
+  if (soloSurco && o.querySelector('.r55-body')) { o.querySelector('.r55-cur').innerHTML = cab + grid + acc55(r, x); o.querySelector('.r55-prog').innerHTML = prog55(r, st); o.querySelector('.r55-sur').innerHTML = chips55(r); return; }
+  o.innerHTML = `<div class="j44-top"><button type="button" class="j44-close" onclick="cerrar55()" aria-label="Guardar y salir">×</button><div class="j44-tt"><span>${esc(r.tipo)} · ${fechaCorta(r.fecha)}${r.responsable ? ' · ' + esc(r.responsable) : ''}</span><h2>${esc(nombreLote(r.loteId))} <small>recorrido surco a surco</small></h2></div><div class="r55-prog">${prog55(r, st)}</div><button type="button" class="btn primary small" onclick="terminar55()">Terminar recorrido</button></div>
+    <div class="r55-body"><div class="r55-sur">${chips55(r)}</div>
+      ${r.modo === 'medicion' ? `<div class="r55-pin" id="r55-med">${panelMed55(r)}</div>` : `<div class="r55-pin"><span class="j44-l" style="margin:0 0 6px">${r.modo === 'control' ? 'Aplicación de ' + esc(r.producto || 'producto') + (r.dosis ? ' · ' + esc(r.dosis) : '') + ': al tocar una planta se marca como' : 'Al tocar una planta se marca como'}</span><div class="r55-pb">${(r.modo === 'control' ? ['Y', 'N', 'A'] : ['S', 'P', 'A', 'M', 'R']).map(k => [k, EST55[k]]).map(([k, v]) => `<button type="button" class="${v.c} ${RC.pincel === k ? 'on' : ''}" onclick="pincel55('${k}')"><i></i>${v.t}</button>`).join('')}</div>
+        <div class="r55-probs ${RC.pincel === 'P' ? 'vis' : ''}">${PROB55.map(p => `<button type="button" class="${RC.probs.includes(p) ? 'on' : ''}" onclick="prob55('${p}')">${p}</button>`).join('')}</div><p class="r55-ayuda">Toque la planta para marcarla; tóquela de nuevo para dejarla pendiente. Mantenga presionado (o clic derecho) para agregar una observación.</p></div>`}
+      <div class="r55-cur">${cab + grid + acc55(r, x)}</div></div>`; }
+function prog55(r, st) { const p = st.tot ? st.hechas / st.tot * 100 : 0; return `<span>${num(st.hechas)} de ${num(st.tot)} plantas · ${num(Math.round(p))} %</span><i><u style="width:${p.toFixed(1)}%"></u></i><small>${r.modo === 'medicion' ? `${num(st.med)} plantas medidas${st.vals.length ? ' · promedio ' + num(redondear(st.vals.reduce((a, b) => a + b, 0) / st.vals.length, 1)) + (TIPOS_MUESTREO[r.variable].unidad === '%' ? ' %' : ' ' + (TIPOS_MUESTREO[r.variable].unidad || '')) : ''}` : r.modo === 'control' ? `${num(st.Y)} aplicadas · ${num(st.N)} sin aplicar${st.Y + st.N ? ' · cobertura ' + num(Math.round(st.Y / (st.Y + st.N) * 100)) + ' %' : ''}` : `${num(st.vivas)} vivas · ${num(st.A + st.M)} faltantes${st.hechas ? ' (' + num(redondear(st.falla, 1)) + ' %)' : ''} · ${num(st.P)} con problema`}</small>`; }
+function chips55(r) { return `<button type="button" class="r55-nav" onclick="irSurco55(RC.s-1)" ${RC.s ? '' : 'disabled'}>‹</button><div class="r55-chips">${r.surcos.map((x, k) => { const s = stats55(r, x); const st = !x.n ? '' : s.hechas === x.n ? (s.A + s.M + s.P ? 'conf' : 'okk') : s.hechas ? 'par' : ''; return `<button type="button" class="${k === RC.s ? 'on' : ''} ${st}" onclick="irSurco55(${k})">S${String(x.s).padStart(2, '0')}</button>`; }).join('')}</div><button type="button" class="r55-nav" onclick="irSurco55(RC.s+1)">${RC.s + 1 >= r.surcos.length && !r.conDiseno ? '+ surco' : '›'}</button>`; }
+function acc55(r, x) { const pend = (x.e.match(/·/g) || []).length; return `<div class="r55-acc">${pend ? `<button type="button" class="btn ghost small" onclick="resto55()">Marcar las ${pend} pendientes como ${EST55[RC.pincel === 'P' ? 'S' : RC.pincel].t.toLowerCase()}</button>` : ''}${!r.conDiseno ? `<button type="button" class="btn ghost small" onclick="masPlanta55(10)">+ 10 plantas</button><button type="button" class="btn ghost small" onclick="menosPlanta55()">Quitar la última</button>` : ''}<button type="button" class="btn primary small" onclick="irSurco55(RC.s+1)">${RC.s + 1 >= r.surcos.length ? (r.conDiseno ? 'Último surco' : 'Siguiente surco (nuevo)') : 'Siguiente surco ›'}</button></div>`; }
+
+/* ---------- Terminar: censo, marcas de la maqueta y novedades ---------- */
+function terminar55() { const r = rec55(RC.id); const st = stats55(r); const pend = st.tot - st.hechas;
+  if (pend && !confirm(`Quedan ${num(pend)} plantas sin marcar. ¿Terminar de todos modos? Las pendientes no cambian su estado anterior.`)) return;
+  const est = { A: 'Faltante', M: 'Faltante', R: 'Resiembra', P: 'Observación' }; let cambios = 0; const hoyF = r.fecha;
+  r.surcos.forEach(x => { for (let i = 0; i < x.n; i++) { const e = x.e[i]; if (!e || e === '·') continue; const cod = codSurco55(r, x.s, i + 1); const ant = marcasPlanta.find(m => m.codigo === cod); const nuevo = est[e] || null; const obs = [x.pr[i] ? x.pr[i].replace(/\|/g, ', ') : '', x.ob[i] || '', e === 'M' ? 'muerta' : ''].filter(Boolean).join(' · ');
+    if ((ant ? ant.estado : null) === nuevo && (!nuevo || (ant.obs || '') === obs)) continue; marcasPlanta = marcasPlanta.filter(m => m.codigo !== cod); if (nuevo) marcasPlanta.push({ codigo: cod, loteId: r.loteId, estado: nuevo, fecha: hoyF, obs, recorrido: r.id });
+    novedadesPlanta.push({ id: uid('nv'), codigo: cod, loteId: r.loteId, estado: nuevo || '', fecha: hoyF, obs: obs || (nuevo ? '' : 'sana en recorrido'), creado: ahoraISO(), recorrido: r.id }); cambios++; } });
+  r.estado = 'cerrado'; r.cerrado = ahoraISO(); r.resumen = { tot: st.tot, hechas: st.hechas, vivas: st.vivas, faltantes: st.A + st.M, problema: st.P, resembradas: st.R, falla: st.falla, probs: st.probs };
+  registrarCambio('plantas', r.loteId, 'Recorrido ' + nombreLote(r.loteId), r.tipo, num(st.hechas) + ' plantas en ' + r.surcos.length + ' surcos · ' + num(st.A + st.M) + ' faltantes · ' + num(st.P) + ' con problema · ' + cambios + ' cambios', { loteId: r.loteId });
+  guardarEstado(); const o = document.getElementById('r55'); if (o) o.classList.remove('open'); document.documentElement.classList.remove('j44-on'); try { cpSt.tab = 'censo'; ir('campo'); renderCampo(); } catch (e) {} toast('Recorrido terminado: ' + num(st.hechas) + ' plantas · ' + num(st.A + st.M) + ' faltantes · ' + num(st.P) + ' con problema', 'ok', { label: 'Ver resumen', fn: () => verRecorrido55(r.id) }); }
+
+/* ---------- Resumen de un recorrido ---------- */
+function verRecorrido55(id) { const r = rec55(id); if (!r) return; const st = stats55(r); const prev = recorridos.filter(x => x.loteId === r.loteId && x.estado === 'cerrado' && x.id !== r.id && x.fecha <= r.fecha).sort((a, b) => b.fecha.localeCompare(a.fecha))[0]; const sp = prev ? stats55(prev) : null; const mx = Math.max(1, ...r.surcos.map(x => x.n));
+  const filas = r.surcos.map(x => { const s = stats55(r, x); return `<tr><td class="mono">S${String(x.s).padStart(2, '0')}</td><td class="num">${x.n}</td><td><span class="r55-strip">${Array.from({ length: x.n }, (_, i) => `<i class="e${(x.e[i] || '·') === '·' ? 'X' : x.e[i]}"></i>`).join('')}</span></td><td class="num">${s.vivas}</td><td class="num ${s.A + s.M ? 'neg' : ''}">${s.A + s.M}</td><td class="num">${s.P}</td><td class="num">${s.hechas ? num(redondear(s.falla, 1)) + ' %' : '—'}</td></tr>`; }).join('');
+  const probs = Object.entries(st.probs).sort((a, b) => b[1] - a[1]);
+  const tm = r.modo === 'medicion' && TIPOS_MUESTREO[r.variable]; const um = tm && tm.umbral ? tm.umbral() : null; const prom = st.vals.length ? st.vals.reduce((a, b) => a + b, 0) / st.vals.length : null; const sobre = um != null ? st.vals.filter(v => v > um).length : 0; const uu = tm ? (tm.unidad === '%' ? ' %' : tm.unidad ? ' ' + tm.unidad : '') : '';
+  const kM = tm ? `${kpi42('Plantas medidas', num(st.med), '', 'de ' + num(st.tot) + ' a evaluar')}${kpi42('Promedio', prom == null ? '—' : num(redondear(prom, 1)) + uu, '', esc(r.variable))}${kpi42('Máximo', st.vals.length ? num(redondear(Math.max(...st.vals), 1)) + uu : '—', '', 'planta más alta')}${um != null ? kpi42('Sobre el umbral', num(sobre), '', 'umbral ' + num(um) + uu, '', sobre ? 'bj' : 'ok') : kpi42('Surcos', num(r.surcos.filter(x => Object.keys(x.v || {}).length).length), '', 'con datos')}` : r.modo === 'control' ? `${kpi42('Aplicadas', num(st.Y), '', esc(r.producto || ''))}${kpi42('Sin aplicar', num(st.N), '', 'plantas que faltó cubrir', '', st.N ? 'md' : 'ok')}${kpi42('Cobertura', st.Y + st.N ? num(Math.round(st.Y / (st.Y + st.N) * 100)) + ' %' : '—', '', esc(r.dosis || ''), '', st.Y / ((st.Y + st.N) || 1) >= 0.95 ? 'ok' : 'md')}${kpi42('Ausentes', num(st.A), '', 'sitios sin planta')}` : null;
+  openModal(`<h3>Recorrido de ${esc(nombreLote(r.loteId))} · ${fechaCorta(r.fecha)} ${r.fecha.slice(0, 4)}</h3><div class="t42-kpis r55-k">${kM || `${kpi42('Plantas', num(st.hechas), '', 'de ' + num(st.tot) + ' sitios')}${kpi42('Vivas', num(st.vivas), '', st.hechas ? num(redondear(st.vivas / st.hechas * 100, 1)) + ' %' : '')}${kpi42('Faltantes', num(st.A + st.M), '', num(redondear(st.falla, 1)) + ' % de falla' + (sp ? ' · antes ' + num(redondear(sp.falla, 1)) + ' %' : ''), '', st.falla > 5 ? 'bj' : st.falla > 2 ? 'md' : 'ok')}${kpi42('Problema', num(st.P), '', st.hechas ? num(redondear(st.P / st.hechas * 100, 1)) + ' %' : '', '', st.P / (st.hechas || 1) > 0.1 ? 'md' : 'ok')}`}</div>
+    ${probs.length ? `<p class="hint">Problemas encontrados: ${probs.map(([p, n]) => esc(p) + ' ' + n).join(' · ')}.</p>` : ''}<div class="a45-mt"><table class="dtable"><thead><tr><th>Surco</th><th class="num">Plantas</th><th>Estado planta a planta</th><th class="num">Vivas</th><th class="num">Faltantes</th><th class="num">Problema</th><th class="num">% falla</th></tr></thead><tbody>${filas}</tbody></table></div>
+    <p class="hint">Verde sana · ámbar con problema · rojo ausente o muerta · azul resembrada · gris sin marcar.</p><div class="modal-actions">${r.estado === 'en curso' ? `<button class="btn primary" onclick="closeModal();abrirRecorrido55('${r.id}')">Continuar el recorrido</button>` : ''}${st.A + st.M ? `<button class="btn ghost" onclick="closeModal();otResiembra23('${r.loteId}')">Orden de resiembra</button>` : ''}<button class="btn ghost" onclick="closeModal()">Cerrar</button></div>`, true); }
+
+/* ---------- En Cultivo › Seguimiento › Censo de plantas ---------- */
+const _cpCenso55 = cpCenso;
+cpCenso = function (host, acc) { _cpCenso55(host, acc); try { acc.insertAdjacentHTML('afterbegin', `<button class="btn primary small" onclick="nuevoRecorrido55()">Recorrido surco a surco</button>`); const L = recorridos.slice().sort((a, b) => b.fecha.localeCompare(a.fecha) || String(b.creado).localeCompare(String(a.creado))).slice(0, 20);
+    host.insertAdjacentHTML('afterbegin', `<div class="card r55-card"><div class="title">Recorridos surco a surco <span class="sub">levantamiento inicial y verificaciones planta a planta</span></div>${L.length ? `<div class="tscroll"><table class="dtable"><thead><tr><th>Fecha</th><th>Lote</th><th>Tipo</th><th class="num">Surcos</th><th class="num">Plantas</th><th class="num">Vivas</th><th class="num">Faltantes</th><th class="num">Con problema</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(r => { const s = stats55(r); return `<tr><td>${fechaCorta(r.fecha)} ${r.fecha.slice(0, 4)}</td><td><b>${esc(nombreLote(r.loteId))}</b></td><td>${esc(r.tipo)}</td><td class="num">${r.surcos.length}</td><td class="num">${num(s.hechas)}${s.hechas < s.tot ? ' <small class="a45-fl">de ' + num(s.tot) + '</small>' : ''}</td><td class="num">${num(s.vivas)}</td><td class="num ${s.A + s.M ? 'neg' : ''}">${num(s.A + s.M)}${s.hechas ? ' <small class="a45-fl">' + num(redondear(s.falla, 1)) + ' %</small>' : ''}</td><td class="num">${num(s.P)}</td><td>${r.estado === 'en curso' ? '<span class="t42-st md">En curso</span>' : '<span class="t42-st ok">Terminado</span>'}</td><td class="actions">${r.estado === 'en curso' ? `<button class="btn primary small" onclick="abrirRecorrido55('${r.id}')">Continuar</button>` : ''}<button class="btn ghost small" onclick="verRecorrido55('${r.id}')">Ver</button></td></tr>`; }).join('')}</tbody></table></div>` : `<div class="empty">Aún no hay recorridos. Haga el levantamiento inicial del lote surco por surco: cada planta queda con su código, su estado y sus problemas.<button class="btn primary small v43-cta" onclick="nuevoRecorrido55()">Empezar recorrido</button></div>`}</div>`); } catch (e) { dlog('✗ recorridos 55: ' + e.message, 'err'); } };
+
+/* ---------- Modo medición: el mismo recorrido para muestreos, floración y conteo de frutos ---------- */
+function muestra55(r, i) { return (r.cada || 1) <= 1 || i % r.cada === 0; }
+function celdaMed55(r, x, i) { const t = TIPOS_MUESTREO[r.variable]; if (!muestra55(r, i)) return `<button type="button" class="r55-p skip" disabled><b>${i + 1}</b></button>`; const v = (x.v || {})[i]; const sel = RC.sel === i;
+  const u = TIPOS_MUESTREO[r.variable].umbral; const um = u ? u() : null; const cls = v && v.c != null ? (um != null && v.c > um ? 'eP' : 'eS') : 'eX';
+  return `<button type="button" class="r55-p ${cls} ${sel ? 'sel' : ''}" onclick="selMed55(${i})" title="${esc(codSurco55(r, x.s, i + 1))}"><b>${i + 1}</b><span>${v && v.c != null ? num(redondear(v.c, 1)) + (t.unidad === '%' ? ' %' : '') : 'medir'}</span>${x.ob && x.ob[i] ? '<i>●</i>' : ''}</button>`; }
+function panelMed55(r) { const t = TIPOS_MUESTREO[r.variable]; const x = r.surcos[RC.s]; const i = RC.sel; const v = i != null && x.v ? x.v[i] : null; const u = t.umbral ? t.umbral() : null;
+  if (i == null) return `<span class="j44-l" style="margin:0 0 6px">Muestreo de ${esc(r.variable)}${(r.cada || 1) > 1 ? ' · 1 de cada ' + r.cada + ' plantas' : ''}${u != null ? ' · umbral ' + num(u) + (t.unidad === '%' ? ' %' : '') : ''}</span><p class="r55-ayuda">${esc(t.desc)} Toque una planta resaltada para anotar sus datos; al guardar pasa sola a la siguiente.</p>`;
+  return `<span class="j44-l" style="margin:0 0 6px">${esc(codSurco55(r, x.s, i + 1))} · ${esc(r.variable)}</span><div class="r55-mf">${t.campos.map((c, k) => `<label class="f">${esc(c)}<input id="r55-v${k}" type="text" inputmode="decimal" value="${v && v.a != null ? (k ? (v.b == null ? '' : v.b) : v.a) : ''}" onkeydown="if(event.key==='Enter'){event.preventDefault();${k + 1 < t.campos.length ? `document.getElementById('r55-v${k + 1}').focus()` : 'guardarMed55()'}}"></label>`).join('')}${t.opciones ? `<label class="f">${esc(t.opciones.etiqueta)}<select id="r55-op">${t.opciones.valores.map(o => `<option ${v && v.op === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>` : ''}
+    <div class="r55-mb"><button type="button" class="btn primary small" onclick="guardarMed55()">Guardar y seguir</button><button type="button" class="btn ghost small" onclick="borrarMed55()">Borrar</button><button type="button" class="btn ghost small" onclick="marcarAus55()">Planta ausente</button></div></div>`; }
+function selMed55(i) { RC.sel = i; const p = document.getElementById('r55-med'); const r = rec55(RC.id); if (p) p.innerHTML = panelMed55(r); pintar55(true); setTimeout(() => { const e = document.getElementById('r55-v0'); if (e) { e.focus(); e.select && e.select(); } }, 20); }
+function sigMed55() { const r = rec55(RC.id); let s0 = RC.s, i0 = RC.sel; for (let s = s0; s < r.surcos.length; s++) { const x = r.surcos[s]; for (let i = (s === s0 ? i0 + 1 : 0); i < x.n; i++) if (muestra55(r, i) && !(x.v && x.v[i] && x.v[i].c != null) && x.e[i] !== 'A') { if (s !== RC.s) { RC.s = s; RC.sel = i; pintar55(); } else selMed55(i); if (s !== s0) setTimeout(() => selMed55(i), 30); return; } } RC.sel = null; pintar55(); toast('No quedan plantas por medir en el recorrido.'); }
+function guardarMed55() { const r = rec55(RC.id); const t = TIPOS_MUESTREO[r.variable]; const x = r.surcos[RC.s]; const i = RC.sel; if (i == null) return; const a = nkg44((document.getElementById('r55-v0') || {}).value), b = t.campos.length > 1 ? nkg44((document.getElementById('r55-v1') || {}).value) : null;
+  if (!isFinite(a)) { toast('Escriba ' + t.campos[0].toLowerCase() + '.', 'err'); return; } if (t.campos.length > 1 && !isFinite(b)) { toast('Escriba ' + t.campos[1].toLowerCase() + '.', 'err'); return; } if (t.unidad === '%' && t.campos.length === 2 && b > a) { toast('Los afectados no pueden superar a los evaluados.', 'err'); return; }
+  x.v = x.v || {}; x.v[i] = { a, b: t.campos.length > 1 ? b : null, c: redondear(t.calc(a, b), 3), op: t.opciones ? (document.getElementById('r55-op') || {}).value : undefined }; x.e = x.e.slice(0, i) + 'S' + x.e.slice(i + 1); guardarLuego55(); sigMed55(); }
+function borrarMed55() { const r = rec55(RC.id); const x = r.surcos[RC.s]; const i = RC.sel; if (i == null) return; if (x.v) delete x.v[i]; x.e = x.e.slice(0, i) + '·' + x.e.slice(i + 1); guardarLuego55(); selMed55(i); }
+function marcarAus55() { const r = rec55(RC.id); const x = r.surcos[RC.s]; const i = RC.sel; if (i == null) return; if (x.v) delete x.v[i]; x.e = x.e.slice(0, i) + 'A' + x.e.slice(i + 1); guardarLuego55(); sigMed55(); }
+/* Al terminar: las mediciones quedan como muestreo (mapas de calor, umbrales, estimación de cosecha); el control, como cobertura */
+const _terminar55 = terminar55;
+terminar55 = function () { const r = rec55(RC.id); if (!r || r.modo === 'estado' || !r.modo) return _terminar55();
+  const st = stats55(r); if (r.modo === 'medicion') { if (!st.med) { toast('Aún no hay plantas medidas.', 'err'); return; } const t = TIPOS_MUESTREO[r.variable]; let n = 0;
+    r.surcos.forEach(x => Object.entries(x.v || {}).forEach(([i, v]) => { if (v.c == null) return; const cod = codSurco55(r, x.s, Number(i) + 1); muestreos.push({ id: uid('mu'), campanaId: r.id, loteId: r.loteId, tipo: r.variable, fecha: r.fecha, responsable: r.responsable, codigo: cod, surco: x.s, planta: Number(i) + 1, a: v.a, b: v.b, valor: v.c, opcion: t.opciones ? (v.op || 'Ninguna') : undefined, recorrido: r.id }); n++; }));
+    const prom = st.vals.reduce((a, b) => a + b, 0) / st.vals.length; r.estado = 'cerrado'; r.cerrado = ahoraISO(); r.resumen = { medidas: n, promedio: prom };
+    registrarCambio('plantas', r.loteId, 'Muestreo ' + r.variable + ' ' + nombreLote(r.loteId), 'Recorrido', n + ' plantas · promedio ' + num(redondear(prom, 2)) + (t.unidad === '%' ? ' %' : ' ' + (t.unidad || '')), { loteId: r.loteId });
+    guardarEstado(); const o = document.getElementById('r55'); if (o) o.classList.remove('open'); document.documentElement.classList.remove('j44-on'); try { mapaSt.capa = r.variable; } catch (e) {} try { renderCampo(); renderHoy(); } catch (e) {}
+    toast('Muestreo de ' + r.variable.toLowerCase() + ' guardado: ' + n + ' plantas · promedio ' + num(redondear(prom, 1)) + (t.unidad === '%' ? ' %' : ''), 'ok', { label: 'Ver en el mapa', fn: () => { ir('mapa'); try { mapaCambiarLote(r.loteId); mapaCapa(r.variable); } catch (e) {} } }); return; }
+  /* control fitosanitario */ const cob = st.Y + st.N ? st.Y / (st.Y + st.N) * 100 : 0; r.surcos.forEach(x => { for (let i = 0; i < x.n; i++) if (x.e[i] === 'Y') { const cod = codSurco55(r, x.s, i + 1); const m = marcasPlanta.find(z => z.codigo === cod); if (!m || m.estado === 'Observación') { marcasPlanta = marcasPlanta.filter(z => z.codigo !== cod); marcasPlanta.push({ codigo: cod, loteId: r.loteId, estado: 'Tratada', fecha: r.fecha, obs: r.producto, recorrido: r.id }); } } });
+  r.estado = 'cerrado'; r.cerrado = ahoraISO(); r.resumen = { aplicadas: st.Y, noAplicadas: st.N, cobertura: cob };
+  registrarCambio('plantas', r.loteId, 'Control fitosanitario ' + nombreLote(r.loteId), 'Recorrido', (r.producto || 'producto') + (r.dosis ? ' · ' + r.dosis : '') + ' · ' + num(st.Y) + ' aplicadas · cobertura ' + num(Math.round(cob)) + ' %', { loteId: r.loteId });
+  guardarEstado(); const o = document.getElementById('r55'); if (o) o.classList.remove('open'); document.documentElement.classList.remove('j44-on'); try { renderCampo(); } catch (e) {} toast('Control registrado: cobertura de ' + num(Math.round(cob)) + ' % (' + num(st.N) + ' plantas sin aplicar)', st.N ? 'err' : 'ok', { label: 'Ver resumen', fn: () => verRecorrido55(r.id) }); };
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
