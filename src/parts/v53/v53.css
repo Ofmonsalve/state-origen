@@ -1,0 +1,20 @@
+/* ================= v53 · Laboratorio de escenarios ================= */
+.e53-tabs { display:flex; flex-wrap:wrap; align-items:center; margin-bottom:12px; } .e53-sup { margin-left:auto; }
+.e53-f { display:grid; grid-template-columns:minmax(150px,1fr) repeat(4, minmax(0,1.3fr)); gap:10px 18px; }
+.e53-f > div { display:flex; flex-direction:column; gap:3px; } .e53-f .j44-l { margin:0 0 4px; }
+.e53-chk { display:flex; gap:7px; align-items:flex-start; font-size:12.5px; cursor:pointer; line-height:1.3; } .e53-chk input { margin-top:2px; accent-color:var(--accent); }
+.e53-ha { display:flex; gap:6px; align-items:center; font-size:12.5px; } .e53-ha select { flex:1; min-width:0; font-size:12.5px; } .e53-ha input { width:70px; font-size:12.5px; }
+.e53-fp { margin-bottom:12px; }
+.e53-op { display:inline-block; font-size:11.5px; font-weight:650; padding:2px 8px; border-radius:6px; background:var(--surface-2); color:var(--text-soft); }
+.e53-op.soqueo { background:var(--warn-soft); color:var(--warn); } .e53-op.renovar { background:var(--info-soft); color:var(--info); } .e53-op.mantener { background:var(--good-soft); color:var(--good); }
+.e53-plan td.e53-c { font:500 11.5px var(--f-mono); } .e53-plan td.e53-c.soqueo { background:var(--warn-soft); color:var(--warn); font-weight:700; text-align:center; } .e53-plan td.e53-c.renovar { background:var(--info-soft); color:var(--info); font-weight:700; text-align:center; }
+.e53-on td { background:color-mix(in srgb, var(--accent-soft) 45%, transparent); font-weight:600; }
+.e53-lotes { display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:12px; }
+.e53-lote { border:1px solid var(--border); border-radius:10px; padding:10px 12px; } .e53-lote header { display:flex; justify-content:space-between; align-items:center; gap:8px; } .e53-lote h5 { margin:0; font-size:14px; }
+.e53-lote ul { margin:8px 0 10px; padding-left:18px; font-size:12.5px; color:var(--text-soft); line-height:1.5; }
+.e53-grupos { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+.e53-gr { border:1px solid var(--border); border-radius:12px; padding:10px 12px; background:var(--surface); } .e53-gr h5 { margin:0 0 6px; font-size:13px; }
+.e53-gr > div { display:grid; grid-template-columns:minmax(120px, 1.3fr) 1fr 70px; gap:2px 10px; align-items:center; padding:6px 0; border-top:1px solid var(--border); font-size:12.5px; }
+.e53-gr > div.top span { font-weight:700; } .e53-gr i { height:8px; background:var(--surface-2); border-radius:4px; overflow:hidden; } .e53-gr u { display:block; height:100%; background:var(--border-strong); } .e53-gr .top u { background:var(--accent); }
+.e53-gr b { font:600 12px var(--f-mono); text-align:right; } .e53-gr small { grid-column:1 / -1; font-size:11px; color:var(--text-faint); }
+@media (max-width: 1000px) { .e53-f { grid-template-columns:1fr 1fr; } .e53-grupos { grid-template-columns:1fr; } .e53-lotes { grid-template-columns:1fr; } }
