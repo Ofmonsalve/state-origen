@@ -1,0 +1,20 @@
+/* ================= v54 · Estudio de factibilidad de compra ================= */
+.c54-sel { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.c54-sel button { border:1px solid var(--border); background:var(--surface); border-radius:8px; padding:6px 12px; font:600 12.5px var(--f-body); color:var(--text-soft); cursor:pointer; }
+.c54-sel button.on { border-color:var(--accent); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); } .c54-sel .c54-add { border-style:dashed; } .c54-sel .c54-del { margin-left:auto; color:var(--danger); }
+.c54-form details { border-bottom:1px solid var(--border); padding:8px 0; } .c54-form details:last-child { border-bottom:0; }
+.c54-form summary { cursor:pointer; font:700 13.5px var(--f-body); display:flex; align-items:center; gap:10px; padding:4px 0 8px; list-style:none; } .c54-form summary::-webkit-details-marker { display:none; }
+.c54-form summary small { font-weight:500; color:var(--text-faint); font-size:11.5px; }
+.c54-form .fgrid { margin-bottom:6px; } .c54-form label.f { font-size:12px; font-weight:600; color:var(--text-soft); } .c54-form input, .c54-form select { font-size:13px; }
+.c54-leg { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px 18px; padding-bottom:6px; }
+.c54-ver { margin-bottom:12px; border-top:3px solid var(--accent) !important; } .c54-ver.md { border-top-color:var(--warn) !important; } .c54-ver.bj { border-top-color:var(--danger) !important; }
+.c54-ver h4 { font:700 20px var(--f-display) !important; margin:2px 0 0 !important; } .c54-ver.ok h4 { color:var(--good); } .c54-ver.md h4 { color:var(--warn); } .c54-ver.bj h4 { color:var(--danger); }
+.c54-fac { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
+.c54-fac section { border:1px solid var(--border); border-radius:10px; padding:9px 12px; } .c54-fac header { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; } .c54-fac h5 { margin:0; font-size:13px; }
+.c54-fac p { margin:0; padding:5px 0 5px 10px; border-left:3px solid var(--good); font-size:12px; color:var(--text-soft); line-height:1.45; } .c54-fac p + p { margin-top:4px; } .c54-fac p.md { border-left-color:var(--warn); } .c54-fac p.bj { border-left-color:var(--danger); }
+.c54-inv { display:flex; flex-direction:column; gap:8px; }
+.c54-inv > div { display:grid; grid-template-columns:minmax(150px,1.4fr) 1fr 70px 40px; gap:8px; align-items:center; font-size:12.5px; } .c54-inv i { height:8px; background:var(--surface-2); border-radius:4px; overflow:hidden; } .c54-inv u { display:block; height:100%; background:var(--pergamino); }
+.c54-inv b { font:600 12px var(--f-mono); text-align:right; } .c54-inv small { color:var(--text-faint); font-size:11px; text-align:right; }
+.c54-inv .tot { border-top:1px solid var(--text); padding-top:8px; font-weight:700; } .c54-inv .tot small { grid-column:1 / -1; text-align:left; }
+.c54-t td, .c54-t th { white-space:nowrap; }
+@media (max-width: 1000px) { .c54-fac { grid-template-columns:1fr; } .c54-leg { grid-template-columns:1fr; } }
