@@ -1,0 +1,6 @@
+rep("const APP_VERSION = '56.0';", "const APP_VERSION = '57.0';")
+# Informes PDF con la misma paleta (espresso, miel, cereza, hoja)
+rep("marca: [30, 107, 69], marcaOsc: [15, 52, 35], marcaMed: [32, 84, 58], oro: [190, 145, 66]", "marca: [47, 93, 70], marcaOsc: [31, 22, 18], marcaMed: [52, 38, 31], oro: [196, 150, 80]")
+rep("[178, 205, 189]", "[199, 182, 162]", 3)
+rep("[196, 222, 207]", "[222, 208, 188]", 3)
+rep("const c = [24 + i * 2.2, 70 + i * 1.6, 49 + i * 1.2]", "const c = [58 + i * 3.4, 44 + i * 2.6, 36 + i * 2]")

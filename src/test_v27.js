@@ -37,8 +37,8 @@ const tick = (ms = 80) => new Promise(r => setTimeout(r, ms)); const descargas =
   ok(Math.round(E('minimoDia27("2026-05-01", 4)')) === 29182 && E('smmlv27(2025)') === 1423500, 'Proporcional a las horas y por año');
   // Pestañas largas en «Más»
   w.ir('legal'); await tick(250); const bar = d.querySelector('#lg-root .cs-tabs'); const vis = [...bar.querySelectorAll('button')].filter(b => !b.classList.contains('p27-oculto'));
-  ok(vis.length === 6 && bar.querySelector('.p27-mas').textContent.includes('5'), 'Predio y cumplimiento: 5 pestañas a la vista y 5 en «Más»');
-  bar.querySelector('.p27-mas').click(); await tick(); const it = [...d.querySelectorAll('.menu27 button')].find(b => b.textContent === 'Riesgos'); it.click(); await tick(250); ok(E('lgSt.tab') === 'riesgos' && [...d.querySelectorAll('#lg-root .cs-tabs button.on')].some(b => !b.classList.contains('p27-oculto')), 'Elegir una pestaña de «Más» la abre y la deja visible');
+  ok(vis.length === 10 && !bar.querySelector('.p27-mas'), 'Predio y cumplimiento: las 10 pestañas a la vista, sin «Más» (v57)');
+  const it = [...bar.querySelectorAll('button')].find(b => b.textContent.trim() === 'Riesgos'); it.click(); await tick(250); ok(E('lgSt.tab') === 'riesgos', 'Tocar una pestaña la abre');
   // Alertas largas
   w.ir('mando'); await tick(300); const al = d.querySelector('#md-root .md24-al'); ok(al && al.querySelectorAll('.l27-oculto').length > 0 && al.querySelectorAll('.l27-mas').length === 1, 'Centro de alertas: 6 a la vista y «Ver todas»');
   al.querySelector('.l27-mas').click(); await tick(); ok(!al.querySelector('.l27-oculto') && !al.querySelector('.l27-mas'), '«Ver todas» despliega el resto');

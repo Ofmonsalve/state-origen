@@ -1,0 +1,81 @@
+/* ================= v57 · Paleta «De la cereza a la taza» =================
+   Sale del propio café y no de una plantilla: espresso (tinta y superficies oscuras), pergamino (fondo y papel),
+   cereza madura (la marca y la acción principal), miel de secado (filetes, antetítulos, foco) y hoja de cafeto
+   (lo que está bien). Cada color tiene un oficio; ninguno decora por decorar. */
+:root {
+  --bg:#F3EDE2; --surface:#FFFCF6; --surface-2:#EEE6D9; --surface-3:#E4D9C8;
+  --border:#E2D6C3; --border-strong:#CCBBA2; --sep:#E2D6C3;
+  --text:#241A15; --text-soft:#5B4B42; --text-faint:#8E7E71;
+  --accent:#2E211B; --accent-hover:#4A3529; --accent-ink:#FBF4E8; --accent-soft:#EEE3D3;
+  --good:#3D7A52; --warn:#B57616; --danger:#A3302A; --info:#3D6B82;
+  --good-soft:rgba(61,122,82,.12); --warn-soft:rgba(181,118,22,.13); --danger-soft:rgba(163,48,42,.10); --info-soft:rgba(61,107,130,.12);
+  --fill:rgba(46,33,27,.055); --fill-2:rgba(46,33,27,.035);
+  --cereza:#9B2C24; --cereza-2:#B8392E; --pergamino:#C49A5A; --miel:#B8873B; --hoja:#2F5D46; --tostado:#6B4A35;
+  --c1:#2F5D46; --c2:#A3302A; --c3:#C49A5A; --c4:#3D6B82; --c5:#6B4A35;
+  --s1:#2F5D46; --s2:#A3302A; --s3:#C49A5A; --s4:#3D6B82; --s5:#7E9A6A; --s6:#6B4A35;
+  --grid:#E8DFD1; --axis:#8E7E71;
+  --oro:#B8873B; --oro-vivo:#D4A45A; --monte:#1F1612; --monte-2:#2F231C; --crema:#F4EADB; --crema-2:#C9B8A4;
+  --bar:rgba(243,237,226,.86);
+  --shadow-1:0 1px 2px rgba(36,26,21,.05), 0 12px 30px -24px rgba(36,26,21,.35);
+  --shadow-2:0 30px 80px -24px rgba(31,22,18,.55), 0 2px 8px rgba(31,22,18,.08);
+  --scrim:rgba(24,16,12,.5);
+  --relieve:{R1}; --relieve-suave:{R2}; --relieve-claro:{R3};
+}
+:root[data-theme="dark"] {
+  --bg:#110C0A; --surface:#1A1310; --surface-2:#221915; --surface-3:#2C211B;
+  --border:rgba(244,234,219,.10); --border-strong:rgba(244,234,219,.2); --sep:rgba(244,234,219,.10);
+  --text:#F2E7D8; --text-soft:#C8B8A5; --text-faint:#8F7F70;
+  --accent:#E9D3AE; --accent-hover:#F3E1C2; --accent-ink:#1F1612; --accent-soft:rgba(233,211,174,.14);
+  --good:#86BE96; --warn:#E3AE5C; --danger:#E5766A; --info:#7FB1C9;
+  --fill:rgba(244,234,219,.07); --fill-2:rgba(244,234,219,.045);
+  --cereza:#D0544A; --cereza-2:#E0665A; --c1:#86BE96; --c2:#E5766A; --c3:#D9B77A; --c4:#7FB1C9; --c5:#C08F6C;
+  --s1:#86BE96; --s2:#E5766A; --s3:#D9B77A; --s4:#7FB1C9; --s5:#A9C48F; --s6:#C08F6C; --grid:#2A201B; --axis:#8F7F70;
+  --monte:#0D0907; --monte-2:#1A120E; --bar:rgba(17,12,10,.86);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#110C0A; --surface:#1A1310; --surface-2:#221915; --surface-3:#2C211B;
+  --border:rgba(244,234,219,.10); --border-strong:rgba(244,234,219,.2); --sep:rgba(244,234,219,.10);
+  --text:#F2E7D8; --text-soft:#C8B8A5; --text-faint:#8F7F70;
+  --accent:#E9D3AE; --accent-hover:#F3E1C2; --accent-ink:#1F1612; --accent-soft:rgba(233,211,174,.14);
+  --good:#86BE96; --warn:#E3AE5C; --danger:#E5766A; --info:#7FB1C9;
+  --fill:rgba(244,234,219,.07); --fill-2:rgba(244,234,219,.045);
+  --cereza:#D0544A; --cereza-2:#E0665A; --c1:#86BE96; --c2:#E5766A; --c3:#D9B77A; --c4:#7FB1C9; --c5:#C08F6C;
+  --s1:#86BE96; --s2:#E5766A; --s3:#D9B77A; --s4:#7FB1C9; --s5:#A9C48F; --s6:#C08F6C; --grid:#2A201B; --axis:#8F7F70;
+  --monte:#0D0907; --monte-2:#1A120E; --bar:rgba(17,12,10,.86);
+} }
+
+/* La acción principal de la app es cereza madura: Registrar, el botón central del celular y los cierres de jornada */
+.sidebar .side-foot .btn.primary, .tabbar .fab-tab, .hoy57-acc .todo i, .j44-top .btn.primary {
+  background:linear-gradient(180deg, var(--cereza-2), var(--cereza)) !important; color:#FFF6EC !important; border:0 !important;
+  box-shadow:0 12px 26px -12px rgba(155,44,36,.75), inset 0 1px 0 rgba(255,255,255,.22) !important; }
+.hoy57-acc .todo i svg { stroke:#FFF6EC !important; }
+.sidebar .side-foot .btn.primary svg { stroke:#FFF6EC !important; }
+/* Botón primario de los formularios: espresso con filo de miel al pasar */
+.btn.primary { background:linear-gradient(180deg, #3E2D24, var(--accent)) !important; color:var(--accent-ink) !important; box-shadow:0 10px 20px -14px rgba(31,22,18,.9), inset 0 1px 0 rgba(255,255,255,.10) !important; }
+.btn.primary:hover { box-shadow:0 10px 20px -14px rgba(31,22,18,.9), inset 0 0 0 1px var(--oro-vivo) !important; filter:none; }
+:root[data-theme="dark"] .btn.primary { background:linear-gradient(180deg, #F3E1C2, var(--accent)) !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { background:linear-gradient(180deg, #F3E1C2, var(--accent)) !important; } }
+/* Marca y navegación: la cereza señala dónde está */
+.sidebar .brand svg rect { fill:var(--cereza-2) !important; }
+.sidebar .brand svg path { fill:#FFF3E4 !important; stroke:#FFF3E4 !important; }
+.area27.solo.activa > .area27-h, .sidebar .nav27 .nav-item.active { box-shadow:inset 3px 0 0 var(--cereza-2) !important; background:rgba(244,234,219,.08) !important; }
+.area27-b.mal, .sidebar .nav27 .nav-item .badge { background:var(--cereza-2) !important; }
+.subnav27 button.on { background:var(--accent) !important; border-color:var(--accent) !important; }
+.subnav27 button.on svg { stroke:var(--oro-vivo) !important; }
+/* Pestañas: filete de miel, texto espresso */
+.subnav button.active::after { background:var(--cereza) !important; }
+/* Bandas oscuras: espresso con curvas de nivel en miel */
+.sidebar { box-shadow:inset -1px 0 0 rgba(212,164,90,.14) !important; }
+.topbar, .modal-box > h3, .modal-box > div > h3.mh31, .modal-box > h3.mh31, .j44-top, .cr57-h { box-shadow:inset 0 -2px 0 var(--cereza), inset 0 -3px 0 rgba(212,164,90,.0) !important; }
+.tpl-card::before, .rep29-hero::before { background:linear-gradient(90deg, var(--cereza), var(--miel) 55%, var(--hoja)) !important; }
+.c47-lec, .a45-p.c47-lec { border-top-color:var(--cereza) !important; }
+/* Iconos de acción: grano tostado con trazo de miel */
+.cr57 i, .hoy57 i, #modal-box .cmd-item .ci { background:radial-gradient(120% 120% at 30% 20%, #3E2D24, #1F1612) !important; box-shadow:inset 0 0 0 1px rgba(212,164,90,.28) !important; }
+/* Estados: la hoja dice «bien», la cereza dice «atención» */
+.t42-kpi > b.ok, .k19-v.ok { color:var(--good) !important; }
+/* Barra inferior del celular */
+@media (max-width: 900px) { .tabbar { border-top:1px solid rgba(212,164,90,.28) !important; } .tabbar button.active { color:var(--oro-vivo) !important; } }
+:root[data-theme="dark"] .sidebar .side-foot .btn.primary, :root[data-theme="dark"] .j44-top .btn.primary { background:linear-gradient(180deg, var(--cereza-2), var(--cereza)) !important; color:#FFF6EC !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sidebar .side-foot .btn.primary, :root:not([data-theme="light"]) .j44-top .btn.primary { background:linear-gradient(180deg, var(--cereza-2), var(--cereza)) !important; color:#FFF6EC !important; } }
+.hoy57-sigue button { text-align:left; flex-wrap:wrap; row-gap:0; }
+@media (max-width: 760px) { .hoy57-sigue button { border-radius:14px; width:100%; } .hoy57-sigue button small { flex-basis:100%; padding-left:36px; } }
