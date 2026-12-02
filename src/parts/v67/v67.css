@@ -1,0 +1,32 @@
+/* ================= v67 · Mercado del café ================= */
+.m67 { margin:0 0 14px; padding:18px 20px 20px; border-radius:16px; background:radial-gradient(120% 140% at 0% 0%, rgba(201,215,168,.07), transparent 55%), var(--surface); border:1px solid var(--border); position:relative; overflow:hidden; }
+.m67::after { content:''; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg, transparent, rgba(201,215,168,.55), transparent); }
+.m67 > header { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+.m67 > header span { font:500 11px var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+.m67 > header h3 { margin:4px 0 0; font:500 21px var(--f-display); letter-spacing:-.025em; color:var(--text); }
+.m67 > header small { font-size:12px; color:var(--text-faint); display:flex; align-items:center; gap:7px; }
+.m67 > header small::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--good); box-shadow:0 0 0 3px rgba(95,212,166,.18); animation:m67p 2.4s infinite; }
+@keyframes m67p { 50% { box-shadow:0 0 0 6px rgba(95,212,166,0); } }
+.m67-g { display:grid; grid-template-columns:1.35fr 1fr 1fr 1.15fr; gap:1px; background:var(--border); border-radius:12px; overflow:hidden; border:1px solid var(--border); }
+.m67-g > article { background:var(--surface-2); padding:15px 16px; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.m67-g > article > span { font-size:12px; color:var(--text-faint); }
+.m67-g > article > b { font:300 30px/1.05 var(--f-mono); letter-spacing:-.055em; color:var(--text); white-space:nowrap; }
+.m67-pri > b { font-size:36px !important; color:var(--accent) !important; }
+.m67-g > article > b small { font:400 12px var(--f-body); letter-spacing:0; color:var(--text-faint); margin-left:6px; }
+.m67-g em { font:500 12px var(--f-mono); font-style:normal; letter-spacing:-.02em; }
+.m67-sub { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 0 2px; }
+.m67-sub i, .m67-l i { display:block; font-style:normal; font-size:11.5px; color:var(--text-faint); }
+.m67-sub b { font:500 15px var(--f-mono); letter-spacing:-.03em; color:var(--text); } .m67-sub small { display:block; font-size:10.5px; color:var(--text-faint); }
+.m67-l { padding:7px 0; border-top:1px solid var(--border); display:grid; grid-template-columns:1fr auto; gap:0 10px; align-items:baseline; }
+.m67-l b { font:500 14px var(--f-mono); letter-spacing:-.03em; color:var(--text); text-align:right; } .m67-l b.up { color:var(--good); }
+.m67-l small, .m67-l em { grid-column:1 / -1; font-size:11px; color:var(--text-faint); }
+.m67-g .spk60 { width:100%; height:30px; margin-top:auto; }
+.m67-sin { font-style:normal; font-size:11px; color:var(--text-faint); margin-top:auto; padding-top:8px; border-top:1px dashed var(--border); }
+.m67-f { font-size:11px; color:var(--text-faint); }
+.m67-fin > span { color:var(--accent) !important; }
+@media (max-width: 1200px) { .m67-g { grid-template-columns:1fr 1fr; } }
+@media (max-width: 640px) { .m67-g { grid-template-columns:1fr; } }
+.m67-sp { margin-top:auto; padding-top:8px; }
+.m67-sp .spk60 { width:100% !important; height:44px !important; }
+.m67-sp > div { display:flex; justify-content:space-between; gap:8px; margin-top:6px; font-size:10.5px; color:var(--text-faint); }
+.m67-sp em { font:500 11px var(--f-mono); font-style:normal; }

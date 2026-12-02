@@ -3342,6 +3342,39 @@ svg.e65 circle { stroke-width:calc(1.6px * var(--k65, 1)); }
 .cinta60 { overflow-x:auto !important; justify-content:space-between !important; gap:0 !important; }
 .cinta60 button { flex:0 0 auto !important; min-width:auto !important; padding:3px 14px !important; }
 
+/* ================= v67 · Mercado del café ================= */
+.m67 { margin:0 0 14px; padding:18px 20px 20px; border-radius:16px; background:radial-gradient(120% 140% at 0% 0%, rgba(201,215,168,.07), transparent 55%), var(--surface); border:1px solid var(--border); position:relative; overflow:hidden; }
+.m67::after { content:''; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg, transparent, rgba(201,215,168,.55), transparent); }
+.m67 > header { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+.m67 > header span { font:500 11px var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+.m67 > header h3 { margin:4px 0 0; font:500 21px var(--f-display); letter-spacing:-.025em; color:var(--text); }
+.m67 > header small { font-size:12px; color:var(--text-faint); display:flex; align-items:center; gap:7px; }
+.m67 > header small::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--good); box-shadow:0 0 0 3px rgba(95,212,166,.18); animation:m67p 2.4s infinite; }
+@keyframes m67p { 50% { box-shadow:0 0 0 6px rgba(95,212,166,0); } }
+.m67-g { display:grid; grid-template-columns:1.35fr 1fr 1fr 1.15fr; gap:1px; background:var(--border); border-radius:12px; overflow:hidden; border:1px solid var(--border); }
+.m67-g > article { background:var(--surface-2); padding:15px 16px; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.m67-g > article > span { font-size:12px; color:var(--text-faint); }
+.m67-g > article > b { font:300 30px/1.05 var(--f-mono); letter-spacing:-.055em; color:var(--text); white-space:nowrap; }
+.m67-pri > b { font-size:36px !important; color:var(--accent) !important; }
+.m67-g > article > b small { font:400 12px var(--f-body); letter-spacing:0; color:var(--text-faint); margin-left:6px; }
+.m67-g em { font:500 12px var(--f-mono); font-style:normal; letter-spacing:-.02em; }
+.m67-sub { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 0 2px; }
+.m67-sub i, .m67-l i { display:block; font-style:normal; font-size:11.5px; color:var(--text-faint); }
+.m67-sub b { font:500 15px var(--f-mono); letter-spacing:-.03em; color:var(--text); } .m67-sub small { display:block; font-size:10.5px; color:var(--text-faint); }
+.m67-l { padding:7px 0; border-top:1px solid var(--border); display:grid; grid-template-columns:1fr auto; gap:0 10px; align-items:baseline; }
+.m67-l b { font:500 14px var(--f-mono); letter-spacing:-.03em; color:var(--text); text-align:right; } .m67-l b.up { color:var(--good); }
+.m67-l small, .m67-l em { grid-column:1 / -1; font-size:11px; color:var(--text-faint); }
+.m67-g .spk60 { width:100%; height:30px; margin-top:auto; }
+.m67-sin { font-style:normal; font-size:11px; color:var(--text-faint); margin-top:auto; padding-top:8px; border-top:1px dashed var(--border); }
+.m67-f { font-size:11px; color:var(--text-faint); }
+.m67-fin > span { color:var(--accent) !important; }
+@media (max-width: 1200px) { .m67-g { grid-template-columns:1fr 1fr; } }
+@media (max-width: 640px) { .m67-g { grid-template-columns:1fr; } }
+.m67-sp { margin-top:auto; padding-top:8px; }
+.m67-sp .spk60 { width:100% !important; height:44px !important; }
+.m67-sp > div { display:flex; justify-content:space-between; gap:8px; margin-top:6px; font-size:10.5px; color:var(--text-faint); }
+.m67-sp em { font:500 11px var(--f-mono); font-style:normal; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4020,7 +4053,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '66.0';
+const APP_VERSION = '67.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -30024,7 +30057,7 @@ function bodegaCartera65() { const card = [...document.querySelectorAll('#co-cue
     <section><h5>Cartera</h5><b class="mono">${fmtCorto(totCx)}</b><span>${pend.length ? pend.length + ' venta' + (pend.length === 1 ? '' : 's') + ' con saldo' : 'todo cobrado'}</span>${tramos.map(([t, v]) => `<div class="c65-l"><span>${t}</span><b class="mono ${v && t !== 'Al día' ? 'wa' : ''}">${v ? fmt(v) : '—'}</b></div>`).join('')}</section></div>`); }
 (function () { const base = renderComercial; renderComercial = function () { base.apply(this, arguments); try { bodegaCartera65(); } catch (e) { dlog('✗ comercial 65: ' + e.message, 'err'); } }; })();
 
-const PRECIO_FNC_SEMILLA66 = {"v": 2070000, "fecha": "2026-12-01", "bolsaNY": 263.45, "fuente": "Federación Nacional de Cafeteros"};
+const PRECIO_FNC_SEMILLA66 = {"v": 2070000, "fecha": "2026-12-01", "bolsaNY": 263.45, "fuente": "Federación Nacional de Cafeteros", "trm": 3490.6, "trmFecha": "2026-12-02", "dolar": 3444.39, "dolarHora": "2026-12-02T08:16:31-05:00", "historial": [{"fecha": "2026-10-19", "v": 2210000, "bolsaNY": 315.7}, {"fecha": "2026-10-20", "v": 2192000, "bolsaNY": 311.3}, {"fecha": "2026-10-21", "v": 2235000, "bolsaNY": 316.15}, {"fecha": "2026-10-23", "v": 2148000, "bolsaNY": 307.45}, {"fecha": "2026-10-26", "v": 2100000, "bolsaNY": 300.95}, {"fecha": "2026-10-27", "v": 2065000, "bolsaNY": 293.75}, {"fecha": "2026-10-28", "v": 2030000, "bolsaNY": 286.75}, {"fecha": "2026-10-29", "v": 2025000, "bolsaNY": 285.45}, {"fecha": "2026-10-30", "v": 2050000, "bolsaNY": 287.2}, {"fecha": "2026-11-02", "v": 2080000, "bolsaNY": 292.1}, {"fecha": "2026-11-03", "v": 2050000, "bolsaNY": 283.95}, {"fecha": "2026-11-04", "v": 2010000, "bolsaNY": 279.75}, {"fecha": "2026-11-05", "v": 2005000, "bolsaNY": 277.15}, {"fecha": "2026-11-06", "v": 2020000, "bolsaNY": 280.0}, {"fecha": "2026-11-09", "v": 2000000, "bolsaNY": 273.6}, {"fecha": "2026-11-10", "v": 2000000, "bolsaNY": 271.4}, {"fecha": "2026-11-11", "v": 2000000, "bolsaNY": 269.0}, {"fecha": "2026-11-12", "v": 2085000, "bolsaNY": 280.2}, {"fecha": "2026-11-13", "v": 2075000, "bolsaNY": 278.65}, {"fecha": "2026-11-16", "v": 2085000, "bolsaNY": 280.7}, {"fecha": "2026-11-17", "v": 2115000, "bolsaNY": 286.6}, {"fecha": "2026-11-18", "v": 2110000, "bolsaNY": 280.95}, {"fecha": "2026-11-19", "v": 2155000, "bolsaNY": 276.0}, {"fecha": "2026-11-20", "v": 2150000, "bolsaNY": 268.5}, {"fecha": "2026-11-23", "v": 2155000, "bolsaNY": 267.75}, {"fecha": "2026-11-24", "v": 2165000, "bolsaNY": 262.6}, {"fecha": "2026-11-25", "v": 2180000, "bolsaNY": 270.0}, {"fecha": "2026-11-27", "v": 2175000, "bolsaNY": 275.55}, {"fecha": "2026-11-30", "v": 2130000, "bolsaNY": 268.2}, {"fecha": "2026-12-01", "v": 2070000, "bolsaNY": 263.45}], "trmHist": [{"fecha": "2026-11-03", "v": 3182.99}, {"fecha": "2026-11-04", "v": 3235.59}, {"fecha": "2026-11-05", "v": 3221.19}, {"fecha": "2026-11-06", "v": 3228.26}, {"fecha": "2026-11-07", "v": 3237.83}, {"fecha": "2026-11-10", "v": 3269.88}, {"fecha": "2026-11-11", "v": 3297.07}, {"fecha": "2026-11-13", "v": 3301.91}, {"fecha": "2026-11-14", "v": 3316.7}, {"fecha": "2026-11-18", "v": 3309.55}, {"fecha": "2026-11-19", "v": 3326.96}, {"fecha": "2026-11-20", "v": 3415.1}, {"fecha": "2026-11-21", "v": 3461.92}, {"fecha": "2026-11-24", "v": 3505.92}, {"fecha": "2026-11-25", "v": 3592.03}, {"fecha": "2026-11-26", "v": 3630.89}, {"fecha": "2026-11-28", "v": 3498.46}, {"fecha": "2026-12-01", "v": 3495.77}, {"fecha": "2026-12-02", "v": 3490.6}], "dolarFuente": "Set-FX spot (vía dolar.wilkinsonpc.com.co)", "trmFuente": "Superintendencia Financiera"};
 /* ================= v66 · Formularios con panel vivo =================
    Las ventanas de registro principales pasan a dos columnas: a la izquierda lo que se escribe, ordenado por secciones;
    a la derecha un panel que se actualiza mientras escribe y muestra lo que el registro va a producir:
@@ -30086,6 +30119,37 @@ precioFNC64 = function () { const man = (climaConfig && climaConfig.precioFNC &&
 (function () { const base = datosCinta60; datosCinta60 = function () { const L = base.apply(this, arguments); const p = precioFNC64(); const it = L.find(x => x.t === 'Precio FNC'); if (it && p) { it.tip = 'Precio interno de referencia de la Federación del ' + fechaLarga(p.fecha) + (p.bolsaNY ? ' · Bolsa de Nueva York ' + num(p.bolsaNY) + ' ¢/lb' : '') + (p.auto ? ' · se actualiza solo' : ' · anotado a mano'); if (p.auto) it.ir = "window.open('https://federaciondecafeteros.org/wp-content/uploads/2026/03/precio_cafe.pdf','_blank')"; }
     if (p && p.bolsaNY) { const i = L.indexOf(it); L.splice(i + 1, 0, { t: 'Bolsa NY', v: num(p.bolsaNY), s: '¢/lb', ir: it ? it.ir : '', tip: 'Contrato C, cierre del ' + fechaCorta(p.fecha) }); } return L; }; })();
 setTimeout(() => { try { pintarCinta60(); } catch (e) {} }, 300);
+
+/* ================= v67 · Mercado del café en Hoy =================
+   Precio interno FNC, Bolsa de Nueva York, TRM y dólar del momento, con lo que significan para la finca:
+   cuánto vale hoy lo que hay en bodega, cuánto vale la cosecha del año, el precio por kilo y cuánto mueve el precio
+   un cambio de $100 en el dólar. Los datos vienen de la base en la nube y se actualizan solos cada hora. */
+function mercado67() { const m = mercado66 || {}; const p = precioFNC64() || {}; return Object.assign({}, m, { v: n0(p.v) || n0(m.v), fecha: p.fecha || m.fecha }); }
+function haceTxt67(iso) { if (!iso) return ''; const t = Date.parse(iso); if (!isFinite(t)) return ''; const min = Math.round((Date.now() - t) / 60000); if (min < 2) return 'hace un momento'; if (min < 60) return 'hace ' + min + ' min'; const h = Math.round(min / 60); if (h < 24) return 'hace ' + h + ' h'; return fechaCorta(String(iso).slice(0, 10)); }
+function spark67(vals, col, f) { const V = (vals || []).filter(v => isFinite(v) && v > 0); if (V.length < 2) return '<i class="m67-sin">la tendencia aparece con más días de datos</i>'; f = f || (v => num(Math.round(v))); const ch = (V[V.length - 1] / V[0] - 1) * 100; return `<div class="m67-sp">${serie60(V, 160, 40, col).replace('<svg ', '<svg preserveAspectRatio="none" ')}<div><span>${V.length} datos · mín ${f(Math.min(...V))} · máx ${f(Math.max(...V))}</span><em class="${ch >= 0 ? 'up' : 'dn'}">${ch >= 0 ? '+' : '−'}${num(redondear(Math.abs(ch), 1))} %</em></div></div>`; }
+function panelMercado67() { const M = mercado67(); if (!M.v && !M.trm) return ''; let inv = { disp: 0 }; try { inv = inventario(); } catch (e) {}
+  const disp = Math.max(0, n0(inv.disp)); const an = hoyLocal().slice(0, 4); const kgA = registros.filter(r => String(r.fecha).slice(0, 4) === an).reduce((s, r) => s + n0(r.kg), 0); const fac = n0(metas().metaFactor) || 5; const pergA = kgA / fac;
+  const kgPerg = M.v / 125; const kgCer = kgPerg / fac; const sens = M.trm ? M.v * 100 / M.trm : null; const spread = M.dolar && M.trm ? M.dolar - M.trm : null;
+  const H = (M.historial || []).map(h => n0(h.v)), HN = (M.historial || []).map(h => n0(h.bolsaNY)), HT = (M.trmHist || []).map(h => n0(h.v));
+  const ch = (a) => a.length >= 2 ? a[a.length - 1] - a[a.length - 2] : null; const dV = ch(H), dN = ch(HN), dT = ch(HT);
+  const delta = (d, f) => d == null ? '' : `<em class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '▲' : '▼'} ${f(Math.abs(d))}</em>`;
+  return `<section class="m67" id="m67"><header><div><span>Mercado del café</span><h3>Lo que vale su café hoy</h3></div><small>${M.actualizado ? 'Actualizado ' + haceTxt67(M.actualizado) + ' · ' : ''}se actualiza solo cada hora</small></header>
+    <div class="m67-g">
+      <article class="m67-pri"><span>Precio interno de referencia · FNC</span><b>${M.v ? '$' + num(Math.round(M.v)) : '—'}<small>por carga</small></b>${delta(dV, v => '$' + num(Math.round(v)))}<div class="m67-sub"><div><i>Kilo de pergamino</i><b>$${num(Math.round(kgPerg))}</b></div><div><i>Equivale en cereza</i><b>$${num(Math.round(kgCer))}</b><small>con factor ${num(fac)}</small></div></div>${spark67(H, '#C9D7A8', v => '$' + num(Math.round(v / 1000)) + ' mil')}<small class="m67-f">Boletín del ${M.fecha ? fechaLarga(M.fecha) : '—'}</small></article>
+      <article><span>Bolsa de Nueva York</span><b>${M.bolsaNY ? num(M.bolsaNY) : '—'}<small>¢/lb</small></b>${delta(dN, v => num(redondear(v, 2)) + ' ¢')}${spark67(HN, '#E2C48E', v => num(redondear(v, 1)))}<small class="m67-f">Contrato C · cierre del ${M.fecha ? fechaCorta(M.fecha) : '—'}</small></article>
+      <article><span>Dólar · TRM oficial</span><b>${M.trm ? '$' + num(redondear(M.trm, 2)) : '—'}</b>${delta(dT, v => '$' + num(redondear(v, 2)))}${M.dolar ? `<div class="m67-l"><i>Mercado ahora</i><b>$${num(redondear(M.dolar, 2))}</b>${spread != null ? `<em class="${spread >= 0 ? 'up' : 'dn'}">${spread >= 0 ? '+' : '−'}$${num(redondear(Math.abs(spread), 2))} vs TRM</em>` : ''}</div>` : ''}${spark67(HT, '#7FB4E8', v => num(Math.round(v)))}<small class="m67-f">TRM vigente el ${M.trmFecha ? fechaCorta(M.trmFecha) : '—'}${M.dolarHora ? ' · mercado ' + haceTxt67(M.dolarHora) : ''}</small></article>
+      <article class="m67-fin"><span>Para la finca</span>
+        <div class="m67-l"><i>Bodega (${num(redondear(disp / 125, 2))} cargas)</i><b>${fmt(disp / 125 * M.v)}</b></div>
+        <div class="m67-l"><i>Cosecha ${an} a precio de hoy</i><b>${fmt(pergA / 125 * M.v)}</b></div>
+        ${sens ? `<div class="m67-l"><i>Si el dólar sube $100</i><b class="up">+${fmt(sens)}</b><small>por carga, con Nueva York quieto</small></div>` : ''}
+        <div class="m67-l"><i>Si Nueva York sube 10 ¢/lb</i><b class="up">+${fmt(M.bolsaNY ? M.v * 10 / M.bolsaNY : 0)}</b><small>por carga, con el dólar quieto</small></div></article></div></section>`; }
+function pintarMercado67() { const v = document.getElementById('view-hoy'); if (!v) return; const ant = document.getElementById('m67'); if (ant) ant.remove(); const h = panelMercado67(); if (!h) return; const ref = document.getElementById('hoy57') || v.querySelector('.h46-cab'); if (ref) ref.insertAdjacentHTML('afterend', h); }
+const _renderHoy67 = renderHoy; renderHoy = function () { _renderHoy67.apply(this, arguments); try { pintarMercado67(); } catch (e) { dlog('✗ mercado 67: ' + e.message, 'err'); } };
+/* Cinta: dólar junto al café */
+(function () { const base = datosCinta60; datosCinta60 = function () { const L = base.apply(this, arguments); const M = mercado67(); const i = L.findIndex(x => x.t === 'Bolsa NY');
+    if (M.trm) L.splice(i >= 0 ? i + 1 : 1, 0, { t: 'Dólar', v: '$' + num(Math.round(M.dolar || M.trm)), s: '', ir: "ir('hoy')", d: M.dolar && M.trm ? `<em class="${M.dolar >= M.trm ? 'up' : 'dn'}">TRM ${num(Math.round(M.trm))}</em>` : '', tip: 'TRM ' + num(redondear(M.trm, 2)) + (M.dolar ? ' · mercado ' + num(redondear(M.dolar, 2)) + ' ' + haceTxt67(M.dolarHora) : '') }); return L; }; })();
+/* Cuando la nube trae datos nuevos, también se repinta el panel de Hoy */
+(function () { let tries = 0; const go = () => { if (typeof dbNS !== 'undefined' && dbNS) { try { dbNS.doc('mercado/fnc').onSnapshot(() => { setTimeout(() => { try { if (document.getElementById('view-hoy').classList.contains('active')) pintarMercado67(); } catch (e) {} }, 50); }, () => {}); } catch (e) {} return; } if (++tries < 40) setTimeout(go, 500); }; setTimeout(go, 900); })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
