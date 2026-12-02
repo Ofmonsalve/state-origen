@@ -4241,7 +4241,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '73.0';
+const APP_VERSION = '74.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -10928,7 +10928,7 @@ function repPlanilla(p) {
   R.tabla({ cols, fs: 8, primeraFuerte: true, filas: filas.map(x => [x.t.nombre].concat(fechas.map(f => { const k = x.rs.filter(y => y.fecha === f).reduce((a, y) => a + n0(y.kg), 0); return k ? num(redondear(k, 1)) : { t: '—', suave: true }; }),
       [{ t: num(redondear(x.k, 1)), b: true }, num(redondear(x.h, 1)), (x.rs.every(y => modalidadDe(y) === 'kilo') ? pdfPesos(x.k ? x.v / x.k : n0(x.t.tarifaPorKg)) + '/kg' : 'Mixta'), pdfPesos(x.v), x.ad ? { t: '−' + pdfPesos(x.ad), color: 'mal' } : '—', { t: pdfPesos(x.neto), b: true }, ' '])),
     total: ['Total'].concat(fechas.map(f => num(redondear(pa.regs.filter(y => y.fecha === f).reduce((a, y) => a + n0(y.kg), 0), 1))), [num(redondear(tot.k, 1)), num(redondear(tot.h, 1)), '', pdfPesos(tot.v), tot.ad ? '−' + pdfPesos(tot.ad) : '—', pdfPesos(tot.neto), '']) });
-  R.nota('Valor bruto = kilos de cereza × tarifa por kilo vigente el día de la recolección. Los adelantos pendientes se descuentan al liquidar; verifique el neto con cada recolector antes de firmar.', 'info');
+  R.parrafo('Valor bruto = kilos de cereza × tarifa por kilo vigente el día de la recolección. Los adelantos pendientes se descuentan al liquidar; verifique el neto con cada recolector antes de firmar.', { tam: 7.2, color: PDFC.tenue });
   R.firmas([['Elaboró', 'Administración'], ['Revisó', 'Jefe de campo'], ['Aprobó y pagó', 'Propietario']]);
   R.guardar(nombreArchivo('planilla-pasada-' + pa.pasada));
 }
@@ -14411,7 +14411,7 @@ Object.assign(PDFC, { tinta: [21, 26, 23], tinta2: [72, 82, 76], tenue: [128, 13
       items.slice(i, i + cols).forEach((k, j) => { const x = this.x0 + j * (w + gap), y = this.y; const tono = TONO_PDF[k.tono] ? PDFC[TONO_PDF[k.tono][0]] : null;
         this.fill(PDFC.lavado2); d.roundedRect(x, y, w, h, 3.2, 3.2, 'F'); let xl = x + 4.2; if (tono) { this.fill(tono); d.circle(x + 5.4, y + 6.1, 1.1, 'F'); xl = x + 8; }
         this.espaciado(0.3); this.f('bold', 6, PDFC.tenue); this.ajustar(String(k.t).toUpperCase(), w - (xl - x) - 3, 6, 4.6); this.texto(String(k.t).toUpperCase(), xl, y + 7); this.espaciado(0);
-        this.f('black', 16.5, tono && k.tono === 'mal' ? PDFC.mal : PDFC.tinta); this.ajustar(k.v, w - 8, 16.5, 9); this.texto(k.v, x + 4.2, y + 15.8);
+        this.f('black', 16.5, tono && k.tono === 'mal' ? PDFC.mal : PDFC.tinta); this.ajustar(k.v, w - 8, 16.5, 9); if (this.ancho(String(k.v)) > w - 8) { this.f('bold', 8.4, PDFC.tinta); const ls = this.partir(String(k.v), w - 8).slice(0, 2); ls.forEach((t, i) => this.texto(t, x + 4.2, y + 12.4 + i * 3.6)); } else this.texto(k.v, x + 4.2, y + 15.8);
         if (k.s) { if (k.stono) { const [c] = TONO_PDF[k.stono === 'ok' ? 'ok' : k.stono === 'mal' ? 'mal' : k.stono] || TONO_PDF.info; this.f('bold', 6.6, PDFC[c]); this.texto(this.partir(k.s, w - 8)[0], x + 4.2, y + 20.8); }
           else { this.f('normal', 6.8, PDFC.tenue); this.texto(this.partir(k.s, w - 8)[0], x + 4.2, y + 20.8); } } });
       this.y += h + gap; }
@@ -14464,13 +14464,13 @@ Object.assign(PDFC, { tinta: [21, 26, 23], tinta2: [72, 82, 76], tenue: [128, 13
   const _pie25 = P.pie;
   P.pie = function () { const d = this.doc; if (this.portadaCompleta && this._kpisPortada && this._kpisPortada.length && this.yIndice) { const yInfo = this.yIndice - 26; const top = Math.max((this._yLibre || 190) + 2, yInfo - 30); if (yInfo - 8 - top >= 15) { d.setPage(1); const K = this._kpisPortada; const gap = 3, w = (this.W - 2 * this.M - gap * (K.length - 1)) / K.length, h = 17;
       K.forEach((k, i) => { const x = this.M + i * (w + gap); this.opacidad(0.1); this.fill(PDFC.blanco); d.roundedRect(x, top, w, h, 3, 3, 'F'); this.opacidad(1); this.espaciado(0.4); this.f('bold', 5.6, PDFC.acentoClaro); this.ajustar(String(k.t).toUpperCase(), w - 7, 5.6, 4.4); this.texto(String(k.t).toUpperCase(), x + 3.6, top + 5.6); this.espaciado(0);
-        this.f('black', 14, PDFC.blanco); this.ajustar(k.v, w - 7, 14, 8); this.texto(k.v, x + 3.6, top + 13); }); d.setPage(d.getNumberOfPages()); } }
+        this.f('black', 14, PDFC.blanco); this.ajustar(k.v, w - 7, 14, 8); if (this.ancho(String(k.v)) > w - 7) { this.f('bold', 8, PDFC.blanco); this.partir(String(k.v), w - 7).slice(0, 2).forEach((t, i) => this.texto(t, x + 3.6, top + 10.4 + i * 3.4)); } else this.texto(k.v, x + 3.6, top + 13); }); d.setPage(d.getNumberOfPages()); } }
     return _pie25.call(this); };
   const _guardar = P.guardar, _blob = P.blob;
   P.agregarGlosario = function () { if (this._glosarioHecho || !this.portadaCompleta || this.o.glosario === false) return; this._glosarioHecho = true; const txt = (this._txt || []).join(' \n ').toLowerCase(); const T = GLOSARIO28.filter(g => g.re.test(txt)); if (T.length < 3) return;
-    const d = this.doc; const colW = (this.cw - 8) / 2; this.f('normal', 7.4); const alt = T.map(g => this.partir(g.d, colW).length * 3.3 + 6.4);
-    let totalG = 34; for (let i = 0; i < T.length; i += 2) totalG += Math.max(alt[i], alt[i + 1] || 0); if (this.y + totalG > this.H - 22 && totalG < this.H - 60) this.nuevaPagina(); else this.y += 6; this.seccion((this.secciones || []).filter(x => x.n).length + 1, 'Glosario', 'Definiciones de los términos y siglas usados en este informe.');
-    for (let i = 0; i < T.length; i += 2) { const h = Math.max(alt[i], alt[i + 1] || 0); this.asegurar(h + 1); [0, 1].forEach(c => { const g = T[i + c]; if (!g) return; const x = this.x0 + c * (colW + 8); this.f('bold', 8, PDFC.tinta); this.texto(g.t, x, this.y + 3); this.f('normal', 7.4, PDFC.tinta2); this.texto(this.partir(g.d, colW), x, this.y + 6.6); }); this.y += h; } };
+    const d = this.doc; const NC = this.cw > 150 ? 3 : 2; const colW = (this.cw - 7 * (NC - 1)) / NC; this.f('normal', 7.1); const alt = T.map(g => this.partir(g.d, colW).length * 3.1 + 6);
+    let totalG = 30; for (let i = 0; i < T.length; i += NC) totalG += Math.max(...alt.slice(i, i + NC)); if (this.y + totalG > this.H - 22 && totalG < this.H - 60) this.nuevaPagina(); else this.y += 6; this.seccion((this.secciones || []).filter(x => x.n).length + 1, 'Glosario', 'Definiciones de los términos y siglas usados en este informe.');
+    for (let i = 0; i < T.length; i += NC) { const h = Math.max(...alt.slice(i, i + NC)); this.asegurar(h + 1); for (let c = 0; c < NC; c++) { const g = T[i + c]; if (!g) continue; const x = this.x0 + c * (colW + 7); this.f('bold', 7.8, PDFC.tinta); this.texto(g.t, x, this.y + 3); this.f('normal', 7.1, PDFC.tinta2); this.texto(this.partir(g.d, colW), x, this.y + 6.4); } this.y += h; } };
   P.guardar = function (nombre) { try { this.agregarGlosario(); } catch (e) {} return _guardar.call(this, nombre); };
   P.blob = function () { try { this.agregarGlosario(); } catch (e) {} return _blob.call(this); };
 })();
@@ -17849,9 +17849,9 @@ const _renderComercial35 = renderComercial; renderComercial = function () { _ren
 
 /* ================= v36 · Ajuste de página de los informes: la página de control nunca deja las firmas solas en una hoja y las firmas se compactan cuando el espacio es justo ================= */
 (function () { const P = InformePDF.prototype; const _control = P.control33, _firmas = P.firmas;
-  P.control33 = function () { const filas = 7; const alto = 62 + 20 + filas * 7 + 30 + 34; if (this.y > 40 && this.y + alto > this.H - 17) this.nuevaPagina(); return _control.apply(this, arguments); };
+  P.control33 = function () { const filas = 7; const alto = 62 + 20 + filas * 7 + 30 + 34 + 6; if (this.y > 40 && this.y + alto > this.H - 17) this.nuevaPagina(); return _control.apply(this, arguments); };
   /* Si las firmas caben justas, se dibujan más juntas en vez de saltar a una hoja casi vacía */
-  P.firmas = function (et) { const resto = this.H - 17 - this.y; if (resto < 30 && resto >= 17) { const d = this.doc; this.y += 7; const w = (this.cw - (et.length - 1) * 10) / et.length; et.forEach((e, i) => { const x = this.x0 + i * (w + 10); this.draw(PDFC.tinta2, 0.3); d.line(x, this.y, x + w, this.y); this.f('bold', 7.6, PDFC.tinta); this.texto(Array.isArray(e) ? e[0] : e, x, this.y + 4); if (Array.isArray(e) && e[1]) { this.f('normal', 6.8, PDFC.tenue); this.texto(e[1], x, this.y + 7.4); } }); this.y += 9; return this; } return _firmas.apply(this, arguments); };
+  P.firmas = function (et) { const resto = this.H - 17 - this.y; if (resto < 30 && resto >= 11) { const d = this.doc; this.y += resto < 17 ? 3 : 7; const w = (this.cw - (et.length - 1) * 10) / et.length; et.forEach((e, i) => { const x = this.x0 + i * (w + 10); this.draw(PDFC.tinta2, 0.3); d.line(x, this.y, x + w, this.y); this.f('bold', 7.6, PDFC.tinta); this.texto(Array.isArray(e) ? e[0] : e, x, this.y + 4); if (Array.isArray(e) && e[1]) { this.f('normal', 6.8, PDFC.tenue); this.texto(e[1], x, this.y + 7.4); } }); this.y += 9; return this; } return _firmas.apply(this, arguments); };
 })();
 /* Lectura automática bajo las tablas comparativas: quién es el mayor y el menor, el promedio, la dispersión y cuánto concentran los primeros. Solo en tablas de entidades (personas, lotes, meses, rubros…) con una columna de kilos o de dinero en la misma unidad */
 (function () { const P = InformePDF.prototype; const _tabla = P.tabla;
@@ -30708,6 +30708,36 @@ function ladoConteo73() { const lid = v73('co-l'); const c = { loteId: lid, fech
     ${c.arboles && c.arboles < 30 ? `<p class="fx66-n wa73">Con menos de 30 árboles muestreados el error de la estimación es alto.</p>` : ''}`); }
 (function () { const F = [['ot-tipo', ladoOT73], ['fl-f', ladoFlor73], ['rm-tipo', ladoMuestreo73], ['co-fr', ladoConteo73]];
   const _o = openModal; openModal = function () { const r = _o.apply(this, arguments); try { const box = document.getElementById('modal-box'); const hit = F.find(([id]) => box && box.querySelector('#' + id)); if (hit) { const fn = () => { try { hit[1](); } catch (e) { dlog('✗ panel 73: ' + e.message, 'err'); } }; setTimeout(fn, 30); const h = () => { clearTimeout(box._t73); box._t73 = setTimeout(fn, 120); }; box.addEventListener('input', h); box.addEventListener('change', h); box.addEventListener('click', e => { if (e.target.closest('button')) h(); }); } } catch (e) {} return r; }; })();
+
+/* ================= v74 · PDF mejor repartidos en la hoja =================
+   Las gráficas se ajustan al espacio que queda en la página cuando les falta poco (antes saltaban enteras y dejaban
+   media hoja en blanco). */
+(function () { const P = InformePDF.prototype; const _m = P.marcoGrafica; P.marcoGrafica = function (o, h) { let alto = h || (o && o.alto) || 58; const ley = ((o && o.series) || []).length > 1 || (o && o.leyenda); const extra = ((o && o.titulo) ? 10 : 3) + 7 + (ley ? 5 : 0);
+  const disp = this.H - 17 - this.y - extra; if (alto > disp && disp >= Math.max(36, alto * 0.62)) alto = disp; return _m.call(this, o, alto); }; })();
+/* Costo de producción: un informe por secciones y con el mismo costo por carga de toda la app (año completo). */
+function repCostos74(p) { const an = String(p.anio || hoyLocal().slice(0, 4)); const act = an === hoyLocal().slice(0, 4); const d = an + '-01-01', h = act ? hoyLocal() : an + '-12-31';
+  const er = estadoResultados(d, h); const cl = costosPorLote(d, h); const L = libroDiario(); const ha = lotesActivos().reduce((a, l) => a + n0(l.hectareas), 0) || 1;
+  const tot = cl.reduce((s, x) => s + n0(x.total), 0) || er.totalProd; const esp = cl.reduce((s, x) => s + n0(x.esperado), 0) || er.kgProd; const rec = cl.reduce((s, x) => s + n0(x.recFalta), 0);
+  const cargas = esp / CARGA; const cc = cargas ? tot / cargas : 0; const cc0 = er.kgProd ? er.totalProd / er.kgProd * CARGA : 0; const PM = pdfPesosM, P$ = pdfPesos;
+  const R = new InformePDF({ titulo: 'Costo de producción', subtitulo: 'Cuánto cuesta producir cada carga, de qué se compone el costo y cuánto deja al precio de hoy', codigo: 'CST', periodo: 'Año ' + an }); R.portada();
+  R.seccion(1, 'El costo del año', act ? 'Año completo: lo causado hasta hoy más la recolección que falta de la cosecha proyectada' : 'Año cerrado');
+  R.kpis([{ t: 'Costo del año', v: PM(tot), s: act && rec ? 'incluye ' + PM(rec) + ' de recolección por pagar' : '' }, { t: 'Costo por carga', v: PM(cc), s: num(redondear(cargas, 1)) + ' cargas ' + (act ? 'esperadas' : 'producidas') }, { t: 'Costo por hectárea', v: PM(tot / ha), s: num(redondear(ha, 2)) + ' ha' }, { t: 'Costo por kilo de pergamino', v: P$(esp ? tot / esp : 0) }], 4);
+  if (act) { R.kv([['Causado a hoy', P$(er.totalProd)], ['Producido a hoy', pdfKg(er.kgProd, 1)], ['Recolección por pagar', P$(rec)], ['Por producir', pdfKg(Math.max(0, esp - er.kgProd), 1)], ['Carga con lo producido', P$(cc0)], ['Carga del año completo', P$(cc), true]], 2);
+    R.nota('Con la cosecha a mitad, dividir el costo del año solo entre lo ya producido infla la carga (' + P$(cc0) + '). El costo del año completo reparte todo el gasto, incluida la recolección que falta, entre las cargas que dará el año: es la cifra que se compara con el precio.', 'info', 'Por qué hay dos cifras'); }
+  R.seccion(2, 'Composición del costo', 'En qué se va el dinero, por cuenta');
+  R.columnas(2, [x => { x.dona(er.costosProd.map((c, i) => ({ t: nomCuenta(c.cod), v: c.v, vt: PM(c.v), color: PDFC.serie[i % 6] })), { titulo: 'Composición', radio: 16, centro: PM(er.totalProd), centroSub: 'causado' }); },
+    x => { const top = er.costosProd.slice().sort((a, b) => b.v - a.v)[0]; x.subtitulo('Lectura'); x.parrafo(top ? nomCuenta(top.cod) + ' es el ' + num(Math.round(top.v / (er.totalProd || 1) * 100)) + ' % del costo causado: es el rubro donde un ahorro mueve más el costo por carga. Cada 10 % menos en ese rubro baja la carga en ' + P$(top.v * 0.1 / (cargas || 1)) + '.' : 'Sin costos registrados.', { tam: 8.4 }); }], 8);
+  R.tabla({ cols: [{ t: 'Cuenta', w: 2.8 }, { t: 'Valor', a: 'right' }, { t: '% del costo', a: 'right', w: 0.8 }, { t: '$ / carga', a: 'right' }, { t: '$ / ha', a: 'right' }], filas: er.costosProd.slice().sort((a, b) => b.v - a.v).map(c => [c.cod + ' · ' + nomCuenta(c.cod), P$(c.v), num(Math.round(c.v / (er.totalProd || 1) * 100)) + ' %', cargas ? P$(c.v / cargas) : '—', P$(c.v / ha)]).concat(rec ? [['Recolección que falta pagar (proyección)', P$(rec), '—', P$(rec / (cargas || 1)), P$(rec / ha)]] : []), total: ['Total', P$(tot), '100 %', P$(cc), P$(tot / ha)] });
+  R.seccion(3, 'Costos por lote', 'Directos del lote más la parte asignada de los costos comunes');
+  R.tabla({ cols: [{ t: 'Lote', w: 1.6 }, { t: 'Área', a: 'right', w: 0.6 }, { t: 'Directos', a: 'right' }, { t: 'Asignados', a: 'right' }, { t: 'Total', a: 'right' }, { t: 'Pergamino esperado', a: 'right' }, { t: '$ / carga', a: 'right' }, { t: '$ / ha', a: 'right' }], fs: 7.8,
+    filas: cl.map(x => [x.l.nombre, num(redondear(x.ha, 2)), P$(x.directo), P$(x.asignado), { t: P$(x.total), b: true }, pdfKg(x.esperado, 1), P$(x.porCarga), P$(x.porHa)]), primeraFuerte: true });
+  if (act) { try { const D = datosMargen68(); R.seccion(4, 'Precio y margen', 'El costo frente al precio de la Federación');
+    R.kpis([{ t: 'Precio FNC', v: PM(D.P), s: D.M.fecha ? 'boletín del ' + fechaCorta(D.M.fecha) : '' }, { t: 'Margen por carga', v: PM(D.marg), tono: D.marg >= 0 ? 'ok' : 'mal' }, { t: 'Colchón', v: num(redondear(D.colchon, 1)) + ' %' }, { t: 'Utilidad del año', v: PM(D.util), tono: D.util >= 0 ? 'ok' : 'mal' }], 4);
+    R.tabla({ cols: [{ t: 'Si el precio', w: 1 }, { t: 'Precio por carga', a: 'right' }, { t: 'Margen por carga', a: 'right' }, { t: 'Utilidad del año', a: 'right' }], filas: [-20, -10, 0, 10, 20].map(k => { const pr = D.P * (1 + k / 100); return [{ t: k ? (k > 0 ? 'sube ' : 'baja ') + Math.abs(k) + ' %' : 'Hoy', b: !k }, P$(pr), { t: P$(pr - D.cc), color: pr - D.cc >= 0 ? 'ok' : 'mal' }, P$(D.car * pr - D.m.costo)]; }) }); } catch (e) {} }
+  R.seccion(act ? 5 : 4, 'Inventario y costo de lo vendido', 'Pergamino en bodega valorado a costo');
+  R.kv([['Pergamino vendido', pdfKg(er.kgVend, 1)], ['Costo del café vendido', P$(er.costo)], ['Pergamino en bodega', pdfKg(L.invKg, 1)], ['Inventario a costo', P$(L.invVal)], ['Costo contable / carga', P$(L.costoProm * CARGA)]], 2);
+  R.guardar(nombreArchivo('costo-produccion-' + an)); }
+repCostos = repCostos74; try { const r = REPORTES.find(x => x.id === 'costos'); if (r) r.fn = repCostos74; } catch (e) {}
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
