@@ -1,6 +1,6 @@
 import json
-s=open('state-origen-v70.html',encoding='utf-8').read()
-exec(open('demo26.py',encoding='utf-8').read()); _d=json.load(open('demo20.json',encoding='utf-8')); _d.update(demo26()); demo=json.dumps(_d, ensure_ascii=False)
+s=open('state-origen-v71.html',encoding='utf-8').read()
+exec(open('demo26.py',encoding='utf-8').read()); _d=json.load(open('demo20.json',encoding='utf-8')); exec(open('demo70.py',encoding='utf-8').read()); _d.update(demo26()); _d.update(demo70()); demo=json.dumps(_d, ensure_ascii=False)
 def rep(a,b):
     global s
     assert s.count(a)==1,(a[:70],s.count(a)); s=s.replace(a,b)
