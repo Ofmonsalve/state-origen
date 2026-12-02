@@ -1,5 +1,5 @@
 import json
-s=open('state-origen-v77.html',encoding='utf-8').read()
+s=open('state-origen-v78.html',encoding='utf-8').read()
 exec(open('demo26.py',encoding='utf-8').read()); _d=json.load(open('demo20.json',encoding='utf-8')); exec(open('demo70.py',encoding='utf-8').read()); _d.update(demo26()); _d.update(demo70())
 demo=json.dumps(_d, ensure_ascii=False)
 def rep(a,b):

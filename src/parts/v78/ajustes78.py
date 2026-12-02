@@ -1,0 +1,2 @@
+rep("const APP_VERSION = '77.0';", "const APP_VERSION = '78.0';")
+rep("${kpi19('Costo de producción', I.costoCargaProd == null ? '—' : fmtCorto(I.costoCargaProd), 'por carga producida en el periodo', '', 'i-oper')}", "${kpi19('Costo de producción', I.costoCargaProd == null ? '—' : fmtCorto(I.costoCargaProd), I.costoCargaContable != null ? 'por carga · año completo con la cosecha proyectada' : 'por carga producida en el periodo', '', 'i-oper')}")
