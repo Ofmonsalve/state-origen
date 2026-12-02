@@ -22,14 +22,16 @@ obs55 = async function (i) { const r = rec55(RC.id); const x = r.surcos[RC.s]; c
 
 /* 2 · Cambios sin guardar */
 let sucio61 = false;
-(function () { const _o = openModal; openModal = function () { sucio61 = false; return _o.apply(this, arguments); }; const _c = closeModal; closeModal = function () { sucio61 = false; return _c.apply(this, arguments); };
+function valores61() { const b = document.getElementById('modal-box'); return b ? [...b.querySelectorAll('input, select, textarea')].filter(x => x.type !== 'search').map(x => x.type === 'checkbox' || x.type === 'radio' ? x.checked : x.value).join('\u0001') : ''; }
+let foto61 = '';
+(function () { const _o = openModal; openModal = function () { sucio61 = false; const r = _o.apply(this, arguments); setTimeout(() => { foto61 = valores61(); }, 60); return r; }; const _c = closeModal; closeModal = function () { sucio61 = false; return _c.apply(this, arguments); };
   const marca = e => { if (e.isTrusted && e.target.closest && e.target.closest('#modal-box') && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'search') sucio61 = true; };
   document.addEventListener('input', marca, true); document.addEventListener('change', marca, true);
   const pregunta = async () => { if (await dialogo61({ titulo: 'Tiene cambios sin guardar', texto: 'Si cierra ahora, se pierde lo que escribió en esta ventana.', si: 'Descartar cambios', no: 'Seguir editando', peligro: true })) closeModal(); };
   const abierta = () => { const o = document.getElementById('modal-overlay'); return o && o.classList.contains('open'); };
-  document.addEventListener('click', e => { const o = document.getElementById('modal-overlay'); if (e.target === o && sucio61) { e.stopImmediatePropagation(); pregunta(); } }, true);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && abierta() && sucio61 && !document.querySelector('.dlg61')) { e.stopImmediatePropagation(); e.preventDefault(); pregunta(); } }, true);
-  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#modal-box .modal-actions .btn.ghost'); if (b && sucio61 && /^\s*cancelar\s*$/i.test(b.textContent)) { e.stopImmediatePropagation(); e.preventDefault(); pregunta(); } }, true); })();
+  document.addEventListener('click', e => { const o = document.getElementById('modal-overlay'); if (e.target === o && sucio61 && valores61() !== foto61) { e.stopImmediatePropagation(); pregunta(); } }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && abierta() && sucio61 && valores61() !== foto61 && !document.querySelector('.dlg61')) { e.stopImmediatePropagation(); e.preventDefault(); pregunta(); } }, true);
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#modal-box .modal-actions .btn.ghost'); if (b && sucio61 && valores61() !== foto61 && /^\s*cancelar\s*$/i.test(b.textContent)) { e.stopImmediatePropagation(); e.preventDefault(); pregunta(); } }, true); })();
 
 /* 3 · Atajos de fecha y lectura de pesos */
 const MONEDA61 = /(\(\$\)|precio|valor|monto|costo|tarifa|bonificaci|descuento|anticipo|pr[eé]stamo|salario|pago|ingreso|gasto)/i;
