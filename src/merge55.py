@@ -10,7 +10,7 @@ def rep(a, b, cnt=1):
     assert s.count(a) == cnt, (a[:90], s.count(a)); s = s.replace(a, b)
 exec(P('ajustes55.py'))
 rep("</style>", P('v55.css') + "\n</style>")
-JS = ['recorrido55.js']
+JS = ['recorrido55.js', 'vista55.js']
 M = "/* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */"
 rep(M, '\n'.join(P(n) for n in JS) + "\n" + M)
 open(os.path.join(B, 'state-origen-v55.html'), 'w', encoding='utf-8').write(s)
