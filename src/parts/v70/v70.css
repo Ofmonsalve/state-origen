@@ -1,0 +1,36 @@
+/* ================= v70 · Labores agronómicas ================= */
+.l70-bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; } .l70-sp { flex:1; }
+.l70-ci { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px; }
+.l70-ci > div { display:flex; flex-direction:column; gap:6px; padding:13px 14px 12px; border-radius:11px; background:var(--surface-2); box-shadow:inset 0 0 0 1px var(--border); --k:var(--good); }
+.l70-ci > div.mal { --k:var(--danger); box-shadow:inset 0 0 0 1px rgba(240,124,108,.35); } .l70-ci > div.warn { --k:var(--warn); } .l70-ci > div.nunca { --k:var(--text-faint); }
+.l70-cn { display:flex; align-items:center; gap:8px; } .l70-cn i { width:3px; height:15px; border-radius:2px; flex:none; }
+.l70-cn b { font-size:13px; font-weight:550; color:var(--text); flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.l70-cn em { font-style:normal; font-size:11px; font-weight:500; color:var(--k); }
+.l70-cb { position:relative; height:5px; border-radius:3px; background:var(--surface-3); margin:3px 0 2px; } .l70-cb u { position:absolute; inset:0 auto 0 0; border-radius:3px; background:var(--k); } .l70-cb i { position:absolute; top:-3px; bottom:-3px; width:1.5px; background:var(--text-soft); }
+.l70-ci small { font-size:11.5px; color:var(--text-faint); line-height:1.35; } .l70-ci small:empty { display:none; }
+.l70-ci .btn { align-self:flex-start; margin-top:4px; }
+.l70-gr { display:flex; flex-direction:column; gap:4px; }
+.l70-gr > button { display:grid; grid-template-columns:1fr auto; gap:6px 12px; align-items:center; padding:10px 10px; border:0; border-radius:9px; background:none; text-align:left; cursor:pointer; font-family:var(--f-body); }
+.l70-gr > button:hover, .l70-gr > button.on { background:var(--surface-2); } .l70-gr > button.on { box-shadow:inset 0 0 0 1px var(--accent); }
+.l70-gr span { display:flex; align-items:center; gap:9px; font-size:13px; color:var(--text); } .l70-gr span i { width:8px; height:8px; border-radius:2px; } .l70-gr span small { font-size:11px; color:var(--text-faint); }
+.l70-gr b { font:500 13.5px var(--f-mono); letter-spacing:-.02em; color:var(--text); text-align:right; } .l70-gr b small { font:400 11px var(--f-mono); color:var(--text-faint); margin-left:8px; }
+.l70-gr .p69-bar { grid-column:1 / -1; }
+.l70-f { display:flex; gap:8px; align-items:center; } .l70-f input { width:260px; max-width:100%; }
+.l70-t { width:100%; border-collapse:collapse; font-size:13px; }
+.l70-t th { text-align:left; font-weight:500; font-size:11.5px; color:var(--text-faint); padding:6px 10px; border-bottom:1px solid var(--border-strong); }
+.l70-t td { padding:10px 10px; border-bottom:1px solid var(--border); color:var(--text-soft); vertical-align:middle; }
+.l70-t tbody tr:not(.l70-m) { cursor:pointer; } .l70-t tbody tr:not(.l70-m):hover td { background:rgba(233,238,234,.025); }
+.l70-t .n { text-align:right; font-family:var(--f-mono); letter-spacing:-.02em; } .l70-t .n b { color:var(--text); font-weight:500; }
+.l70-m td { padding:18px 10px 8px; border-bottom:1px solid var(--border-strong); font-size:12.5px; font-weight:600; color:var(--text); background:none !important; } .l70-m td small { font-weight:400; color:var(--text-faint); margin-left:8px; }
+.l70-d { display:block; font:400 17px/1 var(--f-mono); color:var(--text); letter-spacing:-.04em; } .l70-t td > small { font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-faint); }
+.l70-s { display:block; font-size:11.5px; color:var(--text-faint); margin-top:2px; } .l70-x { color:var(--text-faint); }
+.l70-a { text-align:right; width:1%; } .l70-a .btn { opacity:0; transition:opacity .15s; } .l70-t tr:hover .l70-a .btn, .l70-a .btn:focus { opacity:1; }
+.l70-ficha .l70-tag { font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--g); font-weight:600; }
+.l70-ficha h3 { margin:4px 0 2px; } .l70-ficha > p { margin:0 0 16px; font-size:13px; color:var(--text-faint); }
+.l70-big { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:11px; overflow:hidden; }
+.l70-big > div { background:var(--surface-2); padding:13px 15px; display:flex; flex-direction:column; gap:3px; } .l70-big span { font-size:11.5px; color:var(--text-faint); } .l70-big b { font:400 21px/1.15 var(--f-mono); letter-spacing:-.04em; color:var(--text); } .l70-big small { font-size:11px; color:var(--text-faint); }
+.l70-det { margin-top:14px; display:flex; flex-direction:column; } .l70-det > div { display:flex; justify-content:space-between; gap:16px; padding:9px 2px; border-bottom:1px solid var(--border); font-size:13px; } .l70-det span { color:var(--text-faint); } .l70-det b { font-weight:500; color:var(--text); text-align:right; }
+@media (max-width: 760px) { .l70-t th:nth-child(3), .l70-t td:nth-child(3), .l70-t th:nth-child(5), .l70-t td:nth-child(5), .l70-t th:nth-child(7), .l70-t td:nth-child(7) { display:none; } .l70-big { grid-template-columns:1fr; } .l70-a .btn { opacity:1; } }
+.l70-t td > small.l70-s { text-transform:none; letter-spacing:0; font-size:11.5px; }
+.fx66-n { margin:12px 0 0; padding:10px 12px; border-radius:9px; background:rgba(95,212,166,.08); color:var(--text-soft); font-size:12px; line-height:1.45; }
+.fx66-l small { display:block; font:400 11px var(--f-body); color:var(--text-faint); text-align:right; }
