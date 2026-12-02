@@ -3375,6 +3375,119 @@ svg.e65 circle { stroke-width:calc(1.6px * var(--k65, 1)); }
 .m67-sp > div { display:flex; justify-content:space-between; gap:8px; margin-top:6px; font-size:10.5px; color:var(--text-faint); }
 .m67-sp em { font:500 11px var(--f-mono); font-style:normal; }
 
+/* ================= v68 · Precio y margen ================= */
+.m68 { display:flex; flex-direction:column; gap:14px; }
+.m68-k.t42-kpis { grid-template-columns:repeat(5, minmax(0,1fr)) !important; }
+.m68-g { width:100%; height:auto; }
+.m68-2 { display:grid; grid-template-columns:1.5fr 1fr; gap:14px; }
+.m68-mx { width:100%; border-collapse:separate; border-spacing:3px; font-size:12.5px; }
+.m68-mx th { font-weight:500; color:var(--text-faint); font-size:11.5px; padding:6px 4px; text-align:center; }
+.m68-mx th small { display:block; font:400 10.5px var(--f-mono); color:var(--text-faint); opacity:.8; }
+.m68-mx tbody th { text-align:left; }
+.m68-mx td { text-align:center; padding:11px 4px; border-radius:7px; font:500 12.5px var(--f-mono); letter-spacing:-.02em; color:var(--text); }
+.m68-mx td[data-s="p"] { background:rgba(95,212,166,var(--a)); } .m68-mx td[data-s="n"] { background:rgba(240,124,108,var(--a)); }
+.m68-mx td.base { outline:2px solid var(--accent); outline-offset:-2px; }
+.m68-mx tr.hoy th { color:var(--accent); }
+.m68-t { width:100%; border-collapse:collapse; font-size:13px; }
+.m68-t th { text-align:left; font-weight:500; font-size:11.5px; color:var(--text-faint); padding:6px 8px; border-bottom:1px solid var(--border-strong); }
+.m68-t td { padding:10px 8px; border-bottom:1px solid var(--border); color:var(--text); }
+.m68-t td small { display:block; font:400 11px var(--f-mono); color:var(--text-faint); }
+.m68-t .n { text-align:right; font-family:var(--f-mono); letter-spacing:-.02em; }
+.m68-t tr.hoy td { background:rgba(201,215,168,.06); } .m68-t .up { color:var(--good); } .m68-t .dn { color:var(--danger); }
+@media (max-width: 1100px) { .m68-2 { grid-template-columns:1fr; } .m68-k.t42-kpis { grid-template-columns:repeat(2, minmax(0,1fr)) !important; } }
+
+/* ================= v69 · Plan agronómico ================= */
+.p69 { display:flex; flex-direction:column; gap:14px; }
+.p69-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.p69 .t42-p > header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.p69-pri ol { list-style:none; margin:4px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
+.p69-pri li { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; padding:14px 14px 12px; border-radius:11px; background:var(--surface-2); box-shadow:inset 3px 0 0 var(--k, var(--info)); }
+.p69-pri li.mal { --k:var(--danger); } .p69-pri li.warn { --k:var(--warn); } .p69-pri li.ok { --k:var(--good); } .p69-pri li.info { --k:var(--info); }
+.p69-pri li > span { font:500 11px var(--f-mono); color:var(--text-faint); padding-top:2px; }
+.p69-pri li b { display:block; font-size:13.5px; font-weight:550; color:var(--text); line-height:1.35; }
+.p69-pri li small { display:block; margin-top:4px; font-size:12px; color:var(--text-faint); line-height:1.45; }
+.p69-pri li > .btn { grid-column:2; justify-self:start; margin-top:8px; }
+/* Línea de tiempo */
+.p69-tl { position:relative; --cw:calc(100% - 210px); }
+.p69-th, .p69-r { display:grid; grid-template-columns:210px 1fr; align-items:center; }
+.p69-th > div { display:grid; grid-template-columns:repeat(12, 1fr); border-bottom:1px solid var(--border-strong); }
+.p69-th button { border:0; background:none; padding:8px 0; font:500 11.5px var(--f-body); color:var(--text-faint); cursor:pointer; border-radius:6px 6px 0 0; }
+.p69-th button:hover { color:var(--text); background:var(--surface-2); } .p69-th button.on { color:var(--accent); }
+.p69-lt { padding:14px 0 6px; display:flex; align-items:baseline; gap:8px; border-bottom:1px solid var(--border); }
+.p69-lt b { font-size:13px; font-weight:600; color:var(--text); } .p69-lt small { font:400 11px var(--f-mono); color:var(--text-faint); }
+.p69-r { min-height:38px; border-bottom:1px solid var(--border); }
+.p69-r:hover { background:rgba(233,238,234,.02); }
+.p69-n { display:flex; align-items:center; gap:9px; min-width:0; padding-right:12px; }
+.p69-n i { flex:none; width:3px; height:18px; border-radius:2px; }
+.p69-n b { font-size:12.5px; font-weight:500; color:var(--text-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.p69-n small { margin-left:auto; flex:none; font:400 11px var(--f-mono); color:var(--text-faint); }
+.p69-c { position:relative; display:grid; grid-template-columns:repeat(12, 1fr); height:38px; }
+.p69-c > span { border-left:1px solid rgba(233,238,234,.035); } .p69-c > span:first-child { border-left:0; }
+.p69-m { position:absolute; top:50%; width:13px; height:13px; margin:-6.5px 0 0 0; padding:0; border-radius:50%; cursor:pointer; border:2px solid var(--g, var(--accent)); background:var(--surface); transition:transform .12s; }
+.p69-m:hover { transform:scale(1.35); z-index:2; }
+.p69-m.ok { background:var(--g, var(--accent)); }
+.p69-m.ot { background:linear-gradient(90deg, var(--g, var(--accent)) 50%, var(--surface) 50%); }
+.p69-m.mal { border-color:var(--danger); box-shadow:0 0 0 3px rgba(240,124,108,.22); }
+.p69-hoy { position:absolute; top:0; bottom:0; left:calc(210px + (100% - 210px) * var(--hoy)); width:0; border-left:1.5px solid var(--accent); pointer-events:none; }
+.p69-ley { display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; margin-top:12px; font-size:11.5px; color:var(--text-faint); }
+.p69-ley span { display:inline-flex; align-items:center; gap:6px; }
+.p69-ley .p69-m { position:static; margin:0; width:10px; height:10px; cursor:default; --g:var(--text-soft); } .p69-ley .p69-m:hover { transform:none; }
+.p69-ley i { display:inline-block; }
+.p69-sep { width:1px; height:12px; background:var(--border-strong); }
+.p69-ley2 { margin-top:4px; }
+.p69-svg { display:block; width:100%; height:auto; }
+.p69-dot { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:9px; vertical-align:1px; }
+.p69-bar { height:5px; border-radius:3px; background:var(--surface-3); overflow:hidden; } .p69-bar u { display:block; height:100%; border-radius:3px; }
+/* Nutrientes */
+.p69-nut { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1px; background:var(--border); border-radius:11px; overflow:hidden; border:1px solid var(--border); }
+.p69-nut > div { background:var(--surface); padding:14px 16px; display:flex; flex-direction:column; gap:4px; }
+.p69-nut span { font-size:12px; color:var(--text-faint); } .p69-nut span small { font:400 11px var(--f-mono); margin-left:4px; }
+.p69-nut b { font:400 26px/1.1 var(--f-mono); letter-spacing:-.05em; color:var(--text); } .p69-nut b small { font:400 12px var(--f-body); letter-spacing:0; color:var(--text-faint); margin-left:5px; }
+.p69-nb { position:relative; height:5px; border-radius:3px; background:var(--surface-3); margin-top:6px; }
+.p69-nb u { position:absolute; left:0; top:0; bottom:0; border-radius:3px; background:var(--good); } .p69-nb u.bj { background:var(--warn); } .p69-nb u.al { background:var(--info); }
+.p69-nb i { position:absolute; top:-4px; bottom:-4px; width:1.5px; background:var(--text-soft); }
+.p69-nut em { font:400 11px var(--f-mono); font-style:normal; color:var(--text-faint); }
+.p69-nota { margin:10px 0 0; font-size:11.5px; color:var(--text-faint); line-height:1.5; }
+/* Agenda */
+.p69-ag > div { display:grid; grid-template-columns:46px 3px minmax(0,1fr) 130px 110px auto; gap:14px; align-items:center; padding:11px 4px; border-bottom:1px solid var(--border); }
+.p69-ag > div:last-child { border-bottom:0; }
+.p69-ag time { display:flex; flex-direction:column; align-items:center; font-size:10.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em; }
+.p69-ag time b { font:400 20px/1 var(--f-mono); color:var(--text); letter-spacing:-.04em; }
+.p69-ag > div > i { align-self:stretch; border-radius:2px; }
+.p69-ag > div > div:not(.p69-ac) b { display:block; font-size:13px; font-weight:500; color:var(--text); }
+.p69-ag > div > div:not(.p69-ac) small { display:block; font-size:11.5px; color:var(--text-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.p69-ag > div > span { font-size:12px; color:var(--text-soft); } .p69-ag > div.mal > span { color:var(--danger); } .p69-ag > div.ot > span { color:var(--info); }
+.p69-ag em { font:500 13px var(--f-mono); font-style:normal; letter-spacing:-.02em; text-align:right; color:var(--text); }
+.p69-ac { display:flex; gap:6px; justify-content:flex-end; }
+@media (max-width: 1100px) { .p69-2 { grid-template-columns:1fr; } .p69-pri ol { grid-template-columns:1fr; } }
+@media (max-width: 760px) { .p69-th, .p69-r { grid-template-columns:110px 1fr; } .p69-n small { display:none; } .p69-hoy { display:none; } .p69-ag > div { grid-template-columns:40px 3px minmax(0,1fr) auto; } .p69-ag > div > span, .p69-ag em { display:none; } }
+/* Mes */
+.p69-mh { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+.p69-mn { display:flex; align-items:center; gap:10px; }
+.p69-mn h3 { margin:0; min-width:150px; text-align:center; font:500 20px var(--f-display, var(--f-body)); letter-spacing:-.02em; color:var(--text); } .p69-mn h3 small { font:400 13px var(--f-mono); color:var(--text-faint); margin-left:4px; }
+.p69-ms { display:flex; flex:1; gap:0; min-width:0; flex-wrap:wrap; }
+.p69-ms > div { padding:2px 20px; border-left:1px solid var(--border); display:flex; flex-direction:column; gap:2px; }
+.p69-ms span { font-size:11.5px; color:var(--text-faint); } .p69-ms b { font:400 20px/1.15 var(--f-mono); letter-spacing:-.04em; color:var(--text); } .p69-ms small { font-size:11px; color:var(--text-faint); }
+.p69-mg { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:14px; align-items:start; }
+.p69-sem { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; }
+.p69-sem > div { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.p69-sem h5 { margin:0 2px 2px; display:flex; justify-content:space-between; font:500 12px var(--f-body); color:var(--text-soft); } .p69-sem h5 small { font:400 11px var(--f-mono); color:var(--text-faint); }
+.p69-k { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 13px 11px; display:flex; flex-direction:column; gap:5px; box-shadow:inset 0 2px 0 var(--g); }
+.p69-k.mal { border-color:rgba(240,124,108,.45); } .p69-k.ok { opacity:.72; }
+.p69-k header { display:flex; justify-content:space-between; gap:8px; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--g); }
+.p69-k header em { font-style:normal; text-transform:none; letter-spacing:0; font-size:11px; color:var(--text-faint); } .p69-k.mal header em { color:var(--danger); } .p69-k.ok header em { color:var(--good); } .p69-k.ot header em { color:var(--info); }
+.p69-k > b { font-size:13.5px; font-weight:550; color:var(--text); line-height:1.3; }
+.p69-k > small { font-size:11.5px; color:var(--text-faint); line-height:1.4; }
+.p69-k ul { list-style:none; margin:4px 0 0; padding:7px 0 0; border-top:1px dashed var(--border-strong); display:flex; flex-direction:column; gap:3px; }
+.p69-k li { display:flex; justify-content:space-between; gap:8px; font-size:11.5px; color:var(--text-soft); } .p69-k li i { font:400 11px var(--f-mono); font-style:normal; color:var(--text-faint); white-space:nowrap; }
+.p69-k footer { display:flex; justify-content:space-between; align-items:baseline; margin-top:4px; font-size:11.5px; color:var(--text-faint); } .p69-k footer b { font:500 13px var(--f-mono); letter-spacing:-.02em; color:var(--text); }
+.p69-ka { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+.p69-vac { border:1px dashed var(--border-strong); border-radius:12px; background:none; color:var(--text-faint); padding:18px; font:500 12px var(--f-body); cursor:pointer; } .p69-vac:hover { color:var(--text); border-color:var(--accent); }
+.p69-bod td small { display:block; font:400 11px var(--f-mono); color:var(--text-faint); }
+.p69-bod tfoot td { padding:10px 8px; font-weight:600; color:var(--text); border-top:1px solid var(--border-strong); } .p69-bod tfoot .n { font-family:var(--f-mono); text-align:right; }
+@media (max-width: 1200px) { .p69-mg { grid-template-columns:1fr; } .p69-sem { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px) { .p69-sem { grid-template-columns:1fr; } .p69-ms > div { padding:6px 12px; } }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4053,7 +4166,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '67.0';
+const APP_VERSION = '69.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -30150,6 +30263,131 @@ const _renderHoy67 = renderHoy; renderHoy = function () { _renderHoy67.apply(thi
     if (M.trm) L.splice(i >= 0 ? i + 1 : 1, 0, { t: 'Dólar', v: '$' + num(Math.round(M.dolar || M.trm)), s: '', ir: "ir('hoy')", d: M.dolar && M.trm ? `<em class="${M.dolar >= M.trm ? 'up' : 'dn'}">TRM ${num(Math.round(M.trm))}</em>` : '', tip: 'TRM ' + num(redondear(M.trm, 2)) + (M.dolar ? ' · mercado ' + num(redondear(M.dolar, 2)) + ' ' + haceTxt67(M.dolarHora) : '') }); return L; }; })();
 /* Cuando la nube trae datos nuevos, también se repinta el panel de Hoy */
 (function () { let tries = 0; const go = () => { if (typeof dbNS !== 'undefined' && dbNS) { try { dbNS.doc('mercado/fnc').onSnapshot(() => { setTimeout(() => { try { if (document.getElementById('view-hoy').classList.contains('active')) pintarMercado67(); } catch (e) {} }, 50); }, () => {}); } catch (e) {} return; } if (++tries < 40) setTimeout(go, 500); }; setTimeout(go, 900); })();
+
+/* ================= v68 · Finanzas › Precio y margen =================
+   Conecta el mercado con los costos de la finca: cuánto deja cada carga al precio de hoy, a qué precio se deja de ganar,
+   cómo se movió ese margen en los últimos boletines y qué pasa con la utilidad del año si cambian el precio, la
+   producción o el dólar. */
+function datosMargen68() { const m = tbMetricas(tbRango('anio')); const M = mercado67(); const P = n0(M.v) || n0(m.precioCarga); const cc = n0(m.costoCarga); const car = n0(m.cargas);
+  return { m, M, P, cc, car, marg: P - cc, colchon: P ? (P - cc) / P * 100 : 0, util: car * P - n0(m.costo), H: (M.historial || []).filter(h => n0(h.v) > 0) }; }
+function graficaMargen68(D) { const H = D.H; if (H.length < 2) return '<div class="empty">La curva aparece cuando haya al menos dos boletines de precio.</div>';
+  const W = 900, Hh = 260, L = 70, R = 20, T = 18, B = 34; const vals = H.map(h => n0(h.v)).concat([D.cc]); const lo = Math.min(...vals) * 0.96, hi = Math.max(...vals) * 1.03;
+  const x = i => L + i * (W - L - R) / (H.length - 1), y = v => T + (Hh - T - B) * (1 - (v - lo) / (hi - lo));
+  const ticks = [0, 1, 2, 3].map(k => lo + (hi - lo) * k / 3); const pts = H.map((h, i) => [x(i), y(n0(h.v))]); const yc = y(D.cc);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const area = line + ` L${pts.at(-1)[0].toFixed(1)},${yc.toFixed(1)} L${pts[0][0].toFixed(1)},${yc.toFixed(1)} Z`;
+  const et = H.map((h, i) => i % Math.ceil(H.length / 6) === 0 || i === H.length - 1 ? `<text x="${x(i).toFixed(1)}" y="${Hh - 10}" text-anchor="${i === H.length - 1 ? 'end' : 'middle'}" class="g-ax">${fechaCorta(h.fecha)}</text>` : '').join('');
+  const mx = H.reduce((a, h) => n0(h.v) > n0(a.v) ? h : a, H[0]), mn = H.reduce((a, h) => n0(h.v) < n0(a.v) ? h : a, H[0]);
+  return `<svg viewBox="0 0 ${W} ${Hh}" class="g19 m68-g" role="img" aria-label="Precio FNC frente al costo por carga"><defs><clipPath id="m68c"><rect x="${L}" y="${T}" width="${W - L - R}" height="${(yc - T).toFixed(1)}"/></clipPath><clipPath id="m68d"><rect x="${L}" y="${yc.toFixed(1)}" width="${W - L - R}" height="${(Hh - B - yc).toFixed(1)}"/></clipPath></defs>
+    ${ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="g-grid"/><text x="${L - 8}" y="${(y(t) + 4).toFixed(1)}" text-anchor="end" class="g-ax">${fmtCorto(t)}</text>`).join('')}
+    <path d="${area}" fill="rgba(95,212,166,.16)" clip-path="url(#m68c)"/><path d="${area}" fill="rgba(240,124,108,.18)" clip-path="url(#m68d)"/>
+    <line x1="${L}" x2="${W - R}" y1="${yc.toFixed(1)}" y2="${yc.toFixed(1)}" stroke="#F2B661" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${W - R}" y="${(yc - 7).toFixed(1)}" text-anchor="end" class="g-ax" style="fill:#F2B661">costo por carga ${fmtCorto(D.cc)}</text>
+    <path d="${line}" fill="none" stroke="#C9D7A8" stroke-width="2.2" stroke-linejoin="round"/>
+    ${H.map((h, i) => `<circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="${i === H.length - 1 ? 4.5 : 2.4}" fill="${i === H.length - 1 ? '#C9D7A8' : '#0B0E0D'}" stroke="#C9D7A8" stroke-width="1.4" data-tip="${fechaCorta(h.fecha)} · $${num(n0(h.v))} por carga · margen ${fmt(n0(h.v) - D.cc)}"/>`).join('')}
+    <text x="${x(H.indexOf(mx)).toFixed(1)}" y="${(y(n0(mx.v)) - 10).toFixed(1)}" text-anchor="middle" class="g-ax" style="fill:var(--text-soft)">máx ${fmtCorto(n0(mx.v))}</text><text x="${x(H.indexOf(mn)).toFixed(1)}" y="${(y(n0(mn.v)) + 18).toFixed(1)}" text-anchor="middle" class="g-ax" style="fill:var(--text-soft)">mín ${fmtCorto(n0(mn.v))}</text>${et}</svg>`; }
+function matriz68(D) { const dp = [-20, -15, -10, -5, 0, 5, 10], dq = [-20, -10, 0, 10, 20]; const m = D.m; const fijo = n0(m.costo) - n0(m.recoleccion);
+  const u = (a, b) => D.car * (1 + b / 100) * D.P * (1 + a / 100) - (fijo + n0(m.recoleccion) * (1 + b / 100)); const all = dp.flatMap(a => dq.map(b => u(a, b))); const mx = Math.max(...all.map(Math.abs)) || 1;
+  return `<table class="m68-mx"><thead><tr><th>Precio \\ Producción</th>${dq.map(b => `<th>${b > 0 ? '+' : ''}${b} %<small>${num(redondear(D.car * (1 + b / 100), 1))} cargas</small></th>`).join('')}</tr></thead><tbody>${dp.map(a => `<tr class="${a === 0 ? 'hoy' : ''}"><th>${a > 0 ? '+' : ''}${a} %<small>${fmtCorto(D.P * (1 + a / 100))}</small></th>${dq.map(b => { const v = u(a, b); const k = Math.min(1, Math.abs(v) / mx); return `<td class="${a === 0 && b === 0 ? 'base' : ''}" style="--a:${(0.08 + k * 0.42).toFixed(2)}" data-s="${v >= 0 ? 'p' : 'n'}">${fmtCorto(v)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`; }
+function finMargen68() { const host = document.getElementById('fin-cuerpo'); if (!host) return; const D = datosMargen68(); const M = D.M; const trm = n0(M.trm);
+  const filasTrm = trm ? [-400, -200, 0, 200, 400].map(d => { const p = D.P * (trm + d) / trm; return `<tr class="${d === 0 ? 'hoy' : ''}"><td>${d ? (d > 0 ? '+' : '−') + '$' + num(Math.abs(d)) : 'Hoy'}<small>TRM ${num(Math.round(trm + d))}</small></td><td class="n">${fmt(p)}</td><td class="n ${p - D.cc >= 0 ? 'up' : 'dn'}">${fmt(p - D.cc)}</td><td class="n">${fmtCorto(D.car * p - n0(D.m.costo))}</td></tr>`; }).join('') : '';
+  const inv = (() => { try { return Math.max(0, n0(inventario().disp)); } catch (e) { return 0; } })();
+  const lec = [`Al precio de hoy (${fmt(D.P)} por carga) cada carga de la finca deja <b>${fmt(D.marg)}</b> sobre su costo de producción de ${fmt(D.cc)}: un colchón de <b>${num(redondear(D.colchon, 1))} %</b>. El precio tendría que caer a ${fmt(D.cc)} para dejar de ganar.`,
+    D.H.length >= 2 ? (() => { const a = n0(D.H[0].v), b = n0(D.H.at(-1).v); return `En los últimos ${D.H.length} boletines el precio pasó de ${fmt(a)} a ${fmt(b)} (${b >= a ? '+' : '−'}${num(redondear(Math.abs(b / a - 1) * 100, 1))} %). ${(() => { const T = (M.trmHist || []).filter(t => n0(t.v) > 0); if (T.length < 2) return ''; const dt = n0(T.at(-1).v) / n0(T[0].v) - 1; const dp = b / a - 1; return `En el mismo periodo el dólar ${dt >= 0 ? 'subió' : 'bajó'} ${num(redondear(Math.abs(dt) * 100, 1))} %${(dp < 0) === (dt >= 0) ? ', así que el movimiento del precio vino de la Bolsa de Nueva York.' : '.'}`; })()}`; })() : '',
+    inv ? `En bodega hay ${num(redondear(inv / 125, 2))} cargas: venderlas hoy dejaría ${fmt(inv / 125 * D.marg)} de margen. ${D.colchon < 15 ? 'Con un colchón tan estrecho, conviene no aplazar ventas esperando un mejor precio.' : 'El colchón da espacio para esperar un mejor precio si la caja lo permite.'}` : ''].filter(Boolean);
+  host.innerHTML = `<div class="m68">
+    <div class="t42-kpis m68-k">${kpi42('Precio FNC hoy', fmtCorto(D.P), '', M.fecha ? 'boletín del ' + fechaCorta(M.fecha) : 'referencia')}${kpi42('Costo por carga', fmtCorto(D.cc), '', 'producida en ' + finSt.anio)}${kpi42('Margen por carga', fmtCorto(D.marg), '', num(redondear(D.colchon, 1)) + ' % del precio', '', D.marg >= 0 ? 'ok' : 'bj')}${kpi42('Precio de equilibrio', fmtCorto(D.cc), '', 'por debajo se pierde')}${kpi42('Utilidad del año a precio de hoy', fmtCorto(D.util), '', num(redondear(D.car, 1)) + ' cargas', '', D.util >= 0 ? 'ok' : 'bj')}</div>
+    <section class="t42-p a45-p c47-lec"><header><div><h4>Lectura del margen</h4><span>precio del mercado frente al costo de la finca</span></div></header><div class="c65-lec">${lec.map((t, i) => `<div><span>${['Hoy', 'Tendencia', 'Decisión'][i] || ''}</span><p>${t}</p></div>`).join('')}</div></section>
+    <section class="t42-p"><header><div><h4>Precio FNC frente al costo por carga</h4><span>verde: la carga deja ganancia · rojo: pérdida · pase el cursor por cada punto</span></div></header>${graficaMargen68(D)}</section>
+    <div class="m68-2"><section class="t42-p"><header><div><h4>Utilidad del año según precio y producción</h4><span>la recolección cambia con la producción; el resto del costo se mantiene</span></div></header>${matriz68(D)}</section>
+      <section class="t42-p"><header><div><h4>Si se mueve el dólar</h4><span>con la Bolsa de Nueva York quieta, el precio interno sigue al dólar</span></div></header>${trm ? `<table class="m68-t"><thead><tr><th>Dólar</th><th class="n">Precio carga</th><th class="n">Margen</th><th class="n">Utilidad año</th></tr></thead><tbody>${filasTrm}</tbody></table>` : '<div class="empty">Sin TRM disponible.</div>'}</section></div></div>`; }
+(function () { const base = renderFinanzas; renderFinanzas = function () { const es = finSt.tab === 'margen'; if (es) finSt.tab = 'resumen'; base.apply(this, arguments); if (es) finSt.tab = 'margen';
+    try { const nav = document.getElementById('fin-tabs'); if (nav && !nav.querySelector('[data-m68]')) { const b = document.createElement('button'); b.type = 'button'; b.dataset.m68 = '1'; b.textContent = 'Precio y margen'; b.setAttribute('role', 'tab'); b.onclick = () => finTab('margen'); const r = nav.querySelector('button'); if (r) r.after(b); else nav.appendChild(b); }
+      if (es) { nav && nav.querySelectorAll('button').forEach(x => { const on = x.dataset.m68 === '1'; x.classList.toggle('active', on); x.classList.toggle('on', on); x.setAttribute('aria-selected', on); }); finMargen68(); } } catch (e) { dlog('✗ margen 68: ' + e.message, 'err'); } }; })();
+
+/* ================= v69 · Plan agronómico a fondo =================
+   El calendario anual pasa de una rejilla de etiquetas cortadas a una vista de trabajo completa:
+   1. Lectura con lo que exige acción (vencidas con su botón para generar orden, lo que viene el próximo mes).
+   2. Línea de tiempo por labor: cada fila es una labor del lote, cada marca una actividad con su estado; la línea de hoy.
+   3. Dinero mes a mes: presupuesto del plan por grupo de labor contra lo ejecutado en labores.
+   4. Mano de obra mes a mes: jornales del plan y cuántas personas por día hábil exige cada mes.
+   5. Nutrición del año: kilos de N, P₂O₅, K₂O y MgO por hectárea que lleva el plan, frente a una referencia orientativa.
+   6. Cumplimiento por grupo de labor y las próximas ocho semanas. */
+const MESC69 = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+const COL69 = { nutricion: '#7FB4E8', arvenses: '#F07C6C', sanidad: '#F2B661', renovacion: '#B79CE8', monitoreo: '#C9D7A8', cosecha: '#8FA36A', otros: '#7E8A83' };
+function grado69(nombre) { const t = String(nombre || '').toLowerCase(); const g = t.match(/(\d{1,2})\s*-\s*(\d{1,2})\s*-\s*(\d{1,2})(?:\s*-\s*(\d{1,2}))?/);
+  if (g) return { N: +g[1], P: +g[2], K: +g[3], Mg: +(g[4] || 0) };
+  if (/urea/.test(t)) return { N: 46, P: 0, K: 0, Mg: 0 }; if (/\bdap\b|fosfato diam/.test(t)) return { N: 18, P: 46, K: 0, Mg: 0 }; if (/cloruro de potasio|\bkcl\b/.test(t)) return { N: 0, P: 0, K: 60, Mg: 0 };
+  if (/sulfato de magnesio|kieserita/.test(t)) return { N: 0, P: 0, K: 0, Mg: 16 }; if (/nitrato de amonio/.test(t)) return { N: 33, P: 0, K: 0, Mg: 0 }; if (/sulfato de amonio/.test(t)) return { N: 21, P: 0, K: 0, Mg: 0 }; return null; }
+function nutrientes69(tot) { const r = { N: 0, P: 0, K: 0, Mg: 0 }; const ha = tot.reduce((s, x) => Math.max(s, x.c.ha), 0) || 1; const hs = new Set(); let ha2 = 0;
+  tot.filter(x => grupoDe(x.a.tipo) === 'nutricion').forEach(x => { if (!hs.has(x.a.loteId)) { hs.add(x.a.loteId); ha2 += x.c.ha; } (x.a.insumos || []).forEach(i => { const g = grado69(i.nombre); if (!g) return; const kg = n0(i.cantHa) * x.c.ha; ['N', 'P', 'K', 'Mg'].forEach(k => r[k] += kg * g[k] / 100); }); });
+  const area = ha2 || ha; return { N: r.N / area, P: r.P / area, K: r.K / area, Mg: r.Mg / area, area }; }
+function marca69(x) { const e = x.s.e; return e === 'Ejecutada' || e === 'En cosecha' ? 'ok' : e === 'Vencida' || e === 'Sin registros' ? 'mal' : /orden/i.test(e) ? 'ot' : 'plan'; }
+function linea69(tot, ls) { const mesAct = agSt.anio === Number(hoyLocal().slice(0, 4)) ? Number(hoyLocal().slice(5, 7)) + (Number(hoyLocal().slice(8, 10)) - 1) / 30 : agSt.anio < Number(hoyLocal().slice(0, 4)) ? 13 : 0;
+  const filas = []; ls.forEach(l => { const tipos = [...new Set(tot.filter(x => x.a.loteId === l.id).map(x => x.a.tipo))].sort((a, b) => Object.keys(COL69).indexOf(grupoDe(a)) - Object.keys(COL69).indexOf(grupoDe(b)) || a.localeCompare(b)); if (tipos.length) filas.push({ lote: l }); tipos.forEach(t => filas.push({ l, t })); });
+  return `<div class="p69-tl" style="--hoy:${mesAct ? ((mesAct - 1) / 12).toFixed(4) : -1}"><div class="p69-th"><span></span><div>${MESC69.map((m, i) => `<button type="button" onclick="agSt.mes=${i + 1};agSt.vista='mensual';renderAgronomia()" class="${Math.floor(mesAct) === i + 1 ? 'on' : ''}">${m}</button>`).join('')}</div></div>
+    ${filas.map(f => f.lote ? `<div class="p69-lt"><b>${esc(f.lote.nombre)}</b><small>${num(f.lote.hectareas)} ha</small></div>` : (() => { const xs = tot.filter(x => x.a.loteId === f.l.id && x.a.tipo === f.t); const g = grupoDe(f.t); const pres = xs.reduce((s, x) => s + x.c.total, 0); const hechas = xs.filter(x => marca69(x) === 'ok').length;
+      return `<div class="p69-r"><span class="p69-n"><i style="background:${COL69[g]}"></i><b>${esc(abrevLabor(f.t))}</b><small>${hechas}/${xs.length}${pres ? ' · ' + fmtCorto(pres) : ''}</small></span><div class="p69-c">${MESC69.map((m, i) => `<span ondblclick="abrirActividad(null,'${f.l.id}',${i + 1})"></span>`).join('')}${xs.map(x => { const p = (x.a.mes - 1 + Math.min(3, (n0(x.a.semana) || 2) - 1) / 4 + .12) / 12 * 100; return `<button type="button" class="p69-m ${marca69(x)}" style="left:${p.toFixed(2)}%;--g:${COL69[g]}" onclick="abrirActividad('${x.a.id}')" data-tip="${esc(x.a.tipo)} · ${MESC69[x.a.mes - 1]} semana ${n0(x.a.semana) || 2} · ${esc(x.s.e)} · ${fmt(x.c.total)}${x.a.nota ? ' · ' + esc(x.a.nota) : ''}"></button>`; }).join('')}</div></div>`; })()).join('')}
+    <div class="p69-hoy"></div></div>
+    <div class="p69-ley"><span><i class="p69-m ok"></i>Ejecutada</span><span><i class="p69-m ot"></i>Con orden de trabajo</span><span><i class="p69-m plan"></i>Planeada</span><span><i class="p69-m mal"></i>Vencida sin ejecutar</span><span class="p69-sep"></span>${Object.entries(GRUPOS_AG).map(([k, v]) => `<span><i style="background:${COL69[k]};border-radius:2px;width:9px;height:9px"></i>${v[0]}</span>`).join('')}<span class="p69-sep"></span><span>Doble clic en un mes vacío para agregar</span></div>`; }
+function barrasDinero69(tot, ls) { const W = 520, H = 220, L = 52, R = 10, T = 14, B = 28; const pm = MESC69.map((m, i) => { const xs = tot.filter(x => x.a.mes === i + 1); const g = {}; xs.forEach(x => { const k = grupoDe(x.a.tipo); g[k] = (g[k] || 0) + x.c.total; }); return g; });
+  const ej = MESC69.map((m, i) => labores.filter(lb => lb.fecha && lb.fecha.slice(0, 7) === agSt.anio + '-' + String(i + 1).padStart(2, '0') && ls.some(l => l.id === lb.loteId)).reduce((s, lb) => s + n0(lb.costo), 0));
+  const tp = pm.map(g => Object.values(g).reduce((a, b) => a + b, 0)); const mx = Math.max(1, ...tp, ...ej) * 1.1; const bw = (W - L - R) / 12; const y = v => T + (H - T - B) * (1 - v / mx);
+  const tk = [0, .5, 1].map(k => mx / 1.1 * k);
+  return `<svg viewBox="0 0 ${W} ${H}" class="p69-svg">${tk.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="g-grid"/><text x="${L - 6}" y="${(y(t) + 4).toFixed(1)}" text-anchor="end" class="g-ax">${fmtCorto(t)}</text>`).join('')}
+    ${pm.map((g, i) => { let acc = 0; return Object.keys(COL69).filter(k => g[k]).map(k => { const y1 = y(acc + g[k]), y0 = y(acc); acc += g[k]; return `<rect x="${(L + i * bw + bw * .2).toFixed(1)}" y="${y1.toFixed(1)}" width="${(bw * .6).toFixed(1)}" height="${Math.max(0, y0 - y1).toFixed(1)}" fill="${COL69[k]}" fill-opacity=".75" rx="1.5" data-tip="${MESC69[i]} · ${GRUPOS_AG[k][0]} ${fmt(g[k])}"/>`; }).join(''); }).join('')}
+    ${ej.map((v, i) => v ? `<line x1="${(L + i * bw + bw * .1).toFixed(1)}" x2="${(L + i * bw + bw * .9).toFixed(1)}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="#E9EEEA" stroke-width="2.4" stroke-linecap="round" data-tip="${MESC69[i]} · ejecutado ${fmt(v)} · plan ${fmt(tp[i])}"/>` : '').join('')}
+    ${MESC69.map((m, i) => `<text x="${(L + i * bw + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="g-ax">${m}</text>`).join('')}</svg>
+    <div class="p69-ley p69-ley2"><span><i style="background:#E9EEEA;height:2px;width:14px;border-radius:1px"></i>Ejecutado en labores</span><span>Barras: presupuesto del plan por grupo</span></div>`; }
+function barrasJornales69(tot) { const W = 520, H = 220, L = 40, R = 10, T = 20, B = 28; const jm = MESC69.map((m, i) => tot.filter(x => x.a.mes === i + 1).reduce((s, x) => s + x.c.jornales, 0)); const mx = Math.max(1, ...jm) * 1.15; const bw = (W - L - R) / 12; const y = v => T + (H - T - B) * (1 - v / mx); const pico = jm.indexOf(Math.max(...jm));
+  return `<svg viewBox="0 0 ${W} ${H}" class="p69-svg">${[0, .5, 1].map(k => mx / 1.15 * k).map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="g-grid"/><text x="${L - 6}" y="${(y(t) + 4).toFixed(1)}" text-anchor="end" class="g-ax">${num(Math.round(t))}</text>`).join('')}
+    ${jm.map((v, i) => v ? `<rect x="${(L + i * bw + bw * .22).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw * .56).toFixed(1)}" height="${(y(0) - y(v)).toFixed(1)}" rx="2" fill="${i === pico ? '#C9D7A8' : 'rgba(201,215,168,.38)'}" data-tip="${MESC69[i]} · ${num(redondear(v, 1))} jornales · ${num(redondear(v / 22, 1))} personas por día hábil"/><text x="${(L + i * bw + bw / 2).toFixed(1)}" y="${(y(v) - 6).toFixed(1)}" text-anchor="middle" class="g-ax" style="fill:var(--text-soft)">${num(redondear(v, v < 10 ? 1 : 0))}</text>` : '').join('')}
+    ${MESC69.map((m, i) => `<text x="${(L + i * bw + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="g-ax">${m}</text>`).join('')}</svg>`; }
+function agAnual69(tot, ls) { const host = document.getElementById('ag-cuerpo'); const hoy = hoyLocal(); const mesH = agSt.anio === Number(hoy.slice(0, 4)) ? Number(hoy.slice(5, 7)) : 0;
+  const venc = tot.filter(x => marca69(x) === 'mal' && grupoDe(x.a.tipo) !== 'cosecha').sort((a, b) => fechaActividad(a.a).localeCompare(fechaActividad(b.a)));
+  const prox = tot.filter(x => { const f = fechaActividad(x.a); return f >= hoy.slice(0, 7) + '-01' && f <= sumaDias46(hoy, 56) && marca69(x) !== 'ok'; }).sort((a, b) => fechaActividad(a.a).localeCompare(fechaActividad(b.a)));
+  const nut = nutrientes69(tot); const REF = { N: 300, P: 60, K: 260, Mg: 60 };
+  const grupos = Object.keys(COL69).map(k => { const xs = tot.filter(x => grupoDe(x.a.tipo) === k); if (!xs.length) return null; const ej = labores.filter(lb => lb.fecha && lb.fecha.slice(0, 4) === String(agSt.anio) && ls.some(l => l.id === lb.loteId) && grupoDe(lb.tipo) === k).reduce((s, lb) => s + n0(lb.costo), 0);
+    return { k, n: xs.length, ok: xs.filter(x => marca69(x) === 'ok').length, mal: xs.filter(x => marca69(x) === 'mal').length, pres: xs.reduce((s, x) => s + x.c.total, 0), ej }; }).filter(Boolean);
+  const mSig = mesH === 12 || Number(hoy.slice(8, 10)) < 20 ? mesH : mesH + 1; const pSig = tot.filter(x => x.a.mes === mSig && marca69(x) !== 'ok'); const jSig = pSig.reduce((s, x) => s + x.c.jornales, 0);
+  const prior = [venc.length ? { c: 'mal', t: `${venc.length} actividad${venc.length > 1 ? 'es' : ''} vencida${venc.length > 1 ? 's' : ''} sin ejecutar`, d: venc.slice(0, 3).map(x => `${esc(abrevLabor(x.a.tipo))} (${MESC69[x.a.mes - 1].toLowerCase()})`).join(' · ') + (venc.length > 3 ? ' · …' : ''), b: `<button class="btn ghost small" onclick="generarVencidas69()">Generar órdenes</button>` } : null,
+    mesH ? { c: 'info', t: `${mSig === mesH ? 'Este mes' : MESC69[mSig - 1]}: ${pSig.length} actividad${pSig.length === 1 ? '' : 'es'} por hacer, ${num(redondear(jSig, 1))} jornales`, d: pSig.length ? `${fmt(pSig.reduce((s, x) => s + x.c.total, 0))} · ${num(redondear(jSig / 22, 1))} personas por día hábil · ${[...new Set(pSig.map(x => abrevLabor(x.a.tipo)))].join(', ')}` : 'Mes sin labores planeadas.', b: pSig.length ? `<button class="btn ghost small" onclick="agSt.mes=${mSig};agSt.vista='mensual';renderAgronomia()">Ver el mes</button>` : '' } : null,
+    nut.N ? { c: nut.N < REF.N * .7 || nut.K < REF.K * .7 ? 'warn' : 'ok', t: `Nutrición: ${num(Math.round(nut.N))} kg de N y ${num(Math.round(nut.K))} kg de K₂O por hectárea`, d: nut.N < REF.N * .7 || nut.K < REF.K * .7 ? 'Por debajo de la referencia orientativa para café en producción; confirme con el análisis de suelo.' : 'En línea con la referencia orientativa para café en producción.' } : { c: 'warn', t: 'El plan no tiene fertilización con insumos de grado conocido', d: 'Agregue los fertilizantes con su grado (17-6-18-2, urea…) para calcular los nutrientes.' }].filter(Boolean);
+  host.innerHTML = `<div class="p69">
+    <section class="t42-p p69-pri"><header><div><h4>Qué exige el plan</h4><span>${agSt.anio} · ${tot.length} actividades en ${ls.length} lote${ls.length === 1 ? '' : 's'}</span></div><button class="btn ghost small" onclick="exportarPlanAgro69()">Plan del año (PDF)</button></header>
+      <ol>${prior.map((p, i) => `<li class="${p.c}"><span>${String(i + 1).padStart(2, '0')}</span><div><b>${p.t}</b><small>${p.d}</small></div>${p.b || ''}</li>`).join('')}</ol></section>
+    <section class="t42-p"><header><div><h4>Línea de tiempo ${agSt.anio}</h4><span>cada fila es una labor del lote; cada marca, una actividad · toque una marca para abrirla, un mes para ver su detalle</span></div></header>${linea69(tot, ls)}</section>
+    <div class="p69-2"><section class="t42-p"><header><div><h4>Dinero del plan mes a mes</h4><span>${fmt(tot.reduce((s, x) => s + x.c.total, 0))} presupuestados en el año</span></div></header>${barrasDinero69(tot, ls)}</section>
+      <section class="t42-p"><header><div><h4>Mano de obra mes a mes</h4><span>jornales del plan · el mes más exigente en verde claro</span></div></header>${barrasJornales69(tot)}</section></div>
+    <div class="p69-2"><section class="t42-p"><header><div><h4>Cumplimiento por grupo de labor</h4><span>actividades del año y su dinero</span></div></header>
+        <table class="m68-t"><thead><tr><th>Grupo</th><th class="n">Hechas</th><th class="n">Vencidas</th><th class="n">Plan</th><th class="n">Ejecutado</th><th style="width:26%">Avance</th></tr></thead><tbody>${grupos.map(g => `<tr><td><i class="p69-dot" style="background:${COL69[g.k]}"></i>${GRUPOS_AG[g.k][0]}</td><td class="n">${g.ok}/${g.n}</td><td class="n ${g.mal ? 'dn' : ''}">${g.mal || '—'}</td><td class="n">${fmtCorto(g.pres)}</td><td class="n">${g.ej ? fmtCorto(g.ej) : '—'}</td><td><div class="p69-bar"><u style="width:${Math.min(100, g.ok / g.n * 100).toFixed(0)}%;background:${COL69[g.k]}"></u></div></td></tr>`).join('')}</tbody></table></section>
+      <section class="t42-p"><header><div><h4>Nutrientes del plan por hectárea</h4><span>kilos al año según los fertilizantes planeados</span></div></header><div class="p69-nut">${[['N', 'Nitrógeno', 'N'], ['P', 'Fósforo', 'P₂O₅'], ['K', 'Potasio', 'K₂O'], ['Mg', 'Magnesio', 'MgO']].map(([k, n, f]) => { const v = nut[k], r = REF[k], p = Math.min(140, v / r * 100); return `<div><span>${n} <small>${f}</small></span><b>${num(Math.round(v))}<small>kg/ha</small></b><div class="p69-nb"><u style="width:${(p / 1.4).toFixed(1)}%" class="${p < 70 ? 'bj' : p > 125 ? 'al' : ''}"></u><i style="left:${(100 / 1.4).toFixed(1)}%"></i></div><em>referencia ${num(r)}</em></div>`; }).join('')}</div>
+        <p class="p69-nota">Referencia orientativa para café tecnificado en plena producción; la dosis de cada finca la define su análisis de suelo y la producción esperada.</p></section></div>
+    <section class="t42-p"><header><div><h4>Próximas ocho semanas</h4><span>${prox.length ? prox.length + ' actividades por ejecutar' : 'nada programado'}</span></div>${prox.some(x => !x.a.otId && grupoDe(x.a.tipo) !== 'cosecha') ? `<button class="btn ghost small" onclick="generarProximas69()">Generar órdenes de estas semanas</button>` : ''}</header>
+      ${prox.length ? `<div class="p69-ag">${prox.map(x => `<div class="${marca69(x)}"><time><b>${parseFecha(fechaActividad(x.a)).getUTCDate()}</b>${MESC69[x.a.mes - 1]}</time><i style="background:${COL69[grupoDe(x.a.tipo)]}"></i><div><b>${esc(x.a.tipo)}</b><small>${esc(nombreLote(x.a.loteId))} · ${num(redondear(x.c.jornales, 1))} jornales${(x.a.insumos || []).length ? ' · ' + x.a.insumos.map(i => esc(i.nombre)).join(', ') : ''}</small></div><span>${esc(x.s.e)}</span><em>${fmt(x.c.total)}</em><div class="p69-ac">${!x.a.otId && grupoDe(x.a.tipo) !== 'cosecha' ? `<button class="btn ghost small" onclick="generarOTDesdePlan('${x.a.id}')">Generar orden</button>` : ''}<button class="btn ghost small" onclick="abrirActividad('${x.a.id}')">Abrir</button></div></div>`).join('')}</div>` : '<div class="empty">No hay actividades en las próximas ocho semanas.</div>'}</section></div>`; }
+function generarVencidas69() { const xs = actividadesAnio(agSt.anio, agSt.fincaId).filter(a => !a.otId && grupoDe(a.tipo) !== 'cosecha' && estadoActividad(a).e === 'Vencida'); xs.forEach(a => generarOTDesdePlan(a.id, true)); guardarEstado(); renderAgronomia(); toast(xs.length ? xs.length + ' órdenes generadas para reprogramar lo vencido' : 'No hay vencidas pendientes de orden'); }
+function generarProximas69() { const hoy = hoyLocal(); const xs = actividadesAnio(agSt.anio, agSt.fincaId).concat(actividadesAnio(agSt.anio + 1, agSt.fincaId)).filter(a => { const f = fechaActividad(a); return f >= hoy.slice(0, 7) + '-01' && f <= sumaDias46(hoy, 56) && !a.otId && grupoDe(a.tipo) !== 'cosecha' && estadoActividad(a).e !== 'Ejecutada'; }); xs.forEach(a => generarOTDesdePlan(a.id, true)); guardarEstado(); renderAgronomia(); toast(xs.length ? xs.length + ' órdenes de trabajo generadas' : 'Nada pendiente de orden'); }
+function exportarPlanAgro69() { if (!window.jspdf) { toast('No se pudo cargar el generador de PDF. Revise la conexión.', 'err'); return; } try { repPlanAgro({ anio: agSt.anio }); toast('Informe generado: Plan agronómico ' + agSt.anio, 'ok'); } catch (e) { dlog('✗ plan agro pdf: ' + e.message, 'err'); toast('No se pudo generar el plan: ' + e.message, 'err'); } }
+agAnual = agAnual69;
+/* Los colores de los grupos de labor, iguales en todas las vistas del plan */
+Object.keys(COL69).forEach(k => { if (GRUPOS_AG[k]) GRUPOS_AG[k][1] = COL69[k]; });
+/* Mes: el trabajo semana por semana y lo que hay que alistar en bodega */
+function agMensual69(tot) { const host = document.getElementById('ag-cuerpo'); const M = agSt.mes; const xs = tot.filter(x => x.a.mes === M).sort((p, q) => fechaActividad(p.a).localeCompare(fechaActividad(q.a)));
+  const NOM = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+  const total = xs.reduce((s, x) => s + x.c.total, 0), jor = xs.reduce((s, x) => s + x.c.jornales, 0), mo = xs.reduce((s, x) => s + x.c.mo, 0), ins = xs.reduce((s, x) => s + x.c.ins, 0);
+  const sem = [1, 2, 3, 4].map(w => xs.filter(x => Math.min(4, n0(x.a.semana) || 2) === w));
+  const bod = new Map(); xs.filter(x => marca69(x) !== 'ok').forEach(x => (x.a.insumos || []).forEach(i => { const k = (i.nombre || '').trim().toLowerCase() + '|' + (i.unidad || ''); const r = bod.get(k) || { n: i.nombre, u: i.unidad || '', q: 0, v: 0 }; r.q += n0(i.cantHa) * x.c.ha; r.v += n0(i.cantHa) * x.c.ha * n0(i.costoUnit); bod.set(k, r); }));
+  const B = [...bod.values()].sort((a, b) => b.v - a.v); const hechas = xs.filter(x => marca69(x) === 'ok').length; const pend = xs.filter(x => !x.a.otId && marca69(x) !== 'ok' && grupoDe(x.a.tipo) !== 'cosecha').length;
+  const tarjeta = x => { const g = grupoDe(x.a.tipo); const m = marca69(x); return `<article class="p69-k ${m}" style="--g:${COL69[g]}"><header><span>${GRUPOS_AG[g][0]}</span><em>${esc(x.s.e)}</em></header><b>${esc(x.a.tipo)}</b><small>${esc(nombreLote(x.a.loteId))} · ${num(redondear(x.c.ha, 2))} ha${x.a.nota ? ' · ' + esc(x.a.nota) : ''}</small>
+    ${(x.a.insumos || []).length ? `<ul>${x.a.insumos.map(i => `<li><span>${esc(i.nombre)}</span><i>${num(redondear(n0(i.cantHa) * x.c.ha, 1))} ${esc(i.unidad || '')}</i></li>`).join('')}</ul>` : ''}
+    <footer><span>${num(redondear(x.c.jornales, 1))} jornales</span><b>${fmt(x.c.total)}</b></footer><div class="p69-ka">${!x.s.o && m !== 'ok' && g !== 'cosecha' ? `<button class="btn ghost small" onclick="generarOTDesdePlan('${x.a.id}')">Generar orden</button>` : x.s.o ? `<button class="btn ghost small" onclick="ir('planeacion');verOT('${x.s.o.id}')">Ver orden ${esc(x.s.o.numero)}</button>` : ''}<button class="btn ghost small" onclick="abrirActividad('${x.a.id}')">Editar</button></div></article>`; };
+  host.innerHTML = `<div class="p69">
+    <section class="t42-p p69-mh"><div class="p69-mn"><button class="icon-btn" onclick="agSt.mes=agSt.mes===1?12:agSt.mes-1;renderAgronomia()" aria-label="Mes anterior">‹</button><h3>${NOM[M - 1]} <small>${agSt.anio}</small></h3><button class="icon-btn" onclick="agSt.mes=agSt.mes===12?1:agSt.mes+1;renderAgronomia()" aria-label="Mes siguiente">›</button></div>
+      <div class="p69-ms"><div><span>Actividades</span><b>${xs.length}</b><small>${hechas} hechas</small></div><div><span>Jornales</span><b>${num(redondear(jor, 1))}</b><small>${num(redondear(jor / 22, 1))} personas por día hábil</small></div><div><span>Mano de obra</span><b>${fmtCorto(mo)}</b></div><div><span>Insumos</span><b>${fmtCorto(ins)}</b></div><div><span>Total del mes</span><b>${fmtCorto(total)}</b></div></div>
+      ${pend ? `<button class="btn primary small" onclick="generarOTsMes()">Generar ${pend} orden${pend > 1 ? 'es' : ''} del mes</button>` : ''}</section>
+    ${xs.length ? `<div class="p69-mg"><div class="p69-sem">${sem.map((ws, i) => `<div><h5>Semana ${i + 1}<small>${ws.length ? fmtCorto(ws.reduce((s, x) => s + x.c.total, 0)) : ''}</small></h5>${ws.map(tarjeta).join('') || `<button class="p69-vac" onclick="abrirActividad(null,'${(lotesDeFinca(agSt.fincaId)[0] || {}).id || ''}',${M})">+ Agregar</button>`}</div>`).join('')}</div>
+      <aside class="t42-p p69-bod"><header><div><h4>Alistar en bodega</h4><span>insumos de lo que falta por hacer</span></div></header>${B.length ? `<table class="m68-t"><tbody>${B.map(r => `<tr><td>${esc(r.n)}<small>${num(redondear(r.q, 1))} ${esc(r.u)}</small></td><td class="n">${fmt(r.v)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="n">${fmt(B.reduce((s, r) => s + r.v, 0))}</td></tr></tfoot></table>` : '<p class="p69-nota">Las actividades pendientes de este mes no llevan insumos.</p>'}</aside></div>`
+      : `<div class="card"><div class="empty">Sin actividades en ${NOM[M - 1].toLowerCase()}.<br><button class="btn primary small" style="margin-top:12px" onclick="abrirActividad(null,'${(lotesDeFinca(agSt.fincaId)[0] || {}).id || ''}',${M})">+ Actividad</button></div></div>`}</div>`; }
+agMensual = agMensual69;
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
