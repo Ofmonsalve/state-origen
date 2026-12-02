@@ -1,0 +1,6 @@
+rep("const APP_VERSION = '71.0';", "const APP_VERSION = '72.0';")
+rep("costo = indicadores({ desde: an + '-01-01', hasta: an + '-12-31' }).costoCargaProd;", "costo = costoCargaAnio71(an);")
+rep("const costo = (() => { try { const m = tbMetricas(tbRango('anio')); return m.cargas ? m.costo / m.cargas : 0; } catch (e) { return 0; } })();", "const costo = costoCargaAnio71();")
+rep("const bodega = beneficios.reduce((s, b) => s + n0(b.kgSalida), 0) - ventas.reduce((s, v) => s + n0(v.kg), 0);", "const bodega = inventario().disp;")
+rep("${num(Math.round(kg))} kg vendidos de ${num(Math.round(prod))} kg producidos; ${num(Math.round(Math.max(0, prod - kg)))} kg siguen disponibles o en proceso.`", "${num(Math.round(kg))} kg vendidos de ${num(Math.round(prod))} kg producidos${(() => { const tr = (TZ.trillas || []).filter(t => String(t.fecha).slice(0, 4) === String(an)).reduce((s, t) => s + n0(t.kgCPS), 0); const q = Math.max(0, prod - kg - tr); return (tr ? '; ' + num(Math.round(tr)) + ' kg se trillaron para la marca' : '') + ' y ' + num(Math.round(q)) + ' kg siguen en bodega.'; })()}`")
+rep("let costo = 0; try { const m = tbMetricas(tbRango(\x27anio\x27)); costo = m.cargas ? m.costo / m.cargas : 0; } catch (e) {}", "let costo = costoCargaAnio71();")

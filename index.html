@@ -3533,6 +3533,23 @@ svg.e65 circle { stroke-width:calc(1.6px * var(--k65, 1)); }
 @media (max-width: 900px) { .c71-k { grid-template-columns:repeat(2, minmax(0,1fr)); } }
 .c71-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 10px; font-size:12.5px; color:var(--text-faint); }
 
+/* ================= v72 · Bodega ================= */
+.b72 { margin-bottom:14px; }
+.b72-ex { display:flex; flex-direction:column; gap:12px; }
+.b72-ex > div { display:grid; grid-template-columns:200px 1fr 80px; gap:14px; align-items:center; }
+.b72-ex span b { display:block; font:500 12.5px var(--f-mono); color:var(--text); } .b72-ex span small { font-size:11px; color:var(--text-faint); }
+.b72-bar { display:flex; height:14px; border-radius:4px; overflow:hidden; background:var(--surface-3); gap:2px; min-width:24px; }
+.b72-bar u { display:block; height:100%; } .b72-bar .v { background:rgba(233,238,234,.22); } .b72-bar .t { background:#B79CE8; } .b72-bar .d { background:#C9D7A8; }
+.b72-ex em { font:500 12.5px var(--f-mono); font-style:normal; text-align:right; color:var(--text-soft); }
+.b72-al { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.b72-al li { padding:11px 13px; border-radius:10px; background:var(--surface-2); box-shadow:inset 3px 0 0 var(--k, var(--info)); } .b72-al li.mal { --k:var(--danger); } .b72-al li.warn { --k:var(--warn); }
+.b72-al b { display:block; font-size:13px; font-weight:550; color:var(--text); } .b72-al small { display:block; margin-top:3px; font-size:12px; line-height:1.45; color:var(--text-faint); }
+.b72-vt { margin-top:12px; padding:14px; border-radius:11px; background:rgba(201,215,168,.07); box-shadow:inset 0 0 0 1px rgba(201,215,168,.2); display:grid; grid-template-columns:1fr auto; gap:2px 12px; align-items:center; }
+.b72-vt span { font-size:12px; color:var(--text-faint); } .b72-vt b { font:400 22px var(--f-mono); letter-spacing:-.04em; color:var(--text); grid-column:1; } .b72-vt small { grid-column:1; font-size:11.5px; color:var(--text-faint); } .b72-vt .btn { grid-column:2; grid-row:1 / span 3; }
+.b72-t { display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:500; } .b72-t.e { background:rgba(95,212,166,.12); color:var(--good); } .b72-t.v { background:rgba(127,180,232,.12); color:var(--info); } .b72-t.t { background:rgba(183,156,232,.14); color:#B79CE8; }
+.b72-k tbody tr { cursor:default; }
+@media (max-width: 760px) { .b72-ex > div { grid-template-columns:1fr; gap:4px; } .b72-ex em { text-align:left; } }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4211,7 +4228,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '71.0';
+const APP_VERSION = '72.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -9484,7 +9501,7 @@ function renderComercial() {
   const root = document.getElementById('co-root'); if (!root) return; tooltipsGlobales();
   const an = coSt.anio; const vAn = ventas.filter(v => String(v.fecha).slice(0, 4) === an); const val = vAn.map(valorVenta);
   const kg = vAn.reduce((s, v) => s + n0(v.kg), 0); const neto = val.reduce((s, x) => s + x.neto, 0); const bruto = val.reduce((s, x) => s + x.bruto, 0);
-  const cartera = ventas.reduce((s, v) => s + saldoVenta(v), 0); const bodega = beneficios.reduce((s, b) => s + n0(b.kgSalida), 0) - ventas.reduce((s, v) => s + n0(v.kg), 0);
+  const cartera = ventas.reduce((s, v) => s + saldoVenta(v), 0); const bodega = inventario().disp;
   let ref = 0; try { ref = precioRefCarga().v; } catch (e) {}
   root.innerHTML = `<div class="chip-row"><div class="capas seg">${[['ventas', 'Ventas'], ['partidas', 'Lotes comerciales y bodega'], ['traza', 'Trazabilidad'], ['terceros', 'Compradores y proveedores']].map(([k, t]) => `<button class="${coSt.tab === k ? 'on' : ''}" onclick="coSt.tab='${k}';renderComercial()">${t}</button>`).join('')}</div>
     <select onchange="coSt.anio=this.value;renderComercial()" aria-label="Año">${[...new Set(ventas.map(v => String(v.fecha).slice(0, 4)).concat([hoyLocal().slice(0, 4)]))].sort().reverse().map(a => `<option ${a === an ? 'selected' : ''}>${a}</option>`).join('')}</select>
@@ -29240,10 +29257,10 @@ const _renderOperacion49 = renderOperacion; renderOperacion = function () { _ren
 /* ---------- Comercial ---------- */
 function lecturaComercial49() { const an = coSt.anio || hoyLocal().slice(0, 4); const V = ventas.filter(v => String(v.fecha).startsWith(an)); const H = [], add = (peso, sev, t, d, fn) => H.push({ peso, sev, t, d, fn }); const C = typeof CARGA !== 'undefined' ? CARGA : 125;
   const kg = V.reduce((s, v) => s + n0(v.kg), 0), neto = V.reduce((s, v) => s + valorVenta(v).neto, 0); const pc = kg ? neto / kg * C : null; const ref = precioRefCarga(); const prod = beneficios.filter(b => String(b.fecha).startsWith(an)).reduce((s, b) => s + n0(b.kgSalida), 0);
-  let costo = null; try { costo = indicadores({ desde: an + '-01-01', hasta: an + '-12-31' }).costoCargaProd; } catch (e) {}
+  let costo = null; try { costo = costoCargaAnio71(an); } catch (e) {}
   if (pc && costo) { const m = pc - costo; add(70, m < 0 ? 'bj' : m / pc < 0.2 ? 'md' : 'ok', `Precio promedio ${fmt(pc)} por carga: ${m >= 0 ? 'deja' : 'pierde'} ${fmt(Math.abs(m))} sobre el costo`, `Costo de producción ${fmt(costo)} por carga en ${an}.`, "finSt.tab='resumen';ir('finanzas')"); }
   if (pc && ref && ref.v && ref.fuente && !/última venta/.test(ref.fuente)) { const d = (pc / ref.v - 1) * 100; add(45, d < -5 ? 'md' : 'ok', `Se vendió ${d >= 0 ? num(Math.round(d)) + ' % por encima' : num(Math.round(-d)) + ' % por debajo'} del precio de referencia`, `Referencia ${fmt(ref.v)} (${ref.fuente}).`, ''); }
-  if (prod) { const p = kg / prod * 100; add(50, p < 60 ? 'md' : 'info', `Se ha vendido el ${num(Math.round(p))} % del pergamino producido en ${an}`, `${num(Math.round(kg))} kg vendidos de ${num(Math.round(prod))} kg producidos; ${num(Math.round(Math.max(0, prod - kg)))} kg siguen disponibles o en proceso.`, "coSt.tab='partidas';renderComercial()"); }
+  if (prod) { const p = kg / prod * 100; add(50, p < 60 ? 'md' : 'info', `Se ha vendido el ${num(Math.round(p))} % del pergamino producido en ${an}`, `${num(Math.round(kg))} kg vendidos de ${num(Math.round(prod))} kg producidos${(() => { const tr = (TZ.trillas || []).filter(t => String(t.fecha).slice(0, 4) === String(an)).reduce((s, t) => s + n0(t.kgCPS), 0); const q = Math.max(0, prod - kg - tr); return (tr ? '; ' + num(Math.round(tr)) + ' kg se trillaron para la marca' : '') + ' y ' + num(Math.round(q)) + ' kg siguen en bodega.'; })()}`, "coSt.tab='partidas';renderComercial()"); }
   const comp = {}; V.forEach(v => { const k = typeof terceroNombre === 'function' ? terceroNombre(v.terceroId, v.comprador) : (v.comprador || '—'); comp[k] = (comp[k] || 0) + valorVenta(v).neto; }); const cs = Object.entries(comp).sort((a, b) => b[1] - a[1]); if (cs.length && neto) { const sh = cs[0][1] / neto * 100; if (sh > 70) add(55, 'md', `${num(Math.round(sh))} % de las ventas a un solo comprador`, `${cs[0][0]}. Depender de un comprador debilita la negociación del precio.`, ''); }
   try { const ct = cartera(); const ven = ct.cxc.filter(x => x.dias > 0); if (ven.length) add(80, 'bj', `${fmt(ven.reduce((s, x) => s + x.saldo, 0))} por cobrar vencidos`, `${ven.length} venta(s) vencida(s), la más antigua con ${Math.max(...ven.map(x => x.dias))} días.`, "finSt.tab='cartera';ir('finanzas')"); } catch (e) {}
   const txt = V.length ? `En ${an} se han vendido <b>${num(redondear(kg / C, 1))} cargas</b> (${num(Math.round(kg))} kg) por <b>${fmt(neto)}</b> netos, a un precio promedio de <b>${pc ? fmt(pc) : '—'}</b> por carga${costo ? ', frente a un costo de producción de <b>' + fmt(costo) + '</b>' : ''}. ${cs.length ? 'Se le vendió a ' + cs.length + ' comprador' + (cs.length === 1 ? '' : 'es') + '.' : ''}` : `Aún no hay ventas registradas en ${an}.`;
@@ -30208,7 +30225,7 @@ lecturaCosecha47 = (function (base) { return function (rs) { const h = base.appl
 
 /* ---------- Comercial · Ventas: el panel «Por comprador» se completa con bodega y cartera ---------- */
 function bodegaCartera65() { const card = [...document.querySelectorAll('#co-cuerpo .card, #view-comercial .card')].find(c => { const t = c.querySelector(':scope > .title'); return t && /^Por comprador/.test(t.textContent.trim()); }); if (!card || card.querySelector('.c65-bc')) return;
-  let inv = { disp: 0 }; try { inv = inventario(); } catch (e) {} const ref = precioRefCarga(); const disp = Math.max(0, n0(inv.disp)); const costo = (() => { try { const m = tbMetricas(tbRango('anio')); return m.cargas ? m.costo / m.cargas : 0; } catch (e) { return 0; } })();
+  let inv = { disp: 0 }; try { inv = inventario(); } catch (e) {} const ref = precioRefCarga(); const disp = Math.max(0, n0(inv.disp)); const costo = costoCargaAnio71();
   const hoy = hoyLocal(); const pend = ventas.filter(v => saldoVenta(v) > 0.5); const tramos = [['Al día', v => !v.vence || v.vence >= hoy], ['1 a 30 días', v => v.vence && v.vence < hoy && (parseFecha(hoy) - parseFecha(v.vence)) / 864e5 <= 30], ['Más de 30 días', v => v.vence && (parseFecha(hoy) - parseFecha(v.vence)) / 864e5 > 30]].map(([t, f]) => [t, pend.filter(f).reduce((s, v) => s + saldoVenta(v), 0)]);
   const totCx = tramos.reduce((s, t) => s + t[1], 0); const valor = ref.v ? disp / 125 * ref.v : 0; const margen = ref.v && costo ? ref.v - costo : null;
   card.insertAdjacentHTML('beforeend', `<div class="c65-bc"><section><h5>Por vender</h5><b class="mono">${num(redondear(disp / 125, 2))}<small> cargas</small></b><span>${num(Math.round(disp))} kg de pergamino en bodega</span>${valor ? `<div class="c65-l"><span>Valen a ${ref.fecha ? 'precio FNC del ' + fechaCorta(ref.fecha) : 'precio de referencia'}</span><b class="mono">${fmt(valor)}</b></div>` : ''}${margen != null ? `<div class="c65-l"><span>Margen por carga sobre el costo del año</span><b class="mono ${margen >= 0 ? 'up' : 'dn'}">${fmt(margen)}</b></div>` : ''}</section>
@@ -30231,7 +30248,7 @@ const fil66 = (t, v, c) => `<div class="fx66-l ${c || ''}"><span>${t}</span><b>$
 
 /* ---------- Venta ---------- */
 function ladoVenta66() { const g = k => document.getElementById(k); if (!g('vt-fecha')) return; const v = leerVenta(); const x = valorVenta(Object.assign({}, v, { cobros: [] }));
-  const cargas = v.kg / CARGA; const pc = n0(v.precio) * CARGA; const ref = precioRefCarga(); let costo = 0; try { const m = tbMetricas(tbRango('anio')); costo = m.cargas ? m.costo / m.cargas : 0; } catch (e) {}
+  const cargas = v.kg / CARGA; const pc = n0(v.precio) * CARGA; const ref = precioRefCarga(); let costo = costoCargaAnio71();
   const dif = ref.v && pc ? pc - ref.v : null; const marg = costo && pc ? pc - costo : null;
   const tot = g('vt-tot'); if (tot) tot.style.setProperty('display', 'none', 'important');
   lado66('Liquidación', `<div class="fx66-big"><span>${v.formaPago === 'Crédito' ? 'Por cobrar' : 'Neto a recibir'}</span><b>${fmt(x.neto)}</b><small>${num(redondear(cargas, 2))} cargas · ${num(redondear(v.kg, 1))} kg</small></div>
@@ -30601,6 +30618,38 @@ function repCompra71() { const c = compraActiva54(); const R = evalCompra54(c), 
   Rr.guardar(nombreArchivo('estudio-compra-' + (c.nombre || 'finca'))); }
 (function () { const v = vistaCompra54; vistaCompra54 = function () { const h = v.apply(this, arguments); return `<div class="c71-bar"><span>Modelo de factibilidad de la finca candidata</span><button class="btn ghost small" onclick="pdfCompra71()">Estudio en PDF</button></div>` + h; }; })();
 function pdfCompra71() { if (!window.jspdf) { toast('No se pudo cargar el generador de PDF. Revise la conexión.', 'err'); return; } try { repCompra71(); toast('Estudio de compra generado', 'ok'); } catch (e) { dlog('✗ pdf compra: ' + e.message, 'err'); toast('No se pudo generar el estudio: ' + e.message, 'err'); } }
+
+/* ================= v72 · Comercial: bodega real y un solo costo por carga =================
+   1. El inventario de pergamino descuenta lo que se mandó a trillar: la bodega decía 149 kg y la tabla de lotes 29.
+   2. Un solo costo por carga del año en toda la app (el del año completo, con la recolección que falta), para que la
+      lectura comercial, la cartera y Precio y margen digan lo mismo.
+   3. Lotes comerciales y bodega: existencias por lote (vendido, trillado, disponible), valor a precio FNC, días en bodega,
+      kardex con saldo y alertas de calidad. */
+(function () { const _i = inventario; inventario = function () { const r = _i.apply(this, arguments); try { const tr = (TZ.trillas || []).reduce((s, t) => s + n0(t.kgCPS), 0); if (tr) { r.trillado = tr; r.disp = Math.max(0, r.disp - tr); } } catch (e) {} return r; }; })();
+function costoCargaAnio71(an) { an = String(an || hoyLocal().slice(0, 4)); try { if (an === hoyLocal().slice(0, 4)) { const D = datosMargen68(); if (D.cc) return D.cc; } const m = tbMetricas({ desde: an + '-01-01', hasta: an + '-12-31' }); return m.cargas ? m.costo / m.cargas : 0; } catch (e) { return 0; } }
+function bodega72() { const ref = precioRefCarga(); const P = n0(ref.v); const hoy = hoyLocal();
+  const L = partidas.map(p => { const kg = kgPartida(p); const vend = ventas.reduce((s, v) => s + (v.partidas || []).filter(x => x.partidaId === p.id).reduce((a, x) => a + n0(x.kg), 0), 0); const tri = (TZ.trillas || []).filter(t => t.partidaId === p.id).reduce((s, t) => s + n0(t.kgCPS), 0); const disp = Math.max(0, kg - vend - tri);
+    return { p, kg, vend, tri, disp, dias: diasEntre70(p.fecha, hoy), valor: disp / CARGA * P }; }).sort((a, b) => b.p.fecha.localeCompare(a.p.fecha));
+  const exc = (TZ.trillas || []).reduce((s, t) => s + n0(t.kgExcelso), 0); const tost = (TZ.tostiones || []).reduce((s, t) => s + n0(t.kgVerde || t.kgEntrada || t.kgExcelso || 0), 0);
+  return { L, P, ref, exc, excDisp: Math.max(0, exc - tost), disp: L.reduce((s, x) => s + x.disp, 0) }; }
+function kardex72() { const M = []; partidas.forEach(p => M.push({ f: p.fecha, t: 'Entrada', d: 'Lote ' + p.codigo + ' · ' + (p.proceso || ''), q: kgPartida(p), cod: p.codigo }));
+  ventas.forEach(v => (v.partidas || []).forEach(x => { const p = partidas.find(y => y.id === x.partidaId); M.push({ f: v.fecha, t: 'Venta', d: terceroNombre(v.terceroId, v.comprador) + (v.documento ? ' · ' + v.documento : ''), q: -n0(x.kg), cod: p ? p.codigo : '' }); }));
+  (TZ.trillas || []).forEach(t => { const p = partidas.find(y => y.id === t.partidaId); M.push({ f: t.fecha, t: 'Trilla', d: (t.trilladora || 'Trilla') + ' · ' + num(n0(t.kgExcelso)) + ' kg de excelso', q: -n0(t.kgCPS), cod: p ? p.codigo : '' }); });
+  M.sort((a, b) => a.f.localeCompare(b.f) || b.q - a.q); let s = 0; M.forEach(m => { s += m.q; m.saldo = s; }); return M.reverse(); }
+function panelBodega72() { const B = bodega72(); const abiertos = B.L.filter(x => x.disp > 0.05); const dProm = abiertos.length ? abiertos.reduce((s, x) => s + x.dias * x.disp, 0) / (B.disp || 1) : null; const K = kardex72();
+  const al = []; abiertos.forEach(x => { if (n0(x.p.humedad) > 12) al.push(['mal', `${x.p.codigo}: humedad de ${num(x.p.humedad)} %`, 'Por encima de 12 % el pergamino se daña en bodega y el comprador descuenta. Vuelva a secar antes de almacenar.']); if (x.dias > 60) al.push(['warn', `${x.p.codigo}: ${x.dias} días en bodega`, 'Después de dos meses el pergamino pierde frescura en taza y el precio se expone a la Bolsa más tiempo.']); if (!x.p.taza && !tazaDe72(x.p.id)) al.push(['info', `${x.p.codigo} sin puntaje de taza`, 'Catarlo antes de ofrecerlo ayuda a negociar un precio por calidad.']); });
+  const mx = Math.max(1, ...B.L.map(x => x.kg));
+  return `<div class="t42-kpis m68-k">${kpi42('Pergamino disponible', num(redondear(B.disp, 1)) + ' <small>kg</small>', '', num(redondear(B.disp / CARGA, 2)) + ' cargas en ' + abiertos.length + ' lote' + (abiertos.length === 1 ? '' : 's'))}${kpi42('Valor a precio FNC', fmtCorto(B.disp / CARGA * B.P), '', B.ref.fecha ? 'boletín del ' + fechaCorta(B.ref.fecha) : 'precio de referencia')}${kpi42('Margen si se vende hoy', fmtCorto(B.disp / CARGA * (B.P - costoCargaAnio71())), '', 'sobre ' + fmtCorto(costoCargaAnio71()) + ' por carga')}${kpi42('Días en bodega', dProm != null ? num(Math.round(dProm)) : '—', '', 'promedio ponderado por kilos', '', dProm > 60 ? 'bj' : 'ok')}${kpi42('Excelso de trilla', num(redondear(B.excDisp, 1)) + ' <small>kg</small>', '', B.exc ? 'de ' + num(redondear(B.exc, 1)) + ' kg trillados para la marca' : 'sin trillas')}</div>
+    <div class="p69-2 l70-2"><section class="t42-p"><header><div><h4>Existencias por lote comercial</h4><span>de cada lote: lo vendido, lo trillado para la marca y lo que queda en bodega</span></div></header><div class="b72-ex">${B.L.map(x => `<div><span><b>${esc(x.p.codigo)}</b><small>${fechaCorta(x.p.fecha)} · ${x.dias} días · ${x.p.factor ? 'factor ' + num(x.p.factor) : ''}${x.p.taza || tazaDe72(x.p.id) ? ' · taza ' + num(redondear(x.p.taza || tazaDe72(x.p.id), 2)) : ''}</small></span><div class="b72-bar" style="width:${(x.kg / mx * 100).toFixed(1)}%">${x.vend ? `<u class="v" style="flex:${x.vend}" data-tip="Vendido ${num(redondear(x.vend, 1))} kg"></u>` : ''}${x.tri ? `<u class="t" style="flex:${x.tri}" data-tip="Trillado ${num(redondear(x.tri, 1))} kg"></u>` : ''}${x.disp > 0.05 ? `<u class="d" style="flex:${x.disp}" data-tip="Disponible ${num(redondear(x.disp, 1))} kg · ${fmt(x.valor)}"></u>` : ''}</div><em>${x.disp > 0.05 ? num(redondear(x.disp, 1)) + ' kg' : 'agotado'}</em></div>`).join('')}</div><div class="p69-ley"><span><i style="background:rgba(233,238,234,.22);width:10px;height:10px;border-radius:2px"></i>Vendido</span><span><i style="background:#B79CE8;width:10px;height:10px;border-radius:2px"></i>Trillado para la marca</span><span><i style="background:#C9D7A8;width:10px;height:10px;border-radius:2px"></i>Disponible</span></div></section>
+      <section class="t42-p"><header><div><h4>Qué atender en bodega</h4><span>calidad, tiempo y precio</span></div></header>${al.length ? `<ol class="b72-al">${al.map(([c, t, d]) => `<li class="${c}"><b>${t}</b><small>${d}</small></li>`).join('')}</ol>` : '<p class="p69-nota">Sin alertas: el pergamino disponible está seco, catado y con menos de dos meses en bodega.</p>'}
+        ${B.disp > 0.05 ? `<div class="b72-vt"><span>Vender lo disponible hoy</span><b>${fmt(B.disp / CARGA * B.P)}</b><small>${num(redondear(B.disp, 1))} kg a ${fmt(B.P)} por carga · margen ${fmt(B.disp / CARGA * (B.P - costoCargaAnio71()))}</small><button class="btn primary small" onclick="abrirVenta && abrirVenta()">+ Registrar venta</button></div>` : ''}</section></div>
+    <section class="t42-p"><header><div><h4>Kardex del pergamino</h4><span>entradas por lote comercial, salidas por venta y por trilla, con el saldo en bodega</span></div></header>
+      <table class="l70-t b72-k"><thead><tr><th>Fecha</th><th>Movimiento</th><th>Lote</th><th>Detalle</th><th class="n">Entra</th><th class="n">Sale</th><th class="n">Saldo</th></tr></thead><tbody>${K.map(m => `<tr><td>${fechaCorta(m.f)}</td><td><span class="b72-t ${m.t === 'Entrada' ? 'e' : m.t === 'Venta' ? 'v' : 't'}">${m.t}</span></td><td><span class="mono">${esc(m.cod)}</span></td><td>${esc(m.d)}</td><td class="n">${m.q > 0 ? num(redondear(m.q, 1)) : ''}</td><td class="n">${m.q < 0 ? num(redondear(-m.q, 1)) : ''}</td><td class="n"><b>${num(redondear(m.saldo, 1))}</b></td></tr>`).join('') || '<tr><td colspan="7" class="l70-x">Sin movimientos.</td></tr>'}</tbody></table></section>`; }
+(function () { const _p = coPartidas; coPartidas = function () { const r = _p.apply(this, arguments); try { const host = document.getElementById('co-cuerpo'); const d = document.createElement('div'); d.className = 'p69 b72'; d.innerHTML = panelBodega72(); const tablaCard = [...host.querySelectorAll(':scope > .card')].find(c => /Lotes comerciales y microlotes/.test((c.querySelector('.title') || {}).textContent || '')); if (tablaCard) tablaCard.before(d); else host.prepend(d); } catch (e) { dlog('✗ bodega 72: ' + e.message, 'err'); } return r; }; })();
+function tazaDe72(pid) { try { const c = (TZ.cataciones || []).filter(x => x.partidaId === pid).sort((a, b) => b.fecha.localeCompare(a.fecha))[0]; return c ? puntajeSCA(c) : null; } catch (e) { return null; } }
+/* Indicadores del año en curso: el costo por carga es el mismo de toda la app (año completo). El del costeo contable,
+   que solo reparte lo ya causado entre lo ya producido, queda aparte como costoCargaContable. */
+(function () { const _ind = indicadores; indicadores = function (r) { const I = _ind.apply(this, arguments); try { const an = hoyLocal().slice(0, 4); if (r && String(r.desde) === an + '-01-01' && String(r.hasta) >= hoyLocal()) { const c = costoCargaAnio71(an); if (c) { I.costoCargaContable = I.costoCargaProd; I.costoCargaProd = c; } } } catch (e) {} return I; }; })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {

@@ -1,0 +1,16 @@
+/* ================= v72 · Bodega ================= */
+.b72 { margin-bottom:14px; }
+.b72-ex { display:flex; flex-direction:column; gap:12px; }
+.b72-ex > div { display:grid; grid-template-columns:200px 1fr 80px; gap:14px; align-items:center; }
+.b72-ex span b { display:block; font:500 12.5px var(--f-mono); color:var(--text); } .b72-ex span small { font-size:11px; color:var(--text-faint); }
+.b72-bar { display:flex; height:14px; border-radius:4px; overflow:hidden; background:var(--surface-3); gap:2px; min-width:24px; }
+.b72-bar u { display:block; height:100%; } .b72-bar .v { background:rgba(233,238,234,.22); } .b72-bar .t { background:#B79CE8; } .b72-bar .d { background:#C9D7A8; }
+.b72-ex em { font:500 12.5px var(--f-mono); font-style:normal; text-align:right; color:var(--text-soft); }
+.b72-al { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.b72-al li { padding:11px 13px; border-radius:10px; background:var(--surface-2); box-shadow:inset 3px 0 0 var(--k, var(--info)); } .b72-al li.mal { --k:var(--danger); } .b72-al li.warn { --k:var(--warn); }
+.b72-al b { display:block; font-size:13px; font-weight:550; color:var(--text); } .b72-al small { display:block; margin-top:3px; font-size:12px; line-height:1.45; color:var(--text-faint); }
+.b72-vt { margin-top:12px; padding:14px; border-radius:11px; background:rgba(201,215,168,.07); box-shadow:inset 0 0 0 1px rgba(201,215,168,.2); display:grid; grid-template-columns:1fr auto; gap:2px 12px; align-items:center; }
+.b72-vt span { font-size:12px; color:var(--text-faint); } .b72-vt b { font:400 22px var(--f-mono); letter-spacing:-.04em; color:var(--text); grid-column:1; } .b72-vt small { grid-column:1; font-size:11.5px; color:var(--text-faint); } .b72-vt .btn { grid-column:2; grid-row:1 / span 3; }
+.b72-t { display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:500; } .b72-t.e { background:rgba(95,212,166,.12); color:var(--good); } .b72-t.v { background:rgba(127,180,232,.12); color:var(--info); } .b72-t.t { background:rgba(183,156,232,.14); color:#B79CE8; }
+.b72-k tbody tr { cursor:default; }
+@media (max-width: 760px) { .b72-ex > div { grid-template-columns:1fr; gap:4px; } .b72-ex em { text-align:left; } }
