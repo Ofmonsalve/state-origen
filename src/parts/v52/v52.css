@@ -1,0 +1,33 @@
+/* ================= v52 · Suelo desde PDF, fertilización por marca y control por producto ================= */
+.as52 { margin:0 0 12px; }
+.as52-dos { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.as52-op { background:var(--surface); padding:10px 12px; display:flex; flex-direction:column; gap:2px; cursor:pointer; border-left:3px solid var(--accent); }
+.as52-op:hover { background:var(--surface-2); } .as52-op.man { cursor:default; border-left-color:var(--border-strong); } .as52-op.man:hover { background:var(--surface); }
+.as52-op b { font-size:13px; } .as52-op span { font-size:11.5px; color:var(--text-faint); }
+.as52-st { font-size:12.5px; color:var(--text-soft); margin-top:8px; } .as52-st:empty { display:none; }
+.as52-st.ok { border-left:3px solid var(--good); padding:6px 10px; background:var(--good-soft); border-radius:0 8px 8px 0; } .as52-st.err { border-left:3px solid var(--danger); padding:6px 10px; background:var(--danger-soft); border-radius:0 8px 8px 0; }
+.as52-st small { color:var(--text-faint); }
+.modal-box .as52-ia { border-color:var(--good) !important; background:color-mix(in srgb, var(--good-soft) 60%, var(--surface)) !important; }
+.as52-btn { cursor:pointer; }
+.f52 { margin-top:12px; } .f52-lec { margin:0 0 10px; font-size:12.5px; color:var(--text-soft); line-height:1.5; }
+.f52-alt { border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:10px; } .f52-alt.top { border-left:3px solid var(--accent); }
+.f52-alt header { margin-bottom:4px; } .f52-alt h5 { margin:2px 0 0; font-size:14px; } .f52-alt h5 small { font-weight:500; color:var(--text-faint); font-size:12px; }
+.f52-ord { font-size:10px; font-weight:650; letter-spacing:.07em; text-transform:uppercase; color:var(--accent); }
+.f52-t { margin:6px 0 8px; } .f52-t td small { color:var(--text-faint); }
+.f52-cob { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:4px 12px; }
+.f52-cob > div { display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto 6px; gap:3px 8px; align-items:center; font-size:11.5px; } .f52-cob > div > span:first-child { color:var(--text-faint); font-weight:600; } .f52-cob .f52-cb { grid-column:1 / -1; grid-row:2; }
+.f52-cb { height:6px; background:var(--surface-2); border-radius:3px; overflow:hidden; } .f52-cb i { display:block; height:100%; } .f52-cb.ok i { background:var(--good); } .f52-cb.md i { background:var(--warn); } .f52-cb.bj i { background:var(--danger); }
+.f52-cob b { font:600 11px var(--f-mono); text-align:right; grid-row:1; grid-column:2; } .f52-na { grid-column:2; color:var(--text-faint); font-size:11px; text-align:right; }
+.f52 { margin-top:14px !important; } .f52-alts { display:flex; flex-direction:column; gap:10px; } .f52-alt { overflow-x:auto; } .f52-alts .f52-alt { margin:0; } .f52-t td:first-child { min-width:150px; }
+.f52-nota { margin:6px 0 0; font-size:11.5px; color:var(--text-faint); }
+.f52-fol { border-top:1px solid var(--border); padding-top:8px; margin-top:6px; } .f52-fol > div { padding:6px 0; font-size:12.5px; } .f52-fol small { color:var(--text-faint); } .f52-fol > div > span { display:block; font-size:11.5px; color:var(--text-soft); }
+.c52 { margin:0 0 12px; border-top:3px solid var(--accent) !important; }
+.c52-g { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+.c52-s { border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; }
+.c52-s header { display:flex; flex-direction:column; gap:3px; } .c52-s h5 { margin:0; font-size:14px; }
+.c52-e { font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:6px; align-self:flex-start; background:var(--surface-2); color:var(--text-soft); }
+.c52-e.bj { background:var(--danger-soft); color:var(--danger); } .c52-e.md { background:var(--warn-soft); color:var(--warn); } .c52-e.ok { background:var(--good-soft); color:var(--good); }
+.c52-p { display:grid; grid-template-columns:18px 1fr; gap:6px; padding:6px 0; border-top:1px solid var(--border); font-size:12.5px; }
+.c52-p small { color:var(--text-faint); } .c52-p span { display:block; font-size:11.5px; color:var(--text-soft); margin-top:1px; } .c52-p em { display:block; font-style:normal; font-size:11px; color:var(--text-faint); margin-top:2px; }
+.c52-r { margin:4px 0 0; font-size:11.5px; color:var(--text-soft); border-left:3px solid var(--info); padding:4px 8px; background:color-mix(in srgb, var(--info-soft) 50%, transparent); border-radius:0 6px 6px 0; }
+@media (max-width: 1000px) { .c52-g { grid-template-columns:1fr; } .f52-cob { grid-template-columns:repeat(2, minmax(0,1fr)); } .as52-dos { grid-template-columns:1fr; } }
