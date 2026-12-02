@@ -3550,6 +3550,19 @@ svg.e65 circle { stroke-width:calc(1.6px * var(--k65, 1)); }
 .b72-k tbody tr { cursor:default; }
 @media (max-width: 760px) { .b72-ex > div { grid-template-columns:1fr; gap:4px; } .b72-ex em { text-align:left; } }
 
+/* ================= v73 · Paneles de formularios ================= */
+.wa73 { background:rgba(242,182,97,.09) !important; color:var(--text-soft) !important; }
+.fl73 { list-style:none; margin:8px 0 6px; padding:0; position:relative; }
+.fl73::before { content:''; position:absolute; left:4px; top:6px; bottom:6px; width:1px; background:var(--border-strong); }
+.fl73 li { position:relative; display:grid; grid-template-columns:62px 1fr; gap:8px; padding:6px 0 6px 16px; font-size:12.5px; color:var(--text-soft); }
+.fl73 li::before { content:''; position:absolute; left:0; top:11px; width:9px; height:9px; border-radius:50%; background:var(--surface-2); box-shadow:inset 0 0 0 2px var(--accent); }
+.fl73 li.pas { opacity:.5; } .fl73 time { font:500 12px var(--f-mono); color:var(--text); }
+.mu73 { position:relative; display:flex; align-items:flex-end; gap:6px; height:90px; margin:10px 0 6px; padding-bottom:16px; }
+.mu73 > div { flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; position:relative; }
+.mu73 u { display:block; width:100%; max-width:22px; border-radius:3px 3px 0 0; background:rgba(201,215,168,.55); } .mu73 u.so { background:var(--danger); }
+.mu73 small { position:absolute; bottom:-16px; font:400 10px var(--f-mono); color:var(--text-faint); }
+.mu73 > i { position:absolute; left:0; right:0; height:0; border-top:1px dashed var(--warn); margin-bottom:16px; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4228,7 +4241,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '72.0';
+const APP_VERSION = '73.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -30649,7 +30662,52 @@ function panelBodega72() { const B = bodega72(); const abiertos = B.L.filter(x =
 function tazaDe72(pid) { try { const c = (TZ.cataciones || []).filter(x => x.partidaId === pid).sort((a, b) => b.fecha.localeCompare(a.fecha))[0]; return c ? puntajeSCA(c) : null; } catch (e) { return null; } }
 /* Indicadores del año en curso: el costo por carga es el mismo de toda la app (año completo). El del costeo contable,
    que solo reparte lo ya causado entre lo ya producido, queda aparte como costoCargaContable. */
-(function () { const _ind = indicadores; indicadores = function (r) { const I = _ind.apply(this, arguments); try { const an = hoyLocal().slice(0, 4); if (r && String(r.desde) === an + '-01-01' && String(r.hasta) >= hoyLocal()) { const c = costoCargaAnio71(an); if (c) { I.costoCargaContable = I.costoCargaProd; I.costoCargaProd = c; } } } catch (e) {} return I; }; })();
+(function () { const _ind = indicadores; indicadores = function (r) { const I = _ind.apply(this, arguments); try { const an = hoyLocal().slice(0, 4); if (r && String(r.desde) === an + '-01-01' && String(r.hasta) >= hoyLocal()) { const c = costoCargaAnio71(an); if (c) { I.costoCargaContable = I.costoCargaProd; I.costoCargaProd = c; } } } catch (e) {}
+  /* Precio promedio por carga: solo las ventas de pergamino (el ingreso contable también trae la marca, la tienda y otros ingresos) */
+  try { const vs = ventas.filter(v => v.fecha >= r.desde && v.fecha <= r.hasta); const kg = vs.reduce((s, v) => s + n0(v.kg), 0); if (kg) { I.precioCargaContable = I.precioCarga; I.precioCarga = vs.reduce((s, v) => s + n0(valorVenta(v).neto), 0) / kg * CARGA; } } catch (e) {} return I; }; })();
+
+/* ================= v73 · Formularios con panel de contexto =================
+   Orden de trabajo, floración, muestreo y conteo de frutos muestran al lado, en vivo, lo que cada dato significa:
+   presupuesto y comparación con la vez anterior; el calendario que genera la floración; la tendencia del muestreo;
+   la cosecha que proyecta el conteo. */
+const v73 = id => (document.getElementById(id) || {}).value || '';
+function ladoOT73() { const lt = lotes.find(l => l.id === v73('ot-lote')); const ha = n0(v73('ot-area')) || n0(lt && lt.hectareas) || 1; const tipo = v73('ot-tipo'); const f = v73('ot-fecha') || hoyLocal();
+  const jor = n0(v73('ot-jornales')); const mo = jor * costoJornalTotal(); let ins = 0; document.querySelectorAll('#modal-box [id^="ins-ot-"][id$="-cant"]').forEach(c => { const k = c.id.replace('-cant', '-costo'); ins += n0(c.value) * n0(v73(k)); }); const tot = mo + ins;
+  const prev = labores.filter(l => l.tipo === tipo && (!lt || l.loteId === lt.id) && l.fecha < f).sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
+  const pl = planesAgro.find(a => a.tipo === tipo && (!lt || a.loteId === lt.id) && fechaActividad(a).slice(0, 7) === f.slice(0, 7) && !a.otId);
+  const ini = sumaDias46(f, -((parseFecha(f).getUTCDay() + 6) % 7)); const sem = ordenes.filter(o => o.fechaProgramada >= ini && o.fechaProgramada <= sumaDias46(ini, 6) && o.estado !== 'Cancelada' && o.estado !== 'Cerrada'); const jSem = sem.reduce((s, o) => s + n0(o.presupuesto && o.presupuesto.jornales), 0);
+  const std = LABOR_STD[tipo]; const ref = std && std.jh ? std.jh * ha : 0; const ciclo = CICLO70[tipo]; const dUlt = prev ? diasEntre70(prev.fecha, f) : null;
+  lado66('Presupuesto de la orden', `<div class="fx66-big"><span>Total presupuestado</span><b>${fmt(tot)}</b><small>${fmt(tot / ha)} por hectárea · ${num(redondear(ha, 2))} ha</small></div>
+    ${fil66('Mano de obra', fmt(mo) + `<small>${num(redondear(jor, 1))} jornales × ${fmt(costoJornalTotal())}</small>`)}${fil66('Insumos', fmt(ins))}
+    ${ref ? fil66('Jornales de referencia', num(redondear(ref, 1)) + (jor ? `<small class="${jor > ref * 1.25 ? 'dn' : jor < ref * .6 ? 'wa' : 'up'}">${jor > ref * 1.25 ? 'por encima de la referencia' : jor < ref * .6 ? 'muy por debajo: revise' : 'en rango'}</small>` : '')) : ''}
+    <h5>Antecedentes</h5>${prev ? fil66('La vez anterior', fmt(prev.costo) + `<small>${fechaCorta(prev.fecha)} · hace ${dUlt} días${ciclo ? ' · ciclo de ' + ciclo : ''}</small>`) : fil66('La vez anterior', 'sin registro en este lote')}
+    ${ciclo && dUlt != null && dUlt < ciclo * .6 ? `<p class="fx66-n wa73">Han pasado ${dUlt} días desde la última ${esc(abrevLabor(tipo).toLowerCase())}; el ciclo normal es de ${ciclo}. Confirme que hace falta.</p>` : ''}
+    ${pl ? `<p class="fx66-n">Cumple la actividad del plan de ${MESL70[pl.mes - 1].toLowerCase()} (presupuesto ${fmt(costoActividad(pl).total)}).${tot && costoActividad(pl).total ? ' Diferencia: ' + (tot >= costoActividad(pl).total ? '+' : '−') + fmt(Math.abs(tot - costoActividad(pl).total)) + '.' : ''}</p>` : ''}
+    <h5>Semana del ${fechaCorta(ini)}</h5>${fil66('Órdenes abiertas', num(sem.length))}${fil66('Jornales ya comprometidos', num(redondear(jSem, 1)) + `<small>con esta: ${num(redondear(jSem + jor, 1))} · ${num(redondear((jSem + jor) / 6, 1))} personas por día</small>`)}`); }
+function ladoFlor73() { const lid = v73('fl-l'), f = v73('fl-f'); if (!f) return; const c = cfgCampo(); const d = diasFlorCosecha(); const prin = (document.getElementById('fl-p') || {}).checked;
+  const hit = [...c.royaDias.map((x, i) => [sumaDias46(f, x), 'Roya · revisión ' + (i + 1)]), [sumaDias46(f, c.brocaVigilancia), 'Broca · empezar vigilancia'], [sumaDias46(f, c.brocaIni), 'Broca · inicia el periodo crítico'], [sumaDias46(f, d - c.ventanaCosecha), 'Cosecha · inicio de la ventana'], [sumaDias46(f, d + c.ventanaCosecha), 'Cosecha · fin de la ventana']].sort((a, b) => a[0].localeCompare(b[0]));
+  const otras = floraciones.filter(x => x.loteId === lid && x.fecha.slice(0, 4) === f.slice(0, 4) && x.fecha !== f).sort((a, b) => a.fecha.localeCompare(b.fecha)); const pr = otras.find(x => x.principal);
+  lado66('Lo que dispara esta floración', `<div class="fx66-big"><span>Cosecha esperada</span><b>${fechaCorta(sumaDias46(f, d - c.ventanaCosecha))} – ${fechaCorta(sumaDias46(f, d + c.ventanaCosecha))}</b><small>${d} días después de la floración${f.slice(0, 4) !== sumaDias46(f, d).slice(0, 4) ? ' · ' + sumaDias46(f, d).slice(0, 4) : ''}</small></div>
+    <ol class="fl73">${hit.map(([x, t]) => `<li class="${x < hoyLocal() ? 'pas' : ''}"><time>${fechaCorta(x)}</time><span>${t}</span></li>`).join('')}</ol>
+    ${prin && pr ? `<p class="fx66-n wa73">Ya hay una floración principal este año (${fechaCorta(pr.fecha)}). Si marca esta como principal, el calendario de la cosecha se calcula desde esta.</p>` : ''}
+    ${otras.length ? `<h5>Otras floraciones del año en el lote</h5>${otras.map(x => fil66(fechaCorta(x.fecha), esc(x.intensidad || '') + (x.principal ? ' · principal' : ''))).join('')}` : ''}`); }
+function ladoMuestreo73() { const t = v73('rm-tipo'); const T = TIPOS_MUESTREO[t]; const lid = (typeof mapaSt !== 'undefined' && mapaSt.loteId) || (lotesActivos()[0] || {}).id; const lt = lotes.find(l => l.id === lid); const cs = lid ? campanas(lid, t).slice(0, 6) : [];
+  const u = T && T.umbral ? T.umbral() : null; const ult = cs[0]; const dias = ult ? diasEntre70(ult.fecha, v73('rm-fecha') || hoyLocal()) : null; const ha = n0(lt && lt.hectareas) || 1; const nRec = Math.max(30, Math.round(30 * Math.sqrt(ha)));
+  const mx = Math.max(u || 0, ...cs.map(c => c.prom), 1);
+  lado66('Contexto del muestreo', `<div class="fx66-big"><span>Último ${esc(t.toLowerCase())}</span><b>${ult ? num(redondear(ult.prom, 1)) + (T.unidad ? ' ' + T.unidad : '') : '—'}</b><small>${ult ? fechaCorta(ult.fecha) + ' · hace ' + dias + ' días · ' + ult.n + ' plantas' : 'sin muestreos de este tipo en ' + esc(lt ? lt.nombre : 'el lote')}</small></div>
+    ${cs.length > 1 ? `<div class="mu73">${cs.slice().reverse().map(c => `<div title="${fechaCorta(c.fecha)} · ${num(redondear(c.prom, 2))}"><u style="height:${(c.prom / mx * 100).toFixed(0)}%" class="${u != null && c.prom > u ? 'so' : ''}"></u><small>${fechaCorta(c.fecha).split(' ')[0]}</small></div>`).join('')}${u != null ? `<i style="bottom:${(u / mx * 100).toFixed(0)}%"></i>` : ''}</div>` : ''}
+    ${u != null ? fil66('Umbral de acción', num(u) + (T.unidad ? ' ' + T.unidad : '')) : ''}${fil66('Plantas recomendadas', num(nRec) + `<small>para ${num(redondear(ha, 2))} ha, en zigzag por todo el lote</small>`)}
+    ${dias != null && dias > 45 ? `<p class="fx66-n wa73">El último ${esc(t.toLowerCase())} tiene ${dias} días. Para broca y roya se recomienda cada 30 días.</p>` : ''}`); }
+function ladoConteo73() { const lid = v73('co-l'); const c = { loteId: lid, fecha: v73('co-f'), arboles: n0(v73('co-a')), ramas: n0(v73('co-r')), frutos: n0(v73('co-fr')), perdidas: n0(v73('co-p')) }; if (!lid) return; const e = estimarConteo(c); const fac = n0(cfgMapa().factorPergamino) || 5;
+  const fp = floraciones.filter(x => x.loteId === lid && x.principal && x.fecha <= (c.fecha || hoyLocal())).sort((a, b) => b.fecha.localeCompare(a.fecha))[0]; const dd = fp && c.fecha ? diasEntre70(fp.fecha, c.fecha) : null;
+  const ant = conteos.filter(x => x.loteId === lid && x.fecha < (c.fecha || hoyLocal())).sort((a, b) => b.fecha.localeCompare(a.fecha))[0]; const ea = ant ? estimarConteo(ant) : null; const P = n0(precioRefCarga().v);
+  lado66('Cosecha que proyecta el conteo', `<div class="fx66-big"><span>Cereza estimada</span><b>${num(Math.round(e.kgCereza))} kg</b><small>${num(redondear(e.kgArb, 2))} kg por árbol × ${num(e.arboles)} árboles vivos</small></div>
+    ${fil66('Pergamino seco', num(Math.round(e.kgCPS)) + ' kg' + `<small>${num(redondear(e.cargas, 1))} cargas con factor ${num(fac)}</small>`)}${P ? fil66('Valor a precio FNC', fmt(e.cargas * P)) : ''}${fil66('Frutos por árbol', num(Math.round(c.ramas * c.frutos * (1 - c.perdidas / 100))))}
+    ${ea ? fil66('Conteo anterior', num(Math.round(ea.kgCereza)) + ' kg' + `<small>${fechaCorta(ant.fecha)} · ${e.kgCereza >= ea.kgCereza ? '+' : '−'}${num(Math.round(Math.abs(e.kgCereza - ea.kgCereza)))} kg</small>`) : ''}
+    ${dd != null ? `<p class="fx66-n ${dd < 90 || dd > 150 ? 'wa73' : ''}">${dd} días después de la floración principal del ${fechaCorta(fp.fecha)}. ${dd < 90 ? 'Antes de los 90 días todavía caen frutos: el conteo sale alto.' : dd > 150 ? 'Después de los 150 días ya puede haber frutos maduros caídos o recogidos.' : 'Está en la ventana recomendada (90 a 120 días).'}</p>` : ''}
+    ${c.arboles && c.arboles < 30 ? `<p class="fx66-n wa73">Con menos de 30 árboles muestreados el error de la estimación es alto.</p>` : ''}`); }
+(function () { const F = [['ot-tipo', ladoOT73], ['fl-f', ladoFlor73], ['rm-tipo', ladoMuestreo73], ['co-fr', ladoConteo73]];
+  const _o = openModal; openModal = function () { const r = _o.apply(this, arguments); try { const box = document.getElementById('modal-box'); const hit = F.find(([id]) => box && box.querySelector('#' + id)); if (hit) { const fn = () => { try { hit[1](); } catch (e) { dlog('✗ panel 73: ' + e.message, 'err'); } }; setTimeout(fn, 30); const h = () => { clearTimeout(box._t73); box._t73 = setTimeout(fn, 120); }; box.addEventListener('input', h); box.addEventListener('change', h); box.addEventListener('click', e => { if (e.target.closest('button')) h(); }); } } catch (e) {} return r; }; })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
