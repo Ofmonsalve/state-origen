@@ -1,0 +1,30 @@
+/* ================= v66 · Formularios con panel vivo ================= */
+.modal-box.fx66-box { width:min(1180px, calc(100vw - 48px)) !important; max-width:none !important; }
+.fx66 { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:22px; align-items:start; }
+.fx66-main { min-width:0; }
+.fx66-side { position:sticky; top:0; padding:16px 18px; border-radius:14px; background:var(--surface-2); box-shadow:inset 0 0 0 1px var(--border); max-height:calc(100vh - 220px); overflow:auto; }
+.fx66-side h4 { margin:0 0 12px; font:500 11px var(--f-body); letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+.fx66-side h5 { margin:16px 0 4px; font:500 11px var(--f-body); letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint); }
+.fx66-big { display:flex; flex-direction:column; gap:2px; padding-bottom:12px; border-bottom:1px solid var(--border); margin-bottom:6px; }
+.fx66-big span { font-size:12px; color:var(--text-faint); }
+.fx66-big b { font:400 28px/1.15 var(--f-mono); letter-spacing:-.05em; color:var(--text); }
+.fx66-big small { font-size:12px; color:var(--text-soft); }
+.fx66-l { display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--border); font-size:12.5px; }
+.fx66-l span { color:var(--text-faint); } .fx66-l b { font:500 12.5px var(--f-mono); letter-spacing:-.02em; color:var(--text); text-align:right; }
+.fx66-l.up b, .fx66-n.up { color:var(--good) !important; } .fx66-l.dn b { color:var(--danger); } .fx66-n.wa { color:var(--warn) !important; }
+.fx66-n { margin:10px 0 0; font-size:12px; line-height:1.5; color:var(--text-faint); }
+.fx66-as { width:100%; border-collapse:collapse; font-size:12px; }
+.fx66-as th { text-align:left; font-weight:500; color:var(--text-faint); padding:4px 0; border-bottom:1px solid var(--border-strong); }
+.fx66-as td { padding:7px 0; border-bottom:1px solid var(--border); color:var(--text-soft); vertical-align:top; }
+.fx66-as td .mono { display:block; font-size:11px; color:var(--accent); }
+.fx66-as .n { text-align:right; font-family:var(--f-mono); letter-spacing:-.02em; color:var(--text); padding-left:8px; white-space:nowrap; }
+.fx66-bar { height:4px; border-radius:2px; background:var(--surface-3); margin-top:8px; overflow:hidden; } .fx66-bar i { display:block; height:100%; background:var(--accent); border-radius:2px; }
+.fx66-side .btn { margin-top:8px; }
+/* Formularios: secciones con aire y campos más legibles */
+.modal-box .fgrid { gap:14px 16px !important; }
+.modal-box label.f { font-size:12.5px !important; font-weight:500 !important; color:var(--text-soft) !important; gap:7px !important; }
+.modal-box input:not([type=checkbox]):not([type=radio]), .modal-box select { min-height:42px; font-size:14px !important; }
+.modal-box .sec-label { margin-top:22px !important; }
+@media (max-width: 980px) { .fx66 { grid-template-columns:1fr; } .fx66-side { position:static; max-height:none; } }
+#modal-box label.f:has(> .fch61) { padding-right:96px; }
+#modal-box label.f:has(> .fch61) > input { margin-right:-96px; width:calc(100% + 96px); }

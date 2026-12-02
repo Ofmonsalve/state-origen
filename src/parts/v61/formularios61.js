@@ -36,7 +36,7 @@ let foto61 = '';
 /* 3 · Atajos de fecha y lectura de pesos */
 const MONEDA61 = /(\(\$\)|precio|valor|monto|costo|tarifa|bonificaci|descuento|anticipo|pr[eé]stamo|salario|pago|ingreso|gasto)/i;
 const NO_MONEDA61 = /(kg|%|ha\b|cm|mm|horas|jornal|plantas|personas|trabajadores|factor|cantidad|unidades|und|días|dias|g\/|cargas)/i;
-function mejorarCampos61(root) { (root || document).querySelectorAll('#modal-box input[type="date"], .j44 input[type="date"]').forEach(i => { if (i.dataset.f61) return; i.dataset.f61 = '1'; const w = document.createElement('span'); w.className = 'fch61';
+function mejorarCampos61(root) { (root || document).querySelectorAll('#modal-box input[type="date"], .j44 input[type="date"]').forEach(i => { if (i.dataset.f61) return; i.dataset.f61 = '1'; const lb = i.closest('label'); if (lb && /venc|hasta|fin\b|próxim|program/i.test(lb.textContent)) return; const w = document.createElement('span'); w.className = 'fch61';
     const pon = d => { i.value = d; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); };
     w.innerHTML = '<button type="button" data-d="0">Hoy</button><button type="button" data-d="-1">Ayer</button>'; w.querySelectorAll('button').forEach(b => b.onclick = () => pon(sumaDias46(hoyLocal(), +b.dataset.d))); i.insertAdjacentElement('afterend', w); });
   (root || document).querySelectorAll('#modal-box label.f').forEach(l => { const i = l.querySelector('input:not([type]), input[type="text"], input[type="number"]'); if (!i || i.dataset.m61) return; const t = (l.childNodes[0] && l.childNodes[0].textContent || l.textContent).trim();
