@@ -1,5 +1,5 @@
 import json
-s=open('state-origen-v83.html',encoding='utf-8').read()
+s=open('state-origen-v84.html',encoding='utf-8').read()
 exec(open('demo26.py',encoding='utf-8').read()); _d=json.load(open('demo20.json',encoding='utf-8')); exec(open('demo70.py',encoding='utf-8').read()); _d.update(demo26()); _d.update(demo70())
 _d.setdefault('climaConfig', {})['inv80'] = INV80; _d['activos'] = list(_d.get('activos', [])) + ACT80; _d['empleados'] = list(_d.get('empleados') or []) + EMP81; _d['climaConfig']['nom81'] = NOM81
 demo=json.dumps(_d, ensure_ascii=False)
