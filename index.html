@@ -3880,6 +3880,13 @@ button.o85-plan.fuera { background:color-mix(in srgb, var(--warn) 14%, transpare
 .p85-r .btn { flex:none; }
 .c85 a.btn, .p85-r a.btn { text-decoration:none; }
 
+/* ================= v86 · Planta completa por etapa ================= */
+.f84-fig { aspect-ratio:auto; height:250px; background:radial-gradient(90% 85% at 50% 35%, color-mix(in srgb, var(--ec) 16%, #1A2017), #0E120D 75%); }
+.f86-fig { position:absolute; inset:0; display:flex; justify-content:center; align-items:flex-end; padding-top:12px; }
+.f86-fig .f86-pl { height:100%; width:auto; max-width:72%; }
+.f86-txt { position:absolute; right:14px; bottom:12px; z-index:2; font-size:12px; color:rgba(255,255,255,.75); text-align:right; max-width:45%; }
+.f84-fig.con-foto .f86-fig { visibility:hidden; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4562,7 +4569,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '85.0';
+const APP_VERSION = '86.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -31469,7 +31476,7 @@ function dibujoPlanta83(D, w) { w = w || 220; const H = Math.round(w * 1.25); co
   if (D.est === 'A') return `<svg viewBox="0 0 ${w} ${H}" class="pl83-svg">${suelo}<circle cx="${cx}" cy="${base - 4}" r="${10 * sc}" fill="none" stroke="#F07C6C" stroke-dasharray="3 3"/><text x="${cx}" y="${base - 24 * sc}" text-anchor="middle" class="pl83-t">sin planta</text></svg>`;
   const seca = D.est === 'M'; const v = Math.round(D.vigor || 4); const PAL = seca ? ['#6B5A3E', '#5A4A33', '#7A6848'] : v <= 2 ? ['#7E9C4C', '#6C8A40', '#93AE5C'] : v >= 4 ? ['#2F6A33', '#245A2B', '#3D7B3C'] : ['#4B7E3A', '#3E6E33', '#5A8B44'];
   const hoja = (x, y, ang, L, W, col, roya, clor) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(0)})"><path d="M0,0 Q${(L * 0.45).toFixed(1)},${(-W).toFixed(1)} ${L.toFixed(1)},0 Q${(L * 0.45).toFixed(1)},${W.toFixed(1)} 0,0Z" fill="${col}"/>${clor ? `<path d="M${(L * 0.2).toFixed(1)},0 Q${(L * 0.5).toFixed(1)},${(-W * 0.7).toFixed(1)} ${(L * 0.85).toFixed(1)},0 Q${(L * 0.5).toFixed(1)},${(W * 0.7).toFixed(1)} ${(L * 0.2).toFixed(1)},0Z" fill="#CFC25A" opacity=".55"/>` : ''}<path d="M0,0 L${(L * 0.92).toFixed(1)},0" stroke="rgba(255,255,255,.14)" stroke-width="${(0.6 * sc).toFixed(2)}"/>${roya ? `<circle cx="${(L * 0.55).toFixed(1)}" cy="${(W * 0.2).toFixed(1)}" r="${(1.5 * sc).toFixed(1)}" fill="#E8902C"/><circle cx="${(L * 0.35).toFixed(1)}" cy="${(-W * 0.25).toFixed(1)}" r="${(1.1 * sc).toFixed(1)}" fill="#F0A23C"/>` : ''}</g>`;
-  const cereza = (x, y) => { const bb = D.bbch; const col = bb >= 88 ? (R() < 0.8 ? '#B3232B' : '#6E1A1F') : bb >= 85 ? (R() < 0.5 ? '#D4542C' : '#E3AE38') : bb >= 79 ? '#79A043' : '#9BC062'; const br = D.probs.includes('Broca') && R() < 0.35; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.1 * sc).toFixed(1)}" fill="${col}"/><circle cx="${(x - 0.6 * sc).toFixed(1)}" cy="${(y - 0.7 * sc).toFixed(1)}" r="${(0.6 * sc).toFixed(1)}" fill="rgba(255,255,255,.35)"/>${br ? `<circle cx="${(x + 0.5 * sc).toFixed(1)}" cy="${(y + 0.6 * sc).toFixed(1)}" r="${(0.65 * sc).toFixed(1)}" fill="#120C0A"/>` : ''}`; };
+  const cereza = (x, y) => { const bb = D.bbch; const col = bb >= 88 ? (R() < 0.8 ? '#B3232B' : '#6E1A1F') : bb >= 85 ? (R() < 0.5 ? '#D4542C' : '#E3AE38') : bb >= 79 ? '#79A043' : '#9BC062'; const br = D.probs.includes('Broca') && R() < 0.35; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((bb < 75 ? 1.9 : 3.1) * sc).toFixed(1)}" fill="${col}" stroke="rgba(0,0,0,.25)" stroke-width="${(0.3 * sc).toFixed(2)}"/><circle cx="${(x - 0.6 * sc).toFixed(1)}" cy="${(y - 0.7 * sc).toFixed(1)}" r="${(0.6 * sc).toFixed(1)}" fill="rgba(255,255,255,.35)"/>${br ? `<circle cx="${(x + 0.5 * sc).toFixed(1)}" cy="${(y + 0.6 * sc).toFixed(1)}" r="${(0.65 * sc).toFixed(1)}" fill="#120C0A"/>` : ''}`; };
   const roya = D.probs.includes('Roya'), clor = D.probs.includes('Deficiencia nutricional');
   const nodos = Math.max(7, Math.min(17, Math.round(6 + e * 1.6))); const atras = [], frente = [], frutos = [];
   for (let k = 0; k < nodos; k++) { const t = (k + 1) / (nodos + 0.6); const y = base - alto * (0.1 + t * 0.88); const lateral = k % 2 === 0; const caida = k < (e > 5 ? 2 : 1) && e > 3; if (caida) continue;
@@ -31478,6 +31485,7 @@ function dibujoPlanta83(D, w) { w = w || 220; const H = Math.round(w * 1.25); co
       const nh = seca ? 1 : Math.max(2, Math.round(L / (9 * sc))); for (let h = 0; h < nh; h++) { const u = (h + 0.8) / (nh + 0.3); const bx = (1 - u) * (1 - u) * cx + 2 * (1 - u) * u * qx + u * u * ex, by = (1 - u) * (1 - u) * y + 2 * (1 - u) * u * qy + u * u * ey; const dir = Math.atan2(ey - qy, ex - qx) * 180 / Math.PI; const Lh = (14 - t * 4.5) * sc * (0.85 + R() * 0.3), Wh = Lh * 0.36;
         [-1, 1].forEach(lo => capa.push(hoja(bx, by, dir + lo * (38 + R() * 18) + 12, Lh, Wh, PAL[Math.floor(R() * 3)], roya && R() < 0.5, clor && R() < 0.6)));
         if (!seca && D.bbch != null && D.bbch >= 70 && t < 0.82 && h < nh - 1 && R() < (D.carga === 'alta' ? 0.95 : D.carga === 'baja' ? 0.35 : 0.7)) { const n = 2 + Math.floor(R() * 4); for (let c = 0; c < n; c++) frutos.push(cereza(bx + (R() - 0.5) * 4 * sc, by + 1.5 * sc + (R() - 0.3) * 3 * sc)); }
+        if (!seca && D.bbch != null && D.bbch >= 51 && D.bbch < 60 && t < 0.85 && R() < 0.75) for (let c = 0; c < 6; c++) { const ex = bx + (R() - 0.5) * 5 * sc, ey = by + (0.5 + R() * 2) * sc; frutos.push(`<ellipse cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" rx="${(0.75 * sc).toFixed(2)}" ry="${(1.9 * sc).toFixed(2)}" transform="rotate(${Math.round((R() - 0.5) * 70)} ${ex.toFixed(1)} ${ey.toFixed(1)})" fill="${R() < 0.5 ? '#E6EBC4' : '#CBD89A'}"/>`); }
         if (!seca && D.bbch != null && D.bbch >= 60 && D.bbch < 70 && t < 0.8 && R() < 0.6) for (let c = 0; c < 4; c++) frutos.push(`<circle cx="${(bx + (R() - 0.5) * 4 * sc).toFixed(1)}" cy="${(by + 1.5 * sc).toFixed(1)}" r="${(1.4 * sc).toFixed(1)}" fill="#F6F2E4"/>`); } }); }
   const brote = seca ? '' : [0, 1, 2].map(i => hoja(cx, top + 4 * sc + i * 3 * sc, (i % 2 ? 1 : -1) * (60 + i * 10) - 90, 6 * sc, 2.4 * sc, '#8CC25A', false, false)).join('');
   let s = `<svg viewBox="0 0 ${w} ${H}" class="pl83-svg" role="img" aria-label="Dibujo de la planta ${esc(D.cod)}"><defs><linearGradient id="tr83" x1="0" x2="1"><stop offset="0" stop-color="#4E3B27"/><stop offset=".6" stop-color="#7A6040"/><stop offset="1" stop-color="#5B4630"/></linearGradient></defs>${suelo}${atras.join('')}`;
@@ -32064,6 +32072,14 @@ function pdfOrden85(o, soloFormato) { if (!window.jspdf) { toast('No se pudo car
   R.guardar((soloFormato ? 'formato-' : 'orden-') + o.numero + '-' + pdfT(nombreLote(o.loteId)).replace(/\s+/g, '-') + '.pdf'); }
 exportarOTPDF = function (id) { const o = ordenes.find(x => x.id === id); if (o) pdfOrden85(o, false); };
 function formatoPDF85(id) { const o = ordenes.find(x => x.id === id); if (o) pdfOrden85(o, true); }
+
+/* ================= v86 · Cada etapa del plan de fertilización se ve en la planta completa ================= */
+const PLANTA84 = { post: { bbch: null, vigor: 3, carga: 'baja', txt: 'después de cosechar: follaje cansado, ramas nuevas' }, pre: { bbch: 57, vigor: 4, carga: 'alta', txt: 'botones florales en las ramas' }, flor: { bbch: 65, vigor: 4, carga: 'alta', txt: 'en plena flor' }, cuaj: { bbch: 72, vigor: 4, carga: 'alta', txt: 'fruto verde pequeño' }, llen: { bbch: 79, vigor: 5, carga: 'alta', txt: 'fruto verde lleno' } };
+function plantaEtapa84(k) { const P = PLANTA84[k] || PLANTA84.post; const D = { cod: 'ETAPA84-' + k, edad: 5, est: 'S', vigor: P.vigor, probs: [], bbch: P.bbch, carga: P.carga, H: [], ia: [] };
+  let s = dibujoPlanta83(D, 240); s = s.replace(/<text[^>]*class="pl83-t"[^>]*>[^<]*<\/text>/g, '').replace('class="pl83-svg"', 'class="pl83-svg f86-pl"');
+  if (k === 'post') { let n = 0; s = s.replace(/fill="#(4B7E3A|3E6E33|5A8B44)"/g, m => { n++; return n % 4 === 0 ? 'fill="#B3A447"' : n % 9 === 0 ? 'fill="#8A6A3A"' : m; }); } // hojas amarillas y secas: la planta quedó agotada
+  return `<div class="f86-fig" data-k="${k}">${s}<span class="f86-txt">${esc(P.txt)}</span></div>`; }
+rama84 = function (k) { return plantaEtapa84(k); };
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {

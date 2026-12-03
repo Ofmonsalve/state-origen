@@ -1,0 +1,6 @@
+/* ================= v86 · Planta completa por etapa ================= */
+.f84-fig { aspect-ratio:auto; height:250px; background:radial-gradient(90% 85% at 50% 35%, color-mix(in srgb, var(--ec) 16%, #1A2017), #0E120D 75%); }
+.f86-fig { position:absolute; inset:0; display:flex; justify-content:center; align-items:flex-end; padding-top:12px; }
+.f86-fig .f86-pl { height:100%; width:auto; max-width:72%; }
+.f86-txt { position:absolute; right:14px; bottom:12px; z-index:2; font-size:12px; color:rgba(255,255,255,.75); text-align:right; max-width:45%; }
+.f84-fig.con-foto .f86-fig { visibility:hidden; }
