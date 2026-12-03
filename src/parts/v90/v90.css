@@ -1,0 +1,6 @@
+/* v90 · finca en foco */
+.fo90 { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 14px; padding:9px 14px; border-radius:12px; background:color-mix(in srgb, var(--accent) 9%, var(--surface-2)); border:1px solid color-mix(in srgb, var(--accent) 28%, transparent); font-size:13px; color:var(--text-soft); }
+.fo90 > i { width:8px; height:8px; border-radius:50%; background:var(--accent); flex:none; box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+.fo90 > span { flex:1 1 280px; } .fo90 b { color:var(--text); }
+.as90 { max-height:52vh; overflow:auto; display:grid; gap:4px; margin-top:10px; }
+.as90-r { display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--border); border-radius:10px; } .as90-r > div { flex:1; min-width:0; display:flex; flex-direction:column; } .as90-r span { font-size:12px; color:var(--text-faint); } .as90-r select { max-width:46%; }
