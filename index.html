@@ -3924,6 +3924,8 @@ button.o85-plan.fuera { background:color-mix(in srgb, var(--warn) 14%, transpare
 .as90 { max-height:52vh; overflow:auto; display:grid; gap:4px; margin-top:10px; }
 .as90-r { display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--border); border-radius:10px; } .as90-r > div { flex:1; min-width:0; display:flex; flex-direction:column; } .as90-r span { font-size:12px; color:var(--text-faint); } .as90-r select { max-width:46%; }
 
+/* v91 */
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4606,7 +4608,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '90.0';
+const APP_VERSION = '91.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -10915,7 +10917,7 @@ class InformePDF {
     try { if (typeof FUENTES_PDF !== 'undefined') { Object.entries(FUENTES_PDF).forEach(([n, b]) => d.addFileToVFS(n + '.ttf', b));
       d.addFont('Figtree-Regular.ttf', 'Figtree', 'normal'); d.addFont('Figtree-SemiBold.ttf', 'Figtree', 'medium'); d.addFont('Figtree-Bold.ttf', 'Figtree', 'bold'); d.addFont('Figtree-ExtraBold.ttf', 'Figtree', 'black'); if (FUENTES_PDF['GeistMono-Regular']) { d.addFont('GeistMono-Regular.ttf', 'GeistMono', 'normal'); d.addFont('GeistMono-Medium.ttf', 'GeistMono', 'medium'); this.monoOk = true; }
       d.setFont('Figtree', 'normal'); this.fam = 'Figtree'; this.uni = true; } } catch (e) { this.fam = 'helvetica'; this.uni = false; }
-    const f = this.o.fincaId ? fincas.find(x => x.id === this.o.fincaId) : (fincasActivas()[0] || fincas[0]);
+    const f = this.o.fincaId ? fincas.find(x => x.id === this.o.fincaId) : ((window.__scope90 && fincas.find(x => x.id === window.__scope90)) || fincasActivas()[0] || fincas[0]);
     this.finca = f || { nombre: 'Finca' }; this.emitido = hoyLocal();
     this.ref = (this.o.codigo || 'INF') + '-' + this.emitido.replace(/-/g, '');
   }
@@ -14949,7 +14951,7 @@ function repPlanillaCampo28(p) { const l = lotes.find(x => x.id === p.lote) || l
 /* ---------- Comprobantes de pago de un periodo en un solo PDF (dos por hoja) ---------- */
 function repComprobantesLote28(p) { const rg = rangoReporte(p.periodo || 'ult30'); const ps = pagos.filter(x => x.fecha >= rg.desde && x.fecha <= rg.hasta).sort((a, b) => a.fecha.localeCompare(b.fecha) || nombreTrabajador(a.trabajadorId).localeCompare(nombreTrabajador(b.trabajadorId)));
   const R = new InformePDF({ titulo: 'Comprobantes de pago', subtitulo: 'Recolección del periodo', codigo: 'CPG', periodo: fechaPDF(rg.desde) + ' – ' + fechaPDF(rg.hasta), margen: 13 }); R.o.glosario = false; const d = R.doc; const altoC = (R.H - 2 * 12) / 2;
-  if (!ps.length) { R.f('bold', 12, PDFC.tinta); R.texto('No hay pagos registrados en el periodo.', R.x0, 30); }
+  if (!ps.length) { vacioComprobantes91(R, rg); const b0 = R.doc.output('blob'); ofrecerDescarga(nombreArchivo('comprobantes-' + rg.desde + '-a-' + rg.hasta), b0); return b0; }
   ps.forEach((pg, i) => { if (i && i % 2 === 0) d.addPage(); const y0 = 12 + (i % 2) * altoC; const t = trabajadores.find(x => x.id === pg.trabajadorId) || { nombre: nombreTrabajador(pg.trabajadorId) }; const x0 = R.x0, w = R.cw;
     if (i % 2 === 1) { R.draw(PDFC.linea, 0.3); d.setLineDashPattern([1.5, 1.2], 0); d.line(4, y0 - 2, R.W - 4, y0 - 2); d.setLineDashPattern([], 0); R.f('normal', 6, PDFC.tenue); R.texto('✂  cortar aquí', R.W - 6, y0 - 3, { align: 'right' }); }
     R.fill(PDFC.lavado2); d.roundedRect(x0, y0 + 2, w, 18, 3, 3, 'F'); R.sello(x0 + 4, y0 + 7); R.f('bold', 11, PDFC.tinta); R.texto('Comprobante de pago', x0 + 15, y0 + 9.5); R.f('normal', 7.4, PDFC.tenue); R.texto((R.finca.nombre || '') + ' · ' + (pg.motivo || 'Pago de recolección'), x0 + 15, y0 + 14);
@@ -31440,7 +31442,8 @@ function paramForm81() { const P = NOM().param; openModal(`<h3>Parámetros de le
     <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="guardarParam81()">Guardar</button></div>`); }
 function guardarParam81() { const g = k => (document.getElementById(k) || {}).value; Object.assign(NOM().param, { anio: n0(g('p81-y')), smmlv: n0(g('p81-s')), aux: n0(g('p81-a')), horasMes: n0(g('p81-h')) || 220, factorHED: n0(g('p81-d')) || 1.25, factorHEN: n0(g('p81-n')) || 1.75, exonerado: document.getElementById('p81-x').checked }); guardarEstado(); closeModal(); per81('nomina'); toast('Parámetros guardados', 'ok'); }
 async function pagarNomina81(m) { const N = nominaMes81(m); const t = N.reduce((s, x) => s + x.neto, 0); if (!await dialogo61({ titulo: 'Registrar pago de la nómina', texto: 'Neto pagado a ' + N.length + ' persona(s): ' + fmt(t) + '. Queda la fecha de pago para el desprendible.', si: 'Registrar pago' })) return; NOM().pagos[m] = { fecha: hoyLocal(), neto: t }; guardarEstado(); per81('nomina'); toast('Nómina de ' + mesCorto(m) + ' registrada como pagada', 'ok'); }
-function desprendibles81(m) { if (!window.jspdf) { toast('No se pudo cargar el generador de PDF.', 'err'); return; } try { const N = nominaMes81(m); const R = new InformePDF({ titulo: 'Desprendibles de nómina', subtitulo: MESL70[Number(m.slice(5)) - 1] + ' de ' + m.slice(0, 4) + ' · ' + N.length + ' persona(s)', codigo: 'NOM', periodo: mesCorto(m) }); const P$ = pdfPesos; const pg = NOM().pagos[m];
+function desprendibles81(m) { if (!window.jspdf) { toast('No se pudo cargar el generador de PDF.', 'err'); return; } try { const N = nominaMes81(m); const R = new InformePDF({ titulo: 'Desprendibles de nómina', subtitulo: MESL70[Number(m.slice(5)) - 1] + ' de ' + m.slice(0, 4) + ' · ' + N.length + ' persona(s)', codigo: 'NOM', periodo: mesCorto(m) }); const P$ = pdfPesos; const pg = NOM().pagos[m]; R.portada({ alto: 34 });
+  if (!N.length) R.nota('No hay empleados con nómina en este mes. Regístrelos en Personal › Empleados.', 'alerta');
   N.forEach((x, i) => { if (i) R.nuevaPagina(); R.seccion(i + 1, x.e.nombre, (x.e.cargo || '') + (x.e.cedula ? ' · C.C. ' + x.e.cedula : '') + ' · ' + (x.e.contrato || ''));
     R.kv([['Periodo', MESL70[Number(m.slice(5)) - 1] + ' ' + m.slice(0, 4)], ['Días liquidados', String(x.dias)], ['Salario mensual', P$(x.e.salario)], ['Fecha de pago', pg ? fechaCorta(pg.fecha) + ' ' + pg.fecha.slice(0, 4) : 'pendiente'], ['EPS', x.e.eps || '—'], ['Fondo de pensión', x.e.pension || '—']], 2);
     R.tabla({ cols: [{ t: 'Concepto', w: 3 }, { t: 'Devengado', a: 'right' }, { t: 'Deducido', a: 'right' }], filas: [['Salario (' + x.dias + ' días)', P$(x.base), ''], x.he ? ['Horas extra', P$(x.he), ''] : null, x.bono ? ['Bonificación', P$(x.bono), ''] : null, x.aux ? ['Auxilio de transporte', P$(x.aux), ''] : null, x.salud ? ['Salud (4 %)', '', P$(x.salud)] : null, x.pension ? ['Pensión (4 %)', '', P$(x.pension)] : null, x.fsp ? ['Fondo de solidaridad pensional (1 %)', '', P$(x.fsp)] : null, x.desc ? ['Descuentos y adelantos', '', P$(x.desc)] : null].filter(Boolean), total: ['Neto a pagar', P$(x.dev), P$(x.ded)] });
@@ -32294,6 +32297,24 @@ const selFinca90 = (id, val, vacio) => `<label class="f">Finca<select id="${id}"
 (function () { const _g = guardarActivo80; guardarActivo80 = function (id) { const e = document.getElementById('a80-fz'); const v = e ? e.value : undefined; const n = activos.length; const r = _g.apply(this, arguments); if (v !== undefined) { const x = id ? activos.find(y => y.id === id) : (activos.length > n ? activos[activos.length - 1] : null); if (x) { x.fincaId = v || null; guardarEstado(); } } return r; }; })();
 /* Lo nuevo que se registra con una finca en foco queda de esa finca */
 (function () { const _a = abrirMovimiento; abrirMovimiento = function (id) { const r = _a.apply(this, arguments); try { if (!id && foco82 && varias90() && window._mvDraft && !_mvDraft.fincaId) { _mvDraft.fincaId = foco82; pintarMovimiento(); } } catch (e) {} return r; }; })();
+
+/* ================= v91 · Informes: por finca en foco, y sin hojas en blanco ================= */
+/* Cada informe del catálogo se genera con los datos de la finca en foco (o de todas) */
+REPORTES.forEach(r => { if (r.fn && !r.fn._f91) { const f = r.fn; r.fn = function () { return conFoco90(f, this, arguments); }; r.fn._f91 = true; } });
+VIEWS90.reportes = 'Reportes';
+(function () { const _b = banda90; banda90 = function () { _b.apply(this, arguments); try { if (vistaActual === 'reportes') { const s = document.querySelector('#view-reportes .fo90 > span'); if (s) s.insertAdjacentText('beforeend', ' · Los informes salen solo con los datos de esta finca.'); } } catch (e) {} }; })();
+/* Comprobantes sin pagos en el periodo: en vez de una hoja casi vacía, lo que queda por pagar */
+function pendientesPago91(hasta) { const cub = r => pagos.some(p => (p.registroIds && p.registroIds.length) ? p.registroIds.includes(r.id) : (p.trabajadorId === r.trabajadorId && r.fecha >= (p.periodoInicio || '0000') && r.fecha <= (p.periodoFin || '9999')));
+  const M = new Map(); registros.filter(r => r.fecha <= hasta && !cub(r)).forEach(r => { const o = M.get(r.trabajadorId) || { id: r.trabajadorId, kg: 0, v: 0, dias: new Set(), desde: r.fecha, hasta: r.fecha }; o.kg += n0(r.kg); o.v += pagoRegistro(r); o.dias.add(r.fecha); if (r.fecha < o.desde) o.desde = r.fecha; if (r.fecha > o.hasta) o.hasta = r.fecha; M.set(r.trabajadorId, o); });
+  return [...M.values()].sort((a, b) => b.v - a.v); }
+function vacioComprobantes91(R, rg) { R.portada({ alto: 34 }); const P = pendientesPago91(rg.hasta); const ult = pagos.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0];
+  R.nota('No hay pagos registrados entre el ' + fechaPDF(rg.desde) + ' y el ' + fechaPDF(rg.hasta) + '.' + (ult ? ' El último pago fue el ' + fechaPDF(ult.fecha) + '.' : '') + ' Los comprobantes salen al liquidar en Cosecha › Liquidación semanal.', 'info', 'Sin pagos en el periodo');
+  if (P.length) { const tot = P.reduce((s, x) => s + x.v, 0);
+    R.seccion(1, 'Lo que está pendiente por pagar', 'Recolección registrada que todavía no tiene comprobante, por persona.');
+    R.kpis([{ t: 'Personas con saldo', v: num(P.length) }, { t: 'Kilos sin liquidar', v: num(Math.round(P.reduce((s, x) => s + x.kg, 0))) + ' kg' }, { t: 'Valor por pagar', v: pdfPesos(tot), tono: 'alerta' }], 3);
+    R.tabla({ cols: [{ t: 'Recolector', w: 2.2 }, { t: 'Código', w: 0.8 }, { t: 'Desde', w: 1 }, { t: 'Hasta', w: 1 }, { t: 'Días', a: 'right', w: 0.6 }, { t: 'Kilos', a: 'right' }, { t: 'Por pagar', a: 'right', w: 1.2 }],
+      filas: P.map(x => { const t = trabajadores.find(y => y.id === x.id); return [nombreTrabajador(x.id), t ? codPersona(t) : '—', fechaPDF(x.desde), fechaPDF(x.hasta), String(x.dias.size), num(redondear(x.kg, 1)), pdfPesos(x.v)]; }), total: ['Total', '', '', '', '', num(redondear(P.reduce((s, x) => s + x.kg, 0), 1)), pdfPesos(tot)], primeraFuerte: true });
+  } else R.nota('Tampoco hay recolección pendiente por pagar: todo lo registrado ya tiene su comprobante.', 'ok'); }
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
