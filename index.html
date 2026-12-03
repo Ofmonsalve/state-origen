@@ -3928,6 +3928,8 @@ button.o85-plan.fuera { background:color-mix(in srgb, var(--warn) 14%, transpare
 
 /* v92 */
 
+/* v93 */
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4610,7 +4612,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '92.0';
+const APP_VERSION = '93.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -32357,6 +32359,66 @@ function repComparativo92(p) { const an = (p && p.anio) || hoyLocal().slice(0, 4
 try { if (!REPORTES.some(r => r.id === 'fincas')) REPORTES.splice(Math.max(0, REPORTES.findIndex(r => r.id === 'ejecutivo') + 1), 0, { id: 'fincas', cat: 'Gerencia', t: 'Comparativo de fincas', d: 'Todas sus fincas lado a lado: área, productividad, costo por carga frente al precio, margen y cumplimiento del plan, con la lectura de cuál rinde más y por qué. Con una sola finca, su desempeño del año.', p: [], fn: repComparativo92, ic: 'i-tablero' }); } catch (e) {}
 /* Botón en «Mis fincas» */
 (function () { const _p = panelPortafolio82; panelPortafolio82 = function () { let h = _p.apply(this, arguments); try { if (h && !h.includes('repComparativo92')) h = h.replace(/(<\/section>\s*)$/, `<div class="mp-btns"><button class="btn ghost small" onclick="repComparativo92({})">Comparativo de fincas (PDF)</button></div>$1`); } catch (e) {} return h; }; })();
+
+/* ================= v93 · Comparar por finca, por lote o por pase; y los PDF de cada módulo salen de la finca en foco ================= */
+ETQ_PARAM.comparar = 'Comparar';
+(function () { const _op = opcionesParam; opcionesParam = function (k) { if (k === 'comparar') return [['fincas', 'Fincas'], ['lotes', 'Lotes'], ['pases', 'Pases de cosecha']]; return _op(k); }; })();
+const rep93 = REPORTES.find(r => r.id === 'fincas'); if (rep93) { rep93.t = 'Comparativo de fincas, lotes y pases'; rep93.d = 'Lado a lado por finca, por lote o por pase de cosecha: productividad, costo por carga frente al precio, conversión, rendimiento de los recolectores, margen y cumplimiento del plan, con la lectura de cuál rinde más y por qué.'; rep93.p = ['comparar', 'anio']; rep93.fn = function (p) { const m = (p && p.comparar) || 'fincas'; return m === 'fincas' ? repComparativo92(p) : conFoco90(m === 'lotes' ? repLotes93 : repPases93, this, [p]); }; }
+const pct93 = v => v == null || !isFinite(v) ? '—' : num(Math.round(v * 100)) + ' %';
+
+/* ---------- Por lote ---------- */
+function datosLotes93(an) { const d = an + '-01-01', h = an === hoyLocal().slice(0, 4) ? hoyLocal() : an + '-12-31'; let cl = []; try { cl = costosPorLote(d, h); } catch (e) {} const pr = (typeof precioRefCarga === 'function' ? precioRefCarga() : null) || { v: 0 };
+  return lotesActivos().map(l => { const c = cl.find(x => x.l.id === l.id) || { total: 0, esperado: 0, ingresos: 0, margen: 0 }; const rs = registros.filter(r => r.loteId === l.id && String(r.fecha).slice(0, 4) === an); const kg = rs.reduce((s, r) => s + n0(r.kg), 0); const ha = n0(l.hectareas);
+    let pv = 0; try { pv = n0(plantasVivas(l).n); } catch (e) {} const esp = n0(c.esperado) > 0 ? n0(c.esperado) : kg / 5; const cargas = esp / CARGA; const cc = esp ? n0(c.total) / esp * CARGA : 0;
+    const acts = planesAgro.filter(a => String(a.anio) === an && a.loteId === l.id && (LABOR_STD[a.tipo] || {}).g !== 'cosecha'); const st = acts.map(a => estadoActividad(a).e); const ej = st.filter(e => e === 'Ejecutada').length, ve = st.filter(e => e === 'Vencida').length;
+    const bs = beneficios.filter(b => b.loteId === l.id && String(b.fecha).slice(0, 4) === an); const kin = bs.reduce((s, b) => s + n0(b.kgEntrada), 0), kout = bs.reduce((s, b) => s + n0(b.kgSalida), 0);
+    return { l, f: fincas.find(x => x.id === l.fincaId) || {}, ha, pv, edad: typeof edadLote === 'function' ? edadLote(l) : null, kg, kgHa: ha ? kg / ha : 0, cargas, cargasHa: ha ? cargas / ha : 0, costo: n0(c.total), cc, colchon: pr.v && cc ? (pr.v - cc) / pr.v : null, ing: n0(c.ingresos), mar: n0(c.margen), conv: kout ? kin / kout : null, cumpl: ej + ve ? ej / (ej + ve) : null, ve, n: rs.length }; }); }
+function repLotes93(p) { const an = (p && p.anio) || hoyLocal().slice(0, 4); const D = datosLotes93(an); if (!D.length) { toast('No hay lotes activos.', 'err'); return; } const P$ = pdfPesos; const pr = (typeof precioRefCarga === 'function' ? precioRefCarga() : null) || { v: 0 };
+  const R = new InformePDF({ titulo: 'Comparativo de lotes', subtitulo: D.length + ' lotes lado a lado · año ' + an, codigo: 'CML', periodo: 'Año ' + an, horizontal: true }); R.portada();
+  const S = k => D.reduce((s, x) => s + n0(x[k]), 0); const ha = S('ha'), cargas = S('cargas'), costo = S('costo'); const ccT = cargas ? costo / cargas : 0;
+  R.kpis([{ t: 'Lotes', v: num(D.length), s: num(redondear(ha, 1)) + ' ha' }, { t: 'Cargas estimadas', v: num(redondear(cargas, 1)), s: num(redondear(ha ? cargas / ha : 0, 1)) + ' cargas/ha' }, { t: 'Costo por carga', v: ccT ? P$(ccT) : '—', s: pr.v ? 'precio ' + P$(pr.v) : '' }, { t: 'Margen', v: P$(S('mar')) }], 4);
+  const L = []; const conC = D.filter(x => x.cc > 0).sort((a, b) => a.cc - b.cc); if (conC.length > 1) L.push(`${conC[0].l.nombre} produce la carga más barata (${P$(conC[0].cc)}) y ${conC.at(-1).l.nombre} la más cara (${P$(conC.at(-1).cc)}).`);
+  const conH = D.filter(x => x.ha > 0 && x.kg > 0).sort((a, b) => b.cargasHa - a.cargasHa); if (conH.length > 1) L.push(`Mejor productividad: ${conH[0].l.nombre} con ${num(redondear(conH[0].cargasHa, 1))} cargas/ha; la más baja, ${conH.at(-1).l.nombre} con ${num(redondear(conH.at(-1).cargasHa, 1))}.`);
+  D.filter(x => x.colchon != null && x.colchon < 0).forEach(x => L.push(`${x.l.nombre} produce a pérdida: ${P$(x.cc)} por carga frente a ${P$(pr.v)} de precio.`)); D.filter(x => x.conv && x.conv > 5.3).forEach(x => L.push(`${x.l.nombre} necesita ${num(redondear(x.conv, 2))} kg de cereza por kg de pergamino: revise la madurez del grano y el beneficio.`));
+  D.filter(x => x.ve > 0).forEach(x => L.push(`${x.l.nombre}: ${x.ve} labor${x.ve === 1 ? '' : 'es'} del plan vencida${x.ve === 1 ? '' : 's'}.`)); if (!L.length) L.push('Los lotes van parejos: sin pérdidas ni labores vencidas.');
+  R.seccion(1, 'Lectura'); L.forEach(t => R.parrafo('• ' + t));
+  R.seccion(2, 'Lote por lote', 'Cada fila es un lote; ordenados del costo por carga más bajo al más alto.');
+  const O = D.slice().sort((a, b) => (a.cc || 9e12) - (b.cc || 9e12)); const varias = fincasActivas().length > 1;
+  R.tabla({ fs: 7.2, cols: (varias ? [{ t: 'Finca', w: 1.1 }] : []).concat([{ t: 'Lote', w: 1.3 }, { t: 'ha', a: 'right', w: 0.5 }, { t: 'Plantas', a: 'right', w: 0.7 }, { t: 'Edad', a: 'right', w: 0.5 }, { t: 'Cereza kg', a: 'right', w: 0.8 }, { t: 'Cargas', a: 'right', w: 0.6 }, { t: 'Cargas/ha', a: 'right', w: 0.8 }, { t: 'Conversión', a: 'right', w: 0.85 }, { t: 'Costo', a: 'right', w: 1 }, { t: 'Costo/carga', a: 'right', w: 1 }, { t: 'Colchón', a: 'right', w: 0.6 }, { t: 'Margen', a: 'right', w: 1 }, { t: 'Plan', a: 'right', w: 0.6 }]),
+    filas: O.map(x => (varias ? [x.f.nombre || '—'] : []).concat([x.l.nombre, num(redondear(x.ha, 2)), x.pv ? num(x.pv) : '—', x.edad != null ? num(redondear(x.edad, 1)) : '—', num(Math.round(x.kg)), num(redondear(x.cargas, 1)), num(redondear(x.cargasHa, 1)), x.conv ? num(redondear(x.conv, 2)) : '—', P$(x.costo), x.cc ? P$(x.cc) : '—', pct93(x.colchon), P$(x.mar), pct93(x.cumpl)])),
+    total: (varias ? ['Total'] : []).concat([varias ? '' : 'Total', num(redondear(ha, 2)), num(S('pv')), '', num(Math.round(S('kg'))), num(redondear(cargas, 1)), num(redondear(ha ? cargas / ha : 0, 1)), '', P$(costo), ccT ? P$(ccT) : '—', pct93(pr.v && ccT ? (pr.v - ccT) / pr.v : null), P$(S('mar')), '']), primeraFuerte: true });
+  if (D.some(x => x.cc > 0)) R.barras({ cats: O.filter(x => x.cc > 0).map(x => x.l.nombre), series: [{ nombre: 'Costo por carga', vals: O.filter(x => x.cc > 0).map(x => Math.round(x.cc)), color: PDFC.serie[0] }].concat(pr.v ? [{ nombre: 'Precio de referencia', tipo: 'linea', vals: O.filter(x => x.cc > 0).map(() => pr.v), color: PDFC.cereza }] : []), fmt: v => P$(v), alto: 56, titulo: 'Costo por carga de cada lote' });
+  R.barrasH(D.filter(x => x.ha).map(x => ({ t: x.l.nombre, v: redondear(x.cargasHa, 1) })).sort((a, b) => b.v - a.v), { titulo: 'Cargas por hectárea', fmt: v => num(v) });
+  R.nota('Conversión: kg de cereza por kg de pergamino seco según el beneficio del año (lo normal ronda 5). Cargas: del factor de cada lote o, sin beneficio, cereza ÷ 5. Plan: labores ejecutadas sobre las que ya debían estar hechas.', 'info', 'Cómo se calcula');
+  R.guardar(nombreArchivo('comparativo-lotes-' + an)); }
+
+/* ---------- Por pase de cosecha ---------- */
+function datosPases93(an) { const P = pasadasCosecha().filter(x => String(x.anio) === String(an)).sort((a, b) => a.ini.localeCompare(b.ini));
+  return P.map(x => { const rs = x.regs; const kg = rs.reduce((s, r) => s + n0(r.kg), 0); const h = rs.reduce((s, r) => s + n0(r.horas), 0); const costo = rs.reduce((s, r) => s + costoRegistro(r), 0); const pers = new Set(rs.map(r => r.trabajadorId)); const dias = new Set(rs.map(r => r.fecha));
+    const ls = [...new Set(rs.map(r => r.loteId))]; const bs = beneficios.filter(b => String(b.fecha).slice(0, 4) === String(an) && Number(b.pasada || 0) === x.pasada && ls.includes(b.loteId)); const kin = bs.reduce((s, b) => s + n0(b.kgEntrada), 0), kout = bs.reduce((s, b) => s + n0(b.kgSalida), 0);
+    const pergamino = kout || kg / 5; const porDiaPer = dias.size && pers.size ? kg / dias.size / pers.size : 0;
+    return { x, kg, h, costo, pers: pers.size, dias: dias.size, lotes: ls, kgH: h ? kg / h : null, kgPD: porDiaPer, costoKg: kg ? costo / kg : 0, pergamino, conv: kout ? kin / kout : null, cargas: pergamino / CARGA, costoCarga: pergamino ? costo / pergamino * CARGA : 0, porLote: ls.map(id => ({ id, kg: rs.filter(r => r.loteId === id).reduce((s, r) => s + n0(r.kg), 0) })) }; }); }
+function repPases93(p) { const an = (p && p.anio) || hoyLocal().slice(0, 4); const D = datosPases93(an); const P$ = pdfPesos;
+  const R = new InformePDF({ titulo: 'Comparativo de pases de cosecha', subtitulo: D.length + ' pase' + (D.length === 1 ? '' : 's') + ' del año ' + an + ', uno tras otro', codigo: 'CMS', periodo: 'Año ' + an, horizontal: true }); R.portada();
+  if (!D.length) { R.nota('No hay pesadas registradas en ' + an + '.', 'alerta'); R.guardar(nombreArchivo('comparativo-pases-' + an)); return; }
+  const kg = D.reduce((s, x) => s + x.kg, 0), costo = D.reduce((s, x) => s + x.costo, 0), h = D.reduce((s, x) => s + x.h, 0), per = D.reduce((s, x) => s + x.pergamino, 0);
+  R.kpis([{ t: 'Pases', v: num(D.length), s: D[0].x.ini ? fechaPDF(D[0].x.ini) + ' – ' + fechaPDF(D.at(-1).x.fin) : '' }, { t: 'Cereza', v: num(Math.round(kg)) + ' kg', s: num(redondear(per / CARGA, 1)) + ' cargas' }, { t: 'Recolección por kg', v: kg ? P$(costo / kg) : '—', s: h ? num(redondear(kg / h, 1)) + ' kg por hora' : '' }, { t: 'Recolección por carga', v: per ? P$(costo / per * CARGA) : '—' }], 4);
+  const L = []; const pico = D.slice().sort((a, b) => b.kg - a.kg)[0]; L.push(`El pase más grande fue ${pico.x.tipo.toLowerCase()} ${pico.x.pasada} (${fechaPDF(pico.x.ini)}): ${num(Math.round(pico.kg))} kg, el ${pct93(pico.kg / kg)} del año.`);
+  const cH = D.filter(x => x.kgH); if (cH.length > 1) { const s = cH.slice().sort((a, b) => b.kgH - a.kgH); L.push(`Mejor rendimiento de recolección: pase ${s[0].x.pasada} con ${num(redondear(s[0].kgH, 1))} kg/h; el más lento, pase ${s.at(-1).x.pasada} con ${num(redondear(s.at(-1).kgH, 1))} kg/h.`); }
+  const cK = D.filter(x => x.kg > 30).sort((a, b) => b.costoKg - a.costoKg); if (cK.length > 1 && cK[0].costoKg > cK.at(-1).costoKg * 1.1) L.push(`El kilo recogido más caro fue en el pase ${cK[0].x.pasada} (${P$(cK[0].costoKg)}); el más barato en el pase ${cK.at(-1).x.pasada} (${P$(cK.at(-1).costoKg)}). Los pases con poco grano maduro encarecen la recolección.`);
+  D.filter(x => x.conv && x.conv > 5.3).forEach(x => L.push(`Pase ${x.x.pasada}: conversión de ${num(redondear(x.conv, 2))} kg de cereza por kg de pergamino; el grano entró con verdes o pintones.`));
+  R.seccion(1, 'Lectura'); L.forEach(t => R.parrafo('• ' + t));
+  R.seccion(2, 'Pase por pase'); R.tabla({ fs: 7.2, cols: [{ t: 'Pase', w: 1 }, { t: 'Fechas', w: 1.6 }, { t: 'Días', a: 'right', w: 0.5 }, { t: 'Recolectores', a: 'right', w: 0.8 }, { t: 'Cereza kg', a: 'right', w: 0.8 }, { t: '% del año', a: 'right', w: 0.6 }, { t: 'kg/h', a: 'right', w: 0.5 }, { t: 'kg por persona-día', a: 'right', w: 0.9 }, { t: 'Costo', a: 'right', w: 0.9 }, { t: 'Costo/kg', a: 'right', w: 0.7 }, { t: 'Pergamino kg', a: 'right', w: 1 }, { t: 'Conversión', a: 'right', w: 0.9 }, { t: 'Costo/carga', a: 'right', w: 1 }],
+    filas: D.map(x => [x.x.tipo + ' ' + x.x.pasada, fechaPDF(x.x.ini) + ' – ' + fechaPDF(x.x.fin), String(x.dias), String(x.pers), num(Math.round(x.kg)), pct93(x.kg / kg), x.kgH ? num(redondear(x.kgH, 1)) : '—', num(redondear(x.kgPD, 1)), P$(x.costo), P$(x.costoKg), num(Math.round(x.pergamino)), x.conv ? num(redondear(x.conv, 2)) : '—', x.costoCarga ? P$(x.costoCarga) : '—']),
+    total: ['Año', '', String(D.reduce((s, x) => s + x.dias, 0)), '', num(Math.round(kg)), '100 %', h ? num(redondear(kg / h, 1)) : '—', '', P$(costo), kg ? P$(costo / kg) : '—', num(Math.round(per)), '', per ? P$(costo / per * CARGA) : '—'], primeraFuerte: true });
+  R.barras({ cats: D.map(x => 'P' + x.x.pasada), series: [{ nombre: 'Cereza (kg)', vals: D.map(x => Math.round(x.kg)), color: PDFC.cereza }, { nombre: 'Costo por kg', tipo: 'linea', eje: 'der', vals: D.map(x => Math.round(x.costoKg)), color: PDFC.serie[0] }], fmt: v => num(v), fmt2: v => P$(v), alto: 56, titulo: 'Cereza y costo por kilo en cada pase', der: 'kg · $/kg' });
+  const ls = [...new Set(D.flatMap(x => x.lotes))]; if (ls.length > 1) { R.seccion(3, 'Cada lote en cada pase', 'Kilos de cereza: muestra qué lote maduró primero y cuál cargó la cosecha.');
+    R.tabla({ fs: 7.2, cols: [{ t: 'Lote', w: 1.4 }].concat(D.map(x => ({ t: 'P' + x.x.pasada, a: 'right', w: 0.6 }))).concat([{ t: 'Total', a: 'right', w: 0.8 }]), filas: ls.map(id => [nombreLote(id)].concat(D.map(x => { const v = (x.porLote.find(y => y.id === id) || {}).kg; return v ? num(Math.round(v)) : '—'; })).concat([num(Math.round(D.reduce((s, x) => s + n0((x.porLote.find(y => y.id === id) || {}).kg), 0)))])), primeraFuerte: true }); }
+  R.nota('Costo de recolección: lo pagado a los recolectores más la alimentación. Pergamino: el del beneficio registrado para ese pase o, si no hay, cereza ÷ 5. Conversión normal: alrededor de 5 kg de cereza por kg de pergamino seco.', 'info', 'Cómo se calcula');
+  R.guardar(nombreArchivo('comparativo-pases-' + an)); }
+
+/* ---------- Los PDF de cada módulo salen de la finca en foco ---------- */
+Object.keys(window).forEach(k => { try { const f = window[k]; if (typeof f !== 'function' || f._f93 || !/^(rep|exportar|desprendibles|pdf|formatoPDF)/.test(k) || /^(pdfPesos|pdfT|pdfFecha|repComparativo92)$/.test(k)) return; const src = Function.prototype.toString.call(f); if (!src.includes('InformePDF')) return; const w = function () { return conFoco90(f, this, arguments); }; w._f93 = true; window[k] = w; } catch (e) {} });
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
