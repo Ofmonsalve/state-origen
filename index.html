@@ -3887,6 +3887,8 @@ button.o85-plan.fuera { background:color-mix(in srgb, var(--warn) 14%, transpare
 .f86-txt { position:absolute; right:14px; bottom:12px; z-index:2; font-size:12px; color:rgba(255,255,255,.75); text-align:right; max-width:45%; }
 .f84-fig.con-foto .f86-fig { visibility:hidden; }
 
+/* v87 */ .f84-fig { height:270px; } .f86-fig .f86-pl { max-width:80%; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4569,7 +4571,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '86.0';
+const APP_VERSION = '87.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -32079,6 +32081,68 @@ function plantaEtapa84(k) { const P = PLANTA84[k] || PLANTA84.post; const D = { 
   let s = dibujoPlanta83(D, 240); s = s.replace(/<text[^>]*class="pl83-t"[^>]*>[^<]*<\/text>/g, '').replace('class="pl83-svg"', 'class="pl83-svg f86-pl"');
   if (k === 'post') { let n = 0; s = s.replace(/fill="#(4B7E3A|3E6E33|5A8B44)"/g, m => { n++; return n % 4 === 0 ? 'fill="#B3A447"' : n % 9 === 0 ? 'fill="#8A6A3A"' : m; }); } // hojas amarillas y secas: la planta quedó agotada
   return `<div class="f86-fig" data-k="${k}">${s}<span class="f86-txt">${esc(P.txt)}</span></div>`; }
+rama84 = function (k) { return plantaEtapa84(k); };
+
+/* ================= v87 · Dibujo realista de la planta de café ================= */
+/* Tallo ortotrópico; ramas plagiotrópicas en pares opuestos que se cruzan (un par al lado, el siguiente hacia el frente y hacia atrás);
+   hojas opuestas, elípticas y acuminadas, con nervadura; frutos en glomérulos en la madera productiva; profundidad por capas. */
+const _dibujo83 = dibujoPlanta83;
+function oscurecer87(hex, f) { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v * f)))); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); }
+function dibujoPlanta87(D, w) {
+  if (!D || D.est === 'A') return _dibujo83(D, w); w = w || 220; const H = Math.round(w * 1.25); const sc = w / 220; const R = semilla83(D.cod); const f1 = v => v.toFixed(1);
+  const cx = w / 2, base = H - 24 * sc; const e = Math.min(D.edad || 3, 8); const seca = D.est === 'M'; const zoca = D.est === 'R';
+  const alto = (zoca ? 0.32 : Math.min(1, 0.36 + e * 0.115)) * (H - 52 * sc) * (0.95 + R() * 0.07); const top = base - alto;
+  const v = Math.round(D.vigor || 4); const pal = seca ? 'm' : v <= 2 ? 'b' : v >= 4 ? 'a' : 'n';
+  const BASE = { a: [['#5F9C4B', '#1F5527'], ['#4F8E45', '#1A4A22'], ['#70AC58', '#2A6331']], n: [['#6E9E4F', '#2F5E2B'], ['#5F9047', '#295327'], ['#7DAB5C', '#386A34']], b: [['#A1BB66', '#5E7C36'], ['#93AE5A', '#56732F'], ['#B4C878', '#6B893D']], m: [['#8E7752', '#55432D'], ['#7E6948', '#4A3A27'], ['#9C8661', '#5E4C37']] }[pal];
+  const gid = (i, b) => `g87${pal}${b ? 'b' : ''}${i}`;
+  const defs = BASE.map((c, i) => `<linearGradient id="${gid(i)}" x1="0" y1="-1" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient><linearGradient id="${gid(i, 1)}" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="${oscurecer87(c[0], 0.62)}"/><stop offset="1" stop-color="${oscurecer87(c[1], 0.6)}"/></linearGradient>`).join('')
+    + `<linearGradient id="g87amar" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#D3C35C"/><stop offset="1" stop-color="#93873A"/></linearGradient><linearGradient id="g87seca" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#A07A48"/><stop offset="1" stop-color="#6A4C2C"/></linearGradient><linearGradient id="g87tal" x1="0" x2="1"><stop offset="0" stop-color="#3F2F1F"/><stop offset=".45" stop-color="#7C6142"/><stop offset=".7" stop-color="#9A7A55"/><stop offset="1" stop-color="#4A3826"/></linearGradient><radialGradient id="g87sue" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#3C3222"/><stop offset="1" stop-color="#1C1810" stop-opacity="0"/></radialGradient>`;
+  const roya = (D.probs || []).includes('Roya'), clor = (D.probs || []).includes('Deficiencia nutricional'), broca = (D.probs || []).includes('Broca'); const bb = D.bbch != null ? Number(D.bbch) : null;
+  const hoja = (x, y, ang, L, capa, detalle) => { const W = L * 0.35; let fill; const r = R();
+    if (seca) fill = r < 0.5 ? 'url(#g87seca)' : `url(#${gid(Math.floor(R() * 3), capa === 'b')})`; else if (D.post && r < 0.14) fill = 'url(#g87amar)'; else if (D.post && r < 0.18) fill = 'url(#g87seca)'; else if (clor && r < 0.4) fill = 'url(#g87amar)'; else fill = `url(#${gid(Math.floor(R() * 3), capa === 'b')})`;
+    let s = `<g transform="translate(${f1(x)},${f1(y)}) rotate(${ang.toFixed(0)})"><path d="M0,0 C${f1(L * .16)},${f1(-W * 1.02)} ${f1(L * .6)},${f1(-W * 1.1)} ${f1(L * .85)},${f1(-W * .34)} C${f1(L * .92)},${f1(-W * .13)} ${f1(L * .97)},${f1(-W * .04)} ${f1(L)},0 C${f1(L * .97)},${f1(W * .04)} ${f1(L * .92)},${f1(W * .13)} ${f1(L * .85)},${f1(W * .34)} C${f1(L * .6)},${f1(W * 1.1)} ${f1(L * .16)},${f1(W * 1.02)} 0,0Z" fill="${fill}"/>`;
+    if (detalle && L > 7 * sc) { s += `<path d="M${f1(L * .03)},0 Q${f1(L * .5)},${f1(-W * .1)} ${f1(L * .95)},0" stroke="rgba(220,240,200,.32)" stroke-width="${(0.45 * sc).toFixed(2)}" fill="none"/>`;
+      if (L > 11 * sc) s += [0.28, 0.48, 0.68].map(u => `<path d="M${f1(L * u)},${f1(-W * .05)} q${f1(L * .07)},${f1(-W * .45)} ${f1(L * .15)},${f1(-W * .66)} M${f1(L * u)},${f1(W * .02)} q${f1(L * .07)},${f1(W * .45)} ${f1(L * .15)},${f1(W * .66)}" stroke="rgba(220,240,200,.13)" stroke-width="${(0.35 * sc).toFixed(2)}" fill="none"/>`).join('');
+      s += `<path d="M${f1(L * .14)},${f1(-W * .5)} C${f1(L * .34)},${f1(-W * .92)} ${f1(L * .58)},${f1(-W * .8)} ${f1(L * .78)},${f1(-W * .34)}" stroke="rgba(255,255,255,.13)" stroke-width="${(0.9 * sc).toFixed(2)}" fill="none" stroke-linecap="round"/>`;
+      if (roya && R() < 0.35) s += `<circle cx="${f1(L * (.35 + R() * .3))}" cy="${f1(W * (R() - .5) * .9)}" r="${f1(1.3 * sc)}" fill="#E8902C" opacity=".9"/><circle cx="${f1(L * (.5 + R() * .25))}" cy="${f1(W * (R() - .5) * .8)}" r="${f1(0.9 * sc)}" fill="#F2A63E" opacity=".85"/>`; }
+    return s + '</g>'; };
+  const fruto = (x, y, r) => { let col; const q = R(); if (bb == null || bb < 75) col = q < .5 ? '#A6C86A' : '#93BA5A'; else if (bb < 81) col = q < .5 ? '#5E9B3E' : '#6EA948'; else if (bb < 86) col = q < .35 ? '#E3AE38' : q < .6 ? '#D4652C' : '#6EA948'; else if (bb < 89) col = q < .7 ? '#B3232B' : q < .85 ? '#D4542C' : '#7E1A20'; else col = q < .5 ? '#7E1A20' : '#4A1418';
+    return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${col}" stroke="rgba(0,0,0,.3)" stroke-width="${(0.3 * sc).toFixed(2)}"/><circle cx="${f1(x - r * .35)}" cy="${f1(y - r * .38)}" r="${f1(r * .32)}" fill="rgba(255,255,255,.38)"/>${broca && R() < .3 ? `<circle cx="${f1(x + r * .2)}" cy="${f1(y + r * .45)}" r="${f1(r * .22)}" fill="#120C0A"/>` : ''}`; };
+  const flor = (x, y, s0) => `<g transform="translate(${f1(x)},${f1(y)}) rotate(${Math.round(R() * 70)})">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="${f1(s0 * .38)}" ry="${f1(s0)}" cy="${f1(-s0 * .9)}" transform="rotate(${a})" fill="#FBFAF1"/>`).join('')}<circle r="${f1(s0 * .35)}" fill="#E6D57A"/></g>`;
+  const boton = (x, y, s0) => { const a = Math.round((R() - .5) * 80); return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(s0 * .34)}" ry="${f1(s0)}" transform="rotate(${a} ${f1(x)} ${f1(y)})" fill="${R() < .5 ? '#E8EDC8' : '#CCD99C'}" stroke="rgba(70,90,40,.45)" stroke-width="${(0.25 * sc).toFixed(2)}"/>`; };
+  const carga = D.carga === 'alta' ? .95 : D.carga === 'baja' ? .35 : .7;
+  const capas = { b: [], s: [], f: [] }; const extra = { b: [], s: [], f: [] };
+  const niveles = Math.max(8, Math.min(22, Math.round(7 + e * 2))); const Lmax = w * 0.43 * Math.min(1, 0.45 + alto / (H - 52 * sc) * 0.65);
+  for (let k = 0; k < niveles; k++) { const t = (k + 0.5) / niveles; const y = base - alto * (0.12 + t * 0.85); if (seca && R() < 0.35) continue; if (k === 0 && e > 4) continue;
+    const forma = Math.pow(1 - Math.pow(t, 1.5), 0.85) * (t < 0.12 ? 0.9 : 1) * (0.84 + R() * 0.3); const L = Lmax * forma; const lado = k % 2 === 0;
+    const pares = lado ? [['s', -1, 1], ['s', 1, 1]] : [['b', R() < .5 ? -1 : 1, .5], ['f', R() < .5 ? -1 : 1, .55]];
+    pares.forEach(([capa, sd, proy]) => { const Lp = L * proy * (capa === 's' ? 1 : 0.9 + R() * 0.3); const caida = L * (0.24 - t * 0.44) * (0.7 + R() * 0.6); const subida = L * (0.07 + t * 0.12);
+      const x0 = cx + (capa === 's' ? 0 : sd * 1.2 * sc), y0 = y + (capa === 'f' ? 1.5 * sc : capa === 'b' ? -1.5 * sc : 0); const x2 = x0 + sd * Lp, y2 = y0 + caida; const x1 = x0 + sd * Lp * .45, y1 = y0 - subida;
+      const P = u => ({ x: (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * x1 + u * u * x2, y: (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * y1 + u * u * y2 }); const ang = u => Math.atan2((2 * (1 - u) * (y1 - y0) + 2 * u * (y2 - y1)), (2 * (1 - u) * (x1 - x0) + 2 * u * (x2 - x1))) * 180 / Math.PI;
+      const C = capas[capa], X = extra[capa]; const gros = (2.3 - t * 1.4) * sc;
+      C.push(`<path d="M${f1(x0)},${f1(y0)} Q${f1(x1)},${f1(y1)} ${f1(x2)},${f1(y2)}" stroke="${capa === 'b' ? '#3F3121' : seca ? '#6B5A3E' : '#6A5236'}" stroke-width="${f1(gros)}" fill="none" stroke-linecap="round"/>`);
+      const nn = Math.max(3, Math.round(Lp / (9.5 * sc * (capa === 's' ? 1 : 0.6)))); const desnudo = (D.post ? 0.38 : 0.12) * (t < 0.5 ? 1 : 0.3);
+      for (let j = 0; j < nn; j++) { const u = (j + 0.7) / (nn + 0.2); const p = P(u); const a = ang(u);
+        if (u > desnudo || seca) { const Lh = (19 - t * 5) * sc * (1 - u * 0.4) * (0.8 + R() * 0.4) * (capa === 's' ? 1 : 0.86); const abre = 42 + R() * 34; const cae = (14 + R() * 22) * sd;
+          if (!seca || R() < 0.5) { C.push(hoja(p.x, p.y, a - abre + cae * 0.6, Lh, capa, capa !== 'b')); C.push(hoja(p.x, p.y, a + abre + cae, Lh * (0.9 + R() * 0.16), capa, capa !== 'b')); } }
+        if (seca || u < 0.1 || u > 0.78) continue; const py = p.y + 1.6 * sc;
+        if (bb != null && bb >= 70 && R() < carga) { const n = 4 + Math.floor(R() * (bb >= 79 ? 8 : 6)); const r = (bb < 75 ? 1.5 : bb < 80 ? 2.15 : 2.45) * sc * (capa === 'b' ? .9 : 1); for (let c = 0; c < n; c++) { const aa = R() * Math.PI * 2; const d = r * (0.6 + R() * 1.1); X.push(fruto(p.x + Math.cos(aa) * d * 1.2, py + Math.abs(Math.sin(aa)) * d * .9, r)); } }
+        else if (bb != null && bb >= 60 && bb < 70 && R() < .75) for (let c = 0; c < 4; c++) X.push(flor(p.x + (R() - .5) * 6 * sc, py + (R() - .3) * 3 * sc, 1.9 * sc));
+        else if (bb != null && bb >= 51 && bb < 60 && R() < .8) for (let c = 0; c < 6; c++) X.push(boton(p.x + (R() - .5) * 5 * sc, py + R() * 2 * sc, 2 * sc));
+        else if (D.post && R() < .12) X.push(fruto(p.x, py, 1.8 * sc).replace(/fill="#[0-9A-F]{6}"/i, 'fill="#3A2416"')); } }); }
+  const brote = seca ? '' : [-1, 1].map(sd => hoja(cx, top + 3 * sc, -90 + sd * 38, 6 * sc, 's', false).replace(/url\(#[^)]+\)/, '#9CCB66')).join('') + hoja(cx, top + 1, -92, 4 * sc, 's', false).replace(/url\(#[^)]+\)/, '#B5DA80');
+  const tallo = `<path d="M${f1(cx - 3.6 * sc)},${f1(base)} C${f1(cx - 3 * sc)},${f1(base - alto * .45)} ${f1(cx - 1.6 * sc)},${f1(top + alto * .25)} ${f1(cx - .5 * sc)},${f1(top)} L${f1(cx + .5 * sc)},${f1(top)} C${f1(cx + 1.4 * sc)},${f1(top + alto * .25)} ${f1(cx + 2.8 * sc)},${f1(base - alto * .45)} ${f1(cx + 3.6 * sc)},${f1(base)} Z" fill="url(#g87tal)"/>${zoca ? `<path d="M${f1(cx - 5 * sc)},${f1(base - alto * .35)} l${f1(10 * sc)},${f1(-2 * sc)}" stroke="#C9A877" stroke-width="${f1(1.4 * sc)}"/>` : ''}`;
+  const suelo = `<ellipse cx="${f1(cx)}" cy="${f1(base + 4 * sc)}" rx="${f1(w * .44)}" ry="${f1(11 * sc)}" fill="url(#g87sue)"/><path d="M${f1(cx - w * .26)},${f1(base + 3 * sc)} Q${f1(cx)},${f1(base - 6 * sc)} ${f1(cx + w * .26)},${f1(base + 3 * sc)} Z" fill="#2E2619"/>`
+    + Array.from({ length: 14 }, () => { const x = cx + (R() - .5) * w * .5, y = base + (R() - .2) * 5 * sc; return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1((1.6 + R() * 1.6) * sc)}" ry="${f1(0.7 * sc)}" transform="rotate(${Math.round((R() - .5) * 60)} ${f1(x)} ${f1(y)})" fill="${R() < .5 ? '#5A4428' : '#6E5532'}" opacity=".85"/>`; }).join('')
+    + Array.from({ length: 9 }, () => { const x = cx + (R() < .5 ? -1 : 1) * (w * .14 + R() * w * .2); return `<path d="M${f1(x)},${f1(base + 4 * sc)} q${f1((R() - .5) * 3 * sc)},${f1(-4 * sc)} ${f1((R() - .5) * 4 * sc)},${f1(-(5 + R() * 4) * sc)}" stroke="#4F7032" stroke-width="${f1(0.7 * sc)}" fill="none" stroke-linecap="round"/>`; }).join('');
+  let s = `<svg viewBox="0 0 ${w} ${H}" class="pl83-svg" role="img" aria-label="Dibujo de la planta ${esc(D.cod || '')}"><defs>${defs}</defs>${suelo}<g>${capas.b.join('')}${extra.b.join('')}</g>${tallo}${capas.s.join('')}${extra.s.join('')}${capas.f.join('')}${extra.f.join('')}${brote}`;
+  if ((D.probs || []).includes('Daño mecánico')) s += `<path d="M${f1(cx - 7 * sc)},${f1(base - alto * .4)} l${f1(14 * sc)},${f1(-6 * sc)}" stroke="#F07C6C" stroke-width="2"/>`;
+  return s + `<text x="${w - 6}" y="${H - 5}" text-anchor="end" class="pl83-t">≈ ${num(redondear(0.4 + Math.min(e, 8) * 0.25, 1))} m</text></svg>`; }
+dibujoPlanta83 = dibujoPlanta87;
+/* Etapas del plan de fertilización: la planta completa en ese momento */
+Object.assign(PLANTA84.post, { post: true, vigor: 3, carga: 'baja' }); Object.assign(PLANTA84.llen, { bbch: 80 });
+plantaEtapa84 = function (k) { const P = PLANTA84[k] || PLANTA84.post; const D = { cod: 'ETAPA87-' + k, edad: 5.5, est: 'S', vigor: P.vigor, probs: [], bbch: P.bbch, carga: P.carga, post: !!P.post, H: [], ia: [] };
+  const s = dibujoPlanta87(D, 260).replace(/<text[^>]*class="pl83-t"[^>]*>[^<]*<\/text>/g, '').replace('class="pl83-svg"', 'class="pl83-svg f86-pl"'); return `<div class="f86-fig" data-k="${k}">${s}<span class="f86-txt">${esc(P.txt)}</span></div>`; };
 rama84 = function (k) { return plantaEtapa84(k); };
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
