@@ -1,0 +1,10 @@
+/* ================= v94 · avatares y ajustes de pantalla ================= */
+.av32.av94 { background:none; } .av32.av94 > b { display:none; } .av32.av94 .av94-s { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.av32.av94 { box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); }
+.avatar.av32h { color:transparent; }
+.av94-op { display:inline-flex; gap:6px; flex-wrap:wrap; margin-left:auto; } .av94-op .btn.on { border-color:var(--accent); color:var(--accent); }
+/* en el teléfono nada se sale de la pantalla */
+.wa32-h { flex-wrap:wrap; } .wa32-c { min-width:0; max-width:100%; }
+.tscroll { overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; }
+@media (max-width:520px) { .wa32-h > * { flex:1 1 100%; } }
+.av60.av32h { background:none !important; padding:0 !important; overflow:hidden; color:transparent; } .av60.av32h .av32 { width:100%; height:100%; }

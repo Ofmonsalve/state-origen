@@ -56,4 +56,4 @@ function repPases93(p) { const an = (p && p.anio) || hoyLocal().slice(0, 4); con
   R.guardar(nombreArchivo('comparativo-pases-' + an)); }
 
 /* ---------- Los PDF de cada módulo salen de la finca en foco ---------- */
-Object.keys(window).forEach(k => { try { const f = window[k]; if (typeof f !== 'function' || f._f93 || !/^(rep|exportar|desprendibles|pdf|formatoPDF)/.test(k) || /^(pdfPesos|pdfT|pdfFecha|repComparativo92)$/.test(k)) return; const src = Function.prototype.toString.call(f); if (!src.includes('InformePDF')) return; const w = function () { return conFoco90(f, this, arguments); }; w._f93 = true; window[k] = w; } catch (e) {} });
+Object.keys(window).forEach(k => { try { const f = window[k]; if (typeof f !== 'function' || f._f93 || !/^(rep|exportar|desprendibles|pdf|formatoPDF)/.test(k) || /^(pdfPesos|pdfT|pdfFecha|repComparativo92)$/.test(k)) return; const src = Function.prototype.toString.call(f); if (!src.includes('InformePDF')) return; const w = function () { return conFoco90(f, this, arguments); }; w._f93 = true; w._orig = f; window[k] = w; } catch (e) {} });
