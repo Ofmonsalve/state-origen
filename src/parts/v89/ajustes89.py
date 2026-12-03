@@ -1,0 +1,17 @@
+rep("const APP_VERSION = '88.0';", "const APP_VERSION = '89.0';")
+# estado «Podada o zoca» en el surco a surco
+rep("R: { t: 'Resembrada', c: 'info' }, Y: { t: 'Aplicada', c: 'ok' }", "R: { t: 'Resembrada', c: 'info' }, Z: { t: 'Podada o zoca', c: 'zo' }, Y: { t: 'Aplicada', c: 'ok' }")
+rep("R: ['Resembrada', 'info'], Y: ['Aplicada', 'ok']", "R: ['Resembrada', 'info'], Z: ['Podada o zoca', 'zo'], Y: ['Aplicada', 'ok']")
+rep("const o = { tot: 0, hechas: 0, S: 0, P: 0, A: 0, M: 0, R: 0, Y: 0, N: 0, probs: {}, med: 0, vals: [] };", "const o = { tot: 0, hechas: 0, S: 0, P: 0, A: 0, M: 0, R: 0, Z: 0, Y: 0, N: 0, probs: {}, med: 0, vals: [] };")
+rep("o.vivas = o.S + o.P + o.R + o.Y + o.N;", "o.vivas = o.S + o.P + o.R + o.Z + o.Y + o.N;")
+rep("(r.modo === 'control' ? ['Y', 'N', 'A'] : ['S', 'P', 'A', 'M', 'R']).map(k =>", "(r.modo === 'control' ? ['Y', 'N', 'A'] : ['S', 'P', 'Z', 'A', 'M', 'R']).map(k =>")
+rep("[['eS', 'Sana'], ['eP', 'Problema'], ['eA', 'Ausente / muerta'], ['eR', 'Resembrada'], ['eX', 'Pendiente']]", "[['eS', 'Sana'], ['eP', 'Problema'], ['eZ', 'Podada o zoca'], ['eA', 'Ausente / muerta'], ['eR', 'Resembrada'], ['eX', 'Pendiente']]")
+rep("const est = { A: 'Faltante', M: 'Faltante', R: 'Resiembra', P: 'Observación' };", "const est = { A: 'Faltante', M: 'Faltante', R: 'Resiembra', P: 'Observación', Z: 'Zoca' };")
+rep("const ESTADOS_PLANTA = { 'Observación':'var(--warn)', 'Tratada':'var(--info)', 'Faltante':'var(--danger)', 'Resiembra':'var(--s5)' };", "const ESTADOS_PLANTA = { 'Observación':'var(--warn)', 'Tratada':'var(--info)', 'Faltante':'var(--danger)', 'Resiembra':'var(--s5)', 'Zoca':'#B08A4E' };")
+rep("${['S', 'P', 'A', 'M', 'R'].map(e => `<button class=\"btn ${e === k ? 'primary' : 'ghost'} small\" onclick=\"aplicar83(", "${['S', 'P', 'Z', 'A', 'M', 'R'].map(e => `<button class=\"btn ${e === k ? 'primary' : 'ghost'} small\" onclick=\"aplicar83(")
+rep("if (e === 'P') try { marcarPlanta(cod, 'Observación'); } catch (x) {} guardarEstado(); fichaPlanta32(cod);", "if (e === 'P') try { marcarPlanta(cod, 'Observación'); } catch (x) {} if (e === 'Z') try { marcarPlanta(cod, 'Zoca'); } catch (x) {} guardarEstado(); fichaPlanta32(cod);")
+rep("est = i0.res.estado === 'Con problema' ? 'P' : i0.res.estado === 'Ausente' ? 'A' : i0.res.estado === 'Muerta' ? 'M' : 'S';", "est = i0.res.estado === 'Con problema' ? 'P' : i0.res.estado === 'Ausente' ? 'A' : i0.res.estado === 'Muerta' ? 'M' : /podada|zoca/i.test(i0.res.estado) ? 'Z' : /resembr/i.test(i0.res.estado) ? 'R' : 'S';")
+# dibujo: Z = zoca (rebrote bajo); R = planta resembrada joven
+rep("const e = Math.min(D.edad || 3, 8); const seca = D.est === 'M'; const zoca = D.est === 'R';", "const e = D.est === 'R' ? Math.min(D.edad || 3, 0.9) : Math.min(D.edad || 3, 8); const seca = D.est === 'M'; const zoca = D.est === 'Z';")
+rep('{"estado":"Sana"|"Con problema"|"Muerta"|"No se ve una planta"', '{"estado":"Sana"|"Con problema"|"Podada o zoca"|"Muerta"|"No se ve una planta"')
+rep("const k = res ? (res.estado === 'Sana' ? 'S' : res.estado === 'Con problema' ? 'P' : res.estado === 'Muerta' ? 'M' : null) : null;", "const k = res ? (res.estado === 'Sana' ? 'S' : res.estado === 'Con problema' ? 'P' : res.estado === 'Muerta' ? 'M' : /podada|zoca/i.test(res.estado || '') ? 'Z' : null) : null;")

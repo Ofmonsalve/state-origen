@@ -3895,6 +3895,28 @@ button.o85-plan.fuera { background:color-mix(in srgb, var(--warn) 14%, transpare
 .e88-fig .e88 { width:100%; height:100%; display:block; }
 .f86-txt { text-shadow:0 1px 3px rgba(0,0,0,.8); color:#fff !important; }
 
+/* v89 · podada o zoca, capacidad del personal */
+.r55-pb button.zo i, .r55-p.eZ b, .r55-map u.eZ, .r55-ley u.eZ, .r55-strip i.eZ { --c:#B08A4E; }
+.r55-pb button.zo i { background:#B08A4E; }
+.r55-map u.eZ, .r55-ley u.eZ, .r55-strip i.eZ { background:#B08A4E; }
+.r55-p.eZ b { --c:#B08A4E; } .r55-p.eZ b::after { content:''; position:absolute; bottom:-3px; right:-1px; width:12px; height:12px; border-radius:50%; background:#B08A4E; border:2px solid var(--surface); }
+.pl83-e.zo i { background:#B08A4E; }
+.cp89 { margin-top:16px; }
+.cp89-k { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:4px 0 14px; }
+.cp89-k div { padding:12px 14px; border:1px solid var(--border); border-radius:12px; } .cp89-k b { display:block; font:600 24px var(--f-mono); } .cp89-k span { font-size:12px; color:var(--text-faint); }
+.cp89-k .mal b { color:var(--danger); } .cp89-k .ok b { color:var(--good); }
+.cp89-g { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:6px; align-items:end; }
+.cp89-m { display:flex; flex-direction:column; align-items:center; gap:4px; } .cp89-m b { font:500 11px var(--f-body); color:var(--text-faint); } .cp89-m small { font:600 11px var(--f-mono); color:var(--text-soft); }
+.cp89-b { position:relative; width:100%; height:120px; display:flex; align-items:flex-end; justify-content:center; }
+.cp89-b i { position:absolute; bottom:0; border-radius:4px 4px 1px 1px; }
+.cp89-b i.cap { width:78%; background:color-mix(in srgb, var(--text-faint) 18%, transparent); border:1px dashed color-mix(in srgb, var(--text-faint) 50%, transparent); }
+.cp89-b i.dem { width:46%; background:var(--accent); }
+.cp89-m.justo .cp89-b i.dem { background:var(--warn); } .cp89-m.mal .cp89-b i.dem { background:var(--danger); } .cp89-m.mal small { color:var(--danger); }
+.cp89-ley { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:10px; font-size:12px; color:var(--text-faint); } .cp89-ley i { display:inline-block; width:12px; height:10px; border-radius:3px; margin-right:6px; vertical-align:middle; } .cp89-ley i.dem { background:var(--accent); } .cp89-ley i.cap { border:1px dashed var(--text-faint); }
+.cp89-l { margin-top:12px; display:grid; gap:6px; } .cp89-l p { margin:0; padding:8px 12px; border-radius:10px; background:color-mix(in srgb, var(--danger) 8%, transparent); font-size:13px; line-height:1.5; }
+.cp89-w { margin:0 0 10px; padding:8px 12px; border-radius:10px; background:color-mix(in srgb, var(--warn) 10%, transparent); color:var(--warn); font-size:13px; }
+@media (max-width:820px) { .cp89-k { grid-template-columns:1fr; } .cp89-g { gap:2px; } .cp89-b { height:90px; } }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4577,7 +4599,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '88.0';
+const APP_VERSION = '89.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -6436,7 +6458,7 @@ const TIPOS_MUESTREO = {
   'Maduración':          { campos:['Frutos evaluados','Frutos maduros'], unidad:'%', calc:pctFrac, umbral:null, desc:'En una rama del tercio medio cuente los frutos y los que ya están maduros (rojos o amarillos según la variedad). Repita cada 8 a 10 días en cosecha.' },
   'Frutos (proyección)': { campos:['Frutos por rama','Ramas productivas'], unidad:'frutos/planta', calc:(a,b) => n0(a)*n0(b), umbral:null, desc:'Cuente los frutos de una rama representativa y el número de ramas productivas de la planta.' },
 };
-const ESTADOS_PLANTA = { 'Observación':'var(--warn)', 'Tratada':'var(--info)', 'Faltante':'var(--danger)', 'Resiembra':'var(--s5)' };
+const ESTADOS_PLANTA = { 'Observación':'var(--warn)', 'Tratada':'var(--info)', 'Faltante':'var(--danger)', 'Resiembra':'var(--s5)', 'Zoca':'#B08A4E' };
 const CAPAS = [['estructura','Estructura'],['Broca','Broca'],['Roya','Roya'],['Sanidad general','Sanidad'],['Nutrición','Nutrición'],['Desarrollo','Desarrollo'],['Floración','Floración'],['Frutos (proyección)','Frutos'],['Maduración','Maduración'],['marcas','Marcas']];
 let mapaSt = { loteId:'', capa:'estructura', zoom:1, panX:0, panY:0, sel:null, hover:null, planId:null };
 
@@ -30019,7 +30041,7 @@ const _estadoActual55 = estadoActual; estadoActual = function () { return Object
 const _aplicarAgro55 = aplicarAgro; aplicarAgro = function (d) { _aplicarAgro55(d); recorridos = clonar((d || {}).recorridos || []); };
 const _dividirEstado55 = dividirEstado; dividirEstado = function (est) { const docs = _dividirEstado55(est); docs[DOC_AGRO].recorridos = est.recorridos || []; return docs; };
 
-const EST55 = { S: { t: 'Sana', c: 'ok' }, P: { t: 'Con problema', c: 'md' }, A: { t: 'Ausente', c: 'bj' }, M: { t: 'Muerta', c: 'bj' }, R: { t: 'Resembrada', c: 'info' }, Y: { t: 'Aplicada', c: 'ok' }, N: { t: 'No aplicada', c: 'md' } };
+const EST55 = { S: { t: 'Sana', c: 'ok' }, P: { t: 'Con problema', c: 'md' }, A: { t: 'Ausente', c: 'bj' }, M: { t: 'Muerta', c: 'bj' }, R: { t: 'Resembrada', c: 'info' }, Z: { t: 'Podada o zoca', c: 'zo' }, Y: { t: 'Aplicada', c: 'ok' }, N: { t: 'No aplicada', c: 'md' } };
 const PROB55 = ['Roya', 'Broca', 'Mancha de hierro', 'Llaga o pudrición de raíz', 'Deficiencia nutricional', 'Bajo vigor', 'Daño mecánico', 'Competencia de arvenses', 'Otro'];
 const TIPOS55 = ['Levantamiento inicial', 'Verificación periódica', 'Revisión sanitaria'];
 let RC = null; /* { id, pincel, probs:[], s (índice de surco), obs } */
@@ -30027,7 +30049,7 @@ let RC = null; /* { id, pincel, probs:[], s (índice de surco), obs } */
 function rec55(id) { return recorridos.find(r => r.id === id); }
 function surcosDiseno55(l) { const g = l && geomLote(l); if (!g || !g.plantas) return null; const m = new Map(); g.plantas.forEach(p => m.set(p.i, Math.max(m.get(p.i) || 0, p.j))); return { cod: g.cod, surcos: [...m.entries()].sort((a, b) => a[0] - b[0]).map(([s, n]) => ({ s, n })) }; }
 function codSurco55(r, s, p) { return r.cod + '-S' + String(s).padStart(2, '0') + (p ? '-P' + String(p).padStart(3, '0') : ''); }
-function stats55(r, sur) { const L = sur ? [sur] : r.surcos; const o = { tot: 0, hechas: 0, S: 0, P: 0, A: 0, M: 0, R: 0, Y: 0, N: 0, probs: {}, med: 0, vals: [] }; L.forEach(x => { for (let i = 0; i < x.n; i++) { if (r.modo === 'medicion' && !muestra55(r, i)) continue; o.tot++; const e = x.e[i]; if (e && e !== '·') { o.hechas++; o[e]++; } } Object.values(x.v || {}).forEach(v => { if (v && v.c != null) { o.med++; o.vals.push(v.c); } }); Object.values(x.pr || {}).forEach(v => String(v).split('|').filter(Boolean).forEach(p => { o.probs[p] = (o.probs[p] || 0) + 1; })); }); o.vivas = o.S + o.P + o.R + o.Y + o.N; o.falla = o.hechas ? (o.A + o.M) / o.hechas * 100 : 0; return o; }
+function stats55(r, sur) { const L = sur ? [sur] : r.surcos; const o = { tot: 0, hechas: 0, S: 0, P: 0, A: 0, M: 0, R: 0, Z: 0, Y: 0, N: 0, probs: {}, med: 0, vals: [] }; L.forEach(x => { for (let i = 0; i < x.n; i++) { if (r.modo === 'medicion' && !muestra55(r, i)) continue; o.tot++; const e = x.e[i]; if (e && e !== '·') { o.hechas++; o[e]++; } } Object.values(x.v || {}).forEach(v => { if (v && v.c != null) { o.med++; o.vals.push(v.c); } }); Object.values(x.pr || {}).forEach(v => String(v).split('|').filter(Boolean).forEach(p => { o.probs[p] = (o.probs[p] || 0) + 1; })); }); o.vivas = o.S + o.P + o.R + o.Z + o.Y + o.N; o.falla = o.hechas ? (o.A + o.M) / o.hechas * 100 : 0; return o; }
 
 /* ---------- Iniciar o continuar ---------- */
 function nuevoRecorrido55(loteId) { const enCurso = recorridos.filter(r => r.estado === 'en curso'); const L = lotesActivos();
@@ -30061,7 +30083,7 @@ function irSurco55(k) { const r = rec55(RC.id); if (k >= r.surcos.length) { if (
 /* ---------- Terminar: censo, marcas de la maqueta y novedades ---------- */
 function terminar55() { const r = rec55(RC.id); const st = stats55(r); const pend = st.tot - st.hechas;
   if (pend && !confirm(`Quedan ${num(pend)} plantas sin marcar. ¿Terminar de todos modos? Las pendientes no cambian su estado anterior.`)) return;
-  const est = { A: 'Faltante', M: 'Faltante', R: 'Resiembra', P: 'Observación' }; let cambios = 0; const hoyF = r.fecha;
+  const est = { A: 'Faltante', M: 'Faltante', R: 'Resiembra', P: 'Observación', Z: 'Zoca' }; let cambios = 0; const hoyF = r.fecha;
   r.surcos.forEach(x => { for (let i = 0; i < x.n; i++) { const e = x.e[i]; if (!e || e === '·') continue; const cod = codSurco55(r, x.s, i + 1); const ant = marcasPlanta.find(m => m.codigo === cod); const nuevo = est[e] || null; const obs = [x.pr[i] ? x.pr[i].replace(/\|/g, ', ') : '', x.ob[i] || '', e === 'M' ? 'muerta' : ''].filter(Boolean).join(' · ');
     if ((ant ? ant.estado : null) === nuevo && (!nuevo || (ant.obs || '') === obs)) continue; marcasPlanta = marcasPlanta.filter(m => m.codigo !== cod); if (nuevo) marcasPlanta.push({ codigo: cod, loteId: r.loteId, estado: nuevo, fecha: hoyF, obs, recorrido: r.id });
     novedadesPlanta.push({ id: uid('nv'), codigo: cod, loteId: r.loteId, estado: nuevo || '', fecha: hoyF, obs: obs || (nuevo ? '' : 'sana en recorrido'), creado: ahoraISO(), recorrido: r.id }); cambios++; } });
@@ -30133,13 +30155,13 @@ function hallazgos55(r, st) {
   const P = Object.entries(st.probs).sort((a, b) => b[1] - a[1]); const F = r.surcos.map(x => { const s = stats55(r, x); return { s: x.s, f: s.A + s.M }; }).filter(x => x.f).sort((a, b) => b.f - a.f);
   if (!P.length && !F.length) return `<p class="r55-nota">Sin novedades por ahora. Los problemas y las fallas que marque se resumen aquí.</p>`;
   return `${P.length ? `<div class="r55-hz">${P.slice(0, 6).map(([p, q]) => `<div><span>${esc(p)}</span><i><u class="md" style="width:${(q / P[0][1] * 100).toFixed(1)}%"></u></i><b>${q}</b></div>`).join('')}</div>` : ''}${F.length ? `<span class="j44-l">Surcos con más fallas</span><div class="r55-hz">${F.slice(0, 4).map(x => `<div><span class="mono">S${String(x.s).padStart(2, '0')}</span><i><u class="bj" style="width:${(x.f / F[0].f * 100).toFixed(1)}%"></u></i><b>${x.f}</b></div>`).join('')}</div>` : ''}`; }
-function leyenda55(r) { const L = r.modo === 'medicion' ? [['eS', 'Medida'], ['eP', 'Sobre el umbral'], ['eA', 'Ausente'], ['eX', 'Por medir'], ['k', 'No se evalúa']] : r.modo === 'control' ? [['eY', 'Aplicada'], ['eN', 'No aplicada'], ['eA', 'Ausente'], ['eX', 'Pendiente']] : [['eS', 'Sana'], ['eP', 'Problema'], ['eA', 'Ausente / muerta'], ['eR', 'Resembrada'], ['eX', 'Pendiente']]; return `<div class="r55-ley">${L.map(([c, t]) => `<span><u class="${c}"></u>${t}</span>`).join('')}</div>`; }
+function leyenda55(r) { const L = r.modo === 'medicion' ? [['eS', 'Medida'], ['eP', 'Sobre el umbral'], ['eA', 'Ausente'], ['eX', 'Por medir'], ['k', 'No se evalúa']] : r.modo === 'control' ? [['eY', 'Aplicada'], ['eN', 'No aplicada'], ['eA', 'Ausente'], ['eX', 'Pendiente']] : [['eS', 'Sana'], ['eP', 'Problema'], ['eZ', 'Podada o zoca'], ['eA', 'Ausente / muerta'], ['eR', 'Resembrada'], ['eX', 'Pendiente']]; return `<div class="r55-ley">${L.map(([c, t]) => `<span><u class="${c}"></u>${t}</span>`).join('')}</div>`; }
 
 function pintar55() { const o = document.getElementById('r55'); const r = rec55(RC && RC.id); if (!o || !r) return; const x = r.surcos[RC.s]; const st = stats55(r), ss = stats55(r, x); const med = r.modo === 'medicion';
   const keep = ['.r55-main', '.r55-rail', '.r55-chips'].map(s => { const e = o.querySelector(s); return [s, e ? e.scrollTop : 0, e ? e.scrollLeft : 0]; });
   const pend = med ? ss.tot - ss.med : x.n - ss.hechas; const t = med && TIPOS_MUESTREO[r.variable];
   const grid = `<div class="r55-grid">${Array.from({ length: x.n }, (_, i) => { const e = x.e[i] || '·'; if (med) return celdaMed55(r, x, i); return `<button type="button" class="r55-p e${e === '·' ? 'X' : e}" onclick="marcar55(${i})" oncontextmenu="event.preventDefault();obs55(${i})" title="${esc(codSurco55(r, x.s, i + 1))}${x.pr[i] ? ' · ' + esc(x.pr[i].replace(/\|/g, ', ')) : ''}${x.ob[i] ? ' · ' + esc(x.ob[i]) : ''}"><b>${i + 1}</b><span>${e === '·' ? '' : e === 'P' ? 'Problema' : EST55[e].t}</span>${x.pr[i] ? `<em>${esc(x.pr[i].split('|').map(p => p.split(' ')[0]).join(' · '))}</em>` : ''}${x.ob[i] ? '<i></i>' : ''}</button>`; }).join('')}${!r.conDiseno ? `<button type="button" class="r55-p add" onclick="masPlanta55()"><b>+</b><span>planta</span></button>` : ''}</div>`;
-  const pin = med ? `<div class="r55-pin" id="r55-med">${panelMed55(r)}</div>` : `<div class="r55-pin"><div class="r55-pb">${(r.modo === 'control' ? ['Y', 'N', 'A'] : ['S', 'P', 'A', 'M', 'R']).map(k => `<button type="button" class="${EST55[k].c} ${RC.pincel === k ? 'on' : ''}" onclick="pincel55('${k}')"><i></i>${EST55[k].t}<small>${ss[k]}</small></button>`).join('')}</div>
+  const pin = med ? `<div class="r55-pin" id="r55-med">${panelMed55(r)}</div>` : `<div class="r55-pin"><div class="r55-pb">${(r.modo === 'control' ? ['Y', 'N', 'A'] : ['S', 'P', 'Z', 'A', 'M', 'R']).map(k => `<button type="button" class="${EST55[k].c} ${RC.pincel === k ? 'on' : ''}" onclick="pincel55('${k}')"><i></i>${EST55[k].t}<small>${ss[k]}</small></button>`).join('')}</div>
       <div class="r55-probs ${RC.pincel === 'P' ? 'vis' : ''}"><span>¿Qué tiene?</span>${PROB55.map(p => `<button type="button" class="${RC.probs.includes(p) ? 'on' : ''}" onclick="prob55('${p}')">${p}</button>`).join('')}</div></div>`;
   const cab = `<header class="r55-sh"><div class="r55-st"><span>Surco ${x.s} de ${r.surcos.length}${r.conDiseno ? '' : ' · abierto'} · ${num(x.n)} plantas${pend ? ' · <b>' + num(pend) + ' por ' + (med ? 'medir' : 'marcar') + '</b>' : x.n ? ' · <b class="ok">completo</b>' : ''}</span><h3>${esc(r.cod)}<em>-S${String(x.s).padStart(2, '0')}</em></h3></div>
       ${med ? `<div class="r55-ss"><span class="info"><b>${ss.med}</b>medidas</span><span><b>${ss.vals.length ? num(redondear(ss.vals.reduce((a, b) => a + b, 0) / ss.vals.length, 1)) : '—'}</b>promedio${t.unidad ? ' ' + esc(t.unidad) : ''}</span></div>` : ''}
@@ -31474,7 +31496,7 @@ function semilla83(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.
 function datosPlanta83(cod) { const pc = parseCodigo(cod); const l = loteDeCodigo32(cod); const px = (X32().plantas || {})[cod] || {}; const mk = marcaDe(cod); const edad = l && l.fechaSiembra ? diasEntre70(l.fechaSiembra, hoyLocal()) / 365.25 : 3;
   const H = []; recorridos.filter(r => l && r.loteId === l.id).sort((a, b) => String(a.fecha || a.creado || '').localeCompare(String(b.fecha || b.creado || ''))).forEach(r => { const x = (r.surcos || []).find(s => s.s === (pc && pc.i)); if (!x || !pc) return; const e = (x.e || '')[pc.j - 1]; if (!e || e === '·') return; H.push({ fecha: r.fecha || (r.creado || '').slice(0, 10), tipo: r.tipo || 'Recorrido', e, pr: (x.pr || {})[pc.j - 1] || '', ob: (x.ob || {})[pc.j - 1] || '', med: (x.m || x.med || {})[pc.j - 1] }); });
   const ia = (px.ia || []).slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))); const ult = H.at(-1); const i0 = ia[0];
-  let est = 'S', probs = []; if (ult) { est = ult.e; probs = ult.pr ? ult.pr.split('|') : []; } if (i0 && (!ult || i0.fecha >= ult.fecha)) { est = i0.res.estado === 'Con problema' ? 'P' : i0.res.estado === 'Ausente' ? 'A' : i0.res.estado === 'Muerta' ? 'M' : 'S'; probs = i0.res.problemas || []; }
+  let est = 'S', probs = []; if (ult) { est = ult.e; probs = ult.pr ? ult.pr.split('|') : []; } if (i0 && (!ult || i0.fecha >= ult.fecha)) { est = i0.res.estado === 'Con problema' ? 'P' : i0.res.estado === 'Ausente' ? 'A' : i0.res.estado === 'Muerta' ? 'M' : /podada|zoca/i.test(i0.res.estado) ? 'Z' : /resembr/i.test(i0.res.estado) ? 'R' : 'S'; probs = i0.res.problemas || []; }
   if (mk && /Faltante/.test(mk.estado)) est = 'A'; if (mk && /Resiembra/.test(mk.estado)) est = 'R';
   let bbch = null; try { const f = fenologia.filter(o => l && o.loteId === l.id).sort((a, b) => b.fecha.localeCompare(a.fecha))[0]; bbch = f ? n0(f.bbch) : null; } catch (e) {}
   const zoca = l && l.zocaFecha ? diasEntre70(l.zocaFecha, hoyLocal()) / 365.25 : null; return { cod, pc, l, px, mk, edad: zoca != null ? zoca : edad, zoca: zoca != null, H, ia, est, probs, bbch, vigor: i0 && i0.res.vigor ? n0(i0.res.vigor) : est === 'P' ? 3 : 4, carga: i0 && i0.res.frutos ? i0.res.frutos.carga : null }; }
@@ -31502,7 +31524,7 @@ function dibujoPlanta83(D, w) { w = w || 220; const H = Math.round(w * 1.25); co
   if (D.probs.includes('Daño mecánico')) s += `<path d="M${cx - 7 * sc},${base - alto * 0.4} l${14 * sc},${-6 * sc}" stroke="#F07C6C" stroke-width="2"/>`;
   s += `<text x="${w - 6}" y="${H - 5}" text-anchor="end" class="pl83-t">≈ ${num(redondear(0.4 + Math.min(e, 8) * 0.25, 1))} m</text></svg>`; return s; }
 /* ---------- 3 · Ficha completa ---------- */
-const ESTTXT83 = { S: ['Sana', 'ok'], P: ['Con problema', 'warn'], A: ['Ausente', 'mal'], M: ['Muerta', 'mal'], R: ['Resembrada', 'info'], Y: ['Aplicada', 'ok'], N: ['No aplicada', 'warn'] };
+const ESTTXT83 = { S: ['Sana', 'ok'], P: ['Con problema', 'warn'], A: ['Ausente', 'mal'], M: ['Muerta', 'mal'], R: ['Resembrada', 'info'], Z: ['Podada o zoca', 'zo'], Y: ['Aplicada', 'ok'], N: ['No aplicada', 'warn'] };
 (function () { const _f = fichaPlanta32; fichaPlanta32 = function (cod) { const r = _f.apply(this, arguments); try { const box = document.getElementById('modal-box'); const top = box && box.querySelector('.pl32'); if (!top) return r; const D = datosPlanta83(String(cod).trim().toUpperCase()); const [et, ec] = ESTTXT83[D.est] || ESTTXT83.S; const i0 = D.ia[0];
   top.insertAdjacentHTML('beforebegin', `<div class="pl83"><div class="pl83-d">${dibujoPlanta83(D, 220)}<small>Dibujo según sus datos</small></div><div class="pl83-i"><div class="pl83-e ${ec}"><i></i>${et}${D.probs.length ? ' · ' + D.probs.map(esc).join(', ') : ''}</div>
     <div class="pl83-k"><div><span>Edad</span><b>${num(redondear(D.edad, 1))} años${D.zoca ? ' desde el zoqueo' : ''}</b></div><div><span>Vigor</span><b>${'●'.repeat(Math.round(D.vigor))}${'○'.repeat(5 - Math.round(D.vigor))}</b></div><div><span>Estadio del lote</span><b>${D.bbch != null ? esc(bbchTxt(String(D.bbch))) : '—'}</b></div><div><span>Revisada</span><b>${D.H.length} vez${D.H.length === 1 ? '' : 'es'} en recorridos · ${D.ia.length} con IA</b></div></div>
@@ -31513,7 +31535,7 @@ const ESTTXT83 = { S: ['Sana', 'ok'], P: ['Con problema', 'warn'], A: ['Ausente'
 /* ---------- 4 · Análisis con IA ---------- */
 function promptPlanta83(D) { return `Eres agrónomo especialista en café arábica en Colombia. Analiza la foto de UNA planta de café${D ? ` (código ${D.cod}, ${num(redondear(D.edad, 1))} años, variedad ${nombreVariedad(D.l && D.l.variedadId)}, el lote está en BBCH ${D.bbch != null ? D.bbch : 'desconocido'})` : ''}.
 Devuelve SOLO un JSON con esta forma exacta:
-{"estado":"Sana"|"Con problema"|"Muerta"|"No se ve una planta","vigor":1-5,"problemas":[lista tomada SOLO de: ${PROB55.map(p => '"' + p + '"').join(', ')}],"severidad":"ninguna"|"leve"|"moderada"|"severa","frutos":{"carga":"ninguna"|"baja"|"media"|"alta","maduracion":"flor"|"verde"|"pintón"|"maduro"|"sobremaduro"|"no visible"},"altura_m":número o null,"observacion":"1-2 frases en español, concretas, sobre lo que se ve","recomendacion":"1 frase con la acción práctica (o vacía si está sana)","confianza":0-1}
+{"estado":"Sana"|"Con problema"|"Podada o zoca"|"Muerta"|"No se ve una planta","vigor":1-5,"problemas":[lista tomada SOLO de: ${PROB55.map(p => '"' + p + '"').join(', ')}],"severidad":"ninguna"|"leve"|"moderada"|"severa","frutos":{"carga":"ninguna"|"baja"|"media"|"alta","maduracion":"flor"|"verde"|"pintón"|"maduro"|"sobremaduro"|"no visible"},"altura_m":número o null,"observacion":"1-2 frases en español, concretas, sobre lo que se ve","recomendacion":"1 frase con la acción práctica (o vacía si está sana)","confianza":0-1}
 Si la foto no muestra con claridad una planta de café, usa "No se ve una planta" y confianza baja. No inventes problemas que no se vean.`; }
 async function analizarPlanta83(cod, desdeRec) { const D = datosPlanta83(cod); const f = await pedirFoto32(true); if (!f) return; let d; try { d = await reducirImagen32(f, 1100, 0.7); } catch (e) { toast('No se pudo leer la foto.', 'err'); return; }
   const id = uid('pl'); try { await guardarImg32(id, d); } catch (e) {} const p = plantaX32(cod); p.fotos = p.fotos || []; p.fotos.push({ id, fecha: hoyLocal() });
@@ -31524,11 +31546,11 @@ async function analizarPlanta83(cod, desdeRec) { const D = datosPlanta83(cod); c
       <div class="l70-det"><div><span>Vigor</span><b>${'●'.repeat(Math.round(n0(res.vigor)))}${'○'.repeat(Math.max(0, 5 - Math.round(n0(res.vigor))))}</b></div><div><span>Severidad</span><b>${esc(res.severidad || '—')}</b></div><div><span>Frutos</span><b>${esc(((res.frutos || {}).carga || '—') + ' · ' + ((res.frutos || {}).maduracion || ''))}</b></div>${res.altura_m ? `<div><span>Altura estimada</span><b>${num(res.altura_m)} m</b></div>` : ''}<div><span>Confianza</span><b>${num(Math.round(n0(res.confianza) * 100))} %</b></div></div>
       <p class="pl83-o">${esc(res.observacion || '')}</p>${res.recomendacion ? `<p class="pl83-o r">${esc(res.recomendacion)}</p>` : ''}${n0(res.confianza) < 0.5 ? '<p class="fx66-n wa73">Confianza baja: confirme en campo o tome otra foto con mejor luz y más cerca.</p>' : ''}${botonesRes83(cod, res, desdeRec)}`;
   } catch (e) { out.innerHTML = `<p class="fx66-n wa73">No se pudo analizar: ${esc(e.code === 'rate_limited' ? 'demasiadas consultas seguidas, espere un momento' : e.message || e.code || 'error')}. La foto quedó guardada.</p>` + botonesRes83(cod, null, desdeRec); } }
-function botonesRes83(cod, res, desdeRec) { const k = res ? (res.estado === 'Sana' ? 'S' : res.estado === 'Con problema' ? 'P' : res.estado === 'Muerta' ? 'M' : null) : null; window._res83 = res;
-  return `<div class="pl83-ap"><span>Registrar la planta como</span>${['S', 'P', 'A', 'M', 'R'].map(e => `<button class="btn ${e === k ? 'primary' : 'ghost'} small" onclick="aplicar83('${cod}','${e}',${desdeRec ? 'true' : 'false'})">${ESTTXT83[e][0]}${e === k ? ' (sugerido)' : ''}</button>`).join('')}</div>`; }
+function botonesRes83(cod, res, desdeRec) { const k = res ? (res.estado === 'Sana' ? 'S' : res.estado === 'Con problema' ? 'P' : res.estado === 'Muerta' ? 'M' : /podada|zoca/i.test(res.estado || '') ? 'Z' : null) : null; window._res83 = res;
+  return `<div class="pl83-ap"><span>Registrar la planta como</span>${['S', 'P', 'Z', 'A', 'M', 'R'].map(e => `<button class="btn ${e === k ? 'primary' : 'ghost'} small" onclick="aplicar83('${cod}','${e}',${desdeRec ? 'true' : 'false'})">${ESTTXT83[e][0]}${e === k ? ' (sugerido)' : ''}</button>`).join('')}</div>`; }
 function aplicar83(cod, e, desdeRec) { const res = window._res83; if (RC && desdeRec) { const r = rec55(RC.id); const x = r && r.surcos[RC.s]; if (x && RC.i83 != null) { const i = RC.i83; x.e = x.e.slice(0, i) + e + x.e.slice(i + 1); if (e === 'P') x.pr[i] = ((res && res.problemas) || ['Otro']).join('|'); else delete x.pr[i]; if (res && res.observacion) x.ob[i] = 'IA: ' + res.observacion.slice(0, 140); guardarLuego55(); closeModal(); pintar55(true); toast(cod + ': ' + ESTTXT83[e][0].toLowerCase(), 'ok'); return; } }
   const p = plantaX32(cod); p.ia = p.ia || []; if (!res) p.ia.push({ fecha: hoyLocal(), res: { estado: ESTTXT83[e][0] === 'Sana' ? 'Sana' : ESTTXT83[e][0], problemas: [], observacion: 'Registrado a mano', manual: true } }); else { const u = p.ia[p.ia.length - 1]; if (u) u.res.estado = e === 'S' ? 'Sana' : e === 'P' ? 'Con problema' : ESTTXT83[e][0]; }
-  if (e === 'A') try { marcarPlanta(cod, 'Faltante'); } catch (x) {} if (e === 'R') try { marcarPlanta(cod, 'Resiembra'); } catch (x) {} if (e === 'P') try { marcarPlanta(cod, 'Observación'); } catch (x) {} guardarEstado(); fichaPlanta32(cod); toast('Planta actualizada', 'ok'); }
+  if (e === 'A') try { marcarPlanta(cod, 'Faltante'); } catch (x) {} if (e === 'R') try { marcarPlanta(cod, 'Resiembra'); } catch (x) {} if (e === 'P') try { marcarPlanta(cod, 'Observación'); } catch (x) {} if (e === 'Z') try { marcarPlanta(cod, 'Zoca'); } catch (x) {} guardarEstado(); fichaPlanta32(cod); toast('Planta actualizada', 'ok'); }
 /* ---------- 5 · Recorrido con foto e IA por planta ---------- */
 (function () { const _m = marcar55; marcar55 = function (i) { if (RC && RC.foto83) { hojaRec83(i); return; } return _m.apply(this, arguments); };
   const _p = pintar55; pintar55 = function () { const r = _p.apply(this, arguments); try { const pb = document.querySelector('#r55 .r55-pb'); if (pb && !pb.parentElement.querySelector('.r55-f83')) pb.insertAdjacentHTML('afterend', `<button type="button" class="r55-f83 ${RC && RC.foto83 ? 'on' : ''}" onclick="RC.foto83=!RC.foto83;pintar55()"><i></i>Foto e IA por planta<small>${RC && RC.foto83 ? 'activado: toque una planta' : 'tocar planta abre su hoja'}</small></button>`); } catch (e) {} return r; }; })();
@@ -32096,7 +32118,7 @@ const _dibujo83 = dibujoPlanta83;
 function oscurecer87(hex, f) { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v * f)))); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); }
 function dibujoPlanta87(D, w) {
   if (!D || D.est === 'A') return _dibujo83(D, w); w = w || 220; const H = Math.round(w * 1.25); const sc = w / 220; const R = semilla83(D.cod); const f1 = v => v.toFixed(1);
-  const cx = w / 2, base = H - 24 * sc; const e = Math.min(D.edad || 3, 8); const seca = D.est === 'M'; const zoca = D.est === 'R';
+  const cx = w / 2, base = H - 24 * sc; const e = D.est === 'R' ? Math.min(D.edad || 3, 0.9) : Math.min(D.edad || 3, 8); const seca = D.est === 'M'; const zoca = D.est === 'Z';
   const alto = (zoca ? 0.32 : Math.min(1, 0.36 + e * 0.115)) * (H - 52 * sc) * (0.95 + R() * 0.07); const top = base - alto;
   const v = Math.round(D.vigor || 4); const pal = seca ? 'm' : v <= 2 ? 'b' : v >= 4 ? 'a' : 'n';
   const BASE = { a: [['#5F9C4B', '#1F5527'], ['#4F8E45', '#1A4A22'], ['#70AC58', '#2A6331']], n: [['#6E9E4F', '#2F5E2B'], ['#5F9047', '#295327'], ['#7DAB5C', '#386A34']], b: [['#A1BB66', '#5E7C36'], ['#93AE5A', '#56732F'], ['#B4C878', '#6B893D']], m: [['#8E7752', '#55432D'], ['#7E6948', '#4A3A27'], ['#9C8661', '#5E4C37']] }[pal];
@@ -32179,6 +32201,31 @@ function escena88(k, plantaSvg) { let sd = { post: 11, pre: 23, flor: 31, cuaj: 
 plantaEtapa84 = function (k) { const P = PLANTA84[k] || PLANTA84.post; const D = { cod: 'ETAPA88-' + k, edad: 5.5, est: 'S', vigor: P.vigor, probs: [], bbch: P.bbch, carga: P.carga, post: !!P.post, H: [], ia: [] };
   return `<div class="f86-fig e88-fig" data-k="${k}">${escena88(k, dibujoPlanta87(D, 240))}<span class="f86-txt">${esc(P.txt)}</span></div>`; };
 rama84 = function (k) { return plantaEtapa84(k); };
+
+/* ================= v89 · ¿Alcanza la gente? Capacidad de personal frente al plan, y cruces de agenda en las órdenes ================= */
+const CAP89_DEF = { dias: 24, jornaleros: 0 };
+const cap89 = () => Object.assign({}, CAP89_DEF, climaConfig.cap89 || {});
+function capacidadMes89(anio, mes) { const m = anio + '-' + String(mes).padStart(2, '0'); const C = cap89(); const E = (typeof empleados !== 'undefined' ? empleados : []).filter(e => (typeof activoEn81 === 'function' ? activoEn81(e, m) : !e.fechaRetiro));
+  const propio = E.reduce((s, e) => s + (e.jornada === 'Medio tiempo' ? 0.5 : 1) * C.dias, 0); return { propio, jornaleros: n0(C.jornaleros) * C.dias, total: propio + n0(C.jornaleros) * C.dias, personas: E.length }; }
+function demandaMes89(anio, mes, fincaId) { const ls = lotesDeFinca(fincaId).map(l => l.id); const acts = planesAgro.filter(a => a.anio === anio && a.mes === mes && ls.includes(a.loteId) && ((LABOR_STD[a.tipo] || {}).g !== 'cosecha'));
+  const porTipo = {}; let j = 0; acts.forEach(a => { const c = costoActividad(a).jornales; j += c; porTipo[a.tipo] = (porTipo[a.tipo] || 0) + c; }); return { j, porTipo, n: acts.length }; }
+function htmlCapacidad89(anio, fincaId) { const C = cap89(); const filas = MESES.map((m, i) => { const d = demandaMes89(anio, i + 1, fincaId); const c = capacidadMes89(anio, i + 1); return { m, M: i + 1, d, c, falta: Math.max(0, d.j - c.total), uso: c.total ? d.j / c.total : (d.j ? 9 : 0) }; });
+  const max = Math.max(1, ...filas.map(f => Math.max(f.d.j, f.c.total))); const faltan = filas.filter(f => f.falta > 0.05); const totD = filas.reduce((s, f) => s + f.d.j, 0); const totC = filas.reduce((s, f) => s + f.c.total, 0);
+  const col = f => `<div class="cp89-m ${f.falta > 0.05 ? 'mal' : f.uso > 0.85 ? 'justo' : ''}" title="${esc(f.m)}: plan ${num(redondear(f.d.j, 1))} jornales · capacidad ${num(redondear(f.c.total, 1))}"><div class="cp89-b"><i class="cap" style="height:${(f.c.total / max * 100).toFixed(1)}%"></i><i class="dem" style="height:${(f.d.j / max * 100).toFixed(1)}%"></i></div><b>${f.m}</b><small>${f.falta > 0.05 ? '−' + num(Math.ceil(f.falta)) : num(Math.round(f.d.j))}</small></div>`;
+  return `<section class="card cp89"><div class="title">¿Alcanza la gente para el plan? <span class="sub">jornales que pide el plan (sin la recolección) frente a los que da el personal de la finca</span></div>
+    <div class="cp89-k"><div><b>${num(Math.round(totD))}</b><span>jornales del plan en el año</span></div><div><b>${num(Math.round(totC))}</b><span>jornales disponibles · ${filas[0].c.personas} persona${filas[0].c.personas === 1 ? '' : 's'} fija${filas[0].c.personas === 1 ? '' : 's'}${C.jornaleros ? ' + ' + num(C.jornaleros) + ' jornalero' + (C.jornaleros === 1 ? '' : 's') : ''}</span></div><div class="${faltan.length ? 'mal' : 'ok'}"><b>${faltan.length ? num(Math.ceil(faltan.reduce((s, f) => s + f.falta, 0))) : '0'}</b><span>${faltan.length ? 'jornales a contratar en ' + faltan.length + ' mes' + (faltan.length === 1 ? '' : 'es') : 'jornales a contratar: el personal alcanza'}</span></div></div>
+    <div class="cp89-g">${filas.map(col).join('')}</div><div class="cp89-ley"><span><i class="dem"></i>Jornales del plan</span><span><i class="cap"></i>Capacidad del personal</span><span>Abajo: jornales del plan, o los que faltan (−)</span></div>
+    ${faltan.length ? `<div class="cp89-l">${faltan.map(f => { const top = Object.entries(f.d.porTipo).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t, v]) => t.toLowerCase() + ' (' + num(Math.round(v)) + ')').join(' y '); const per = Math.ceil(f.falta / C.dias); return `<p><b>${MESES_L[f.M - 1]}:</b> faltan ${num(Math.ceil(f.falta))} jornales, sobre todo por ${esc(top)}. Equivale a ${per} jornalero${per === 1 ? '' : 's'} de tiempo completo ese mes, o a mover labores a un mes con holgura.</p>`; }).join('')}</div>` : ''}
+    <div class="mp-btns"><button class="btn ghost small" onclick="ajustesCap89()">Días hábiles y jornaleros fijos</button><button class="btn ghost small" onclick="ir('personal')">Ir a Personal</button></div></section>`; }
+function ajustesCap89() { const C = cap89(); openModal(`<h3>Capacidad del personal</h3><p class="hint">Con esto se calcula cuántos jornales puede dar la finca cada mes. Los empleados salen de Personal (medio tiempo cuenta la mitad).</p><div class="fgrid c2"><label class="f">Días hábiles por mes<input id="cp89-d" type="number" min="10" max="30" value="${C.dias}"></label><label class="f">Jornaleros habituales (todo el año)<input id="cp89-j" type="number" min="0" step="1" value="${C.jornaleros}"></label></div><div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="climaConfig.cap89={dias:Math.max(10,n0(document.getElementById('cp89-d').value)||24),jornaleros:Math.max(0,n0(document.getElementById('cp89-j').value))};guardarEstado();closeModal();renderAgronomia();toast('Capacidad guardada','ok')">Guardar</button></div>`); }
+(function () { const _a = agAnual; agAnual = function () { const r = _a.apply(this, arguments); try { const h = document.getElementById('ag-cuerpo'); if (h) h.insertAdjacentHTML('beforeend', htmlCapacidad89(agSt.anio, agSt.fincaId)); } catch (e) { dlog('✗ capacidad 89: ' + e.message, 'err'); } return r; }; })();
+
+/* Cruces de agenda: una persona en dos órdenes el mismo día */
+function diasOT89(o) { const f = typeof F85 === 'function' ? F85(o) : {}; const ini = o.fechaProgramada; const dur = Math.max(1, Math.ceil(n0(o.presupuesto && o.presupuesto.jornales) / Math.max(1, (o.asignados || []).length || n0(o.trabajadores) || 1))); return { ini, fin: sumarDias(ini, dur - 1) }; }
+function cruces89(o) { if (!o || ['Cerrada', 'Cancelada'].includes(o.estado)) return []; const a = diasOT89(o); const out = [];
+  (o.asignados || []).forEach(pid => ordenes.forEach(x => { if (x.id === o.id || ['Cerrada', 'Cancelada', 'Por aprobar'].includes(x.estado) || !(x.asignados || []).includes(pid)) return; const b = diasOT89(x); if (a.ini <= b.fin && b.ini <= a.fin) out.push({ pid, x }); })); return out; }
+(function () { const _r = recursos85; recursos85 = function (o) { const L = _r.apply(this, arguments); try { const c = cruces89(o); if (c.length) L.push({ key: 'cruce', g: 'Personal', t: 'Agenda sin cruces', ok: false, txt: c.map(z => (persona32(z.pid) || { p: {} }).p.nombre + ' también está en ' + z.x.numero + ' (' + z.x.tipo.toLowerCase() + ', ' + fechaCorta(z.x.fechaProgramada) + ')').join('; ') }); } catch (e) {} return L; }; })();
+(function () { const _c = htmlCentro85; htmlCentro85 = function (compacto) { let h = _c.apply(this, arguments); try { if (!h) return h; const n = ordenes.filter(o => cruces89(o).length).length; if (n) h = h.replace('<div class="c85-g">', `<p class="cp89-w">${n} orden${n === 1 ? '' : 'es'} con personas asignadas a dos labores el mismo día. Ábralas y revise la pestaña Recursos.</p><div class="c85-g">`); } catch (e) {} return h; }; })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
