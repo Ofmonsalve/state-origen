@@ -3889,6 +3889,12 @@ button.o85-plan.fuera { background:color-mix(in srgb, var(--warn) 14%, transpare
 
 /* v87 */ .f84-fig { height:270px; } .f86-fig .f86-pl { max-width:80%; }
 
+/* v88 · escena realista de cada etapa */
+.f84-fig { height:300px; }
+.e88-fig { padding:0 !important; align-items:stretch !important; }
+.e88-fig .e88 { width:100%; height:100%; display:block; }
+.f86-txt { text-shadow:0 1px 3px rgba(0,0,0,.8); color:#fff !important; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4571,7 +4577,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '87.0';
+const APP_VERSION = '88.0';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -32106,8 +32112,8 @@ function dibujoPlanta87(D, w) {
       s += `<path d="M${f1(L * .14)},${f1(-W * .5)} C${f1(L * .34)},${f1(-W * .92)} ${f1(L * .58)},${f1(-W * .8)} ${f1(L * .78)},${f1(-W * .34)}" stroke="rgba(255,255,255,.13)" stroke-width="${(0.9 * sc).toFixed(2)}" fill="none" stroke-linecap="round"/>`;
       if (roya && R() < 0.35) s += `<circle cx="${f1(L * (.35 + R() * .3))}" cy="${f1(W * (R() - .5) * .9)}" r="${f1(1.3 * sc)}" fill="#E8902C" opacity=".9"/><circle cx="${f1(L * (.5 + R() * .25))}" cy="${f1(W * (R() - .5) * .8)}" r="${f1(0.9 * sc)}" fill="#F2A63E" opacity=".85"/>`; }
     return s + '</g>'; };
-  const fruto = (x, y, r) => { let col; const q = R(); if (bb == null || bb < 75) col = q < .5 ? '#A6C86A' : '#93BA5A'; else if (bb < 81) col = q < .5 ? '#5E9B3E' : '#6EA948'; else if (bb < 86) col = q < .35 ? '#E3AE38' : q < .6 ? '#D4652C' : '#6EA948'; else if (bb < 89) col = q < .7 ? '#B3232B' : q < .85 ? '#D4542C' : '#7E1A20'; else col = q < .5 ? '#7E1A20' : '#4A1418';
-    return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${col}" stroke="rgba(0,0,0,.3)" stroke-width="${(0.3 * sc).toFixed(2)}"/><circle cx="${f1(x - r * .35)}" cy="${f1(y - r * .38)}" r="${f1(r * .32)}" fill="rgba(255,255,255,.38)"/>${broca && R() < .3 ? `<circle cx="${f1(x + r * .2)}" cy="${f1(y + r * .45)}" r="${f1(r * .22)}" fill="#120C0A"/>` : ''}`; };
+  const usados = new Set(); const fruto = (x, y, r) => { let col; const q = R(); if (bb == null || bb < 75) col = q < .5 ? '#A6C86A' : '#93BA5A'; else if (bb < 81) col = q < .5 ? '#5E9B3E' : '#6EA948'; else if (bb < 86) col = q < .35 ? '#E3AE38' : q < .6 ? '#D4652C' : '#6EA948'; else if (bb < 89) col = q < .7 ? '#B3232B' : q < .85 ? '#D4542C' : '#7E1A20'; else col = q < .5 ? '#7E1A20' : '#4A1418';
+    usados.add(col); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#fr87${col.slice(1)})"/><ellipse cx="${f1(x - r * .32)}" cy="${f1(y - r * .4)}" rx="${f1(r * .26)}" ry="${f1(r * .18)}" fill="rgba(255,255,255,.55)"/>${broca && R() < .3 ? `<circle cx="${f1(x + r * .2)}" cy="${f1(y + r * .45)}" r="${f1(r * .22)}" fill="#120C0A"/>` : ''}`; };
   const flor = (x, y, s0) => `<g transform="translate(${f1(x)},${f1(y)}) rotate(${Math.round(R() * 70)})">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="${f1(s0 * .38)}" ry="${f1(s0)}" cy="${f1(-s0 * .9)}" transform="rotate(${a})" fill="#FBFAF1"/>`).join('')}<circle r="${f1(s0 * .35)}" fill="#E6D57A"/></g>`;
   const boton = (x, y, s0) => { const a = Math.round((R() - .5) * 80); return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(s0 * .34)}" ry="${f1(s0)}" transform="rotate(${a} ${f1(x)} ${f1(y)})" fill="${R() < .5 ? '#E8EDC8' : '#CCD99C'}" stroke="rgba(70,90,40,.45)" stroke-width="${(0.25 * sc).toFixed(2)}"/>`; };
   const carga = D.carga === 'alta' ? .95 : D.carga === 'baja' ? .35 : .7;
@@ -32129,13 +32135,16 @@ function dibujoPlanta87(D, w) {
         if (bb != null && bb >= 70 && R() < carga) { const n = 4 + Math.floor(R() * (bb >= 79 ? 8 : 6)); const r = (bb < 75 ? 1.5 : bb < 80 ? 2.15 : 2.45) * sc * (capa === 'b' ? .9 : 1); for (let c = 0; c < n; c++) { const aa = R() * Math.PI * 2; const d = r * (0.6 + R() * 1.1); X.push(fruto(p.x + Math.cos(aa) * d * 1.2, py + Math.abs(Math.sin(aa)) * d * .9, r)); } }
         else if (bb != null && bb >= 60 && bb < 70 && R() < .75) for (let c = 0; c < 4; c++) X.push(flor(p.x + (R() - .5) * 6 * sc, py + (R() - .3) * 3 * sc, 1.9 * sc));
         else if (bb != null && bb >= 51 && bb < 60 && R() < .8) for (let c = 0; c < 6; c++) X.push(boton(p.x + (R() - .5) * 5 * sc, py + R() * 2 * sc, 2 * sc));
-        else if (D.post && R() < .12) X.push(fruto(p.x, py, 1.8 * sc).replace(/fill="#[0-9A-F]{6}"/i, 'fill="#3A2416"')); } }); }
+        else if (D.post && R() < .12) X.push(fruto(p.x, py, 1.8 * sc).replace(/url\(#fr87[0-9A-Fa-f]+\)/, '#3A2416')); } }); }
   const brote = seca ? '' : [-1, 1].map(sd => hoja(cx, top + 3 * sc, -90 + sd * 38, 6 * sc, 's', false).replace(/url\(#[^)]+\)/, '#9CCB66')).join('') + hoja(cx, top + 1, -92, 4 * sc, 's', false).replace(/url\(#[^)]+\)/, '#B5DA80');
   const tallo = `<path d="M${f1(cx - 3.6 * sc)},${f1(base)} C${f1(cx - 3 * sc)},${f1(base - alto * .45)} ${f1(cx - 1.6 * sc)},${f1(top + alto * .25)} ${f1(cx - .5 * sc)},${f1(top)} L${f1(cx + .5 * sc)},${f1(top)} C${f1(cx + 1.4 * sc)},${f1(top + alto * .25)} ${f1(cx + 2.8 * sc)},${f1(base - alto * .45)} ${f1(cx + 3.6 * sc)},${f1(base)} Z" fill="url(#g87tal)"/>${zoca ? `<path d="M${f1(cx - 5 * sc)},${f1(base - alto * .35)} l${f1(10 * sc)},${f1(-2 * sc)}" stroke="#C9A877" stroke-width="${f1(1.4 * sc)}"/>` : ''}`;
   const suelo = `<ellipse cx="${f1(cx)}" cy="${f1(base + 4 * sc)}" rx="${f1(w * .44)}" ry="${f1(11 * sc)}" fill="url(#g87sue)"/><path d="M${f1(cx - w * .26)},${f1(base + 3 * sc)} Q${f1(cx)},${f1(base - 6 * sc)} ${f1(cx + w * .26)},${f1(base + 3 * sc)} Z" fill="#2E2619"/>`
     + Array.from({ length: 14 }, () => { const x = cx + (R() - .5) * w * .5, y = base + (R() - .2) * 5 * sc; return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1((1.6 + R() * 1.6) * sc)}" ry="${f1(0.7 * sc)}" transform="rotate(${Math.round((R() - .5) * 60)} ${f1(x)} ${f1(y)})" fill="${R() < .5 ? '#5A4428' : '#6E5532'}" opacity=".85"/>`; }).join('')
     + Array.from({ length: 9 }, () => { const x = cx + (R() < .5 ? -1 : 1) * (w * .14 + R() * w * .2); return `<path d="M${f1(x)},${f1(base + 4 * sc)} q${f1((R() - .5) * 3 * sc)},${f1(-4 * sc)} ${f1((R() - .5) * 4 * sc)},${f1(-(5 + R() * 4) * sc)}" stroke="#4F7032" stroke-width="${f1(0.7 * sc)}" fill="none" stroke-linecap="round"/>`; }).join('');
-  let s = `<svg viewBox="0 0 ${w} ${H}" class="pl83-svg" role="img" aria-label="Dibujo de la planta ${esc(D.cod || '')}"><defs>${defs}</defs>${suelo}<g>${capas.b.join('')}${extra.b.join('')}</g>${tallo}${capas.s.join('')}${extra.s.join('')}${capas.f.join('')}${extra.f.join('')}${brote}`;
+  const frDefs = [...usados].map(c => `<radialGradient id="fr87${c.slice(1)}" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="${oscurecer87(c, 1.55)}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${oscurecer87(c, .45)}"/></radialGradient>`).join('');
+  const fil = `<filter id="f87h" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="${(0.9 * sc).toFixed(2)}" result="b"/><feDiffuseLighting in="b" surfaceScale="1.3" diffuseConstant="1.15" lighting-color="#ffffff" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.12" k2="0" k3="0" k4="0" result="m"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant=".6" specularExponent="30" lighting-color="#FFF6DA" result="s"><feDistantLight azimuth="225" elevation="46"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feTurbulence type="fractalNoise" baseFrequency="${(1.4 / sc).toFixed(2)}" numOctaves="2" seed="7" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .16 0" result="t2"/><feComposite in="t2" in2="SourceAlpha" operator="in" result="t3"/><feComposite in="m" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".22" k4="0" result="m2"/><feComposite in="t3" in2="m2" operator="over"/></filter>
+    <filter id="f87s" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="${(0.8 * sc).toFixed(1)}" dy="${(1.4 * sc).toFixed(1)}" stdDeviation="${(1.2 * sc).toFixed(1)}" flood-color="#06100A" flood-opacity=".38"/></filter><filter id="f87b" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${(0.7 * sc).toFixed(2)}"/></filter>`;
+  let s = `<svg viewBox="0 0 ${w} ${H}" class="pl83-svg" role="img" aria-label="Dibujo de la planta ${esc(D.cod || '')}"><defs>${defs}${frDefs}${fil}</defs>${suelo}<g filter="url(#f87b)" opacity=".92">${capas.b.join('')}${extra.b.join('')}</g>${tallo}<g filter="url(#f87s)"><g filter="url(#f87h)">${capas.s.join('')}${capas.f.join('')}</g>${extra.s.join('')}${extra.f.join('')}${brote}</g>`;
   if ((D.probs || []).includes('Daño mecánico')) s += `<path d="M${f1(cx - 7 * sc)},${f1(base - alto * .4)} l${f1(14 * sc)},${f1(-6 * sc)}" stroke="#F07C6C" stroke-width="2"/>`;
   return s + `<text x="${w - 6}" y="${H - 5}" text-anchor="end" class="pl83-t">≈ ${num(redondear(0.4 + Math.min(e, 8) * 0.25, 1))} m</text></svg>`; }
 dibujoPlanta83 = dibujoPlanta87;
@@ -32143,6 +32152,32 @@ dibujoPlanta83 = dibujoPlanta87;
 Object.assign(PLANTA84.post, { post: true, vigor: 3, carga: 'baja' }); Object.assign(PLANTA84.llen, { bbch: 80 });
 plantaEtapa84 = function (k) { const P = PLANTA84[k] || PLANTA84.post; const D = { cod: 'ETAPA87-' + k, edad: 5.5, est: 'S', vigor: P.vigor, probs: [], bbch: P.bbch, carga: P.carga, post: !!P.post, H: [], ia: [] };
   const s = dibujoPlanta87(D, 260).replace(/<text[^>]*class="pl83-t"[^>]*>[^<]*<\/text>/g, '').replace('class="pl83-svg"', 'class="pl83-svg f86-pl"'); return `<div class="f86-fig" data-k="${k}">${s}<span class="f86-txt">${esc(P.txt)}</span></div>`; };
+rama84 = function (k) { return plantaEtapa84(k); };
+
+/* ================= v88 · La planta de cada etapa en su paisaje, con luz natural ================= */
+function escena88(k, plantaSvg) { let sd = { post: 11, pre: 23, flor: 31, cuaj: 41, llen: 53 }[k] || 7; const R = () => { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; };
+  const W = 640, H = 360; const T = { post: { cie: ['#B9C7C4', '#F2DDB0'], sol: '#FFE2A6', mon: ['#8E9C8E', '#6F8471', '#4F6A4F'], sue: ['#6B5236', '#3B2C1C'] }, pre: { cie: ['#AFC4C9', '#F0E2BC'], sol: '#FFE9B8', mon: ['#8DA096', '#6A8573', '#486650'], sue: ['#654D33', '#36291B'] }, cuaj: { cie: ['#9FC0D2', '#E8EEDC'], sol: '#FFF4D6', mon: ['#7F9E93', '#5C8169', '#3D6244'], sue: ['#5A4630', '#2F2418'] }, llen: { cie: ['#98BBD0', '#E4EDDB'], sol: '#FFF1CF', mon: ['#7A9A8E', '#577D63', '#37583D'], sue: ['#584430', '#2D2217'] } }[k] || null; const P = T || { cie: ['#A9C2CC', '#EDE6CB'], sol: '#FFEFC7', mon: ['#859D92', '#62836C', '#41604A'], sue: ['#5E4A33', '#30251A'] };
+  const sierra = (y0, amp, col, blur, op) => { let d = `M0,${H}`; for (let x = 0; x <= W; x += 20) d += ` L${x},${(y0 - Math.abs(Math.sin(x / 90 + R() * .4)) * amp - R() * amp * .35).toFixed(1)}`; return `<path d="${d} L${W},${H} Z" fill="${col}" opacity="${op}" filter="url(#e88b${blur})"/>`; };
+  const surcos = (yb, n, r0, col, blur) => Array.from({ length: n }, (_, i) => { const x = (i + R() * .6) * W / n; const y = yb + R() * 6; return `<g filter="url(#e88b${blur})">${Array.from({ length: 4 }, () => `<ellipse cx="${(x + (R() - .5) * r0).toFixed(1)}" cy="${(y - R() * r0 * .9).toFixed(1)}" rx="${(r0 * (.55 + R() * .35)).toFixed(1)}" ry="${(r0 * (.65 + R() * .4)).toFixed(1)}" fill="${col}"/>`).join('')}</g>`; }).join('');
+  const hojarasca = Array.from({ length: 70 }, () => { const x = R() * W, y = H - 62 + R() * 62; return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(2 + R() * 4).toFixed(1)}" ry="${(0.8 + R() * 1.2).toFixed(1)}" transform="rotate(${Math.round((R() - .5) * 70)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${['#7A5A34', '#8E6B3D', '#5C4428', '#A0814E'][Math.floor(R() * 4)]}" opacity=".8"/>`; }).join('');
+  const pasto = Array.from({ length: 60 }, () => { const x = R() * W, y = H - 50 + R() * 50; return `<path d="M${x.toFixed(1)},${y.toFixed(1)} q${((R() - .5) * 4).toFixed(1)},-5 ${((R() - .5) * 7).toFixed(1)},${(-(6 + R() * 9)).toFixed(1)}" stroke="${R() < .5 ? '#5E8A3A' : '#7BA34C'}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`; }).join('');
+  const planta = plantaSvg.replace(/<text[^>]*class="pl83-t"[^>]*>[^<]*<\/text>/g, '').replace('class="pl83-svg" ', '').replace(/^<svg /, `<svg x="${W / 2 - 132}" y="${H - 342}" width="264" height="330" preserveAspectRatio="xMidYMax meet" `);
+  return `<svg viewBox="0 0 ${W} ${H}" class="e88" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Planta de café en su lote"><defs>
+    <linearGradient id="e88c${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.cie[0]}"/><stop offset=".7" stop-color="${P.cie[1]}"/></linearGradient>
+    <radialGradient id="e88s${k}" cx=".22" cy=".12" r=".55"><stop offset="0" stop-color="${P.sol}" stop-opacity=".95"/><stop offset="1" stop-color="${P.sol}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="e88t${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.sue[0]}"/><stop offset="1" stop-color="${P.sue[1]}"/></linearGradient>
+    <radialGradient id="e88v" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+    <radialGradient id="e88o" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#140E08" stop-opacity=".6"/><stop offset="1" stop-color="#140E08" stop-opacity="0"/></radialGradient>
+    <filter id="e88b6"><feGaussianBlur stdDeviation="6"/></filter><filter id="e88b4"><feGaussianBlur stdDeviation="4"/></filter><filter id="e88b2"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="e88b0"><feGaussianBlur stdDeviation="0"/></filter>
+    <filter id="e88g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .14  0 0 0 0 .08  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
+    <rect width="${W}" height="${H}" fill="url(#e88c${k})"/><rect width="${W}" height="${H}" fill="url(#e88s${k})"/>
+    ${sierra(150, 40, P.mon[0], 6, .9)}${sierra(185, 30, P.mon[1], 4, .95)}
+    ${surcos(205, 14, 14, '#4F7442', 4)}${surcos(232, 10, 22, '#3D6236', 2)}
+    <path d="M0,${H - 70} Q${W / 2},${H - 92} ${W},${H - 72} L${W},${H} L0,${H} Z" fill="url(#e88t${k})"/><path d="M0,${H - 70} Q${W / 2},${H - 92} ${W},${H - 72} L${W},${H} L0,${H} Z" filter="url(#e88g)"/>
+    ${hojarasca}${pasto}<ellipse cx="${W / 2 + 18}" cy="${H - 16}" rx="150" ry="18" fill="url(#e88o)"/>
+    ${planta}<rect width="${W}" height="${H}" fill="url(#e88v)"/></svg>`; }
+plantaEtapa84 = function (k) { const P = PLANTA84[k] || PLANTA84.post; const D = { cod: 'ETAPA88-' + k, edad: 5.5, est: 'S', vigor: P.vigor, probs: [], bbch: P.bbch, carga: P.carga, post: !!P.post, H: [], ia: [] };
+  return `<div class="f86-fig e88-fig" data-k="${k}">${escena88(k, dibujoPlanta87(D, 240))}<span class="f86-txt">${esc(P.txt)}</span></div>`; };
 rama84 = function (k) { return plantaEtapa84(k); };
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
