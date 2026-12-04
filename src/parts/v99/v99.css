@@ -1,0 +1,38 @@
+/* ================= v99 · Protocolo de proceso por bache ================= */
+.cos99 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:14px; }
+.cos99-o { position:relative; display:flex; flex-direction:column; gap:3px; padding:14px 16px; border:1px solid var(--border); border-radius:14px; background:var(--surface-2); color:var(--text); text-align:left; cursor:pointer; font:inherit; }
+.cos99-o:hover { border-color:var(--border-strong); } .cos99-o.on { border-color:var(--accent); box-shadow:inset 0 -2px 0 var(--accent); background:color-mix(in srgb, var(--accent) 7%, var(--surface-2)); }
+.cos99-o span { font:600 11px var(--f-body); letter-spacing:.1em; text-transform:uppercase; color:var(--text-faint); } .cos99-o b { font-size:17px; } .cos99-o small { color:var(--text-soft); font-size:12px; }
+.cos99-o em { position:absolute; right:12px; top:12px; font:600 11px var(--f-body); font-style:normal; color:var(--warn); background:var(--warn-soft); padding:2px 8px; border-radius:999px; }
+@media (max-width:760px) { .cos99 { grid-template-columns:1fr; } }
+.pr99-btn { margin-right:4px; }
+.pr99-aviso { display:flex; flex-direction:column; gap:3px; padding:8px 12px; border:1px dashed var(--border-strong); border-radius:10px; } .pr99-aviso b { font-size:12px; } .pr99-aviso small { color:var(--text-faint); font-size:11.5px; }
+.pr99-top { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 20px; align-items:flex-end; }
+.pr99-sel { display:flex; gap:10px; flex-wrap:wrap; } .pr99-sel label.f { min-width:170px; }
+.pr99-md { margin:12px 0 10px; color:var(--text-soft); font-size:13.5px; line-height:1.5; }
+.pr99-av { display:flex; align-items:center; gap:12px; margin-bottom:12px; font-size:12.5px; color:var(--text-soft); }
+.pr99-bar { flex:1; max-width:280px; height:6px; border-radius:3px; background:var(--surface-3); overflow:hidden; } .pr99-bar i { display:block; height:100%; background:var(--accent); }
+.pr99-es { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+.pr99-e { border:1px solid var(--border); border-radius:14px; background:var(--surface-2); overflow:hidden; }
+.pr99-e.cur { border-color:color-mix(in srgb, var(--warn) 45%, var(--border)); } .pr99-e.ok { border-color:color-mix(in srgb, var(--good) 35%, var(--border)); }
+.pr99-eh { display:flex; align-items:center; gap:12px; width:100%; padding:12px 14px; border:0; background:none; color:var(--text); text-align:left; cursor:pointer; font:inherit; }
+.pr99-eh > i { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font:700 12px var(--f-mono); font-style:normal; background:var(--surface-3); color:var(--text-soft); }
+.pr99-e.ok .pr99-eh > i { background:var(--good-soft); color:var(--good); } .pr99-e.cur .pr99-eh > i { background:var(--warn-soft); color:var(--warn); }
+.pr99-eh > span { display:flex; flex-direction:column; flex:1; min-width:0; } .pr99-eh b { font-weight:600; } .pr99-eh small { color:var(--text-faint); font-size:12px; }
+.pr99-eh > em { font-style:normal; font-weight:700; color:var(--danger); width:20px; height:20px; border-radius:50%; display:grid; place-items:center; background:var(--danger-soft); font-size:12px; }
+.pr99-eh > svg:last-child { width:16px; height:16px; stroke:var(--text-faint); fill:none; stroke-width:2; transition:transform .15s; } .pr99-e.ab .pr99-eh > svg:last-child { transform:rotate(90deg); }
+.pr99-eb { padding:0 14px 14px 52px; }
+.pr99-d { margin:0 0 12px; color:var(--text-soft); font-size:13px; line-height:1.5; }
+.pr99-p span { display:flex; justify-content:space-between; gap:8px; } .pr99-p span i { font-style:normal; font-weight:500; color:var(--text-faint); font-family:var(--f-mono); font-size:11px; white-space:nowrap; }
+.pr99-p.mal input, .pr99-p.mal select { border-color:var(--danger); } .pr99-p small { color:var(--danger); font-size:11px; font-weight:500; }
+.pr99-lt { margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); }
+.pr99-lh { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; } .pr99-lh b { font-size:12.5px; }
+.pr99-nl { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; margin-top:10px; padding:10px; border-radius:10px; background:var(--surface-3); } .pr99-nl label.f { flex:1; min-width:110px; }
+.pr99-g { width:100%; max-width:560px; height:auto; margin-top:8px; display:block; } .pr99-g text { font:500 10px var(--f-mono); fill:var(--text-faint); }
+.pr99-gl { stroke:var(--grid, var(--border)); stroke-width:1; } .pr99-z { fill:var(--good-soft); } .pr99-ln { fill:none; stroke:var(--accent); stroke-width:2; } .pr99-g circle { fill:var(--accent); }
+.pr99-ea { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); } .pr99-ea label.f { flex:1; min-width:130px; }
+@media (max-width:640px) { .pr99-eb { padding:0 12px 12px; } }
+.pr99-cel { display:flex; flex-direction:column; gap:2px; min-width:170px; padding:6px 8px; margin:-6px -8px; border:1px solid transparent; border-radius:10px; background:none; color:var(--text); text-align:left; cursor:pointer; font:inherit; }
+.pr99-cel:hover { border-color:var(--border-strong); background:var(--surface-3); } .pr99-cel small { color:var(--text-faint); font-size:11.5px; } .pr99-cel.mal small:last-child { color:var(--danger); }
+.pr99-mini { display:block; height:4px; border-radius:2px; background:var(--surface-3); overflow:hidden; margin:3px 0 1px; } .pr99-mini i { display:block; height:100%; background:var(--accent); }
+.pr99-g text { fill:var(--text-faint) !important; font-size:10px; }
