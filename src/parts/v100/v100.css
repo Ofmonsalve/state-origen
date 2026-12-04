@@ -1,0 +1,26 @@
+/* ================= v100 · Más intuitiva ================= */
+/* Sol y luna */
+.sl100 { flex:none; height:38px; padding:0 4px; border:1px solid var(--border); border-radius:999px; background:var(--surface); cursor:pointer; display:inline-flex; align-items:center; }
+.sl100:hover { border-color:var(--border-strong); }
+.sl100-k { position:relative; display:inline-flex; align-items:center; gap:2px; }
+.sl100-k svg { position:relative; z-index:1; width:30px; height:30px; padding:6px; fill:none; stroke:var(--text-faint); stroke-width:1.8; stroke-linecap:round; transition:stroke .2s; }
+.sl100-k i { position:absolute; top:0; left:32px; width:30px; height:30px; border-radius:50%; background:var(--accent-soft, var(--fill)); box-shadow:inset 0 0 0 1px var(--border-strong); transition:left .22s cubic-bezier(.3,.7,.3,1); }
+.sl100 .sl100-l { stroke:var(--text); } .sl100.sol .sl100-k i { left:0; } .sl100.sol .sl100-s { stroke:var(--warn); } .sl100.sol .sl100-l { stroke:var(--text-faint); }
+.sl100-l { fill:none; }
+@media (max-width:760px) { .sl100 { height:34px; } .sl100-k svg, .sl100-k i { width:26px; height:26px; } .sl100-k i { left:28px; } }
+/* Glosario */
+.gl100 { display:inline-grid; place-items:center; width:15px; height:15px; margin-left:5px; padding:0; border:1px solid var(--border-strong); border-radius:50%; background:transparent; color:var(--text-faint); font:700 9.5px var(--f-body); line-height:1; vertical-align:1px; cursor:help; text-transform:none; letter-spacing:0; }
+.gl100:hover, .gl100:focus-visible { color:var(--accent); border-color:var(--accent); }
+.gl100-pop { position:fixed; z-index:1200; display:flex; flex-direction:column; gap:4px; padding:12px 14px; border:1px solid var(--border-strong); border-radius:12px; background:var(--surface); color:var(--text); box-shadow:var(--shadow-2); font-size:13px; line-height:1.45; animation:gl100 .14s ease-out; }
+.gl100-pop b { font-weight:600; } .gl100-pop span { color:var(--text-soft); }
+@keyframes gl100 { from { opacity:0; transform:translateY(-3px); } }
+/* Volver */
+.vol100 { display:inline-flex; align-items:center; gap:3px; margin-right:10px; padding:2px 10px 2px 6px; border:1px solid var(--border); border-radius:999px; background:var(--surface-2); color:var(--text-soft); font:600 11px var(--f-body); letter-spacing:0; text-transform:none; cursor:pointer; vertical-align:middle; }
+.vol100 svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.vol100:hover { color:var(--text); border-color:var(--border-strong); }
+@media (max-width:760px) {
+  .ay98b { font-size:0; width:22px; height:22px; padding:0; display:inline-grid; place-items:center; margin-left:6px; }
+  .ay98b::before { content:'?'; font:700 11px var(--f-body); }
+  .vol100 { font-size:0; gap:0; padding:3px 6px; margin-right:6px; } .vol100 svg { width:14px; height:14px; }
+  #eyebrow27 { max-width:calc(100vw - 190px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+}
