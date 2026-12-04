@@ -1,0 +1,48 @@
+/* ================= v96 · Sin señal, GPS de precisión y tarjeta de origen ================= */
+/* Franja de trabajo sin señal */
+.senal96 { display:flex; align-items:center; gap:14px; margin:10px 28px 0; padding:12px 16px; border-radius:14px; border:1px solid color-mix(in srgb, var(--warn) 40%, transparent); background:color-mix(in srgb, var(--warn) 9%, var(--surface)); }
+.senal96.con { border-color:color-mix(in srgb, var(--info) 40%, transparent); background:color-mix(in srgb, var(--info) 8%, var(--surface)); }
+.senal96 > i { flex:none; width:10px; height:10px; border-radius:50%; background:var(--warn); box-shadow:0 0 0 4px var(--warn-soft); animation:latido96 1.8s ease-in-out infinite; }
+.senal96.con > i { background:var(--info); box-shadow:0 0 0 4px var(--info-soft); }
+.senal96 > div { display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; } .senal96 b { font-weight:600; font-size:13.5px; } .senal96 span { color:var(--text-soft); font-size:12.5px; line-height:1.4; }
+.senal96 .btn { flex:none; }
+@keyframes latido96 { 50% { opacity:.45; } }
+@media (max-width:760px) { .senal96 { margin:8px 12px 0; } }
+.sv96-est { display:flex; flex-direction:column; gap:2px; padding:12px 14px; border-radius:12px; margin:4px 0 14px; background:var(--good-soft); } .sv96-est.pend { background:var(--warn-soft); } .sv96-est span { color:var(--text-soft); font-size:12.5px; }
+.sv96-l { margin:0 0 12px; padding-left:20px; display:grid; gap:8px; color:var(--text-soft); font-size:13.5px; line-height:1.5; } .sv96-l b { color:var(--text); font-weight:600; }
+
+/* GPS de precisión */
+.g96-cfg { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:4px 0 10px; align-items:end; }
+.g96-cfg label.f { font-size:11.5px; } .g96-cfg select { padding:7px 10px; font-size:12.5px; }
+.g96-guia { grid-column:1/-1; justify-self:start; font-size:12.5px; }
+.g96-cl { display:inline-block; margin-left:10px; font:600 11px var(--f-body); padding:2px 8px; border-radius:999px; background:var(--fill); color:var(--text-soft); }
+.g96-cl.rtk { background:var(--good-soft); color:var(--good); } .g96-cl.sub { background:var(--info-soft); color:var(--info); } .g96-cl.ok { background:var(--good-soft); color:var(--good); } .g96-cl.med { background:var(--warn-soft); color:var(--warn); } .g96-cl.mal { background:var(--danger-soft); color:var(--danger); }
+.g96-niv { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:6px 0 4px; }
+.g96-niv > div { display:flex; flex-direction:column; gap:3px; padding:12px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); }
+.g96-niv > div.top { border-color:color-mix(in srgb, var(--good) 45%, transparent); }
+.g96-niv b { font-size:13px; } .g96-niv i { font:600 15px var(--f-mono); font-style:normal; color:var(--accent); } .g96-niv span { font-size:12px; color:var(--text-soft); line-height:1.4; }
+@media (max-width:640px) { .g96-cfg, .g96-niv { grid-template-columns:1fr; } }
+
+/* Tarjeta de origen */
+.tj96-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:6px 0 14px; }
+.tj96-f, .tj96-b { aspect-ratio:105/148; border-radius:10px; overflow:hidden; background:#F6F1E6; color:#14110D; box-shadow:0 18px 40px -18px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.08); font-family:var(--f-body); display:flex; flex-direction:column; }
+.tj96-f header { background:#14110D; color:#F6F1E6; padding:14px 16px 12px; display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.tj96-f header span { font:700 10px var(--f-body); letter-spacing:.14em; text-transform:uppercase; color:#D6C4A0; } .tj96-f header small { font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:#AA9C84; }
+.tj96-f h4 { margin:0; padding:2px 16px 0; background:#14110D; color:#F6F1E6; font:800 22px/1.1 var(--f-display); letter-spacing:-.01em; }
+.tj96-pr { margin:0; padding:4px 16px 14px; background:#14110D; color:#D6C4A0; font-size:11.5px; }
+.tj96-lu { margin:12px 16px 0; color:#786E60; font-size:11.5px; }
+.tj96-sca { display:flex; align-items:flex-end; gap:10px; margin:10px 16px 0; } .tj96-sca b { font:800 38px/0.9 var(--f-display); letter-spacing:-.03em; } .tj96-sca span { font:700 9.5px var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:#B08440; padding-bottom:3px; } .tj96-sca i { font:400 11.5px var(--f-body); letter-spacing:0; text-transform:none; color:#786E60; font-style:normal; }
+.tj96-no { margin:10px 16px 0; font-size:12.5px; line-height:1.45; }
+.tj96-f footer { margin-top:auto; display:flex; gap:12px; align-items:flex-end; padding:12px 16px 14px; border-top:1px solid #DED4C0; }
+.tj96-qr { width:96px; flex:none; } .tj96-qr svg { width:100%; height:auto; display:block; }
+.tj96-f footer > div:last-child { display:flex; flex-direction:column; gap:3px; min-width:0; } .tj96-f footer small { font-size:11px; font-weight:700; } .tj96-f footer b { font-size:10.5px; overflow-wrap:anywhere; } .tj96-f footer em { font-size:10.5px; color:#786E60; }
+.tj96-b { padding:14px 16px; overflow-y:auto; }
+.tj96-b h5 { margin:0 0 8px; padding-bottom:6px; border-bottom:1px solid #B08440; font:700 10px var(--f-body); letter-spacing:.14em; text-transform:uppercase; color:#B08440; }
+.tj96-b section { margin-bottom:8px; } .tj96-b section > b { display:block; font-size:11.5px; margin-bottom:2px; }
+.tj96-b section > div { display:grid; grid-template-columns:42% 1fr; gap:6px; font-size:10.5px; line-height:1.35; padding:1px 0 1px 4px; } .tj96-b span { color:#786E60; } .tj96-b i { font-style:normal; overflow-wrap:anywhere; }
+.tj96-cfg { margin-bottom:6px; } .tj96-cfg summary { cursor:pointer; font-weight:600; font-size:13px; margin-bottom:8px; }
+.tj96-lst { display:grid; gap:8px; margin:6px 0; }
+@media (max-width:720px) { .tj96-cards { grid-template-columns:1fr; } .tj96-b { aspect-ratio:auto; } }
+.tj96-dt { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; margin:14px 16px 0; padding-top:12px; border-top:1px solid #DED4C0; }
+.tj96-dt small { display:block; font:700 9px var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:#B08440; } .tj96-dt b { font-weight:500; font-size:12px; }
+.g36-pt[data-g96] { grid-template-columns:26px minmax(0,1fr) auto auto auto; }

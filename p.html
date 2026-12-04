@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pasaporte del café</title>
+<meta name="description" content="El recorrido completo de este café, de la planta a su bolsa.">
+<meta name="theme-color" content="#F4EEE2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#F4EEE2; --paper:#FBF7EF; --ink:#16120D; --soft:#5E5446; --faint:#8C8170; --line:#E3D8C3; --gold:#A87A34; --leaf:#2F5D3A; --cherry:#9E2F24;
+  --serif:'Fraunces', Georgia, serif; --sans:'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; --mono:'Geist Mono', ui-monospace, Menlo, monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#12100C; --paper:#1A1712; --ink:#F1EADC; --soft:#BDB19C; --faint:#8A7F6C; --line:#2E2920; --gold:#D3A55C; --leaf:#8CC59A; --cherry:#E88B7E; } }
+:root[data-theme="dark"] { --bg:#12100C; --paper:#1A1712; --ink:#F1EADC; --soft:#BDB19C; --faint:#8A7F6C; --line:#2E2920; --gold:#D3A55C; --leaf:#8CC59A; --cherry:#E88B7E; }
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--bg); color:var(--ink); }
+body { font:15px/1.55 var(--sans); -webkit-font-smoothing:antialiased; }
+main { max-width:680px; margin:0 auto; padding:0 16px 56px; }
+.hero { padding:40px 0 28px; border-bottom:1px solid var(--line); }
+.ey { font:500 11px var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--gold); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+h1 { font:600 clamp(34px, 9vw, 52px)/1.02 var(--serif); letter-spacing:-.02em; margin:18px 0 10px; }
+.sub { color:var(--soft); font-size:16px; margin:0; }
+.sub b { color:var(--ink); font-weight:500; }
+.score { display:flex; align-items:flex-end; gap:16px; margin:28px 0 6px; }
+.score b { font:600 64px/0.9 var(--serif); letter-spacing:-.03em; }
+.score span { font:500 11px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--gold); padding-bottom:8px; }
+.score i { display:block; font:400 15px var(--sans); letter-spacing:0; text-transform:none; color:var(--soft); font-style:normal; margin-top:4px; }
+.notes { font:400 20px/1.4 var(--serif); font-style:italic; color:var(--ink); margin:18px 0 0; }
+.attrs { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.attrs span { font:500 12px var(--mono); padding:5px 10px; border:1px solid var(--line); border-radius:999px; color:var(--soft); background:var(--paper); }
+.facts { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin:28px 0 8px; }
+.facts div { background:var(--paper); padding:14px 16px; min-width:0; }
+.facts small { display:block; font:500 10.5px var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--faint); }
+.facts b { display:block; font-weight:500; margin-top:3px; overflow-wrap:anywhere; }
+h2 { font:600 24px/1.2 var(--serif); margin:44px 0 6px; letter-spacing:-.01em; }
+.lead { color:var(--soft); margin:0 0 20px; }
+.tl { position:relative; margin:0; padding:0; list-style:none; }
+.tl::before { content:''; position:absolute; left:15px; top:8px; bottom:8px; width:1px; background:var(--line); }
+.tl li { position:relative; padding:0 0 26px 48px; }
+.tl li > i { position:absolute; left:4px; top:0; width:23px; height:23px; border-radius:50%; background:var(--paper); border:1px solid var(--gold); display:grid; place-items:center; font:500 11px var(--mono); color:var(--gold); font-style:normal; }
+.tl h3 { font:600 17px var(--sans); margin:0 0 8px; }
+.kv { display:grid; grid-template-columns:minmax(110px, 38%) 1fr; gap:6px 14px; font-size:14px; }
+.kv span { color:var(--faint); } .kv b { font-weight:500; overflow-wrap:anywhere; }
+.seal { display:flex; gap:14px; align-items:center; padding:16px 18px; border:1px solid var(--line); border-radius:16px; background:var(--paper); margin-top:10px; }
+.seal i { flex:none; width:40px; height:40px; border-radius:50%; background:color-mix(in srgb, var(--leaf) 16%, transparent); display:grid; place-items:center; color:var(--leaf); font-style:normal; font-size:18px; }
+.seal b { display:block; font-weight:600; } .seal span { color:var(--soft); font-size:14px; }
+.msg { font:400 19px/1.45 var(--serif); font-style:italic; border-left:2px solid var(--gold); padding:4px 0 4px 16px; margin:36px 0 0; color:var(--ink); }
+a { color:var(--leaf); text-underline-offset:3px; }
+footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:var(--faint); font-size:12.5px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.code { font:500 12px var(--mono); color:var(--soft); }
+.err { padding:80px 0; text-align:center; color:var(--soft); }
+.err h1 { font-size:34px; }
+@media (min-width:640px) { .facts { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<main id="app"><div class="err"><h1>Pasaporte del café</h1><p>Cargando el recorrido…</p></div></main>
+<script>
+(function () {
+  const $ = s => document.getElementById(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const fecha = f => { if (!f || !/^\d{4}-\d{2}-\d{2}/.test(f)) return f || ''; const [y, m, d] = f.split('-').map(Number); return d + ' de ' + MES[m - 1] + ' de ' + y; };
+  const mesA = f => { if (!f || !/^\d{4}-\d{2}/.test(f)) return ''; const [y, m] = f.split('-').map(Number); return MES[m - 1].replace(/^./, c => c.toUpperCase()) + ' ' + y; };
+  const num = (v, d) => v == null || !isFinite(v) ? '' : Number(v).toLocaleString('es-CO', { maximumFractionDigits: d == null ? 1 : d });
+  const fromB64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  async function leer() { const h = location.hash.slice(1); const m = /(?:^|&)(z|j)=([^&]+)/.exec(h); if (!m) throw new Error('vacío');
+    const u = fromB64(m[2]); if (m[1] === 'j') return JSON.parse(new TextDecoder().decode(u));
+    if (typeof DecompressionStream !== 'function') throw new Error('navegador');
+    const s = new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return JSON.parse(await new Response(s).text()); }
+  function kv(items) { const it = items.filter(x => x[1] != null && x[1] !== '' && x[1] !== undefined); return it.length ? '<div class="kv">' + it.map(([k, v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join('') + '</div>' : ''; }
+  const ATR = { fra: 'Fragancia y aroma', sab: 'Sabor', res: 'Sabor residual', aci: 'Acidez', cue: 'Cuerpo', bal: 'Balance' };
+  function pintar(P) { if (typeof P.at === 'string') P.at = P.at.split(',').map(x => [ATR[x.slice(0, 3)] || x.slice(0, 3), parseFloat(x.slice(3))]);
+    document.title = (P.va || P.p || 'Café') + ' · ' + (P.f || 'Pasaporte del café');
+    const to = P.to || [], tr = P.tr || [], cu = P.cu || [];
+    const etapas = [
+      ['Origen', kv([['Finca', P.f], ['Productor', P.pr], ['Lugar', P.m ? P.m + ', Colombia' : ''], ['Altitud', P.al ? num(P.al, 0) + ' m s. n. m.' : ''], ['Lote', P.lo], ['Variedad', P.va]]) + (P.ll ? `<p style="margin:10px 0 0;font-size:14px"><a href="https://www.openstreetmap.org/?mlat=${P.ll[0]}&mlon=${P.ll[1]}#map=16/${P.ll[0]}/${P.ll[1]}" target="_blank" rel="noopener">Ver la finca en el mapa</a> <span class="code">${esc(P.ll[0])}, ${esc(P.ll[1])}</span></p>` : '')],
+      ['Cultivo', cu.length ? kv([['Año de cosecha', P.co ? P.co[1].slice(0, 4) : ''], ['Labores del año', cu[0] ? num(cu[0], 0) : ''], ['Fertilizaciones', cu[1] ? num(cu[1], 0) : ''], ['Lluvia del año', cu[2] != null ? num(cu[2], 0) + ' mm' : ''], ['Temperatura media', cu[3] != null ? num(cu[3], 1) + ' °C' : '']]) : ''],
+      ['Cosecha', kv([['Periodo', P.co ? (P.co[0] === P.co[1] ? fecha(P.co[0]) : fecha(P.co[0]) + ' al ' + fecha(P.co[1])) : ''], ['Recolección', P.re ? 'A mano, grano maduro, por ' + P.re + ' recolectores' : '']])],
+      ['Beneficio', kv([['Proceso', P.pc], ['Fermentación', P.fe != null ? num(P.fe, 0) + ' horas' : ''], ['Secado', [P.se, P.sd != null ? num(P.sd, 0) + ' días' : ''].filter(Boolean).join(' · ')], ['Humedad final', P.hu != null ? num(P.hu, 1) + ' %' : '']])],
+      ['Trilla', tr.length ? kv([['Fecha', fecha(tr[0])], ['Calidad del grano', tr[1]], ['Factor de rendimiento', tr[2] != null ? num(tr[2], 1) : '']]) : ''],
+      ['Calidad', kv([['Puntaje SCA', P.sc != null ? num(P.sc, 2) + (P.cl ? ' · ' + P.cl : '') : ''], ['Notas de taza', P.no], ['Atributos destacados', P.at ? P.at.map(a => a[0] + ' ' + num(a[1], 2)).join(' · ') : '']])],
+      ['Tostión', to.length ? kv([['Fecha', fecha(to[0])], ['Nivel', to[1]], ['Temperatura final', to[2] ? num(to[2], 0) + ' °C' : ''], ['Tiempo', to[3] ? num(to[3], 1) + ' min' : ''], ['Color Agtron', to[4] ? num(to[4], 0) : ''], ['Desarrollo', to[5] ? num(to[5], 0) + ' %' : ''], ['Merma', to[6] != null ? num(to[6], 1) + ' %' : '']]) : ''],
+      ['Empaque', kv([['Lote', P.c], ['Presentación', [P.g ? P.g + ' g' : '', P.mo].filter(Boolean).join(' · ')], ['Empacado', fecha(P.em)], ['Consumir preferiblemente antes de', fecha(P.ve)], ['Preparación sugerida', P.us]])]
+    ].filter(e => e[1]);
+    $('app').innerHTML = `<header class="hero"><div class="ey"><span>${esc(P.f || 'Café de origen')}</span><span>Pasaporte del café</span></div>
+      <h1>${esc(P.va || P.p || 'Café de origen')}</h1><p class="sub">${esc([P.pc, to[1] ? 'tueste ' + String(to[1]).toLowerCase() : ''].filter(Boolean).join(' · '))}${P.m ? ` · <b>${esc(P.m)}</b>` : ''}${P.al ? ' · ' + num(P.al, 0) + ' m' : ''}</p>
+      ${P.sc != null ? `<div class="score"><b>${num(P.sc, 2)}</b><span>puntos SCA<i>${esc(P.cl || '')}</i></span></div>` : ''}
+      ${P.no ? `<p class="notes">«${esc(P.no)}»</p>` : ''}${P.at ? `<div class="attrs">${P.at.map(a => `<span>${esc(a[0])} ${num(a[1], 2)}</span>`).join('')}</div>` : ''}
+      <div class="facts">${[['Variedad', P.va], ['Proceso', P.pc], ['Altitud', P.al ? num(P.al, 0) + ' m' : ''], ['Cosecha', P.co ? mesA(P.co[1]) : ''], ['Tostión', to[0] ? fecha(to[0]) : ''], ['Lote', P.c]].filter(x => x[1]).map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div></header>
+      <h2>El recorrido completo</h2><p class="lead">Cada dato sale del registro diario de la finca: quién recogió, cómo se fermentó, cuánto se secó, cómo se tostó.</p>
+      <ol class="tl">${etapas.map(([t, h], i) => `<li><i>${i + 1}</i><h3>${t}</h3>${h}</li>`).join('')}</ol>
+      ${P.eu ? `<div class="seal"><i>✓</i><div><b>Libre de deforestación</b><span>El lote de origen no era bosque al 31 de diciembre de 2020 (Reglamento UE 2023/1115).</span></div></div>` : ''}
+      ${P.ms ? `<p class="msg">${esc(P.ms)}</p>` : ''}
+      <footer><span>${esc(P.f || '')}${P.pr ? ' · ' + esc(P.pr) : ''}</span><span class="code">${esc(P.c || '')}</span></footer>`; }
+  leer().then(pintar).catch(e => { $('app').innerHTML = `<div class="err"><h1>Pasaporte del café</h1><p>${e.message === 'navegador' ? 'Su navegador es antiguo y no puede abrir este pasaporte. Actualícelo o ábralo en otro teléfono.' : 'Este enlace no trae los datos del café. Escanee de nuevo el código de la tarjeta.'}</p></div>`; });
+})();
+</script>
+</body>
+</html>

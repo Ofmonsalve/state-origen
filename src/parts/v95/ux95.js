@@ -72,18 +72,8 @@ function autoPres95() { if (!pres95) return; const P = pres95; P.auto = !P.auto;
 function teclaPres95(e) { if (!pres95 || document.querySelector('.modal-overlay.open')) return; if (e.key === 'Escape') salirPres95(); else if (e.key === 'ArrowRight') pasoPres95(1); else if (e.key === 'ArrowLeft') pasoPres95(-1); }
 function salirPres95() { if (!pres95) return; clearInterval(pres95.t); pres95 = null; document.body.classList.remove('pres95'); const b = document.getElementById('presb95'); if (b) b.remove(); document.removeEventListener('keydown', teclaPres95); try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {} }
 
-/* ---------- 5. Pestañas que no caben: las que sobran pasan a «Más», según el ancho real ---------- */
-function tabs95(root) { if (window.innerWidth < 900) return; /* en pantallas táctiles se deslizan (v5x) */ (root || document).querySelectorAll('.subnav, .cs-tabs, [role=tablist]').forEach(bar => {
-  if (bar.dataset.p27 || bar.dataset.t95 || bar.id === 'subnav27' || bar.closest('.modal-box, .presb95') || bar.classList.contains('seg') || bar.classList.contains('capas')) return; if (!bar.offsetParent) return;
-  if (bar.scrollWidth <= bar.clientWidth + 2) return; const bs = [...bar.children].filter(b => b.tagName === 'BUTTON' && /\S/.test(b.textContent)); if (bs.length < 4) return;
-  bar.dataset.t95 = '1'; const gap = parseFloat(getComputedStyle(bar).columnGap) || 0; const W = bar.clientWidth - 92; const on = bs.find(b => b.classList.contains('on') || b.classList.contains('active') || b.getAttribute('aria-selected') === 'true');
-  let acc = 0; const vis = []; for (const b of bs) { const w = b.offsetWidth + gap; if (acc + w > W) break; vis.push(b); acc += w; }
-  if (on && !vis.includes(on)) { while (vis.length && acc + on.offsetWidth + gap > W) acc -= vis.pop().offsetWidth + gap; vis.push(on); }
-  const ocultos = bs.filter(b => !vis.includes(b)); if (!ocultos.length) return; ocultos.forEach(b => b.classList.add('p27-oculto', 't95-o'));
-  const m = document.createElement('button'); m.type = 'button'; m.className = 'p27-mas t95-m' + (ocultos.includes(on) ? ' on' : ''); m.innerHTML = `Más <b>${ocultos.length}</b> ${CHEV27}`;
-  m.onclick = ev => { ev.stopPropagation(); menu27(m, ocultos.map(b => ({ t: b.textContent.trim(), fn: () => b.click() }))); }; bar.appendChild(m); }); }
-function reTabs95() { document.querySelectorAll('[data-t95]').forEach(bar => { delete bar.dataset.t95; bar.querySelectorAll('.t95-m').forEach(m => m.remove()); bar.querySelectorAll('.t95-o').forEach(b => b.classList.remove('p27-oculto', 't95-o')); }); tabs95(document.getElementById('content')); }
-(function () { const _p = pase27; pase27 = function (root) { if (!root) return; _p(root); try { tabs95(root); } catch (e) {} }; let t = 0; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { try { reTabs95(); } catch (e) {} }, 180); }); })();
+/* ---------- 5. Pestañas que no caben: siguen todas a la vista (v57) y en computador la rueda del ratón las desliza ---------- */
+(function () { document.addEventListener('wheel', e => { if (window.innerWidth < 900 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; const bar = e.target.closest && e.target.closest('#content .subnav, #content .cs-tabs, #content [role=tablist]'); if (!bar || bar.scrollWidth <= bar.clientWidth + 2) return; e.preventDefault(); bar.scrollLeft += e.deltaY; }, { passive: false }); })();
 
 /* ---------- 6. Registro de labores: sin las pestañas que ya tienen su propio lugar ---------- */
 const _showOp95 = showOp;
