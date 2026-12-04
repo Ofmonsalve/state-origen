@@ -31,7 +31,7 @@ jobs:
       - name: Armar la app
         run: ./build.sh
       - name: Preparar el sitio
-        run: mkdir _site && cp index.html _site/index.html
+        run: mkdir _site && cp index.html p.html _site/ && touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
