@@ -59,3 +59,12 @@ indicadores58 = function () {};
 /* Guía de puesta al día: el paso se marca como completado aunque la pantalla se haya repintado antes */
 (function () { const _g = guardarEstado; guardarEstado = function () { const antes = (typeof G30 !== 'undefined' && G30.activo) ? G30.actual : null; const r = _g.apply(this, arguments);
   if (antes) setTimeout(() => { try { if (!G30.activo) return; if (!pasos30().some(x => x.k === antes)) { G30.actual = null; pintarGuia30(true); } } catch (e) {} }, 320); return r; }; })();
+/* Datos incompletos: en palabras, no un porcentaje de "confiabilidad" */
+function faltan101(cd) { return (cd && cd.items || []).filter(i => i.pctv < 99.5).sort((a, b) => a.pctv - b.pctv); }
+function corto101(t) { const M = { 'Cosecha con horas registradas': 'horas en las jornadas de cosecha', 'Cosecha vinculada a un lote': 'el lote de algunas pesadas', 'Lotes con área registrada': 'el área de los lotes',
+  'Cereza recolectada que ya pasó por beneficio': 'el beneficio de la cereza recogida', 'Ventas con precio': 'el precio de algunas ventas', 'Lotes con muestreo de broca en los últimos 45 días': 'el muestreo de broca' }; return M[t] || String(t).toLowerCase(); }
+function faltanTexto101(cd) { const f = faltan101(cd); if (!cd || !cd.items || !cd.items.length) return 'Sin datos en este periodo'; if (!f.length) return 'Datos completos';
+  return 'Falta ' + f.slice(0, 2).map(i => corto101(i.t)).join(' y ') + (f.length > 2 ? ' y ' + (f.length - 2) + ' más' : ''); }
+/* Cinta: Nueva York con la cotización del día cuando la hay */
+(function () { const base = datosCinta60; datosCinta60 = function () { const L = base.apply(this, arguments); try { const M = mercado67(); const it = L.find(x => x.t === 'Bolsa NY');
+  if (it && M.nyVivo && M.nyHora && String(M.nyHora).slice(0, 10) >= String(M.fecha || '')) { it.v = num(redondear(M.nyVivo, 2)); it.tip = 'Contrato C ' + haceTxt67(M.nyHora) + (M.nyFuente ? ' · ' + M.nyFuente : ''); } } catch (e) {} return L; }; })();

@@ -4350,6 +4350,67 @@ body code, body kbd, body .mono, body [class*="mono"] { font-family:var(--f-body
   #perfil98 .pf98-o { padding:6px 10px !important; }
 }
 
+/* ===== Índice de la libreta: menú sin íconos ni cajas, como el índice de un libro de finca ===== */
+.nav27 .area27-h > svg:first-child { display:none !important; }
+.nav27 .area27-h { padding:7px 12px !important; border-radius:0 !important; background:none !important; box-shadow:none !important; font-size:15px !important; font-weight:500 !important; color:var(--text-soft) !important; }
+.nav27 .area27-h:hover { color:var(--text) !important; }
+.nav27 .area27.activa > .area27-h { color:var(--text) !important; font-weight:600 !important; }
+.nav27 .area27-h > svg:last-child { width:12px !important; height:12px !important; opacity:.45; }
+.nav27 .area27-l { border-left:1px solid var(--sep) !important; margin:2px 0 6px 18px !important; padding-left:0 !important; }
+.nav27 .nav-item { border:0 !important; border-radius:0 !important; background:none !important; box-shadow:none !important; padding:5px 12px !important; font-size:14px !important; color:var(--text-soft) !important; margin-left:-1px; border-left:2px solid transparent !important; }
+.nav27 .nav-item:hover { color:var(--text) !important; }
+.nav27 .nav-item.active { color:var(--text) !important; font-weight:600 !important; border-left-color:var(--accent) !important; }
+.nav27 .area27-b, .nav27 .badge { background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; min-width:0 !important; height:auto !important; font-size:12.5px !important; font-weight:600 !important; color:var(--text-faint) !important; }
+.nav27 .area27-b.mal, .nav27 .badge:not(.soft) { color:var(--danger) !important; }
+.sec95 { font-family:var(--f-display) !important; font-size:13px !important; font-weight:600 !important; padding-left:12px !important; }
+.brand svg { opacity:.9; }
+.sidebar [class*="finca"] .av, .sidebar .fs-av, .sidebar [class*="avatar"] { display:none !important; }
+
+/* ===== Barra superior: texto, no pastillas ===== */
+.top-actions .sync { background:none !important; border:0 !important; padding:0 !important; color:var(--text-faint) !important; font-size:12.5px !important; }
+.top-actions .sync .dot { display:none !important; }
+.top-actions .search-btn { border-radius:6px !important; box-shadow:none !important; }
+.top-actions .search-btn kbd { display:none !important; }
+.top-actions .icon-btn { border:0 !important; background:none !important; box-shadow:none !important; border-radius:6px !important; }
+.top-actions .icon-btn:hover { background:var(--fill) !important; }
+/* Día / Noche en palabras */
+.top-actions .sl100 { width:auto !important; height:auto !important; padding:6px 4px !important; background:none !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; display:inline-flex !important; gap:8px; align-items:center; font:500 13px var(--f-body) !important; color:var(--text-faint) !important; cursor:pointer; }
+.top-actions .sl100 .sl100-k { display:none !important; }
+.top-actions .sl100::before { content:'Día'; }
+.top-actions .sl100::after { content:'Noche'; }
+.top-actions .sl100[aria-pressed="true"]::before, .top-actions .sl100[aria-pressed="false"]::after { color:var(--text); font-weight:600; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px; text-decoration-color:var(--accent); }
+
+/* ===== Pestañas: subrayadas, como separadores de una carpeta, no botones rellenos ===== */
+.content [role="tablist"], .content .tb-nav, .content .capas, .content .cs-tabs, .content .p27-tabs, .content .subnav { background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; border-radius:0 !important; gap:20px !important; border-bottom:1px solid var(--sep) !important; }
+.content [role="tablist"] > button, .content .tb-nav > button, .content .capas > button, .content .cs-tabs > button, .content .subnav > button { background:none !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; padding:8px 0 9px !important; margin-bottom:-1px; border-bottom:2px solid transparent !important; color:var(--text-soft) !important; font-weight:500 !important; }
+.content [role="tablist"] > button:hover, .content .capas > button:hover { color:var(--text) !important; }
+.content [role="tablist"] > button.on, .content [role="tablist"] > button.active, .content [role="tablist"] > button[aria-selected="true"], .content .capas > button.on, .content .cs-tabs > button.on, .content .cs-tabs > button.active, .content .subnav > button.active, .content .subnav > button.on { color:var(--text) !important; font-weight:600 !important; border-bottom-color:var(--accent) !important; }
+.content #tb-periodos { border-bottom:0 !important; gap:16px !important; }
+
+/* ===== Tarjetas sin franja de color arriba; prioridad en palabras, no puntos de colores ===== */
+.tb-brief-v { border-top-width:1px !important; border-top-color:var(--border) !important; }
+#view-tablero .dec { grid-template-columns:68px minmax(0, 1fr) auto !important; }
+#view-tablero .dec-dot, #hoy-alertas .sev { width:auto !important; height:auto !important; background:none !important; box-shadow:none !important; border-radius:0 !important; font:600 12.5px/1.5 var(--f-body); white-space:nowrap; }
+#view-tablero .dec-danger .dec-dot::after, #hoy-alertas .sev.danger::after { content:'Urgente'; color:var(--danger); }
+#view-tablero .dec-warn .dec-dot::after, #hoy-alertas .sev.warn::after { content:'Revisar'; color:var(--warn); }
+#view-tablero .dec-info .dec-dot::after, #hoy-alertas .sev.info::after { content:'Dato'; color:var(--text-faint); }
+#view-tablero .dec-good .dec-dot::after, #hoy-alertas .sev.good::after { content:'Bien'; color:var(--good); }
+#hoy-alertas .alert-row { grid-template-columns:68px minmax(0, 1fr) auto !important; }
+/* refuerzos (algunas reglas viejas tenían más peso) */
+html:not(#\#) #view-tablero .dec .dec-dot, html:not(#\#) #hoy-alertas .alert-row .sev { background:transparent !important; outline:0 !important; box-shadow:none !important; }
+html:not(#\#) .sidebar .nav27 .nav-item, html:not(#\#) .sidebar .nav27 .nav-item.active { background:transparent !important; box-shadow:none !important; border-radius:0 !important; }
+html:not(#\#) .sidebar .nav27 .area27-h { background:transparent !important; box-shadow:none !important; }
+html:not(#\#) .content [role="tablist"], html:not(#\#) .content .tb-nav, html:not(#\#) .content .capas { -webkit-mask-image:none !important; mask-image:none !important; }
+/* Pie del menú: la finca como texto, sin avatar con inicial */
+html:not(#\#) .ficha60 { background:none !important; border:0 !important; box-shadow:none !important; padding:6px 12px !important; border-top:1px solid var(--sep) !important; border-radius:0 !important; }
+html:not(#\#) .ficha60 > i { display:none !important; }
+html:not(#\#) .ficha60 > kbd { display:none !important; }
+/* Sin puntos de estado en las cifras ni franjas de color en las lecturas: el color va en la cifra o en la palabra */
+html:not(#\#) .k19::before, html:not(#\#) .t42-kpi::before { display:none !important; }
+html:not(#\#) .a45-hz > li::before { display:none !important; }
+html:not(#\#) .a45-hz > li { padding-left:0 !important; }
+html:not(#\#) .content :is(nav, [role="tablist"], [class*="tabs"], .capas, .subnav) { -webkit-mask-image:none !important; mask-image:none !important; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -7991,7 +8052,7 @@ function renderTablero() {
   fs.innerHTML = '<option value="todas">Todas las fincas</option>' + fincas.filter(f => activo(f) || registros.some(x => x.fincaId === f.id)).map(f => `<option value="${f.id}">${esc(f.nombre)}${activo(f)?'':' (histórica)'}</option>`).join(''); fs.value = tbSt.finca;
   document.getElementById('tb-rango').textContent = fechaCorta(r.desde) + ' ' + parseFecha(r.desde).getUTCFullYear() + ' – ' + fechaCorta(r.hasta) + ' ' + parseFecha(r.hasta).getUTCFullYear() + ' · ' + m.dias + ' días';
   const cd = calidadDatos(m);
-  document.getElementById('tb-conf').innerHTML = `<button class="conf conf-${cd.nivel === 'Alta' ? 'a' : (cd.nivel === 'Media' ? 'm' : 'b')}" onclick="document.getElementById('sec-datos').scrollIntoView({behavior:'smooth'})" title="Qué tan completos están los datos de este periodo">Confiabilidad ${cd.nivel.toLowerCase()}${cd.items.length ? ' · ' + num(Math.round(cd.score)) + '%' : ''}</button>`;
+  document.getElementById('tb-conf').innerHTML = `<button class="conf conf-${cd.nivel === 'Alta' ? 'a' : (cd.nivel === 'Media' ? 'm' : 'b')}" onclick="document.getElementById('sec-datos').scrollIntoView({behavior:'smooth'})" title="Qué datos faltan para que las cifras de este periodo sean exactas">${faltanTexto101(cd)}</button>`;
 
   // Lectura ejecutiva
   const frases = [];
@@ -8003,7 +8064,7 @@ function renderTablero() {
   const peor = lotesR.filter(x => x.flags.length).sort((a, b) => b.flags.length - a.flags.length)[0];
   if (peor) frases.push(`Atención en <b>${esc(peor.l.nombre)}</b>: ${peor.flags.map(f => f.t.toLowerCase()).join(', ')}.`);
   const inv = inventario(); if (inv.disp > 0 && ref.v) frases.push(`En bodega hay <b>${num(redondear(inv.disp / 125, 1))} cargas</b> que valen <b>${fmt(inv.disp / 125 * ref.v)}</b> a precio de referencia.`);
-  if (cd.nivel === 'Baja' || cd.nivel === 'Media') frases.push(`La confiabilidad de los datos es <b>${cd.nivel.toLowerCase()}</b>; revise Análisis › Control y calidad del dato antes de decidir.`);
+  if (cd.nivel === 'Baja' || cd.nivel === 'Media') frases.push(`Antes de decidir con estas cifras, complete: <b>${faltan101(cd).map(i => corto101(i.t)).join(', ')}</b>.`);
   document.getElementById('tb-lectura').innerHTML = frases.length ? frases.join(' ') : 'Aún no hay movimientos en este periodo. Registre cosecha, beneficio y ventas para ver aquí el resultado de la finca.';
 
   // Indicadores
@@ -8118,7 +8179,7 @@ function renderTablero() {
   try { renderMaduracion(); } catch (e) { dlog('✗ renderMaduracion: ' + e.message, 'err'); }
   try { renderDispersion(); } catch (e) { dlog('✗ renderDispersion: ' + e.message, 'err'); }
   // 8. Calidad de datos
-  document.getElementById('tb-datos').innerHTML = cd.items.length ? `<div class="dq-head"><div class="tb-big">${num(Math.round(cd.score))}%</div><div class="hint" style="margin:0;">Confiabilidad ${cd.nivel.toLowerCase()} de las cifras de este periodo</div></div>
+  document.getElementById('tb-datos').innerHTML = cd.items.length ? `<div class="dq-head"><div class="hint" style="margin:0;">${faltan101(cd).length ? 'Para que las cifras de este periodo sean exactas falta completar lo que aparece abajo.' : 'Los datos de este periodo están completos.'}</div></div>
     ${cd.items.map(i => `<div class="dq-r"><div class="dq-t"><b>${i.t}</b><span>${i.unidad ? num(i.ok) + ' de ' + num(i.total) + ' ' + i.unidad : i.ok + ' de ' + i.total} · ${num(Math.round(i.pctv))}%</span></div><div class="dq-bar"><i style="width:${Math.min(100, i.pctv)}%;background:${i.pctv >= 85 ? 'var(--good)' : (i.pctv >= 60 ? 'var(--warn)' : 'var(--danger)')}"></i></div>${i.pctv < 85 ? `<div class="dq-a">${i.ayuda} <button class="link" onclick="${i.fn}">Corregir</button></div>` : ''}</div>`).join('')}`
     : '<div class="empty">No hay datos en este periodo para evaluar.</div>';
   // Metas
@@ -31038,7 +31099,7 @@ function bodegaCartera65() { const card = [...document.querySelectorAll('#co-cue
     <section><h5>Cartera</h5><b class="mono">${fmtCorto(totCx)}</b><span>${pend.length ? pend.length + ' venta' + (pend.length === 1 ? '' : 's') + ' con saldo' : 'todo cobrado'}</span>${tramos.map(([t, v]) => `<div class="c65-l"><span>${t}</span><b class="mono ${v && t !== 'Al día' ? 'wa' : ''}">${v ? fmt(v) : '—'}</b></div>`).join('')}</section></div>`); }
 (function () { const base = renderComercial; renderComercial = function () { base.apply(this, arguments); try { bodegaCartera65(); } catch (e) { dlog('✗ comercial 65: ' + e.message, 'err'); } }; })();
 
-const PRECIO_FNC_SEMILLA66 = {"v": 2070000, "fecha": "2026-12-01", "bolsaNY": 263.45, "fuente": "Federación Nacional de Cafeteros", "trm": 3490.6, "trmFecha": "2026-12-02", "dolar": 3444.39, "dolarHora": "2026-12-02T08:16:31-05:00", "historial": [{"fecha": "2026-10-19", "v": 2210000, "bolsaNY": 315.7}, {"fecha": "2026-10-20", "v": 2192000, "bolsaNY": 311.3}, {"fecha": "2026-10-21", "v": 2235000, "bolsaNY": 316.15}, {"fecha": "2026-10-23", "v": 2148000, "bolsaNY": 307.45}, {"fecha": "2026-10-26", "v": 2100000, "bolsaNY": 300.95}, {"fecha": "2026-10-27", "v": 2065000, "bolsaNY": 293.75}, {"fecha": "2026-10-28", "v": 2030000, "bolsaNY": 286.75}, {"fecha": "2026-10-29", "v": 2025000, "bolsaNY": 285.45}, {"fecha": "2026-10-30", "v": 2050000, "bolsaNY": 287.2}, {"fecha": "2026-11-02", "v": 2080000, "bolsaNY": 292.1}, {"fecha": "2026-11-03", "v": 2050000, "bolsaNY": 283.95}, {"fecha": "2026-11-04", "v": 2010000, "bolsaNY": 279.75}, {"fecha": "2026-11-05", "v": 2005000, "bolsaNY": 277.15}, {"fecha": "2026-11-06", "v": 2020000, "bolsaNY": 280.0}, {"fecha": "2026-11-09", "v": 2000000, "bolsaNY": 273.6}, {"fecha": "2026-11-10", "v": 2000000, "bolsaNY": 271.4}, {"fecha": "2026-11-11", "v": 2000000, "bolsaNY": 269.0}, {"fecha": "2026-11-12", "v": 2085000, "bolsaNY": 280.2}, {"fecha": "2026-11-13", "v": 2075000, "bolsaNY": 278.65}, {"fecha": "2026-11-16", "v": 2085000, "bolsaNY": 280.7}, {"fecha": "2026-11-17", "v": 2115000, "bolsaNY": 286.6}, {"fecha": "2026-11-18", "v": 2110000, "bolsaNY": 280.95}, {"fecha": "2026-11-19", "v": 2155000, "bolsaNY": 276.0}, {"fecha": "2026-11-20", "v": 2150000, "bolsaNY": 268.5}, {"fecha": "2026-11-23", "v": 2155000, "bolsaNY": 267.75}, {"fecha": "2026-11-24", "v": 2165000, "bolsaNY": 262.6}, {"fecha": "2026-11-25", "v": 2180000, "bolsaNY": 270.0}, {"fecha": "2026-11-27", "v": 2175000, "bolsaNY": 275.55}, {"fecha": "2026-11-30", "v": 2130000, "bolsaNY": 268.2}, {"fecha": "2026-12-01", "v": 2070000, "bolsaNY": 263.45}], "trmHist": [{"fecha": "2026-11-03", "v": 3182.99}, {"fecha": "2026-11-04", "v": 3235.59}, {"fecha": "2026-11-05", "v": 3221.19}, {"fecha": "2026-11-06", "v": 3228.26}, {"fecha": "2026-11-07", "v": 3237.83}, {"fecha": "2026-11-10", "v": 3269.88}, {"fecha": "2026-11-11", "v": 3297.07}, {"fecha": "2026-11-13", "v": 3301.91}, {"fecha": "2026-11-14", "v": 3316.7}, {"fecha": "2026-11-18", "v": 3309.55}, {"fecha": "2026-11-19", "v": 3326.96}, {"fecha": "2026-11-20", "v": 3415.1}, {"fecha": "2026-11-21", "v": 3461.92}, {"fecha": "2026-11-24", "v": 3505.92}, {"fecha": "2026-11-25", "v": 3592.03}, {"fecha": "2026-11-26", "v": 3630.89}, {"fecha": "2026-11-28", "v": 3498.46}, {"fecha": "2026-12-01", "v": 3495.77}, {"fecha": "2026-12-02", "v": 3490.6}], "dolarFuente": "Set-FX spot (vía dolar.wilkinsonpc.com.co)", "trmFuente": "Superintendencia Financiera"};
+const PRECIO_FNC_SEMILLA66 = {"actualizado":"2026-12-09T08:47:36-05:00","bolsaNY":269.95,"dolar":3496.29,"dolarFuente":"Infobae (Dow Jones) · promedio USD/COP apertura 9 dic","dolarHora":"2026-12-09T08:16:00-05:00","fecha":"2026-12-08","fuente":"Federación Nacional de Cafeteros · caldas.federaciondecafeteros.org","historial":[{"bolsaNY":315.7,"fecha":"2026-10-19","v":2210000},{"bolsaNY":311.3,"fecha":"2026-10-20","v":2192000},{"bolsaNY":316.15,"fecha":"2026-10-21","v":2235000},{"bolsaNY":307.45,"fecha":"2026-10-23","v":2148000},{"bolsaNY":300.95,"fecha":"2026-10-26","v":2100000},{"bolsaNY":293.75,"fecha":"2026-10-27","v":2065000},{"bolsaNY":286.75,"fecha":"2026-10-28","v":2030000},{"bolsaNY":285.45,"fecha":"2026-10-29","v":2025000},{"bolsaNY":287.2,"fecha":"2026-10-30","v":2050000},{"bolsaNY":292.1,"fecha":"2026-11-02","v":2080000},{"bolsaNY":283.95,"fecha":"2026-11-03","v":2050000},{"bolsaNY":279.75,"fecha":"2026-11-04","v":2010000},{"bolsaNY":277.15,"fecha":"2026-11-05","v":2005000},{"bolsaNY":280,"fecha":"2026-11-06","v":2020000},{"bolsaNY":273.6,"fecha":"2026-11-09","v":2000000},{"bolsaNY":271.4,"fecha":"2026-11-10","v":2000000},{"bolsaNY":269,"fecha":"2026-11-11","v":2000000},{"bolsaNY":280.2,"fecha":"2026-11-12","v":2085000},{"bolsaNY":278.65,"fecha":"2026-11-13","v":2075000},{"bolsaNY":280.7,"fecha":"2026-11-16","v":2085000},{"bolsaNY":286.6,"fecha":"2026-11-17","v":2115000},{"bolsaNY":280.95,"fecha":"2026-11-18","v":2110000},{"bolsaNY":276,"fecha":"2026-11-19","v":2155000},{"bolsaNY":268.5,"fecha":"2026-11-20","v":2150000},{"bolsaNY":267.75,"fecha":"2026-11-23","v":2155000},{"bolsaNY":262.6,"fecha":"2026-11-24","v":2165000},{"bolsaNY":270,"fecha":"2026-11-25","v":2180000},{"bolsaNY":275.55,"fecha":"2026-11-27","v":2175000},{"bolsaNY":268.2,"fecha":"2026-11-30","v":2130000},{"bolsaNY":263.45,"fecha":"2026-12-01","v":2070000},{"bolsaNY":266.6,"fecha":"2026-12-02","v":2115000},{"bolsaNY":271.8,"fecha":"2026-12-03","v":2170000},{"bolsaNY":267.95,"fecha":"2026-12-04","v":2130000},{"bolsaNY":269.4,"fecha":"2026-12-07","v":2135000},{"bolsaNY":269.95,"fecha":"2026-12-08","v":2137000}],"trm":3490.52,"trmFecha":"2026-12-09","trmFuente":"Superintendencia Financiera","trmHist":[{"fecha":"2026-11-03","v":3182.99},{"fecha":"2026-11-04","v":3235.59},{"fecha":"2026-11-05","v":3221.19},{"fecha":"2026-11-06","v":3228.26},{"fecha":"2026-11-07","v":3237.83},{"fecha":"2026-11-10","v":3269.88},{"fecha":"2026-11-11","v":3297.07},{"fecha":"2026-11-13","v":3301.91},{"fecha":"2026-11-14","v":3316.7},{"fecha":"2026-11-18","v":3309.55},{"fecha":"2026-11-19","v":3326.96},{"fecha":"2026-11-20","v":3415.1},{"fecha":"2026-11-21","v":3461.92},{"fecha":"2026-11-24","v":3505.92},{"fecha":"2026-11-25","v":3592.03},{"fecha":"2026-11-26","v":3630.89},{"fecha":"2026-11-28","v":3498.46},{"fecha":"2026-12-01","v":3495.77},{"fecha":"2026-12-02","v":3490.6},{"fecha":"2026-12-03","v":3468.37},{"fecha":"2026-12-04","v":3517.43},{"fecha":"2026-12-05","v":3523.12},{"fecha":"2026-12-09","v":3490.52}],"url":"https://caldas.federaciondecafeteros.org/precio-delcafe/","v":2137000};
 /* ================= v66 · Formularios con panel vivo =================
    Las ventanas de registro principales pasan a dos columnas: a la izquierda lo que se escribe, ordenado por secciones;
    a la derecha un panel que se actualiza mientras escribe y muestra lo que el registro va a producir:
@@ -31117,7 +31178,7 @@ function panelMercado67() { const M = mercado67(); if (!M.v && !M.trm) return ''
   return `<section class="m67" id="m67"><header><div><span>Mercado del café</span><h3>Lo que vale su café hoy</h3></div><small>${M.actualizado ? 'Actualizado ' + haceTxt67(M.actualizado) + ' · ' : ''}se actualiza solo cada hora</small></header>
     <div class="m67-g">
       <article class="m67-pri"><span>Precio interno de referencia · FNC</span><b>${M.v ? '$' + num(Math.round(M.v)) : '—'}<small>por carga</small></b>${delta(dV, v => '$' + num(Math.round(v)))}<div class="m67-sub"><div><i>Kilo de pergamino</i><b>$${num(Math.round(kgPerg))}</b></div><div><i>Equivale en cereza</i><b>$${num(Math.round(kgCer))}</b><small>con factor ${num(fac)}</small></div></div>${spark67(H, '#C9D7A8', v => '$' + num(Math.round(v / 1000)) + ' mil')}<small class="m67-f">Boletín del ${M.fecha ? fechaLarga(M.fecha) : '—'}</small></article>
-      <article><span>Bolsa de Nueva York</span><b>${M.bolsaNY ? num(M.bolsaNY) : '—'}<small>¢/lb</small></b>${delta(dN, v => num(redondear(v, 2)) + ' ¢')}${spark67(HN, '#E2C48E', v => num(redondear(v, 1)))}<small class="m67-f">Contrato C · cierre del ${M.fecha ? fechaCorta(M.fecha) : '—'}</small></article>
+      <article><span>Bolsa de Nueva York</span><b>${M.bolsaNY ? num(M.bolsaNY) : '—'}<small>¢/lb</small></b>${delta(dN, v => num(redondear(v, 2)) + ' ¢')}${M.nyVivo ? `<div class="m67-l"><i>Durante el día</i><b>${num(redondear(M.nyVivo, 2))} ¢</b><em>${haceTxt67(M.nyHora)}</em></div>` : ''}${spark67(HN, '#E2C48E', v => num(redondear(v, 1)))}<small class="m67-f">Contrato C · cierre del ${M.fecha ? fechaCorta(M.fecha) : '—'}</small></article>
       <article><span>Dólar · TRM oficial</span><b>${M.trm ? '$' + num(redondear(M.trm, 2)) : '—'}</b>${delta(dT, v => '$' + num(redondear(v, 2)))}${M.dolar ? `<div class="m67-l"><i>Mercado ahora</i><b>$${num(redondear(M.dolar, 2))}</b>${spread != null ? `<em class="${spread >= 0 ? 'up' : 'dn'}">${spread >= 0 ? '+' : '−'}$${num(redondear(Math.abs(spread), 2))} vs TRM</em>` : ''}</div>` : ''}${spark67(HT, '#7FB4E8', v => num(Math.round(v)))}<small class="m67-f">TRM vigente el ${M.trmFecha ? fechaCorta(M.trmFecha) : '—'}${M.dolarHora ? ' · mercado ' + haceTxt67(M.dolarHora) : ''}</small></article>
       <article class="m67-fin"><span>Para la finca</span>
         <div class="m67-l"><i>Bodega (${num(redondear(disp / 125, 2))} cargas)</i><b>${fmt(disp / 125 * M.v)}</b></div>
@@ -33772,6 +33833,15 @@ indicadores58 = function () {};
 /* Guía de puesta al día: el paso se marca como completado aunque la pantalla se haya repintado antes */
 (function () { const _g = guardarEstado; guardarEstado = function () { const antes = (typeof G30 !== 'undefined' && G30.activo) ? G30.actual : null; const r = _g.apply(this, arguments);
   if (antes) setTimeout(() => { try { if (!G30.activo) return; if (!pasos30().some(x => x.k === antes)) { G30.actual = null; pintarGuia30(true); } } catch (e) {} }, 320); return r; }; })();
+/* Datos incompletos: en palabras, no un porcentaje de "confiabilidad" */
+function faltan101(cd) { return (cd && cd.items || []).filter(i => i.pctv < 99.5).sort((a, b) => a.pctv - b.pctv); }
+function corto101(t) { const M = { 'Cosecha con horas registradas': 'horas en las jornadas de cosecha', 'Cosecha vinculada a un lote': 'el lote de algunas pesadas', 'Lotes con área registrada': 'el área de los lotes',
+  'Cereza recolectada que ya pasó por beneficio': 'el beneficio de la cereza recogida', 'Ventas con precio': 'el precio de algunas ventas', 'Lotes con muestreo de broca en los últimos 45 días': 'el muestreo de broca' }; return M[t] || String(t).toLowerCase(); }
+function faltanTexto101(cd) { const f = faltan101(cd); if (!cd || !cd.items || !cd.items.length) return 'Sin datos en este periodo'; if (!f.length) return 'Datos completos';
+  return 'Falta ' + f.slice(0, 2).map(i => corto101(i.t)).join(' y ') + (f.length > 2 ? ' y ' + (f.length - 2) + ' más' : ''); }
+/* Cinta: Nueva York con la cotización del día cuando la hay */
+(function () { const base = datosCinta60; datosCinta60 = function () { const L = base.apply(this, arguments); try { const M = mercado67(); const it = L.find(x => x.t === 'Bolsa NY');
+  if (it && M.nyVivo && M.nyHora && String(M.nyHora).slice(0, 10) >= String(M.fecha || '')) { it.v = num(redondear(M.nyVivo, 2)); it.tip = 'Contrato C ' + haceTxt67(M.nyHora) + (M.nyFuente ? ' · ' + M.nyFuente : ''); } } catch (e) {} return L; }; })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {

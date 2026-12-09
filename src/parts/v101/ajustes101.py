@@ -27,3 +27,17 @@ def _pill101(m):
     return sel + '{' + _re101.sub(r'border-radius:\s*999px', 'border-radius:7px', body) + '}'
 _ini, _fin = s.find('<style'), s.rfind('</style>')
 s = s[:_ini] + _re101.sub(r'([^{}]+)\{([^{}]*)\}', _pill101, s[_ini:_fin]) + s[_fin:]
+
+# 9. Sin "Confiabilidad 83 %": se dice en palabras qué datos faltan
+rep("title=\"Qué tan completos están los datos de este periodo\">Confiabilidad ${cd.nivel.toLowerCase()}${cd.items.length ? ' · ' + num(Math.round(cd.score)) + '%' : ''}</button>`;",
+    "title=\"Qué datos faltan para que las cifras de este periodo sean exactas\">${faltanTexto101(cd)}</button>`;")
+rep("frases.push(`La confiabilidad de los datos es <b>${cd.nivel.toLowerCase()}</b>; revise Análisis › Control y calidad del dato antes de decidir.`);",
+    "frases.push(`Antes de decidir con estas cifras, complete: <b>${faltan101(cd).map(i => corto101(i.t)).join(', ')}</b>.`);")
+rep('<div class="tb-big">${num(Math.round(cd.score))}%</div><div class="hint" style="margin:0;">Confiabilidad ${cd.nivel.toLowerCase()} de las cifras de este periodo</div>',
+    '<div class="hint" style="margin:0;">${faltan101(cd).length ? \'Para que las cifras de este periodo sean exactas falta completar lo que aparece abajo.\' : \'Los datos de este periodo están completos.\'}</div>')
+# 10. Semilla del mercado al día (para la vista previa y la copia en GitHub, que no leen la base en la nube)
+import json as _js101, os as _os101
+_i = s.find('const PRECIO_FNC_SEMILLA66 = '); _f = s.find('};', _i) + 2
+s = s[:_i] + 'const PRECIO_FNC_SEMILLA66 = ' + open(_os101.path.join(_os101.path.dirname(_os101.path.abspath('merge101.py')), 'parts', 'v101', 'mercado_semilla.json')).read().strip() + ';' + s[_f:]
+# 11. Bolsa de Nueva York durante el día (la tarea programada anota la cotización del contrato C con su hora)
+rep("${delta(dN, v => num(redondear(v, 2)) + ' ¢')}${spark67(HN,", "${delta(dN, v => num(redondear(v, 2)) + ' ¢')}${M.nyVivo ? `<div class=\"m67-l\"><i>Durante el día</i><b>${num(redondear(M.nyVivo, 2))} ¢</b><em>${haceTxt67(M.nyHora)}</em></div>` : ''}${spark67(HN,")
