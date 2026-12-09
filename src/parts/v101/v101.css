@@ -1,0 +1,141 @@
+/* ================= v101 · Aspecto propio: libreta de finca =================
+   Noche: verde de monte con acento pergamino. Día: papel de planilla verde claro con acento café tostado.
+   Una sola familia (IBM Plex Sans) en dos anchos: condensada para títulos y cifras, como el rótulo de un costal.
+   Sin mayúsculas sostenidas, sin letra de máquina para cifras, sin vidrios ni brillos ni cifras que cuentan. */
+:root:not([data-sol95="1"]) {
+  color-scheme:dark;
+  --f-display:'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+  --f-body:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-mono:'IBM Plex Sans', system-ui, sans-serif; --f-serif:var(--f-body); --i-serif:var(--f-body);
+  --bg:#17201B; --surface:#1D2822; --surface-2:#222E27; --surface-3:#29362E;
+  --border:rgba(226,232,214,.10); --border-strong:rgba(226,232,214,.18); --sep:rgba(226,232,214,.09);
+  --fill:rgba(226,232,214,.06); --fill-2:rgba(226,232,214,.035);
+  --text:#EDEBE1; --text-soft:#BDBDAF; --text-faint:#8B9183;
+  --good:#7CC9A0; --warn:#E5B35E; --danger:#EC8576; --info:#8DB8E0;
+  --bar:#17201B; --side-bg:#141C18; --sb-bg:#141C18; --sb-bg2:#19221D;
+  --shadow-1:none; --shadow-2:0 18px 50px -18px rgba(0,0,0,.7), 0 0 0 1px rgba(226,232,214,.14); --scrim:rgba(8,12,10,.62);
+}
+:root:not([data-sol95="1"]):not([data-acc95]), :root:not([data-sol95="1"])[data-acc95=""], :root:not([data-sol95="1"])[data-acc95="pergamino"] {
+  --accent:#D9B76E; --accent-hover:#E6C887; --accent-ink:#1E1A0E; --accent-soft:rgba(217,183,110,.14); --c1:#D9B76E; --s1:#D9B76E; --lime:#D9B76E;
+}
+:root[data-sol95="1"] {
+  color-scheme:light;
+  --f-display:'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+  --f-body:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-mono:'IBM Plex Sans', system-ui, sans-serif; --f-serif:var(--f-body); --i-serif:var(--f-body);
+  --bg:#E7EBE3; --surface:#F7F8F4; --surface-2:#EFF2EB; --surface-3:#E2E7DE;
+  --border:rgba(28,40,32,.14); --border-strong:rgba(28,40,32,.26); --sep:rgba(28,40,32,.11);
+  --text:#18211C; --text-soft:#3F4B44; --text-faint:#5D695F;
+  --bar:#E7EBE3; --side-bg:#DCE2D8; --sb-bg:#DCE2D8; --sb-bg2:#D3DACF; --monte:#DCE2D8; --monte-2:#D3DACF;
+  --shadow-2:0 18px 44px -18px rgba(24,34,28,.38), 0 0 0 1px rgba(28,40,32,.16);
+}
+:root[data-sol95="1"]:not([data-acc95]), :root[data-sol95="1"][data-acc95=""], :root[data-sol95="1"][data-acc95="pergamino"] {
+  --accent:#5C3520; --accent-hover:#4A2A18; --accent-ink:#FFFFFF; --accent-soft:rgba(92,53,32,.10); --c1:#5C3520; --s1:#5C3520; --lime:#5C3520;
+}
+
+/* Tipografía: una familia, dos anchos, cifras tabulares */
+html body { font-family:var(--f-body) !important; font-size:15px; line-height:1.55; font-variant-numeric:tabular-nums; font-feature-settings:normal; -webkit-font-smoothing:antialiased; }
+html body *:not(#\#):not(svg):not(svg *) { text-transform:none !important; letter-spacing:normal !important; }
+body code, body kbd, body .mono, body [class*="mono"] { font-family:var(--f-body) !important; font-variant-numeric:tabular-nums; }
+#page-title, .content h1, .content h2, .content h3, .modal-box h2, .modal-box h3, .h46-cab h2, .w40-h h2 { font-family:var(--f-display) !important; font-weight:600 !important; }
+#page-title { font-size:34px !important; line-height:1.1 !important; }
+.content h2 { line-height:1.2; }
+.content h3, .content h4, .card-title, .card > h3 { font-size:17px; }
+
+/* Vidrios, brillos y degradados decorativos fuera; nada se mueve sin que la persona lo pida */
+*, *::before, *::after { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+*, *::before, *::after { transition-duration:.08s !important; animation-duration:.001s !important; animation-iteration-count:1 !important; }
+.t42-kpi:hover, .k19:hover, .card:hover { background-image:none !important; transform:none !important; }
+.ind58 { display:none !important; }
+
+/* Etiquetas sobre los títulos: se quitan las que repiten lo que ya dice el título */
+.h46-k, .f84-ey, .sec95-ey { display:none !important; }
+.sec95 { font-size:12.5px !important; font-weight:500 !important; color:var(--text-faint) !important; padding-top:14px !important; }
+
+/* Encabezado de la pantalla: migas como texto, no como botones redondos */
+#eyebrow27 { gap:14px !important; font-size:13px !important; color:var(--text-faint) !important; }
+#eyebrow27 .vol100, #eyebrow27 .ay98b { background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; border-radius:0 !important; height:auto !important; color:var(--text-soft) !important; font-size:13px !important; font-weight:500 !important; }
+#eyebrow27 .vol100:hover, #eyebrow27 .ay98b:hover { color:var(--text) !important; text-decoration:underline; text-underline-offset:3px; }
+
+/* Parte del día: la fecha como rótulo de costal, grande y condensada */
+.h46-cab h2 { font-size:40px !important; line-height:1.05 !important; font-weight:600 !important; max-width:none !important; }
+.h46-cab p { font-size:15px !important; color:var(--text-soft) !important; margin-top:8px !important; }
+
+/* Botones: esquinas moderadas, sin pastillas */
+.btn, button.btn { border-radius:6px !important; font-weight:500 !important; }
+.btn.primary { box-shadow:none !important; }
+.chip, .pill, .badge, .tag { border-radius:4px !important; }
+
+/* Tarjetas: un solo nivel de borde, sin sombra */
+.content .card { box-shadow:none !important; border-radius:10px !important; }
+.content .card .card { border:0 !important; background:var(--surface-2) !important; }
+
+/* Cinta de precios: sin cifras en letra de máquina */
+.cinta60 b, .cinta60 em { font-family:var(--f-body) !important; font-weight:600; }
+.cinta60 em { font-style:normal; font-weight:500 !important; }
+
+/* Listas que no son pasos: sin 01, 02, 03 */
+.a45-hn, .h46-n, .t50-n { display:none !important; }
+.a45-hz > li { grid-template-columns:1fr !important; padding-left:12px !important; }
+#hoy-alertas .alert-row, .alert-row:has(> .h46-n) { grid-template-columns:10px minmax(0, 1fr) auto !important; }
+#view-tablero .dec::before, .modal-box .sec-label::before { content:none !important; display:none !important; }
+#view-tablero .dec { grid-template-columns:10px minmax(0, 1fr) auto !important; }
+
+/* Barra superior con el color de la página */
+.topbar, #topbar { background:var(--bar) !important; }
+
+/* Pie de Hoy: el centro de órdenes ocupa el ancho que necesita sus cuatro columnas */
+#h65-pie { grid-template-columns:1fr 1fr !important; }
+#h65-pie > .wa32-h { grid-column:1 / -1; display:grid !important; grid-template-columns:minmax(0, 2.2fr) minmax(0, 1fr); gap:16px; align-items:start; }
+#h65-pie > .wa32-h .c85 { margin:0 !important; }
+.wa32-c { align-self:start; }
+.wa32-c .wa32-i { width:36px !important; height:36px !important; border-radius:8px !important; display:inline-grid !important; place-items:center; flex:none; }
+.wa32-c .wa32-i svg { width:20px; height:20px; }
+@media (max-width:900px) { #h65-pie { grid-template-columns:1fr !important; } #h65-pie > .wa32-h { grid-template-columns:1fr; } }
+
+/* Marca: el nombre en un solo color */
+.brand b span { color:inherit !important; }
+.marca64 rect { fill:var(--surface-2) !important; stroke:var(--border-strong) !important; }
+
+/* Títulos de sección del tablero: títulos, no rótulos */
+.tb-eyebrow { font:600 15px/1.3 var(--f-display) !important; color:var(--text) !important; margin-bottom:10px !important; }
+#m67 header span { display:none !important; }
+
+/* Elegir el menú: una línea, no un tablero de opciones */
+#perfil98.pf98-c { display:flex !important; flex-wrap:wrap; align-items:center; gap:10px 18px !important; padding:14px 18px !important; background:var(--accent-soft) !important; border:0 !important; }
+#perfil98 h3 { font-size:16px !important; margin:0 !important; }
+#perfil98 .hint { display:none !important; }
+#perfil98 .pf98 { display:flex !important; flex-wrap:wrap; gap:6px !important; grid-template-columns:none !important; }
+#perfil98 .pf98-o { padding:7px 12px !important; min-height:0 !important; border-radius:6px !important; background:var(--surface) !important; }
+#perfil98 .pf98-o span { display:none !important; }
+#perfil98 .pf98-o b { font-size:14px !important; font-weight:500 !important; }
+
+/* Registrar desde Hoy: una franja de acciones, sin tarjetas con ícono enmarcado */
+.hoy57-acc { gap:0 !important; border:1px solid var(--border) !important; border-radius:10px !important; overflow:hidden; background:var(--surface) !important; }
+.hoy57-acc > button { background:transparent !important; border:0 !important; border-right:1px solid var(--sep) !important; border-radius:0 !important; box-shadow:none !important; padding:16px 18px !important; align-items:flex-start !important; transform:none !important; }
+.hoy57-acc > button:last-child { border-right:0 !important; }
+.hoy57-acc > button:hover { background:var(--fill) !important; }
+.hoy57-acc > button i { background:none !important; border:0 !important; box-shadow:none !important; width:22px !important; height:22px !important; min-width:22px; margin-top:2px; color:var(--text-soft) !important; }
+.hoy57-acc > button i svg { width:22px !important; height:22px !important; }
+.hoy57-acc > button b { font-size:15px !important; font-weight:600 !important; line-height:1.3 !important; }
+.hoy57-acc > button small { font-size:13px !important; color:var(--text-faint) !important; line-height:1.4 !important; }
+.hoy57-acc > button.todo, .hoy57-acc > button.todo:hover { background:var(--accent) !important; color:var(--accent-ink) !important; }
+.hoy57-acc > button.todo i, .hoy57-acc > button.todo small { color:var(--accent-ink) !important; opacity:.85; }
+@media (max-width:760px) { .hoy57-acc > button { border-right:0 !important; border-bottom:1px solid var(--sep) !important; } }
+.hoy57-sigue { gap:10px !important; }
+.hoy57-sigue > span { font-size:13px !important; font-weight:400 !important; color:var(--text-faint) !important; }
+.hoy57-sigue button { border-radius:6px !important; background:transparent !important; border:0 !important; box-shadow:none !important; padding:4px 0 !important; }
+.hoy57-sigue button::before, .hoy57-sigue button::after { display:none !important; }
+.hoy57-sigue button i { background:none !important; border:0 !important; }
+.hoy57-sigue button b { text-decoration:underline; text-decoration-color:var(--border-strong); text-underline-offset:3px; }
+.sidebar { background:var(--side-bg) !important; background-image:none !important; }
+@media (max-width:760px) {
+  #eyebrow27 { gap:8px !important; font-size:12.5px !important; max-width:100%; overflow:hidden; white-space:nowrap; }
+  #eyebrow27 .pin95 { display:none !important; }
+  #eyebrow27 .vol100 { font-size:12.5px !important; }
+  #eyebrow27 .ay98b { font-size:0 !important; width:22px !important; height:22px !important; border:1px solid var(--border-strong) !important; border-radius:6px !important; display:inline-grid !important; place-items:center; flex:none; }
+  #eyebrow27 .ay98b::before { content:'?'; font:600 12px var(--f-body); }
+  .h46-cab h2 { font-size:29px !important; }
+  .hoy57-sigue { flex-wrap:wrap; }
+  #perfil98 .pf98-o { padding:6px 10px !important; }
+}
