@@ -7,3 +7,6 @@ rep("<button class=\"btn ghost small\" onclick=\"abrirEditorForma('finca')\">Lí
     "<button class=\"btn ghost small\" onclick=\"abrirEditorForma('finca')\">Límite y puntos de la finca</button><button class=\"btn ghost small\" onclick=\"abrirSatelital105()\">${f.sat ? 'Cambiar imagen satelital' : 'Imagen satelital de fondo'}</button><button class=\"btn ghost small\" onclick=\"iniciarPerfil105()\">Perfil del terreno</button></div>")
 # Las capas por hectárea son de la vista de finca: no se ofrecen en la vista de un lote
 s = s.replace("CAPAS.filter(([k]) => mapaSt.modo === 'lote' || k !== 'marcas')", "CAPAS.filter(([k]) => (mapaSt.modo === 'lote' || k !== 'marcas') && !(mapaSt.modo === 'lote' && (k === 'kgha' || k === 'costoha')))")
+# Accesos visibles en la barra del mapa (además del panel de la finca)
+rep('<button class="btn ghost small" onclick="abrirPlanMuestreoMapa()">Plan de muestreo</button>',
+    '<button class="btn ghost small" onclick="abrirSatelital105()">Imagen satelital</button>\n        <button class="btn ghost small" onclick="iniciarPerfil105()">Perfil del terreno</button>\n        <button class="btn ghost small" onclick="abrirPlanMuestreoMapa()">Plan de muestreo</button>')
