@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout: barra lateral fija con módulos agrupados (escritorio) y barra de pestañas inferior con botón central "Registrar" (móvil).
    El contenido vive en un lienzo de tarjetas; la jerarquía la marcan el rol y la tipografía, no las sombras. */
@@ -4443,6 +4443,122 @@ html:not(#\#) .content :is(nav, [role="tablist"], [class*="tabs"], .capas, .subn
 .mp105-h { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-bottom:6px; }
 .mp105-h span { flex:1 1 220px; font-size:13px; color:var(--text-muted, inherit); font-variant-numeric:tabular-nums; }
 
+/* ================= v106 · Lenguaje visual inspirado en Fogline =================
+   Riel lateral flotante y redondeado, controles del mapa en paneles esmerilados, pestañas segmentadas con el
+   seleccionado en relieve, tarjetas con sombra corta, cifras en Barlow Condensed y etiquetas en Barlow Semi Condensed.
+   Noche: asfalto verde petróleo con acento naranja. Día: gris niebla con acento rojo óxido. */
+html:root:not([data-sol95="1"]) {
+  color-scheme:dark;
+  --f-display:'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --f-body:'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --f-semi:'Barlow Semi Condensed', 'Barlow', 'Helvetica Neue', sans-serif;
+  --f-mono:var(--f-body); --f-serif:var(--f-body); --i-serif:var(--f-body);
+  --bg:#0A1315; --surface:#16262A; --surface-2:#0F1B1E; --surface-3:#0A1517;
+  --border:#26393D; --border-strong:#33494E; --sep:#1C2D31; --hair:rgba(214,236,232,.11);
+  --fill:rgba(214,236,232,.06); --fill-2:rgba(214,236,232,.035);
+  --text:#E6EEEC; --text-soft:#A9BAB8; --text-faint:#7E9395;
+  --good:#5FC892; --warn:#E7B349; --danger:#FF8272; --info:#3FC3CF;
+  --good-soft:#153226; --warn-soft:#33290F; --danger-soft:#3A1B17; --info-soft:#0F2E33;
+  --bar:#0A1315; --side-bg:#0F1B1E; --sb-bg:#0F1B1E; --sb-bg2:#16262A;
+  --glass:rgba(16,28,32,.86);
+  --sh1:0 1px 1px rgba(0,0,0,.3), 0 2px 6px rgba(0,0,0,.22); --sh2:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.42); --sh3:0 2px 4px rgba(0,0,0,.4), 0 20px 56px rgba(0,0,0,.55);
+  --shadow-1:var(--sh1); --shadow-2:var(--sh3); --scrim:rgba(8,16,18,.55);
+  --r1:#FF6A3C; --r2:#3FC3CF; --r3:#BB93E6; --r4:#E3B842;
+}
+html:root:not([data-sol95="1"]):not([data-acc95]), html:root:not([data-sol95="1"])[data-acc95=""], html:root:not([data-sol95="1"])[data-acc95="pergamino"] {
+  --accent:#FF6A3C; --accent-hover:#FF8257; --accent-ink:#1A0A05; --accent-soft:#3A2017; --c1:#FF6A3C; --s1:#FF6A3C; --lime:#FF6A3C;
+}
+html:root[data-sol95="1"] {
+  color-scheme:light;
+  --f-display:'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --f-body:'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --f-semi:'Barlow Semi Condensed', 'Barlow', 'Helvetica Neue', sans-serif;
+  --f-mono:var(--f-body); --f-serif:var(--f-body); --i-serif:var(--f-body);
+  --bg:#E6EBE8; --surface:#FFFFFF; --surface-2:#F3F5F2; --surface-3:#E7ECE8;
+  --border:#D3DAD6; --border-strong:#B9C3BE; --sep:#E3E8E4; --hair:rgba(17,37,42,.11);
+  --text:#11252A; --text-soft:#40545A; --text-faint:#5E7175;
+  --good:#1F7A49; --warn:#9A6400; --danger:#B93424; --info:#0B7A85;
+  --good-soft:#DFF0E5; --warn-soft:#F6EBD0; --danger-soft:#F8E1DC; --info-soft:#DDF0F1;
+  --bar:#E6EBE8; --side-bg:#F3F5F2; --sb-bg:#F3F5F2; --sb-bg2:#FFFFFF; --monte:#F3F5F2; --monte-2:#E7ECE8;
+  --glass:rgba(250,252,250,.9);
+  --sh1:0 1px 1px rgba(17,37,42,.05), 0 2px 5px rgba(17,37,42,.05); --sh2:0 1px 2px rgba(17,37,42,.08), 0 8px 24px rgba(17,37,42,.13); --sh3:0 2px 4px rgba(17,37,42,.08), 0 18px 48px rgba(17,37,42,.20);
+  --shadow-1:var(--sh1); --shadow-2:var(--sh3);
+  --r1:#CC3D1B; --r2:#0B7A85; --r3:#7B4EA3; --r4:#9A7205;
+}
+html:root[data-sol95="1"]:not([data-acc95]), html:root[data-sol95="1"][data-acc95=""], html:root[data-sol95="1"][data-acc95="pergamino"] {
+  --accent:#CC3D1B; --accent-hover:#B23416; --accent-ink:#FFFFFF; --accent-soft:#F9E4DB; --c1:#CC3D1B; --s1:#CC3D1B; --lime:#CC3D1B;
+}
+
+/* Tipografía */
+html body { font-size:15px; }
+html body .content h1, html body #page-title { font-family:var(--f-display) !important; font-weight:700 !important; }
+html body .card .title, html body .card-title, html body .kpi-l, html body .nav-item, html body .btn, html body label, html body .dtable th { font-family:var(--f-semi); }
+html body .kpi-v, html body .dl b, html body .kv b { font-family:var(--f-display); font-weight:700; font-variant-numeric:tabular-nums; }
+html body .kpi-v { font-size:clamp(24px, 2.3vw, 34px); letter-spacing:-.01em; }
+
+/* Riel lateral flotante */
+@media (min-width:901px) {
+  html body .sidebar { top:12px; height:calc(100vh - 24px); margin:12px 0 12px max(12px, env(safe-area-inset-left, 0px)); border:1px solid var(--hair); border-radius:20px; background:var(--surface-2); box-shadow:var(--sh3); }
+}
+html body .nav-item { border-radius:10px; font-size:14.5px; font-weight:600; color:var(--text-soft); }
+html body .nav-item:hover { background:var(--fill); color:var(--text); }
+html body .nav-item.active { background:var(--surface); color:var(--text); box-shadow:var(--sh1), 0 0 0 1px var(--hair); }
+html body .nav-item.active svg { color:var(--accent); stroke:var(--accent); }
+
+/* Barra superior esmerilada */
+html body .topbar { background:var(--glass) !important; -webkit-backdrop-filter:blur(14px) saturate(1.4) !important; backdrop-filter:blur(14px) saturate(1.4) !important; border-bottom:1px solid var(--hair); }
+
+/* Tarjetas y cifras */
+html body .card, html body .kpi { background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:var(--sh1); }
+html body .kpi:hover { box-shadow:var(--sh2); }
+
+/* Pestañas segmentadas: fondo hundido, seleccionada en relieve (reemplaza las pestañas subrayadas de v103) */
+html body .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) { display:inline-flex; flex-wrap:nowrap; overflow-x:auto; max-width:100%; scrollbar-width:none; background:var(--surface-3) !important; border:0 !important; border-radius:11px !important; padding:3px !important; gap:2px !important; box-shadow:inset 0 0 0 1px var(--hair) !important; }
+html body .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) > button { flex:none; min-height:34px; margin:0 !important; padding:0 12px !important; border:0 !important; border-radius:8px !important; background:transparent !important; box-shadow:none !important; color:var(--text-soft) !important; font:600 13.5px/1 var(--f-semi) !important; white-space:nowrap; transition:background .18s, color .15s, box-shadow .18s !important; transition-duration:.18s !important; }
+html body .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) > button:hover { color:var(--text) !important; }
+html body .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) > button:is(.on, .active, [aria-selected="true"], [aria-pressed="true"]) { background:var(--surface) !important; color:var(--text) !important; box-shadow:0 1px 2px rgba(8,20,23,.18), 0 0 0 1px var(--hair) !important; }
+html body .content #tb-periodos { box-shadow:none !important; background:none !important; }
+
+/* Botones */
+html body .btn { border-radius:10px; font-weight:600; font-size:13.5px; min-height:38px; }
+html body .btn.primary { background:var(--accent); color:var(--accent-ink); box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px color-mix(in srgb, var(--accent) 50%, transparent) !important; }
+html body .btn.primary:hover { filter:brightness(1.07); }
+html body .btn.ghost { background:var(--surface); border:1px solid var(--border); color:var(--text-soft); box-shadow:var(--sh1); }
+html body .btn.ghost:hover { color:var(--text); border-color:var(--border-strong); }
+
+/* Campos */
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]), html body select, html body textarea { border-radius:11px; border-color:var(--border); background:var(--surface); }
+html body input:focus, html body select:focus, html body textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+
+/* Tablas */
+html body .dtable th { color:var(--text-faint); font-weight:600; font-size:12.5px; }
+html body .dtable tbody tr:hover td { background:var(--fill-2); }
+
+/* Mapa: lienzo amplio con controles flotantes esmerilados */
+html body .mapa-wrap { border-radius:16px; overflow:hidden; border:1px solid var(--border); background:var(--surface-3); box-shadow:var(--sh1); }
+html body .mapa-wrap .mapa-vacio[hidden], html body [hidden].mapa-vacio { display:none !important; }
+html body .mapa-zoom { gap:0 !important; border-radius:12px; overflow:hidden; background:var(--glass); border:1px solid var(--hair); box-shadow:var(--sh2); -webkit-backdrop-filter:blur(14px) saturate(1.4) !important; backdrop-filter:blur(14px) saturate(1.4) !important; }
+html body .mapa-zoom .icon-btn { width:40px !important; height:40px !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; border:0 !important; color:var(--text-soft); font:700 15px/1 var(--f-display); }
+html body .mapa-zoom .icon-btn + .icon-btn { border-top:1px solid var(--hair) !important; }
+html body .mapa-zoom .icon-btn:hover { background:var(--fill) !important; color:var(--text); }
+html body .mapa-zoom .icon-btn[aria-pressed="true"] { color:var(--accent); }
+html body .mapa-tip { background:var(--glass); border:1px solid var(--hair); border-radius:12px; box-shadow:var(--sh2); -webkit-backdrop-filter:blur(14px) !important; backdrop-filter:blur(14px) !important; }
+html body .mapa-legend { margin-top:10px; border:1px solid var(--hair); border-radius:12px; background:var(--surface); box-shadow:var(--sh1); font:500 12.5px var(--f-semi); }
+html body .mp105-perfil { border-radius:14px; }
+html body .mp105-h b { font:700 15px var(--f-display); }
+html body .mapa-side .card .title { font:700 16px var(--f-display); }
+
+/* Ventanas */
+html body .modal-box { border-radius:18px; box-shadow:var(--sh3); border:1px solid var(--hair); }
+html body .modal-box h3, html body .modal-box h2 { font-family:var(--f-display) !important; font-weight:700 !important; }
+html body #view-mapa .mapa-zoom > .icon-btn { background:transparent !important; box-shadow:none !important; border:0 !important; border-radius:0 !important; }
+html body #view-mapa .mapa-zoom > .icon-btn + .icon-btn { border-top:1px solid var(--hair) !important; }
+.mp106-tools { position:absolute; left:12px; top:12px; right:64px; display:flex; flex-wrap:wrap; gap:8px; pointer-events:none; }
+.mp106-b { pointer-events:auto; display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 12px; border-radius:11px; border:1px solid var(--hair); background:var(--glass); color:var(--text); font:600 13px/1 var(--f-semi); box-shadow:var(--sh2); cursor:pointer; -webkit-backdrop-filter:blur(14px) saturate(1.4) !important; backdrop-filter:blur(14px) saturate(1.4) !important; }
+.mp106-b:hover { border-color:var(--border-strong); }
+.mp106-b svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+#view-mapa[data-modo="lote"] .mp106-b:last-child { display:none; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4755,6 +4871,7 @@ html:not(#\#) .content :is(nav, [role="tablist"], [class*="tabs"], .capas, .subn
             <button class="icon-btn" onclick="mapaAjustar()" aria-label="Ajustar a la pantalla" style="font-size:12px;">⤢</button>
             <button class="icon-btn mp105-satb" id="mp105-sat" onclick="mp105Sat()" aria-label="Mostrar u ocultar la imagen satelital" aria-pressed="true" hidden>SAT</button>
           </div>
+          <div class="mp106-tools"><button type="button" class="mp106-b" onclick="abrirSatelital105()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>Imagen satelital</button><button type="button" class="mp106-b" onclick="iniciarPerfil105()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19l7-12 4 7 2-3 7 8z"/></svg>Perfil del terreno</button></div>
           <div class="mapa-tip" id="mapa-tip" hidden></div>
           <div class="mapa-vacio" id="mapa-vacio" hidden></div>
         </div>
@@ -34553,6 +34670,14 @@ renderMapa = function () {
   _render104.apply(this, arguments);
   engancharPerfil105(); pintarPerfil105();
   const b = document.getElementById('mp105-sat'), f = fincaMapa(); if (b) { b.hidden = !(f && f.sat); b.setAttribute('aria-pressed', !!mapaSt.sat); }
+};
+
+/* ================= v106 · Maqueta con los tonos de Fogline: relieve verde petróleo, curvas de nivel suaves ================= */
+const _paletaMaqueta105 = paletaMaqueta;
+paletaMaqueta = function () {
+  const p = _paletaMaqueta105.apply(this, arguments); if (!p || p.real) return p;
+  const o = p.oscuro;
+  return Object.assign(p, o ? { tierraBaja: '#0D191B', tierraAlta: '#1A2A29', curva: '#45615F', bosque: '#163029' } : { tierraBaja: '#E2E9E4', tierraAlta: '#EEF0E7', curva: '#97ABA4', bosque: '#CCDFD1' });
 };
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */

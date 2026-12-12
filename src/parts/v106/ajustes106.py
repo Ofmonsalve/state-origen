@@ -1,0 +1,3 @@
+# Herramientas del mapa flotando sobre el lienzo, a la vista (no escondidas en el menú)
+rep('<div class="mapa-tip" id="mapa-tip" hidden></div>',
+    '<div class="mp106-tools"><button type="button" class="mp106-b" onclick="abrirSatelital105()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>Imagen satelital</button><button type="button" class="mp106-b" onclick="iniciarPerfil105()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19l7-12 4 7 2-3 7 8z"/></svg>Perfil del terreno</button></div>\n          <div class="mapa-tip" id="mapa-tip" hidden></div>')
