@@ -1,0 +1,16 @@
+{
+  "name": "state-origen-agentes",
+  "private": true,
+  "type": "module",
+  "description": "Equipo de agentes de State Origen: leen la base de Firebase de la finca con la propia app, en solo lectura, y dejan propuestas.",
+  "scripts": {
+    "agentes": "node ejecutar.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.6.0",
+    "jsdom": "^31.2.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

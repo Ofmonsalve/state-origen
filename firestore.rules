@@ -1,9 +1,29 @@
 rules_version = '2';
-// Cada persona solo puede leer y escribir sus propios datos, en usuarios/{su uid}/...
+// State Origen · reglas de la base de datos (v104 + equipo de agentes)
+// · Cada persona lee y escribe solo sus datos, en usuarios/{su uid}/..., como en la v104.
+// · Lo que escriben los agentes (ejecuciones y propuestas) lo escribe solo el servidor,
+//   con su cuenta de servicio, que no pasa por estas reglas. La persona lo lee,
+//   y de una propuesta pendiente solo puede cambiar su decisión.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /usuarios/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+    function esDueno(uid) { return request.auth != null && request.auth.uid == uid; }
+    function delAgente(col) { return col in ['propuestas', 'ejecuciones']; }
+
+    // Datos de la app: los mismos documentos de siempre (datos/maestros, registros/2026-12, …)
+    match /usuarios/{uid}/{col}/{doc} {
+      allow read: if esDueno(uid);
+      allow write: if esDueno(uid) && !delAgente(col);
+    }
+
+    // Decidir una propuesta: solo la persona dueña, solo si está pendiente,
+    // y solo los campos de la decisión.
+    match /usuarios/{uid}/propuestas/{id} {
+      allow update: if esDueno(uid)
+        && resource.data.estado == 'pendiente'
+        && request.resource.data.estado in ['aprobada', 'rechazada']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'decididaEn', 'nota'])
+        && request.resource.data.decididaEn == request.time
+        && (!('nota' in request.resource.data) || (request.resource.data.nota is string && request.resource.data.nota.size() <= 500));
     }
   }
 }

@@ -1,0 +1,13 @@
+/* ================= v107 · Propuestas del equipo en Hoy ================= */
+.card.eq107 { margin-bottom:14px; }
+.eq107-fila { display:flex; gap:14px; align-items:flex-start; padding:12px 12px 12px 14px; margin-top:10px; border:1px solid var(--border); border-left:3px solid var(--eqc, var(--border)); border-radius:12px; background:var(--surface-2); }
+.eq107-fila[data-nivel="rojo"] { --eqc:var(--danger); } .eq107-fila[data-nivel="ambar"] { --eqc:var(--warn); } .eq107-fila[data-nivel="verde"] { --eqc:var(--good); }
+.eq107-fila .tx { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.eq107-fila .tx b { font-family:var(--f-semi); font-weight:600; color:var(--text); }
+.eq107-fila .tx small { color:var(--text-soft); line-height:1.4; }
+.eq107-fila .tx small.eq107-meta { color:var(--text-faint); }
+.eq107-nivel { align-self:flex-start; font:600 11px/1 var(--f-semi); letter-spacing:.06em; text-transform:uppercase; color:var(--eqc); }
+.eq107-acc { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+.eq107-mas { margin-top:10px; }
+.eq107-calma { margin:0 0 14px; padding:10px 14px; border:1px dashed var(--border); border-radius:12px; color:var(--text-faint); font-size:13px; }
+@media (max-width:640px) { .eq107-fila { flex-direction:column; } .eq107-acc { justify-content:flex-start; } }

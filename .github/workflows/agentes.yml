@@ -1,0 +1,37 @@
+# Equipo de agentes de State Origen: una ronda diaria a las 6:00 de Bogotá (11:00 UTC) y cuando la pidas a mano.
+# Necesita el secreto FIREBASE_CUENTA_SERVICIO (el JSON de una cuenta de servicio del proyecto de Firebase).
+# Los agentes leen tus datos con la propia app y solo escriben en usuarios/{uid}/propuestas y usuarios/{uid}/ejecuciones.
+name: Equipo de agentes
+on:
+  schedule:
+    - cron: '0 11 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: equipo-de-agentes
+  cancel-in-progress: false
+jobs:
+  ronda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Armar la app
+        run: bash build.sh
+      - name: Instalar los agentes
+        working-directory: agentes
+        run: npm ci
+      - name: Ronda del equipo
+        working-directory: agentes
+        env:
+          FIREBASE_CUENTA_SERVICIO: ${{ secrets.FIREBASE_CUENTA_SERVICIO }}
+          SO_APP_HTML: ../index.html
+        run: |
+          umask 077
+          printf '%s' "$FIREBASE_CUENTA_SERVICIO" > "$RUNNER_TEMP/cuenta.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/cuenta.json" node ejecutar.mjs
+          rm -f "$RUNNER_TEMP/cuenta.json"
