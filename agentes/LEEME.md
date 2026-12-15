@@ -33,7 +33,7 @@ Reglas de la casa: toda propuesta trae sus fuentes; ningún agente cambia datos 
 
 ## Pasos tuyos, si decides seguir
 
-1. **Revisar la rama y unirla a `main` después de los pasos 2 y 3.** Al unirla, GitHub Pages publica la v107 y la ronda diaria queda programada; sin el secreto del paso 3 la ronda fallaría cada mañana.
+1. **Revisar la rama y unirla a `main` cuando quieras publicar la v107.** Al unirla, GitHub Pages publica la app y la ronda diaria queda programada. Mientras no exista el secreto del paso 3, la ronda termina sin error y sin hacer nada, y mientras `firebase-config.js` esté vacío la app guarda en el navegador como antes.
 2. **Proyecto de Firebase**: llenar `firebase-config.js` con la configuración web de tu proyecto, activar el inicio de sesión con Google y publicar las reglas nuevas en la consola de Firestore.
 3. **Cuenta de servicio para los agentes**: en la consola de Google Cloud de ese proyecto, crear una cuenta de servicio con el rol «Usuario de Cloud Datastore», descargar su clave JSON y guardarla en GitHub como secreto `FIREBASE_CUENTA_SERVICIO`. Esa clave lee y escribe toda la base: no la pegues en ningún chat ni archivo.
 4. **Usar la app desde GitHub Pages**: los agentes solo ven lo que se guarda en Firebase. Lo que registras dentro de claude.ai se guarda en el almacenamiento de claude.ai y no les llega.

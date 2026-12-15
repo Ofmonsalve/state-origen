@@ -1,5 +1,6 @@
 # Equipo de agentes de State Origen: una ronda diaria a las 6:00 de Bogotá (11:00 UTC) y cuando la pidas a mano.
 # Necesita el secreto FIREBASE_CUENTA_SERVICIO (el JSON de una cuenta de servicio del proyecto de Firebase).
+# Mientras ese secreto no exista, la ronda termina sin error y sin hacer nada.
 # Los agentes leen tus datos con la propia app y solo escriben en usuarios/{uid}/propuestas y usuarios/{uid}/ejecuciones.
 name: Equipo de agentes
 on:
@@ -15,17 +16,31 @@ jobs:
   ronda:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      HAY_CUENTA: ${{ secrets.FIREBASE_CUENTA_SERVICIO != '' }}
     steps:
+      - name: Sin cuenta de servicio todavía
+        if: env.HAY_CUENTA != 'true'
+        run: echo "::notice::Falta el secreto FIREBASE_CUENTA_SERVICIO; la ronda no corre hasta que exista."
       - uses: actions/checkout@v4
+        if: env.HAY_CUENTA == 'true'
       - uses: actions/setup-node@v4
+        if: env.HAY_CUENTA == 'true'
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        if: env.HAY_CUENTA == 'true'
+        with:
+          python-version: '3.12'
       - name: Armar la app
+        if: env.HAY_CUENTA == 'true'
         run: bash build.sh
       - name: Instalar los agentes
+        if: env.HAY_CUENTA == 'true'
         working-directory: agentes
         run: npm ci
       - name: Ronda del equipo
+        if: env.HAY_CUENTA == 'true'
         working-directory: agentes
         env:
           FIREBASE_CUENTA_SERVICIO: ${{ secrets.FIREBASE_CUENTA_SERVICIO }}
