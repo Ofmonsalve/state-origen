@@ -31343,7 +31343,7 @@ function panelMercado67() { const M = mercado67(); if (!M.v && !M.trm) return ''
   const H = (M.historial || []).map(h => n0(h.v)), HN = (M.historial || []).map(h => n0(h.bolsaNY)), HT = (M.trmHist || []).map(h => n0(h.v));
   const ch = (a) => a.length >= 2 ? a[a.length - 1] - a[a.length - 2] : null; const dV = ch(H), dN = ch(HN), dT = ch(HT);
   const delta = (d, f) => d == null ? '' : `<em class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '▲' : '▼'} ${f(Math.abs(d))}</em>`;
-  return `<section class="m67" id="m67"><header><div><span>Mercado del café</span><h3>Lo que vale su café hoy</h3></div><small>${M.actualizado ? 'Actualizado ' + haceTxt67(M.actualizado) + ' · ' : ''}se actualiza solo cada 15 minutos</small></header>
+  return `<section class="m67" id="m67"><header><div><span>Mercado del café</span><h3>Lo que vale su café hoy</h3></div><small>${M.actualizado ? 'Actualizado ' + haceTxt67(M.actualizado) + ' · ' : ''}se actualiza solo cada 5 minutos</small></header>
     <div class="m67-g">
       <article class="m67-pri"><span>Precio interno de referencia · FNC</span><b>${M.v ? '$' + num(Math.round(M.v)) : '—'}<small>por carga</small></b>${delta(dV, v => '$' + num(Math.round(v)))}<div class="m67-sub"><div><i>Kilo de pergamino</i><b>$${num(Math.round(kgPerg))}</b></div><div><i>Equivale en cereza</i><b>$${num(Math.round(kgCer))}</b><small>con factor ${num(fac)}</small></div></div>${spark67(H, '#C9D7A8', v => '$' + num(Math.round(v / 1000)) + ' mil')}<small class="m67-f">Boletín del ${M.fecha ? fechaLarga(M.fecha) : '—'}</small></article>
       <article><span>Bolsa de Nueva York</span><b>${M.bolsaNY ? num(M.bolsaNY) : '—'}<small>¢/lb</small></b>${delta(dN, v => num(redondear(v, 2)) + ' ¢')}${M.nyVivo ? `<div class="m67-l"><i>Durante el día</i><b>${num(redondear(M.nyVivo, 2))} ¢</b><em>${haceTxt67(M.nyHora)}</em></div>` : ''}${spark67(HN, '#E2C48E', v => num(redondear(v, 1)))}<small class="m67-f">${M.bolsaHora ? 'Contrato C · ' + horaDato108(M.bolsaHora) + ' · unos 15 min de retraso' : 'Contrato C · cierre del ' + (M.fecha ? fechaCorta(M.fecha) : '—')}</small></article>
@@ -34790,7 +34790,7 @@ const renderHoy106 = renderHoy;
 renderHoy = function () { renderHoy106(); try { eq107Escuchar(); eq107Pintar(); } catch (e) { dlog('✗ Propuestas del equipo: ' + e.message, 'err'); } };
 
 /* ================= v108 · Mercado del café con la hora de cada dato =================
-   El documento «mercado/fnc» ahora lo llena cada 15 minutos una acción gratis de GitHub (agentes/mercado.mjs):
+   El documento «mercado/fnc» ahora lo llena cada 5 minutos una acción gratis de GitHub (agentes/mercado.mjs):
    precio FNC del boletín, contrato C de Nueva York y dólar con unos 15 minutos de retraso, y TRM oficial.
    Aquí solo se muestra la hora de Bogotá de cada dato, para que se vea qué tan fresco es. */
 function horaDato108(iso) {

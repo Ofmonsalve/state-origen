@@ -65,7 +65,7 @@ const panel = w.eval('panelMercado67()');
 ok(/2\.185\.000/.test(panel), 'Hoy: el panel muestra el precio FNC nuevo ($2.185.000)');
 ok(/Contrato C · [^<]*1:29[^<]*unos 15 min de retraso/.test(panel), 'Hoy: Nueva York muestra la hora del dato y el retraso · ' + (panel.match(/Contrato C · [^<]*/) || [''])[0]);
 ok(/mercado [^<]*1:29[^<]*unos 15 min de retraso/.test(panel), 'Hoy: el dólar muestra la hora del dato · ' + (panel.match(/TRM vigente[^<]*/) || [''])[0]);
-ok(/se actualiza solo cada 15 minutos/.test(panel), 'Hoy: dice que se actualiza cada 15 minutos');
+ok(/se actualiza solo cada 5 minutos/.test(panel), 'Hoy: dice que se actualiza cada 5 minutos');
 const tip = w.eval("(datosCinta60().find(x => x.t === 'Bolsa NY') || {}).tip || ''");
 ok(/unos 15 min de retraso/.test(tip), 'Cinta: la bolsa trae la hora del dato · ' + tip);
 ok(w.eval("horaDato108(new Date().toISOString())").startsWith('hoy '), 'Hora de hoy se escribe «hoy …»');

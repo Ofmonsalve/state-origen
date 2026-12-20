@@ -3,7 +3,7 @@
 // La app ya escucha ese documento en vivo: el panel «Mercado del café» y la cinta se actualizan sin recargar.
 // Fuentes gratis:
 //   · FNC (Comité de Caldas): precio interno, bolsa de cierre y tasa del boletín del día.
-//   · Yahoo Finance: contrato C (KC=F) y dólar (COP=X), con unos 15 minutos de retraso; se guarda la hora de cada dato.
+//   · Yahoo Finance (cada 5 minutos): contrato C (KC=F) y dólar (COP=X), con unos 15 minutos de retraso; se guarda la hora de cada dato.
 //   · datos.gov.co (Superintendencia Financiera): TRM vigente.
 // Si una fuente falla se conserva lo último que se tenía de ella, con su fecha y hora.
 // Uso: node mercado.mjs           (escribe en Firebase con GOOGLE_APPLICATION_CREDENTIALS)

@@ -1,5 +1,5 @@
 /* ================= v108 · Mercado del café con la hora de cada dato =================
-   El documento «mercado/fnc» ahora lo llena cada 15 minutos una acción gratis de GitHub (agentes/mercado.mjs):
+   El documento «mercado/fnc» ahora lo llena cada 5 minutos una acción gratis de GitHub (agentes/mercado.mjs):
    precio FNC del boletín, contrato C de Nueva York y dólar con unos 15 minutos de retraso, y TRM oficial.
    Aquí solo se muestra la hora de Bogotá de cada dato, para que se vea qué tan fresco es. */
 function horaDato108(iso) {

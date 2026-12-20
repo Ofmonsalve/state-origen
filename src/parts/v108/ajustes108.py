@@ -1,5 +1,5 @@
-# v108: panel de mercado con la hora de cada dato y frecuencia de 15 minutos
-rep("se actualiza solo cada hora", "se actualiza solo cada 15 minutos")
+# v108: panel de mercado con la hora de cada dato y frecuencia de 5 minutos
+rep("se actualiza solo cada hora", "se actualiza solo cada 5 minutos")
 rep("<small class=\"m67-f\">Contrato C · cierre del ${M.fecha ? fechaCorta(M.fecha) : '—'}</small>",
     "<small class=\"m67-f\">${M.bolsaHora ? 'Contrato C · ' + horaDato108(M.bolsaHora) + ' · unos 15 min de retraso' : 'Contrato C · cierre del ' + (M.fecha ? fechaCorta(M.fecha) : '—')}</small>")
 rep("${M.dolarHora ? ' · mercado ' + haceTxt67(M.dolarHora) : ''}",
