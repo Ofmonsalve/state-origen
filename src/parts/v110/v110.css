@@ -1,0 +1,13 @@
+/* ===== v110 · Lote nuevo desde el mapa ===== */
+.nl110 h3 { margin:2px 0 4px; font:600 22px var(--f-display, var(--f-body)); }
+.nl110-ant { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); }
+.nl110-op { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-top:14px; }
+.nl110-op button { display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; padding:14px 16px; border-radius:14px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; transition:border-color .15s, background .15s, transform .15s; }
+.nl110-op button:hover { border-color:var(--border-strong, var(--text-faint)); }
+.nl110-op button.on { border-color:var(--accent); background:var(--accent-soft, rgba(63,209,160,.08)); box-shadow:inset 0 0 0 1px var(--accent); }
+.nl110-op b { font:600 14.5px var(--f-body); }
+.nl110-op span { font-size:13px; color:var(--text-soft); line-height:1.35; }
+.nl110-op small { font-size:11.5px; color:var(--text-faint); line-height:1.35; }
+.nl110-fmt { margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--surface-2); display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--text-soft); }
+.nl110-fmt b { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint); }
+.nl110-fmt span { font-family:var(--f-mono); font-size:11.5px; }

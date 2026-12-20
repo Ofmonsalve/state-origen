@@ -1,5 +1,5 @@
 // Prueba de la v109 (liquidaciones) con los datos de demostración, sin base de datos.
-// Uso: node prueba_liquidaciones.mjs ../src/state-origen-v109.html ../src/demo.json
+// Uso: node prueba_liquidaciones.mjs ../src/state-origen-v110.html ../src/demo.json
 import fs from 'node:fs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 const [appPath, demoPath] = process.argv.slice(2);
