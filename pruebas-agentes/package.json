@@ -2,10 +2,11 @@
   "name": "state-origen-agentes-pruebas",
   "private": true,
   "type": "module",
-  "description": "Pruebas del equipo de agentes, las reglas y la v107 contra los emuladores de Firestore y Auth (no tocan ningún proyecto real).",
+  "description": "Pruebas del equipo de agentes, las reglas la v107 y el mercado del café (v108) contra los emuladores de Firestore y Auth (no tocan ningún proyecto real).",
   "scripts": {
     "agentes": "firebase emulators:exec --only firestore --project state-origen-pruebas \"node prueba_agentes.mjs ../index.html ../src/demo.json ../firestore.rules\"",
-    "app": "firebase emulators:exec --only firestore,auth --project state-origen-pruebas \"node prueba_app.mjs ../src/state-origen-v107.html ../src/state-origen-v106.html ../src/demo.json\""
+    "app": "firebase emulators:exec --only firestore,auth --project state-origen-pruebas \"node prueba_app.mjs ../src/state-origen-v107.html ../src/state-origen-v106.html ../src/demo.json\"",
+    "mercado": "firebase emulators:exec --only firestore --project state-origen-pruebas \"node prueba_mercado.mjs ../src/state-origen-v108.html\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.2",

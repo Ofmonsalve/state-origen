@@ -25,6 +25,10 @@ La v107 lo corrige: antes de guardar envuelve cada lista interna como `{ "__list
 
 Reglas de la casa: toda propuesta trae sus fuentes; ningún agente cambia datos de la app; una propuesta decidida no se reabre; si el hallazgo desaparece (ya se pagó, se corrigió la pesada), la pendiente pasa sola a «resuelta».
 
+## Mercado del café (v108)
+
+`agentes/mercado.mjs` trae cada 15 minutos, con fuentes gratis, el precio interno de referencia de la FNC (boletín del Comité de Caldas), la bolsa de Nueva York y el dólar (Yahoo Finance, con unos 15 minutos de retraso) y la TRM oficial (datos.gov.co). Lo guarda en `usuarios/{uid}/mercado/fnc` de cada cuenta, y la app muestra la hora de cada dato en el panel «Mercado del café» de Hoy y en la cinta. Si una fuente falla se conserva lo último que se tenía de ella. Corre en `.github/workflows/mercado.yml`; en GitHub las corridas programadas pueden llegar unos minutos tarde. Escribe en Firestore unas 96 veces al día por cuenta, muy por debajo del límite gratis de Spark (20 000 escrituras diarias).
+
 ## Lo que comprobé
 
 - 25 pruebas de agentes y reglas: 7 propuestas de liquidación con el mismo valor que muestra Liquidación, auditor que encuentra pesadas malas, ninguna propuesta duplicada al repetir, ningún dato de la app cambiado, reglas que impiden fabricar propuestas, cambiar lo que dijo el agente o reabrir una decisión, y otra cuenta sin acceso.

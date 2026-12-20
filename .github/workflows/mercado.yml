@@ -1,0 +1,48 @@
+# Mercado del café de State Origen: cada 15 minutos trae el precio interno de la FNC, la bolsa de Nueva York,
+# el dólar y la TRM (fuentes gratis) y los deja en usuarios/{uid}/mercado/fnc, que la app escucha en vivo.
+# En main escribe en Firebase con el secreto FIREBASE_CUENTA_SERVICIO; en la rama v108-mercado solo consulta y
+# muestra en el registro lo que guardaría, sin tocar la base. GitHub puede demorar unos minutos las corridas programadas.
+name: Mercado del café
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [v108-mercado]
+    paths: ['agentes/mercado.mjs', '.github/workflows/mercado.yml']
+permissions:
+  contents: read
+concurrency:
+  group: mercado-del-cafe
+  cancel-in-progress: true
+jobs:
+  mercado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HAY_CUENTA: ${{ secrets.FIREBASE_CUENTA_SERVICIO != '' }}
+      ESCRIBE: ${{ github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: agentes
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar
+        working-directory: agentes
+        run: npm ci --omit=dev
+      - name: Consultar sin escribir
+        if: env.ESCRIBE != 'true' || env.HAY_CUENTA != 'true'
+        working-directory: agentes
+        run: node mercado.mjs --seco
+      - name: Consultar y guardar en Firebase
+        if: env.ESCRIBE == 'true' && env.HAY_CUENTA == 'true'
+        working-directory: agentes
+        env:
+          FIREBASE_CUENTA_SERVICIO: ${{ secrets.FIREBASE_CUENTA_SERVICIO }}
+        run: |
+          umask 077
+          printf '%s' "$FIREBASE_CUENTA_SERVICIO" > "$RUNNER_TEMP/cuenta.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/cuenta.json" node mercado.mjs
+          rm -f "$RUNNER_TEMP/cuenta.json"
