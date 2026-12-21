@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E1411">
+<meta name="theme-color" content="#16110D">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,7 +12,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
 <style>
 /* Layout: barra lateral fija con módulos agrupados (escritorio) y barra de pestañas inferior con botón central "Registrar" (móvil).
    El contenido vive en un lienzo de tarjetas; la jerarquía la marcan el rol y la tipografía, no las sombras. */
@@ -4825,6 +4825,264 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 #mp-modos button { white-space:nowrap; }
 @media (max-width:420px) { #mp-modos .nb113-largo { display:none; } }
 
+/* ================= v114 · Identidad «Origen» =================
+   La app como un libro de finca fino: papel pergamino, tinta de café tostado y oro viejo como único acento.
+   Títulos y cifras en Fraunces (serif con cuerpo óptico), lectura en Instrument Sans con cifras tabulares.
+   Firma visual: curvas de nivel en la cabecera, la cinta de precios como un boletín de bolsa en tinta de café,
+   pestañas subrayadas en oro y el botón de registrar como un sello. Día: pergamino. Noche: café tostado.
+   Solo cambia la apariencia: ninguna función, dato ni rutina cambia. */
+
+/* ---------- 1. Paleta y letras ---------- */
+html:root:not(#_) {
+  --f-display:'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --f-body:'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-semi:var(--f-body); --f-mono:var(--f-body); --f-serif:var(--f-display); --i-serif:var(--f-display);
+  --o-tinta:#21170F; --o-tinta-2:#2D2017; --o-oro:#C9973F; --o-oro-vivo:#E0B45E; --o-crema:#F3EADB; --o-crema-2:#C9B9A1;
+  --o-r:16px;
+}
+html:root:not([data-sol95="1"]):not(#_) {
+  color-scheme:dark;
+  --bg:#16110D; --surface:#1F1813; --surface-2:#251D17; --surface-3:#2B221B;
+  --border:#3A2E24; --border-strong:#4E3F32; --sep:#30261E; --hair:rgba(243,234,219,.09);
+  --fill:rgba(243,234,219,.06); --fill-2:rgba(243,234,219,.035);
+  --text:#F3EADB; --text-soft:#CDBEA8; --text-faint:#A08F7A;
+  --accent:#D9A84E; --accent-hover:#E6BA66; --accent-ink:#1C130B; --accent-soft:rgba(217,168,78,.14); --lime:#D9A84E;
+  --good:#93C27F; --warn:#E3B04F; --danger:#E57B63; --info:#86B3D1;
+  --good-soft:rgba(147,194,127,.13); --warn-soft:rgba(227,176,79,.13); --danger-soft:rgba(229,123,99,.13); --info-soft:rgba(134,179,209,.13);
+  --c1:#D9A84E; --c2:#C98A62; --c3:#93C27F; --c4:#86B3D1; --c5:#E57B63;
+  --s1:#D9A84E; --s2:#E57B63; --s3:#C98A62; --s4:#86B3D1; --s5:#93C27F; --s6:#B39AD0;
+  --r1:#D9A84E; --r2:#86B3D1; --r3:#B39AD0; --r4:#93C27F;
+  --cereza:#E57B63; --pergamino:#D9A84E; --miel:#E3B04F; --grid:rgba(243,234,219,.08); --axis:#A08F7A;
+  --bar:#16110D; --side-bg:#1B1510; --sb-bg:#1B1510; --sb-bg2:#211912; --monte:#1B1510; --monte-2:#211912;
+  --glass:rgba(31,24,19,.88); --scrim:rgba(10,7,5,.6);
+  --sh1:0 1px 0 rgba(255,240,215,.03) inset, 0 1px 2px rgba(0,0,0,.35); --sh2:0 2px 6px rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.4); --sh3:0 4px 10px rgba(0,0,0,.4), 0 24px 60px rgba(0,0,0,.55);
+  --shadow-1:var(--sh1); --shadow-2:var(--sh3);
+  --o-curvas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='220' viewBox='0 0 640 220' fill='none' stroke='%23D9A84E' stroke-width='1'%3E%3Cpath stroke-opacity='.10' d='M-10 168c70-30 120-36 182-18s112 30 178-6 140-52 300-20'/%3E%3Cpath stroke-opacity='.08' d='M-10 140c80-34 130-40 190-22s104 26 168-10 150-60 302-30'/%3E%3Cpath stroke-opacity='.07' d='M-10 112c86-38 140-44 196-26s96 22 158-14 160-66 306-38'/%3E%3Cpath stroke-opacity='.06' d='M-10 84c92-42 150-48 202-30s88 18 148-18 170-72 310-46'/%3E%3Cpath stroke-opacity='.05' d='M-10 56c98-46 160-52 208-34s80 14 138-22 180-78 314-54'/%3E%3Cpath stroke-opacity='.04' d='M-10 28c104-50 170-56 214-38s72 10 128-26 190-84 318-62'/%3E%3C/svg%3E");
+}
+html:root[data-sol95="1"]:not(#_) {
+  color-scheme:light;
+  --bg:#F3EEE4; --surface:#FFFDF8; --surface-2:#F8F3EA; --surface-3:#EDE5D7;
+  --border:#E2D7C5; --border-strong:#CDBDA5; --sep:#ECE3D4; --hair:rgba(33,23,15,.10);
+  --fill:rgba(33,23,15,.05); --fill-2:rgba(33,23,15,.03);
+  --text:#21170F; --text-soft:#57483A; --text-faint:#7A6A58;
+  --accent:#8A5E1C; --accent-hover:#734D14; --accent-ink:#FFFDF8; --accent-soft:rgba(176,124,40,.12); --lime:#8A5E1C;
+  --good:#3F6E36; --warn:#9A5E0A; --danger:#9E2F25; --info:#2F5F82;
+  --good-soft:#E4ECD9; --warn-soft:#F4E7CC; --danger-soft:#F3DDD6; --info-soft:#DDE8EF;
+  --c1:#8A5E1C; --c2:#B5693F; --c3:#4F7A45; --c4:#3D6E91; --c5:#A6392F;
+  --s1:#8A5E1C; --s2:#A6392F; --s3:#B5693F; --s4:#3D6E91; --s5:#4F7A45; --s6:#6E5591;
+  --r1:#8A5E1C; --r2:#3D6E91; --r3:#6E5591; --r4:#4F7A45;
+  --cereza:#A6392F; --pergamino:#8A5E1C; --miel:#9A5E0A; --grid:rgba(33,23,15,.08); --axis:#7A6A58;
+  --bar:#F3EEE4; --side-bg:#21170F; --sb-bg:#21170F; --sb-bg2:#2D2017; --monte:#F8F3EA; --monte-2:#EDE5D7;
+  --glass:rgba(255,253,248,.9); --scrim:rgba(33,23,15,.42);
+  --sh1:0 1px 1px rgba(60,40,20,.04), 0 2px 6px rgba(60,40,20,.05); --sh2:0 1px 2px rgba(60,40,20,.08), 0 10px 26px rgba(60,40,20,.12); --sh3:0 2px 4px rgba(60,40,20,.08), 0 22px 54px rgba(60,40,20,.2);
+  --shadow-1:var(--sh1); --shadow-2:var(--sh3);
+  --o-curvas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='220' viewBox='0 0 640 220' fill='none' stroke='%238A5E1C' stroke-width='1'%3E%3Cpath stroke-opacity='.16' d='M-10 168c70-30 120-36 182-18s112 30 178-6 140-52 300-20'/%3E%3Cpath stroke-opacity='.13' d='M-10 140c80-34 130-40 190-22s104 26 168-10 150-60 302-30'/%3E%3Cpath stroke-opacity='.11' d='M-10 112c86-38 140-44 196-26s96 22 158-14 160-66 306-38'/%3E%3Cpath stroke-opacity='.09' d='M-10 84c92-42 150-48 202-30s88 18 148-18 170-72 310-46'/%3E%3Cpath stroke-opacity='.07' d='M-10 56c98-46 160-52 208-34s80 14 138-22 180-78 314-54'/%3E%3Cpath stroke-opacity='.05' d='M-10 28c104-50 170-56 214-38s72 10 128-26 190-84 318-62'/%3E%3C/svg%3E");
+}
+/* Acentos que se pueden elegir en Apariencia, en la misma familia de color */
+html:root[data-acc95="cereza"]:not(#_) { --accent:#E57B63; --accent-hover:#EE917B; --accent-soft:rgba(229,123,99,.14); --c1:#E57B63; --s1:#E57B63; --lime:#E57B63; }
+html:root[data-acc95="hoja"]:not(#_) { --accent:#93C27F; --accent-hover:#A7D194; --accent-soft:rgba(147,194,127,.14); --c1:#93C27F; --s1:#93C27F; --lime:#93C27F; }
+html:root[data-acc95="cielo"]:not(#_) { --accent:#86B3D1; --accent-hover:#9DC3DD; --accent-soft:rgba(134,179,209,.14); --c1:#86B3D1; --s1:#86B3D1; --lime:#86B3D1; }
+html:root[data-acc95="miel"]:not(#_) { --accent:#E3B04F; --accent-hover:#ECC26C; --accent-soft:rgba(227,176,79,.14); --c1:#E3B04F; --s1:#E3B04F; --lime:#E3B04F; }
+html:root[data-sol95="1"][data-acc95="cereza"]:not(#_) { --accent:#9E2F25; --accent-hover:#84261E; --accent-soft:rgba(158,47,37,.1); --c1:#9E2F25; --s1:#9E2F25; --lime:#9E2F25; }
+html:root[data-sol95="1"][data-acc95="hoja"]:not(#_) { --accent:#3F6E36; --accent-hover:#335A2C; --accent-soft:rgba(63,110,54,.1); --c1:#3F6E36; --s1:#3F6E36; --lime:#3F6E36; }
+html:root[data-sol95="1"][data-acc95="cielo"]:not(#_) { --accent:#2F5F82; --accent-hover:#264E6B; --accent-soft:rgba(47,95,130,.1); --c1:#2F5F82; --s1:#2F5F82; --lime:#2F5F82; }
+html:root[data-sol95="1"][data-acc95="miel"]:not(#_) { --accent:#9A5E0A; --accent-hover:#804E08; --accent-soft:rgba(154,94,10,.1); --c1:#9A5E0A; --s1:#9A5E0A; --lime:#9A5E0A; }
+
+/* ---------- 2. Base: papel, tinta y cifras ---------- */
+html body:not(#_) { background:var(--bg) !important;
+  color:var(--text); font-family:var(--f-body) !important; font-size:15px; line-height:1.5; font-variant-numeric:tabular-nums lining-nums; -webkit-font-smoothing:antialiased; }
+html body:not(#_) ::selection { background:color-mix(in srgb, var(--accent) 26%, transparent); }
+/* títulos y cifras protagonistas en Fraunces */
+html body:not(#_) :is(#page-title, .page-head h1, .content h1, .content h2, .content h3, .modal-box h2, .modal-box h3, .m112 header h3) { font-family:var(--f-display) !important; font-weight:600 !important; font-optical-sizing:auto; letter-spacing:-.012em !important; color:var(--text); }
+html body:not(#_) :is(.content h3, .modal-box h3) { font-weight:560 !important; }
+html body:not(#_) :is(.kpi-v, .k19-v, .dl b, .kv b) { font-family:var(--f-display) !important; font-weight:480 !important; font-variant-numeric:tabular-nums lining-nums; letter-spacing:-.01em; }
+html body:not(#_) :is(.card .title, .card-title, .tb-eyebrow) { font-family:var(--f-display) !important; font-weight:600 !important; letter-spacing:-.005em !important; }
+html body:not(#_) :is(.btn, label, .nav-item, .dtable th, input, select, textarea, button) { font-family:var(--f-body) !important; }
+
+/* ---------- 3. Cabecera con curvas de nivel ---------- */
+html body:not(#_) .topbar { background:var(--o-curvas) right -40px top -30px / 640px 220px no-repeat, var(--bg) !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important; border-bottom:0 !important; box-shadow:none !important; }
+html body:not(#_) #page-title { font-size:34px !important; line-height:1.02 !important; font-weight:600 !important; }
+html body:not(#_) #page-sub { color:var(--text-faint) !important; font-size:13.5px !important; }
+html body:not(#_) #eyebrow27:not(#_) { font:600 11.5px/1.2 var(--f-body) !important; text-transform:uppercase !important; letter-spacing:.14em !important; color:var(--accent) !important; }
+html body:not(#_) #eyebrow27 svg { color:var(--accent) !important; stroke:var(--accent) !important; }
+/* sol y luna: dos palabras, la activa subrayada en oro */
+html body:not(#_) .top-actions .sl100::before, html body:not(#_) .top-actions .sl100::after { font:500 13px var(--f-body) !important; }
+html body:not(#_) .top-actions .sl100[aria-pressed="true"]::before, html body:not(#_) .top-actions .sl100[aria-pressed="false"]::after { color:var(--text) !important; text-decoration-color:var(--accent) !important; }
+html body:not(#_) .top-actions .search-btn, html body:not(#_) .top-actions .icon-btn { background:var(--surface) !important; border:1px solid var(--border) !important; border-radius:12px !important; box-shadow:var(--sh1) !important; color:var(--text-soft) !important; }
+
+/* ---------- 4. La cinta de precios: un boletín en tinta de café ---------- */
+html body:not(#_) .cinta60 { background:linear-gradient(180deg, var(--o-tinta-2), var(--o-tinta)) !important; border:1px solid rgba(201,151,63,.28) !important; border-radius:var(--o-r) !important;
+  box-shadow:0 1px 0 rgba(255,240,215,.05) inset, 0 10px 26px -14px rgba(33,23,15,.55) !important; padding:0 !important; gap:0 !important; color:var(--o-crema) !important; overflow:hidden; }
+html body:not(#_) .cinta60 button { background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; color:var(--o-crema) !important; }
+html body:not(#_) .cinta60 button + button { border-left:1px solid rgba(243,234,219,.10) !important; }
+html body:not(#_) .cinta60 span { color:var(--o-crema-2) !important; font:600 10.5px/1.2 var(--f-body) !important; }
+html body:not(#_) .cinta60 span:not(#_) { text-transform:uppercase !important; letter-spacing:.12em !important; }
+html body:not(#_) .cinta60 b { font-family:var(--f-display) !important; font-weight:560 !important; color:#FFF8EC !important; font-variant-numeric:tabular-nums lining-nums; }
+html body:not(#_) .cinta60 b small { font-family:var(--f-body) !important; font-weight:400 !important; color:var(--o-crema-2) !important; }
+html body:not(#_) .cinta60 em { font-style:normal !important; font-weight:500 !important; }
+html body:not(#_) .cinta60 em.up { color:#A9D493 !important; } html body:not(#_) .cinta60 em.dn { color:#F09A84 !important; } html body:not(#_) .cinta60 em.wa { color:var(--o-oro-vivo) !important; }
+@media (min-width:761px) {
+  html body:not(#_) .cinta60 { display:flex !important; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-top:14px !important; }
+  html body:not(#_) .cinta60 button { padding:12px 18px !important; display:flex; flex-direction:column; align-items:flex-start; gap:2px; flex:1 0 auto; }
+  html body:not(#_) .cinta60 b { font-size:17px !important; }
+}
+@media (max-width:760px) {
+  html body:not(#_) .cinta60 { margin:10px 0 2px !important; -webkit-mask-image:none !important; mask-image:none !important; overflow-x:auto !important; }
+  html body:not(#_) .cinta60 button, html body:not(#_) .cinta60 button:first-child, html body:not(#_) .cinta60 button:last-child { min-width:132px !important; min-height:72px; padding:12px 16px !important; border:0 !important; margin:0 !important; }
+  html body:not(#_) .cinta60 button + button { border-left:1px solid rgba(243,234,219,.10) !important; }
+  html body:not(#_) .cinta60 b { font-size:19px !important; }
+}
+
+/* ---------- 5. Pestañas: subrayado en oro, sin cajas ---------- */
+html body:not(#_) .subnav27 { gap:22px !important; border-bottom:1px solid var(--border) !important; padding:0 2px !important; border-radius:0 !important; background:none !important; }
+html body:not(#_) .subnav27 > button { background:none !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; padding:0 1px !important; min-height:44px !important; color:var(--text-faint) !important; font:600 14px var(--f-body) !important; position:relative; }
+html body:not(#_) .subnav27 > button svg { color:currentColor !important; stroke:currentColor !important; opacity:.85; }
+html body:not(#_) .subnav27 > button.on { color:var(--text) !important; }
+html body:not(#_) .subnav27 > button.on::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; border-radius:2px; background:var(--accent); }
+html body:not(#_) .subnav27 > button.on svg { color:var(--accent) !important; stroke:var(--accent) !important; opacity:1; }
+html body:not(#_) .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) { background:transparent !important; border:0 !important; border-bottom:1px solid var(--border) !important; border-radius:0 !important; padding:0 !important; gap:18px !important; box-shadow:none !important; }
+html body:not(#_) .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) > button { position:relative; background:transparent !important; border:0 !important; border-radius:0 !important; padding:0 1px !important; min-height:42px; color:var(--text-faint) !important; font:600 14px var(--f-body) !important; box-shadow:none !important; }
+html body:not(#_) .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) > button:hover { color:var(--text) !important; }
+html body:not(#_) .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) > button:is(.on, .active, [aria-selected="true"], [aria-pressed="true"]) { background:transparent !important; color:var(--text) !important; box-shadow:inset 0 -2px 0 var(--accent) !important; }
+/* el período del tablero: fichas finas, la elegida en tinta */
+html body:not(#_) .content #tb-periodos { border-bottom:0 !important; gap:6px !important; }
+html body:not(#_) .content #tb-periodos > button { padding:0 13px !important; min-height:36px; border:1px solid var(--border) !important; border-radius:999px !important; background:var(--surface) !important; }
+html body:not(#_) .content #tb-periodos > button:is(.on, .active, [aria-selected="true"], [aria-pressed="true"]) { background:var(--text) !important; color:var(--bg) !important; border-color:var(--text) !important; box-shadow:none !important; }
+
+/* ---------- 6. Tarjetas: hojas del libro ---------- */
+html body:not(#_) :is(.card, .kpi, .m67, .hoy57-acc) { background:var(--surface) !important; border:1px solid var(--border) !important; border-radius:var(--o-r) !important; box-shadow:var(--sh1) !important; }
+html body:not(#_) .card .title, html body:not(#_) .card-title { font-size:18px !important; color:var(--text) !important; }
+html body:not(#_) .card .sub, html body:not(#_) .card .hint, html body:not(#_) .hint { color:var(--text-faint); }
+html body:not(#_) .m67 > header h3 { font-size:21px !important; }
+html body:not(#_) .m67-g { background:var(--border) !important; border-radius:12px !important; }
+html body:not(#_) .tb-brief { background:linear-gradient(180deg, var(--o-tinta-2), var(--o-tinta)) !important; color:var(--o-crema) !important; border:1px solid rgba(201,151,63,.28) !important; }
+html body:not(#_) .tb-brief .tb-eyebrow { color:var(--o-oro-vivo) !important; }
+
+/* el saludo del día en serif grande */
+html body:not(#_) .h46-cab h2 { font-size:30px !important; line-height:1.08 !important; font-weight:560 !important; letter-spacing:-.018em !important; }
+html body:not(#_) .h46-cab p { color:var(--text-soft) !important; font-size:14.5px !important; }
+
+/* accesos rápidos de Hoy: íconos en oro, «Todo lo que puede registrar» en tinta de café */
+html body:not(#_) .hoy57-acc { overflow:hidden; }
+html body:not(#_) .hoy57-acc > button { background:transparent !important; }
+html body:not(#_) .hoy57-acc > button:not(.todo) i, html body:not(#_) .hoy57-acc > button:not(.todo) svg { color:var(--accent) !important; stroke:var(--accent) !important; }
+html body:not(#_) .hoy57-acc > button b { font-family:var(--f-body) !important; font-weight:600 !important; font-size:15px !important; color:var(--text) !important; }
+html body:not(#_) .hoy57-acc > button.todo { background:linear-gradient(180deg, var(--o-tinta-2), var(--o-tinta)) !important; color:var(--o-crema) !important; }
+html body:not(#_) .hoy57-acc > button.todo b { color:#FFF8EC !important; font-family:var(--f-display) !important; font-weight:560 !important; font-size:17px !important; }
+html body:not(#_) .hoy57-acc > button.todo small { color:var(--o-crema-2) !important; }
+html body:not(#_) .hoy57-acc > button.todo i { background:var(--o-oro) !important; color:var(--o-tinta) !important; border-radius:50% !important; }
+html body:not(#_) .hoy57-acc > button.todo svg { color:var(--o-tinta) !important; stroke:var(--o-tinta) !important; }
+
+/* ---------- 7. Botones ---------- */
+html body:not(#_) .btn { border-radius:12px !important; font-weight:600 !important; letter-spacing:.005em; }
+html body:not(#_) .btn.primary { background:linear-gradient(180deg, var(--o-tinta-2), var(--o-tinta)) !important; color:#FFF8EC !important; border:1px solid rgba(201,151,63,.38) !important;
+  box-shadow:0 1px 0 rgba(255,240,215,.07) inset, 0 6px 16px -8px rgba(33,23,15,.6) !important; }
+html body:not(#_) .btn.primary:hover { filter:none !important; border-color:var(--o-oro) !important; }
+html:root:not([data-sol95="1"]) body:not(#_) .btn.primary { background:linear-gradient(180deg, #E0B45E, #C9973F) !important; color:#1C130B !important; border-color:#E8C47A !important; box-shadow:0 8px 20px -10px rgba(217,168,78,.6) !important; }
+html body:not(#_) .btn.ghost { background:var(--surface) !important; border:1px solid var(--border) !important; color:var(--text) !important; box-shadow:var(--sh1) !important; }
+html body:not(#_) .btn.ghost:hover { border-color:var(--border-strong) !important; }
+html body:not(#_) .btn.danger { background:var(--danger) !important; color:#FFF8EC !important; border:0 !important; }
+
+/* ---------- 8. Campos ---------- */
+html body:not(#_) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea) { background-color:var(--surface) !important; border:1px solid var(--border) !important; border-radius:12px !important; color:var(--text) !important; }
+html body:not(#_) :is(input, select, textarea):focus { border-color:var(--accent) !important; box-shadow:0 0 0 3px var(--accent-soft) !important; outline:none !important; }
+html body:not(#_) :is(input[type=checkbox], input[type=radio], input[type=range]) { accent-color:var(--accent); }
+
+/* ---------- 9. Tablas ---------- */
+html body:not(#_) .dtable th { font:600 11px/1.2 var(--f-body) !important; color:var(--text-faint) !important; }
+html body:not(#_) .dtable th:not(#_) { text-transform:uppercase !important; letter-spacing:.09em !important; }
+html body:not(#_) .dtable td { border-color:var(--sep) !important; }
+
+/* ---------- 10. Avisos y estados ---------- */
+html body:not(#_) :is(.badge, .pill, .chip) { font-family:var(--f-body) !important; }
+html body:not(#_) .empty { color:var(--text-faint) !important; font-family:var(--f-display) !important; font-style:italic; font-weight:400 !important; font-size:15.5px !important;
+  background:repeating-linear-gradient(135deg, transparent 0 9px, var(--fill-2) 9px 10px) !important; border:1px dashed var(--border-strong) !important; border-radius:14px !important; }
+
+/* ---------- 11. Barra inferior del celular: tinta de café y sello de oro ---------- */
+@media (max-width:900px) {
+  html body:not(#_) .tabbar { background:linear-gradient(180deg, #2A1E15, #1C140E) !important; border-top:1px solid rgba(201,151,63,.32) !important; box-shadow:0 -10px 28px -14px rgba(20,12,6,.55) !important;
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  html body:not(#_) .tabbar button { color:rgba(243,234,219,.58) !important; font:600 11.5px var(--f-body) !important; position:relative; }
+  html body:not(#_) .tabbar button svg { color:currentColor !important; stroke:currentColor !important; }
+  html body:not(#_) .tabbar button.active { color:var(--o-oro-vivo) !important; }
+  html body:not(#_) .tabbar button.active:not(.fab-tab)::before { content:''; position:absolute; top:-1px; left:50%; width:26px; height:2px; margin-left:-13px; border-radius:0 0 2px 2px; background:var(--o-oro-vivo); }
+  html body:not(#_) .tabbar .fab-tab { width:58px !important; height:58px !important; min-height:58px !important; border-radius:50% !important; margin-top:-22px !important; padding:0 !important; flex:0 0 58px !important;
+    background:radial-gradient(circle at 35% 30%, #EAC371, #C9973F 62%, #A97A2A) !important; color:#1C130B !important; border:3px solid #1C140E !important;
+    box-shadow:0 0 0 1px rgba(201,151,63,.55), 0 12px 24px -8px rgba(0,0,0,.55) !important; }
+  html body:not(#_) .tabbar .fab-tab svg { width:24px !important; height:24px !important; stroke-width:2.2; }
+}
+
+/* ---------- 12. Menú «Más» y hojas ---------- */
+html body:not(#_) .modal-box { background:var(--surface) !important; border:1px solid var(--hair) !important; }
+html body:not(#_) .m112 header { background:var(--surface) !important; border-bottom:1px solid var(--sep); margin-bottom:12px; }
+html body:not(#_) .m112 header small:not(#_) { font:600 11px var(--f-body) !important; text-transform:uppercase !important; letter-spacing:.14em !important; color:var(--accent) !important; }
+html body:not(#_) .m112 header h3 { font-size:30px !important; }
+html body:not(#_) .m112-g h4:not(#_) { font:600 11px var(--f-body) !important; text-transform:uppercase !important; letter-spacing:.14em !important; color:var(--text-faint) !important; margin-top:6px; }
+html body:not(#_) .m112-c { background:var(--surface-2) !important; border-color:var(--border) !important; }
+html body:not(#_) .m112-h { font:600 16px var(--f-body) !important; }
+html body:not(#_) .m112-h svg:first-child { color:var(--accent) !important; }
+html body:not(#_) .m112-a.on .m112-h span { color:var(--text) !important; font-family:var(--f-display) !important; font-weight:600 !important; font-size:17px; }
+html body:not(#_) .m112-s button { background:var(--surface) !important; color:var(--text-soft) !important; border-color:var(--border) !important; }
+html body:not(#_) .m112-s button.on { background:var(--text) !important; color:var(--bg) !important; border-color:var(--text) !important; }
+html body:not(#_) .m112-r button { background:var(--surface-2) !important; font-size:14px !important; line-height:1.2; }
+html body:not(#_) .m112-b { background:var(--danger) !important; color:#FFF8EC !important; }
+
+/* ---------- 13. Menú lateral del computador: lomo del libro en tinta de café ---------- */
+@media (min-width:901px) {
+  html body:not(#_) .sidebar { background:linear-gradient(180deg, #2A1E15, #1C140E) !important; border:1px solid rgba(201,151,63,.22) !important; color:var(--o-crema) !important; box-shadow:var(--sh3) !important; }
+  html body:not(#_) .sidebar :is(.nav-item, .area27-h) { color:rgba(243,234,219,.74) !important; }
+  html body:not(#_) .sidebar :is(.nav-item, .area27-h):hover { background:rgba(243,234,219,.06) !important; color:#FFF8EC !important; }
+  html body:not(#_) .sidebar .nav-item.active { background:rgba(201,151,63,.14) !important; color:#FFF8EC !important; box-shadow:inset 2px 0 0 var(--o-oro-vivo) !important; }
+  html body:not(#_) .sidebar .nav-item.active svg { color:var(--o-oro-vivo) !important; stroke:var(--o-oro-vivo) !important; }
+  html body:not(#_) .sidebar :is(.nav-group, .area27-g, small, .side-foot) { color:rgba(243,234,219,.5) !important; }
+  html body:not(#_) .sidebar .wm64 b { font-family:var(--f-display) !important; font-weight:600 !important; font-size:17px !important; color:#FFF8EC !important; letter-spacing:-.01em !important; }
+  html body:not(#_) .sidebar .wm64 b span { color:var(--o-oro-vivo) !important; font-style:italic; font-weight:500 !important; }
+  html body:not(#_) .sidebar .wm64 small { color:var(--o-crema-2) !important; }
+  html body:not(#_) .sidebar :is(.area27-l, .area27-c) button, html body:not(#_) .sidebar .area27-l a { color:rgba(243,234,219,.62) !important; }
+  html body:not(#_) .sidebar :is(.area27-l, .area27-c) .on, html body:not(#_) .sidebar :is(.area27-l, .area27-c) .active { color:#FFF8EC !important; }
+  html body:not(#_) #page-title { font-size:42px !important; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html body:not(#_) :is(.btn, .tabbar button, .subnav27 > button, .card) { transition:background-color .18s, color .18s, border-color .18s, box-shadow .18s; }
+}
+
+/* ---------- 14. Piezas que traían fondo oscuro fijo ---------- */
+html body:not(#_) .cr57-q { background:var(--surface) !important; border:1px solid var(--border-strong) !important; border-radius:14px !important; box-shadow:var(--sh1) !important; color:var(--text) !important; }
+html body:not(#_) .cr57-q svg { color:var(--accent) !important; stroke:var(--accent) !important; }
+html body:not(#_) .cr57-q input { background:transparent !important; border:0 !important; box-shadow:none !important; }
+html body:not(#_) .cr57-q:focus-within { border-color:var(--accent) !important; box-shadow:0 0 0 3px var(--accent-soft) !important; }
+html body:not(#_) .j44-top { background:linear-gradient(180deg, var(--o-tinta-2), var(--o-tinta)) !important; border-bottom:1px solid rgba(201,151,63,.3) !important; }
+html body:not(#_) .j44-top .j44-tt span:not(#_) { color:var(--o-oro-vivo) !important; font-size:12.5px !important; font-weight:600 !important; letter-spacing:.02em !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html body:not(#_) .j44-top h2 { color:#FFF8EC !important; }
+html body:not(#_) .j44-top h2 small { color:var(--o-crema-2) !important; font-family:var(--f-body) !important; }
+html body:not(#_) .j44-top :is(.j44-close, .btn) { background:rgba(243,234,219,.08) !important; color:#FFF8EC !important; border:1px solid rgba(243,234,219,.18) !important; box-shadow:none !important; }
+/* títulos largos en el celular: más contenidos y sin chocar con Día/Noche */
+@media (max-width:760px) {
+  html body:not(#_) #page-title { font-size:30px !important; line-height:1.04 !important; }
+  html body:not(#_) .topbar .page-head { min-width:0; flex:1 1 auto; }
+  html body:not(#_) .topbar .top-actions { flex:none; }
+}
+
+/* ---------- 15. Piezas en tinta de café: sus propios tonos, en Día y en Noche ---------- */
+html body:not(#_) :is(.cinta60, .tb-brief, .hoy57-acc > button.todo, .j44-top, .tabbar), html body:not(#_) .sidebar {
+  --text:#F3EADB; --text-soft:#D3C4AD; --text-faint:#A99780; --border:rgba(243,234,219,.13); --border-strong:rgba(243,234,219,.22); --sep:rgba(243,234,219,.09);
+  --fill:rgba(243,234,219,.06); --fill-2:rgba(243,234,219,.035); --surface:rgba(243,234,219,.05); --surface-2:rgba(243,234,219,.04); --surface-3:rgba(243,234,219,.08);
+  --accent:#E0B45E; --accent-soft:rgba(224,180,94,.16); --good:#A9D493; --danger:#F09A84; --warn:#E8BC62; color:var(--text); }
+@media (min-width:901px) {
+  html body:not(#_) .sidebar .side-foot { border-top:1px solid var(--sep) !important; }
+  html body:not(#_) .sidebar .side-foot :is(b, strong) { color:#FFF8EC !important; }
+  html body:not(#_) .sidebar .side-foot span { color:var(--text-faint) !important; }
+  html body:not(#_) .sidebar .ficha60 { background:var(--surface) !important; border:1px solid var(--border) !important; border-radius:12px !important; }
+  html body:not(#_) .sidebar .btn.primary { background:linear-gradient(180deg, #E0B45E, #C9973F) !important; color:#1C130B !important; border-color:#E8C47A !important; }
+  html body:not(#_) .sidebar :is(hr, .sep) { border-color:var(--sep) !important; background:var(--sep) !important; }
+}
+@media (max-width:760px) {
+  html body:not(#_) .topbar .page-head { flex:1 1 0 !important; min-width:0 !important; }
+  html body:not(#_) #eyebrow27:not(#_) { letter-spacing:.1em !important; }
+  html body:not(#_) #page-title { font-size:clamp(24px, 7.4vw, 30px) !important; overflow-wrap:break-word; }
+}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4857,7 +5115,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 <div class="shell">
   <aside class="sidebar" aria-label="Navegación principal">
     <div class="brand">
-      <svg class="marca64" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><defs><linearGradient id="m64g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F2622"/><stop offset="1" stop-color="#101412"/></linearGradient></defs><rect x=".5" y=".5" width="37" height="37" rx="11" fill="url(#m64g)" stroke="rgba(201,215,168,.28)"/><ellipse cx="19" cy="19" rx="11.2" ry="13" fill="none" stroke="rgba(201,215,168,.22)" stroke-width="1"/><ellipse cx="19" cy="19" rx="7.6" ry="9.4" fill="none" stroke="#C9D7A8" stroke-width="1.7"/><path d="M19.6 10.2c-3 2.6-3 6 -.4 8.8s2.4 6.4-.6 8.8" fill="none" stroke="#C9D7A8" stroke-width="1.7" stroke-linecap="round"/><circle cx="29.5" cy="8.5" r="1.7" fill="#C9D7A8"/></svg>
+      <svg class="marca64" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x=".5" y=".5" width="37" height="37" rx="10" fill="#21170F" stroke="rgba(201,151,63,.45)"/><path d="M5.5 25.5c4-2.2 7.6-1.4 11 .4s7.8 2.9 16-1.3" fill="none" stroke="rgba(201,151,63,.32)" stroke-width="1"/><path d="M5.5 30c4.6-2 8.3-1 11.6.7s7.3 2.3 15.4-1.7" fill="none" stroke="rgba(201,151,63,.22)" stroke-width="1"/><ellipse cx="19" cy="15.6" rx="6.6" ry="8.6" transform="rotate(28 19 15.6)" fill="#C9973F"/><path d="M22.3 8.9c-3.6 2.3-4.7 5.4-3.3 8.2s.6 5.6-2.4 7.2" fill="none" stroke="#21170F" stroke-width="1.5" stroke-linecap="round"/></svg>
       <div class="wm64"><b>State <span>Origen</span></b><small id="brand-finca">Gestión de finca cafetera</small></div>
     </div>
     <div class="nav-group">Inicio</div>
@@ -33427,7 +33685,7 @@ function pinBtn95() { const eb = document.getElementById('eyebrow27'); if (!eb) 
 const ACENTOS95 = [['pergamino', 'Pergamino', '#C9D7A8'], ['cereza', 'Cereza', '#F29C8A'], ['miel', 'Miel', '#E9C27C'], ['hoja', 'Hoja', '#7FD6AE'], ['cielo', 'Cielo', '#9CC3EA']];
 function ap95() { return Object.assign({ sol: false, acento: 'pergamino', densidad: 'comoda', texto: 'normal' }, leerLS95('so-ap95', {})); }
 function aplicarAp95() { const A = ap95(), r = document.documentElement; r.dataset.sol95 = A.sol ? '1' : ''; r.dataset.acc95 = A.acento === 'pergamino' ? '' : A.acento; r.dataset.den95 = A.densidad === 'compacta' ? 'compacta' : ''; r.dataset.txt95 = A.texto === 'grande' ? 'grande' : '';
-  try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = A.sol ? '#F4F2EA' : '#0B0E0D'; } catch (e) {} }
+  try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = A.sol ? '#F3EEE4' : '#16110D'; } catch (e) {} }
 function cambiarAp95(k, v) { const A = ap95(); A[k] = v; escribirLS95('so-ap95', A); aplicarAp95(); if (vistaActual === 'ajustes') renderAjustes95(); else { const m = document.getElementById('apm95'); if (m) m.innerHTML = htmlAp95(true); } }
 function segAp95(k, ops, cur) { return `<div class="capas seg ap95-seg">${ops.map(([v, t]) => `<button type="button" class="${cur === v ? 'on' : ''}" onclick="cambiarAp95('${k}', ${typeof v === 'boolean' ? v : `'${v}'`})">${t}</button>`).join('')}</div>`; }
 function htmlAp95(corto) { const A = ap95();
@@ -35835,6 +36093,9 @@ const _cambiarLote113 = mapaCambiarLote;
 mapaCambiarLote = function (id) { if (mapaSt.modo === '3d' && NB113.gl && NB113.tipo === 'finca') { nb113ElegirLote(id); return; } return _cambiarLote113.apply(this, arguments); };
 // la textura realista que se termina de pintar en segundo plano, o una imagen satelital nueva, refrescan el 3D
 document.addEventListener('visibilitychange', () => { if (!document.hidden && NB113.gl && mapaSt.modo === '3d') nb113Mostrar('3d'); });
+
+/* ================= v114 · Identidad «Origen» ================= */
+document.documentElement.dataset.identidad = 'origen';
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
