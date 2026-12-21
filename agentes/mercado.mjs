@@ -91,8 +91,12 @@ export async function consultarFuentes(ahoraMs = Date.now()) {
   const c = contratoC(ahoraMs);
   await Promise.all([
     intento('fnc', async () => {
-      const leidas = await Promise.all(FUENTES_FNC.map(async url => { try { const x = leerFNC(await traer(url, 'text')); return x.v ? Object.assign(x, { url }) : null; } catch (e) { return null; } }));
-      out.fncPaginas = leidas.map((x, i) => FUENTES_FNC[i] + ' → ' + (x ? x.v + ' del ' + x.fecha : 'sin dato'));
+      const notas = [];
+      const leidas = await Promise.all(FUENTES_FNC.map(async (url, i) => {
+        try { const h = await traer(url, 'text'), x = leerFNC(h); notas[i] = x.v ? x.v + ' del ' + x.fecha : 'sin el precio (' + h.length + ' caracteres' + (/precio interno/i.test(h) ? ', con el rótulo' : ', sin el rótulo') + ')'; return x.v ? Object.assign(x, { url }) : null; }
+        catch (e) { notas[i] = e.message; return null; }
+      }));
+      out.fncPaginas = FUENTES_FNC.map((u, i) => u + ' → ' + notas[i]);
       return elegirFNC(leidas);
     }),
     intento('ny', async () => {

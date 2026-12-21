@@ -35,7 +35,7 @@ jobs:
       - name: Consultar sin escribir
         if: env.ESCRIBE != 'true' || env.HAY_CUENTA != 'true'
         working-directory: agentes
-        run: node mercado.mjs --seco
+        run: node mercado.mjs --seco && node diag-temporal.mjs
       - name: Consultar y guardar en Firebase
         if: env.ESCRIBE == 'true' && env.HAY_CUENTA == 'true'
         working-directory: agentes
