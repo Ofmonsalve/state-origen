@@ -2,8 +2,11 @@
 // (contrato C del ICE), la TRM oficial y el dólar del mercado, y los deja en usuarios/{uid}/mercado/fnc de cada cuenta.
 // La app ya escucha ese documento en vivo: el panel «Mercado del café» y la cinta se actualizan sin recargar.
 // Fuentes gratis:
-//   · FNC (Comité de Caldas): precio interno, bolsa de cierre y tasa del boletín del día.
-//   · Yahoo Finance (cada 5 minutos): contrato C (KC=F) y dólar (COP=X), con unos 15 minutos de retraso; se guarda la hora de cada dato.
+//   · FNC: precio interno, bolsa y tasa del día. Se leen la página principal (federaciondecafeteros.org, la que la FNC
+//     actualiza primero) y la del Comité de Caldas (a veces se queda días atrás); se toma la de fecha más reciente.
+//   · Yahoo Finance (cada 5 minutos): contrato C del mes vigente (p. ej. KCH27.NYB = marzo 2027) y dólar (COP=X),
+//     con unos 15 minutos de retraso; se guarda la hora de cada dato y el mes del contrato. Si el mes no responde,
+//     se usa el continuo KC=F, que cerca del vencimiento puede seguir en el mes que vence.
 //   · datos.gov.co (Superintendencia Financiera): TRM vigente.
 // Si una fuente falla se conserva lo último que se tenía de ella, con su fecha y hora.
 // Uso: node mercado.mjs           (escribe en Firebase con GOOGLE_APPLICATION_CREDENTIALS)
@@ -11,6 +14,8 @@
 import { pathToFileURL } from 'node:url';
 
 export const URL_FNC = 'https://caldas.federaciondecafeteros.org/precio-delcafe/';
+export const URL_FNC_PRINCIPAL = 'https://federaciondecafeteros.org/';
+export const FUENTES_FNC = [URL_FNC_PRINCIPAL, URL_FNC];
 export const URL_TRM = 'https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=10';
 const URL_YAHOO = s => 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(s) + '?range=1d&interval=5m';
 const UA = { 'user-agent': 'Mozilla/5.0 (StateOrigen mercado)', accept: 'text/html,application/json' };
@@ -19,6 +24,17 @@ const UA = { 'user-agent': 'Mozilla/5.0 (StateOrigen mercado)', accept: 'text/ht
 export function isoBogota(ms) {
   const d = new Date(ms - 5 * 3600 * 1000);
   return d.toISOString().slice(0, 19) + '-05:00';
+}
+// Contrato C de referencia: el mes de entrega más cercano, cambiando al siguiente el día 15 del mes anterior a la
+// entrega (antes del primer aviso, cuando el volumen ya pasó al siguiente). Meses del café: mar, may, jul, sep, dic.
+const MESES_C = [[3, 'H', 'marzo'], [5, 'K', 'mayo'], [7, 'N', 'julio'], [9, 'U', 'septiembre'], [12, 'Z', 'diciembre']];
+export function contratoC(ahoraMs = Date.now()) {
+  const [a, m, d] = isoBogota(ahoraMs).slice(0, 10).split('-').map(Number);
+  for (let anio = a; anio <= a + 1; anio++) for (const [mes, letra, nombre] of MESES_C) {
+    const corteMes = mes - 1 || 12, corteAnio = mes === 1 ? anio - 1 : anio; // mes anterior a la entrega
+    if (a * 10000 + m * 100 + d < corteAnio * 10000 + corteMes * 100 + 15)
+      return { simbolo: 'KC' + letra + String(anio % 100).padStart(2, '0') + '.NYB', nombre: nombre + ' ' + anio };
+  }
 }
 const numCO = t => Number(String(t).replace(/\./g, '').replace(',', '.'));
 
@@ -56,6 +72,11 @@ export function leerTRM(lista, hoy) {
   return { v: vig.v, fecha: hoy >= vig.desde && (!vig.hasta || hoy <= vig.hasta) ? hoy : vig.desde, hist: L.map(x => ({ fecha: x.desde, v: x.v })) };
 }
 
+// De varias lecturas de la FNC, la de fecha más reciente (a igual fecha, la primera de la lista)
+export function elegirFNC(leidas) {
+  return (leidas || []).filter(x => x && x.v).reduce((m, x) => (!m || String(x.fecha || '') > String(m.fecha || '') ? x : m), null);
+}
+
 async function traer(url, tipo) {
   const ctl = AbortSignal.timeout(20000);
   const r = await fetch(url, { headers: UA, signal: ctl });
@@ -67,9 +88,17 @@ async function traer(url, tipo) {
 export async function consultarFuentes(ahoraMs = Date.now()) {
   const hoy = isoBogota(ahoraMs).slice(0, 10), out = { errores: [] };
   const intento = async (n, f) => { try { out[n] = await f(); if (out[n] == null) out.errores.push(n + ': respuesta sin el dato'); } catch (e) { out[n] = null; out.errores.push(n + ': ' + e.message); } };
+  const c = contratoC(ahoraMs);
   await Promise.all([
-    intento('fnc', async () => { const x = leerFNC(await traer(URL_FNC, 'text')); return x.v ? x : null; }),
-    intento('ny', async () => leerYahoo(await traer(URL_YAHOO('KC=F'), 'json'), 80, 800)),
+    intento('fnc', async () => {
+      const leidas = await Promise.all(FUENTES_FNC.map(async url => { try { const x = leerFNC(await traer(url, 'text')); return x.v ? Object.assign(x, { url }) : null; } catch (e) { return null; } }));
+      out.fncPaginas = leidas.map((x, i) => FUENTES_FNC[i] + ' → ' + (x ? x.v + ' del ' + x.fecha : 'sin dato'));
+      return elegirFNC(leidas);
+    }),
+    intento('ny', async () => {
+      try { const x = leerYahoo(await traer(URL_YAHOO(c.simbolo), 'json'), 80, 800); if (x) return Object.assign(x, { contrato: c.nombre, simbolo: c.simbolo }); } catch (e) { out.errores.push('ny ' + c.simbolo + ': ' + e.message); }
+      const x = leerYahoo(await traer(URL_YAHOO('KC=F'), 'json'), 80, 800); return x ? Object.assign(x, { contrato: null, simbolo: 'KC=F' }) : null;
+    }),
     intento('dolar', async () => leerYahoo(await traer(URL_YAHOO('COP=X'), 'json'), 2500, 7000)),
     intento('trm', async () => leerTRM(await traer(URL_TRM, 'json'), hoy)),
   ]);
@@ -80,16 +109,20 @@ export async function consultarFuentes(ahoraMs = Date.now()) {
 export function armarMercado(previo, f, ahoraMs = Date.now()) {
   const d = Object.assign({}, previo || {});
   const hist = Array.isArray(d.historial) ? d.historial.slice() : [], trmHist = Array.isArray(d.trmHist) ? d.trmHist.slice() : [];
-  if (f.fnc && f.fnc.v) {
-    Object.assign(d, { v: f.fnc.v, fecha: f.fnc.fecha || d.fecha || null, fuente: 'Federación Nacional de Cafeteros · caldas.federaciondecafeteros.org', url: URL_FNC });
+  // Una página atrasada nunca devuelve el precio a una fecha anterior a la que ya se tenía
+  const fncNuevo = f.fnc && f.fnc.v && !(f.fnc.fecha && d.fecha && f.fnc.fecha < d.fecha);
+  if (fncNuevo) {
+    const url = f.fnc.url || URL_FNC;
+    Object.assign(d, { v: f.fnc.v, fecha: f.fnc.fecha || d.fecha || null, fuente: 'Federación Nacional de Cafeteros · ' + url.replace(/^https:\/\/|\/.*$/g, ''), url });
     if (f.fnc.bolsaNY) d.bolsaCierre = f.fnc.bolsaNY;
     if (f.fnc.fecha) {
       const fila = { fecha: f.fnc.fecha, v: f.fnc.v, bolsaNY: f.fnc.bolsaNY || null };
       const i = hist.findIndex(h => h.fecha === f.fnc.fecha); if (i >= 0) hist[i] = fila; else hist.push(fila);
     }
   }
-  if (f.ny) Object.assign(d, { bolsaNY: f.ny.v, bolsaHora: f.ny.hora, bolsaFuente: 'Yahoo Finance · contrato C (KC=F), con unos 15 min de retraso' });
-  else if (f.fnc && f.fnc.bolsaNY) Object.assign(d, { bolsaNY: f.fnc.bolsaNY, bolsaHora: null, bolsaFuente: 'FNC · cierre del ' + (f.fnc.fecha || '') });
+  if (f.ny) Object.assign(d, { bolsaNY: f.ny.v, bolsaHora: f.ny.hora, bolsaContrato: f.ny.contrato || null,
+    bolsaFuente: 'Yahoo Finance · contrato C ' + (f.ny.contrato ? 'de ' + f.ny.contrato + ' (' + f.ny.simbolo + ')' : 'continuo (KC=F)') + ', con unos 15 min de retraso' });
+  else if (fncNuevo && f.fnc.bolsaNY) Object.assign(d, { bolsaNY: f.fnc.bolsaNY, bolsaHora: null, bolsaContrato: null, bolsaFuente: 'FNC · cierre del ' + (f.fnc.fecha || '') });
   if (f.dolar) Object.assign(d, { dolar: f.dolar.v, dolarHora: f.dolar.hora, dolarFuente: 'Yahoo Finance · USD/COP, con unos 15 min de retraso' });
   if (f.trm) {
     Object.assign(d, { trm: f.trm.v, trmFecha: f.trm.fecha, trmFuente: 'Superintendencia Financiera · datos.gov.co' });
@@ -111,8 +144,8 @@ export async function guardarMercado(db, uid, fuentes, ahoraMs = Date.now()) {
 async function main() {
   const seco = process.argv.includes('--seco');
   const f = await consultarFuentes();
-  const resumen = d => ({ fnc: d.v, fecha: d.fecha, bolsaNY: d.bolsaNY, bolsaHora: d.bolsaHora, bolsaCierre: d.bolsaCierre, dolar: d.dolar, dolarHora: d.dolarHora, trm: d.trm, trmFecha: d.trmFecha, errores: d.errores });
-  if (seco) { console.log('Prueba sin escribir:', JSON.stringify(resumen(armarMercado(null, f)), null, 1)); return; }
+  const resumen = d => ({ fnc: d.v, fecha: d.fecha, fncFuente: d.fuente, bolsaNY: d.bolsaNY, bolsaContrato: d.bolsaContrato, bolsaHora: d.bolsaHora, bolsaCierre: d.bolsaCierre, dolar: d.dolar, dolarHora: d.dolarHora, trm: d.trm, trmFecha: d.trmFecha, errores: d.errores });
+  if (seco) { console.log('Páginas FNC:', JSON.stringify(f.fncPaginas)); console.log('Prueba sin escribir:', JSON.stringify(resumen(armarMercado(null, f)), null, 1)); return; }
   if (!f.fnc && !f.ny && !f.dolar && !f.trm) { console.error('Ninguna fuente respondió:', f.errores.join(' | ')); process.exitCode = 1; return; }
   const { initializeApp, applicationDefault } = await import('firebase-admin/app');
   const { getFirestore } = await import('firebase-admin/firestore');

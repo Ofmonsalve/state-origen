@@ -1,6 +1,6 @@
 # Mercado del café de State Origen: cada 5 minutos trae el precio interno de la FNC, la bolsa de Nueva York,
 # el dólar y la TRM (fuentes gratis) y los deja en usuarios/{uid}/mercado/fnc, que la app escucha en vivo.
-# En main escribe en Firebase con el secreto FIREBASE_CUENTA_SERVICIO; en la rama v108-mercado solo consulta y
+# En main escribe en Firebase con el secreto FIREBASE_CUENTA_SERVICIO; en la rama de prueba (v111-mercado) solo consulta y
 # muestra en el registro lo que guardaría, sin tocar la base. GitHub puede demorar unos minutos las corridas programadas.
 name: Mercado del café
 on:
@@ -8,7 +8,7 @@ on:
     - cron: '*/5 * * * *'
   workflow_dispatch: {}
   push:
-    branches: [v108-mercado]
+    branches: [v111-mercado]
     paths: ['agentes/mercado.mjs', '.github/workflows/mercado.yml']
 permissions:
   contents: read
