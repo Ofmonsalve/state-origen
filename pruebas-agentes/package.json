@@ -6,7 +6,7 @@
   "scripts": {
     "agentes": "firebase emulators:exec --only firestore --project state-origen-pruebas \"node prueba_agentes.mjs ../index.html ../src/demo.json ../firestore.rules\"",
     "app": "firebase emulators:exec --only firestore,auth --project state-origen-pruebas \"node prueba_app.mjs ../src/state-origen-v107.html ../src/state-origen-v106.html ../src/demo.json\"",
-    "mercado": "firebase emulators:exec --only firestore --project state-origen-pruebas \"node prueba_mercado.mjs ../src/state-origen-v110.html\"",
+    "mercado": "firebase emulators:exec --only firestore --project state-origen-pruebas \"node prueba_mercado.mjs ../src/state-origen-v111.html\"",
     "liquidaciones": "node prueba_liquidaciones.mjs ../src/state-origen-v110.html ../src/demo.json",
     "lotes": "node prueba_lotes.mjs ../src/state-origen-v110.html ../src/demo.json"
   },
