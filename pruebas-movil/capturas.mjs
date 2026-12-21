@@ -1,5 +1,5 @@
 // Capturas de la app en celular (360 y 412 px) y en computador (1440 px), con datos de ejemplo.
-// Uso: node capturas.mjs <url-base> <etiqueta> <carpeta-salida>
+// Herramienta de revisión (no corre sola). Uso: node capturas.mjs <url-base> <etiqueta> <carpeta-salida>
 // La base de datos se simula con window.claude (la app la usa en lugar de Firebase), así no pide iniciar sesión.
 import { chromium } from 'playwright';
 import fs from 'fs';
