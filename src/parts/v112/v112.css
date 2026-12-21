@@ -109,3 +109,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   /* títulos de pantalla más contenidos para que no ocupen media pantalla */
   html body .page-head h1, html body #page-title { font-size:27px !important; line-height:1.04 !important; }
 }
+
+@media (max-width:760px) {
+  /* pestañas y capas que traen alto fijo de computador */
+  html body .subnav > button, html body .capas > button, html body .cs-tabs > button { height:auto !important; min-height:42px !important; }
+  /* campos de la planilla de jornada y de cualquier hoja fuera del contenido */
+  html body select, html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]) { min-height:44px; }
+  html body .j44-seg button { min-width:42px; }
+  html body .j44-chk input { width:22px; height:22px; }
+}
