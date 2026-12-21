@@ -1,0 +1,111 @@
+/* ================= v112 · LA APP EN EL CELULAR =================
+   Con la meta viewport el celular ya usa el diseño móvil (barra inferior, tablas apiladas). Aquí se afina para el dedo:
+   cinta de precios en fichas deslizables, tablas en fichas compactas de dos o tres columnas, controles de 44 px,
+   textos legibles y pestañas que se deslizan con borde difuminado. Solo aplica en pantallas angostas. */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+@media (max-width:900px) {
+  html, body { overflow-x:clip; }
+  body { -webkit-tap-highlight-color:transparent; }
+  /* la barra inferior: etiquetas legibles y zona segura del gesto de Android */
+  html body .tabbar button { font-size:11.5px !important; min-height:52px; }
+  html body .tabbar button svg { width:23px; height:23px; }
+}
+@media (max-width:760px) {
+  /* ---------- Cinta de precios e indicadores: fichas que se deslizan ---------- */
+  html body .cinta60 { display:flex !important; gap:8px !important; padding:12px 0 4px !important; margin:4px 0 0 !important; border-top:0 !important; overflow-x:auto !important; scroll-snap-type:x proximity; scroll-padding-left:0; overscroll-behavior-x:contain;
+    -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 36px), transparent) !important; mask-image:linear-gradient(90deg, #000 calc(100% - 36px), transparent) !important; }
+  html body .cinta60 button { flex:0 0 auto !important; display:grid !important; grid-template-columns:auto; align-content:center; justify-items:start; gap:3px; min-width:118px !important; min-height:62px; padding:10px 14px !important; margin:0 !important;
+    border:1px solid var(--border) !important; border-radius:14px; background:var(--surface-2, rgba(255,255,255,.03)); scroll-snap-align:start; text-align:left; }
+  html body .cinta60 button:last-child { margin-right:28px !important; }
+  html body .cinta60 span { font-size:12.5px !important; letter-spacing:.01em; }
+  html body .cinta60 b { font-size:17px !important; line-height:1.1; letter-spacing:-.01em; }
+  html body .cinta60 b small { font-size:12px !important; }
+  html body .cinta60 em { font-size:12px !important; }
+
+  /* ---------- Pestañas y segmentos que no caben: se deslizan, con borde difuminado ---------- */
+  html body .subnav27, html body .seg, html body .tabs, html body [role=tablist] { overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; scroll-snap-type:x proximity;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent); mask-image:linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent); }
+  html body .subnav27::-webkit-scrollbar, html body .seg::-webkit-scrollbar, html body .tabs::-webkit-scrollbar, html body [role=tablist]::-webkit-scrollbar { display:none; }
+  html body .subnav27 > *, html body .seg > *, html body .tabs > *, html body [role=tablist] > * { flex:0 0 auto; scroll-snap-align:center; }
+
+  /* ---------- Controles del tamaño del dedo ---------- */
+  html body .content .btn, html body .modal-box .btn, html body .content select, html body .modal-box select,
+  html body .content input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), html body .modal-box input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
+  html body .content textarea, html body .modal-box textarea { min-height:44px; }
+  html body .content select, html body .modal-box select, html body .content input:not([type=checkbox]):not([type=radio]):not([type=range]),
+  html body .modal-box input:not([type=checkbox]):not([type=radio]):not([type=range]), html body .content textarea, html body .modal-box textarea { font-size:16px !important; }
+  html body .subnav27 button, html body .subnav27 a, html body .seg button, html body [role=tab] { min-height:42px; }
+  html body input[type=checkbox], html body input[type=radio] { width:22px; height:22px; }
+
+  /* ---------- Tablas en fichas compactas: nombre arriba y datos en dos columnas ---------- */
+  html body table.apilable29 tbody tr, html body table.apilable29 tfoot tr { display:grid !important; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px 16px; padding:14px 4px 14px 2px !important; }
+  html body table.apilable29 td { display:flex !important; flex-direction:column; align-items:flex-start !important; justify-content:flex-start !important; gap:2px !important; text-align:left !important; font-size:15px !important; line-height:1.3; min-width:0; overflow-wrap:anywhere; }
+  html body table.apilable29 td[data-l]::before { max-width:none !important; font-size:12.5px !important; line-height:1.2; }
+  html body table.apilable29 td:first-child { grid-column:1 / -1; padding-right:52px !important; font-size:16px !important; }
+  html body table.apilable29 td:not([data-l]):not(:first-child) { justify-content:flex-start !important; }
+  html body table.apilable29 tfoot tr { padding:14px 12px !important; }
+}
+@media (max-width:760px) and (min-width:400px) {
+  html body table.apilable29 tbody tr, html body table.apilable29 tfoot tr { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width:760px) {
+  /* pestañas reales de cada pantalla */
+  html body .subnav, html body .capas, html body .cs-tabs { overflow-x:auto; flex-wrap:nowrap !important; scrollbar-width:none; overscroll-behavior-x:contain; scroll-snap-type:x proximity;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent); mask-image:linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent); }
+  html body .subnav::-webkit-scrollbar, html body .capas::-webkit-scrollbar, html body .cs-tabs::-webkit-scrollbar { display:none; }
+  html body .subnav > button, html body .capas > button, html body .cs-tabs > button { flex:0 0 auto; min-height:42px; scroll-snap-align:center; white-space:nowrap; }
+  /* cabecera: botones del tamaño del dedo */
+  html body .top-actions .search-btn, html body .top-actions .icon-btn { min-width:44px; min-height:44px; }
+  html body .top-actions .sl100 { min-height:40px; }
+  html body #ay98b { min-width:32px; min-height:32px; }
+  /* botones pequeños de acciones, ayuda y días */
+  html body .acc27, html body .csv27, html body .day-add { min-width:40px !important; min-height:40px !important; }
+  html body .gl100 { min-width:24px; min-height:24px; }
+  html body .week-nav .arrow, html body .j44-close { min-width:44px; min-height:44px; }
+  html body .f29, html body .a45-dat, html body .content button.link, html body .week-nav .link { min-height:40px; }
+  html body .j44-seg button { min-height:42px; }
+  html body .fch61 button { min-height:36px; padding-inline:12px; }
+  /* listas de acciones en hojas: el texto largo baja de renglón en vez de salirse */
+  html body .modal-box .cmd-item { white-space:normal; min-width:0; width:100%; text-align:left; align-items:center; min-height:56px; }
+  html body .modal-box .cmd-item > span:last-child { min-width:0; flex:1; overflow-wrap:anywhere; }
+
+  /* ---------- Menú del celular (botón «Más») ---------- */
+  html body .modal-box.m112-box { padding:0 !important; max-height:88vh; max-height:88dvh; overflow-y:auto; overscroll-behavior:contain; }
+  html body .modal-box.m112-box::before { margin:10px auto 0 !important; }
+  .m112 { padding:6px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .m112 header { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0 12px; background:var(--surface); }
+  .m112 header small { display:block; font-size:12.5px; color:var(--text-faint); letter-spacing:.02em; }
+  .m112 header h3 { margin:2px 0 0; font:700 26px/1.05 var(--f-display, inherit); letter-spacing:-.01em; }
+  .m112-x { width:44px; height:44px; border-radius:50%; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:24px; line-height:1; cursor:pointer; }
+  .m112-r { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:2px 0 14px; }
+  .m112-r button { display:flex; align-items:center; gap:10px; min-height:48px; padding:0 14px; border-radius:14px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font:600 14px var(--f-body); cursor:pointer; text-align:left; }
+  .m112-r svg, .m112-h svg { width:20px; height:20px; flex:none; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .m112-r svg { color:var(--accent); }
+  .m112-g { margin-top:14px; }
+  .m112-g h4 { margin:0 2px 8px; font:600 12.5px var(--f-body); text-transform:uppercase; letter-spacing:.09em; color:var(--text-faint); }
+  .m112-c { border:1px solid var(--border); border-radius:16px; background:var(--surface-2); overflow:hidden; }
+  .m112-a + .m112-a { border-top:1px solid var(--border); }
+  .m112-h { display:flex; align-items:center; gap:14px; width:100%; min-height:56px; padding:0 16px; border:0; background:none; color:var(--text); font:600 16px var(--f-body); text-align:left; cursor:pointer; }
+  .m112-h svg:first-child { width:22px; height:22px; color:var(--text-soft); }
+  .m112-h span { flex:1; min-width:0; }
+  .m112-h .m112-f { width:18px; height:18px; color:var(--text-faint); }
+  .m112-a.on .m112-h, .m112-a.on .m112-h svg:first-child { color:var(--accent); }
+  .m112-b { font:700 12px var(--f-body); font-style:normal; min-width:22px; height:22px; padding:0 7px; border-radius:11px; display:inline-grid; place-items:center; background:var(--accent); color:var(--accent-ink); }
+  .m112-s { display:flex; flex-wrap:wrap; gap:8px; padding:0 16px 14px 52px; margin-top:-4px; }
+  .m112-s button { min-height:38px; padding:0 14px; border-radius:19px; border:1px solid var(--border); background:var(--surface); color:var(--text-soft); font:500 14px var(--f-body); cursor:pointer; }
+  .m112-s button.on { border-color:var(--accent); color:var(--accent); }
+}
+
+@media (max-width:760px) {
+  /* la cinta: la primera y la última ficha conservan su borde y su relleno */
+  html body .cinta60 button:first-child, html body .cinta60 button:last-child { padding:10px 14px !important; border:1px solid var(--border) !important; justify-content:center !important; }
+  /* en la ficha de una fila, el nombre (con su avatar y código) queda como en el computador */
+  html body table.apilable29 td:first-child { display:block !important; }
+  /* datos vacíos («—») no ocupan espacio en el celular */
+  html body table.apilable29 td.v112-vacio { display:none !important; }
+  /* indicadores: la etiqueta completa, en dos renglones si hace falta */
+  html body .k19-l { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; line-height:1.25; }
+  /* títulos de pantalla más contenidos para que no ocupen media pantalla */
+  html body .page-head h1, html body #page-title { font-size:27px !important; line-height:1.04 !important; }
+}

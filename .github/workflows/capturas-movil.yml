@@ -1,0 +1,37 @@
+name: Capturas en celular (rama v112-movil)
+# Solo para revisar el diseño móvil antes de unir: toma capturas de la versión publicada (antes) y de esta rama
+# (después) y las deja en la rama capturas-movil. Se quita al unir a main.
+on:
+  push:
+    branches: [v112-movil]
+permissions:
+  contents: write
+concurrency:
+  group: capturas-movil
+  cancel-in-progress: true
+jobs:
+  capturas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Preparar navegador
+        working-directory: pruebas-movil
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Capturas
+        run: |
+          mkdir -p /tmp/sitio/antes /tmp/sitio/despues /tmp/cap
+          git show origin/main:index.html > /tmp/sitio/antes/index.html
+          cp index.html /tmp/sitio/despues/index.html
+          npx --prefix pruebas-movil http-server /tmp/sitio -p 8080 -s &
+          sleep 2
+          if [ "${{ contains(github.event.head_commit.message, '[sin-antes]') }}" != "true" ]; then node pruebas-movil/capturas.mjs http://127.0.0.1:8080/antes/index.html antes /tmp/cap; fi
+          node pruebas-movil/capturas.mjs http://127.0.0.1:8080/despues/index.html despues /tmp/cap
+      - name: Guardar en la rama capturas-movil
+        run: |
+          cd /tmp/cap
+          git init -q -b capturas-movil && git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Capturas de ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" capturas-movil

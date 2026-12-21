@@ -1,4 +1,13 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1411">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
 <title>State Origen</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4633,6 +4642,118 @@ html body #view-mapa .mapa-zoom > .icon-btn + .icon-btn { border-top:1px solid v
 .nl110-fmt { margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--surface-2); display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--text-soft); }
 .nl110-fmt b { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint); }
 .nl110-fmt span { font-family:var(--f-mono); font-size:11.5px; }
+
+/* ================= v112 · LA APP EN EL CELULAR =================
+   Con la meta viewport el celular ya usa el diseño móvil (barra inferior, tablas apiladas). Aquí se afina para el dedo:
+   cinta de precios en fichas deslizables, tablas en fichas compactas de dos o tres columnas, controles de 44 px,
+   textos legibles y pestañas que se deslizan con borde difuminado. Solo aplica en pantallas angostas. */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+@media (max-width:900px) {
+  html, body { overflow-x:clip; }
+  body { -webkit-tap-highlight-color:transparent; }
+  /* la barra inferior: etiquetas legibles y zona segura del gesto de Android */
+  html body .tabbar button { font-size:11.5px !important; min-height:52px; }
+  html body .tabbar button svg { width:23px; height:23px; }
+}
+@media (max-width:760px) {
+  /* ---------- Cinta de precios e indicadores: fichas que se deslizan ---------- */
+  html body .cinta60 { display:flex !important; gap:8px !important; padding:12px 0 4px !important; margin:4px 0 0 !important; border-top:0 !important; overflow-x:auto !important; scroll-snap-type:x proximity; scroll-padding-left:0; overscroll-behavior-x:contain;
+    -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 36px), transparent) !important; mask-image:linear-gradient(90deg, #000 calc(100% - 36px), transparent) !important; }
+  html body .cinta60 button { flex:0 0 auto !important; display:grid !important; grid-template-columns:auto; align-content:center; justify-items:start; gap:3px; min-width:118px !important; min-height:62px; padding:10px 14px !important; margin:0 !important;
+    border:1px solid var(--border) !important; border-radius:14px; background:var(--surface-2, rgba(255,255,255,.03)); scroll-snap-align:start; text-align:left; }
+  html body .cinta60 button:last-child { margin-right:28px !important; }
+  html body .cinta60 span { font-size:12.5px !important; letter-spacing:.01em; }
+  html body .cinta60 b { font-size:17px !important; line-height:1.1; letter-spacing:-.01em; }
+  html body .cinta60 b small { font-size:12px !important; }
+  html body .cinta60 em { font-size:12px !important; }
+
+  /* ---------- Pestañas y segmentos que no caben: se deslizan, con borde difuminado ---------- */
+  html body .subnav27, html body .seg, html body .tabs, html body [role=tablist] { overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; scroll-snap-type:x proximity;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent); mask-image:linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent); }
+  html body .subnav27::-webkit-scrollbar, html body .seg::-webkit-scrollbar, html body .tabs::-webkit-scrollbar, html body [role=tablist]::-webkit-scrollbar { display:none; }
+  html body .subnav27 > *, html body .seg > *, html body .tabs > *, html body [role=tablist] > * { flex:0 0 auto; scroll-snap-align:center; }
+
+  /* ---------- Controles del tamaño del dedo ---------- */
+  html body .content .btn, html body .modal-box .btn, html body .content select, html body .modal-box select,
+  html body .content input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), html body .modal-box input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
+  html body .content textarea, html body .modal-box textarea { min-height:44px; }
+  html body .content select, html body .modal-box select, html body .content input:not([type=checkbox]):not([type=radio]):not([type=range]),
+  html body .modal-box input:not([type=checkbox]):not([type=radio]):not([type=range]), html body .content textarea, html body .modal-box textarea { font-size:16px !important; }
+  html body .subnav27 button, html body .subnav27 a, html body .seg button, html body [role=tab] { min-height:42px; }
+  html body input[type=checkbox], html body input[type=radio] { width:22px; height:22px; }
+
+  /* ---------- Tablas en fichas compactas: nombre arriba y datos en dos columnas ---------- */
+  html body table.apilable29 tbody tr, html body table.apilable29 tfoot tr { display:grid !important; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px 16px; padding:14px 4px 14px 2px !important; }
+  html body table.apilable29 td { display:flex !important; flex-direction:column; align-items:flex-start !important; justify-content:flex-start !important; gap:2px !important; text-align:left !important; font-size:15px !important; line-height:1.3; min-width:0; overflow-wrap:anywhere; }
+  html body table.apilable29 td[data-l]::before { max-width:none !important; font-size:12.5px !important; line-height:1.2; }
+  html body table.apilable29 td:first-child { grid-column:1 / -1; padding-right:52px !important; font-size:16px !important; }
+  html body table.apilable29 td:not([data-l]):not(:first-child) { justify-content:flex-start !important; }
+  html body table.apilable29 tfoot tr { padding:14px 12px !important; }
+}
+@media (max-width:760px) and (min-width:400px) {
+  html body table.apilable29 tbody tr, html body table.apilable29 tfoot tr { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width:760px) {
+  /* pestañas reales de cada pantalla */
+  html body .subnav, html body .capas, html body .cs-tabs { overflow-x:auto; flex-wrap:nowrap !important; scrollbar-width:none; overscroll-behavior-x:contain; scroll-snap-type:x proximity;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent); mask-image:linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent); }
+  html body .subnav::-webkit-scrollbar, html body .capas::-webkit-scrollbar, html body .cs-tabs::-webkit-scrollbar { display:none; }
+  html body .subnav > button, html body .capas > button, html body .cs-tabs > button { flex:0 0 auto; min-height:42px; scroll-snap-align:center; white-space:nowrap; }
+  /* cabecera: botones del tamaño del dedo */
+  html body .top-actions .search-btn, html body .top-actions .icon-btn { min-width:44px; min-height:44px; }
+  html body .top-actions .sl100 { min-height:40px; }
+  html body #ay98b { min-width:32px; min-height:32px; }
+  /* botones pequeños de acciones, ayuda y días */
+  html body .acc27, html body .csv27, html body .day-add { min-width:40px !important; min-height:40px !important; }
+  html body .gl100 { min-width:24px; min-height:24px; }
+  html body .week-nav .arrow, html body .j44-close { min-width:44px; min-height:44px; }
+  html body .f29, html body .a45-dat, html body .content button.link, html body .week-nav .link { min-height:40px; }
+  html body .j44-seg button { min-height:42px; }
+  html body .fch61 button { min-height:36px; padding-inline:12px; }
+  /* listas de acciones en hojas: el texto largo baja de renglón en vez de salirse */
+  html body .modal-box .cmd-item { white-space:normal; min-width:0; width:100%; text-align:left; align-items:center; min-height:56px; }
+  html body .modal-box .cmd-item > span:last-child { min-width:0; flex:1; overflow-wrap:anywhere; }
+
+  /* ---------- Menú del celular (botón «Más») ---------- */
+  html body .modal-box.m112-box { padding:0 !important; max-height:88vh; max-height:88dvh; overflow-y:auto; overscroll-behavior:contain; }
+  html body .modal-box.m112-box::before { margin:10px auto 0 !important; }
+  .m112 { padding:6px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .m112 header { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0 12px; background:var(--surface); }
+  .m112 header small { display:block; font-size:12.5px; color:var(--text-faint); letter-spacing:.02em; }
+  .m112 header h3 { margin:2px 0 0; font:700 26px/1.05 var(--f-display, inherit); letter-spacing:-.01em; }
+  .m112-x { width:44px; height:44px; border-radius:50%; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:24px; line-height:1; cursor:pointer; }
+  .m112-r { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:2px 0 14px; }
+  .m112-r button { display:flex; align-items:center; gap:10px; min-height:48px; padding:0 14px; border-radius:14px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font:600 14px var(--f-body); cursor:pointer; text-align:left; }
+  .m112-r svg, .m112-h svg { width:20px; height:20px; flex:none; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .m112-r svg { color:var(--accent); }
+  .m112-g { margin-top:14px; }
+  .m112-g h4 { margin:0 2px 8px; font:600 12.5px var(--f-body); text-transform:uppercase; letter-spacing:.09em; color:var(--text-faint); }
+  .m112-c { border:1px solid var(--border); border-radius:16px; background:var(--surface-2); overflow:hidden; }
+  .m112-a + .m112-a { border-top:1px solid var(--border); }
+  .m112-h { display:flex; align-items:center; gap:14px; width:100%; min-height:56px; padding:0 16px; border:0; background:none; color:var(--text); font:600 16px var(--f-body); text-align:left; cursor:pointer; }
+  .m112-h svg:first-child { width:22px; height:22px; color:var(--text-soft); }
+  .m112-h span { flex:1; min-width:0; }
+  .m112-h .m112-f { width:18px; height:18px; color:var(--text-faint); }
+  .m112-a.on .m112-h, .m112-a.on .m112-h svg:first-child { color:var(--accent); }
+  .m112-b { font:700 12px var(--f-body); font-style:normal; min-width:22px; height:22px; padding:0 7px; border-radius:11px; display:inline-grid; place-items:center; background:var(--accent); color:var(--accent-ink); }
+  .m112-s { display:flex; flex-wrap:wrap; gap:8px; padding:0 16px 14px 52px; margin-top:-4px; }
+  .m112-s button { min-height:38px; padding:0 14px; border-radius:19px; border:1px solid var(--border); background:var(--surface); color:var(--text-soft); font:500 14px var(--f-body); cursor:pointer; }
+  .m112-s button.on { border-color:var(--accent); color:var(--accent); }
+}
+
+@media (max-width:760px) {
+  /* la cinta: la primera y la última ficha conservan su borde y su relleno */
+  html body .cinta60 button:first-child, html body .cinta60 button:last-child { padding:10px 14px !important; border:1px solid var(--border) !important; justify-content:center !important; }
+  /* en la ficha de una fila, el nombre (con su avatar y código) queda como en el computador */
+  html body table.apilable29 td:first-child { display:block !important; }
+  /* datos vacíos («—») no ocupan espacio en el celular */
+  html body table.apilable29 td.v112-vacio { display:none !important; }
+  /* indicadores: la etiqueta completa, en dos renglones si hace falta */
+  html body .k19-l { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; line-height:1.25; }
+  /* títulos de pantalla más contenidos para que no ocupen media pantalla */
+  html body .page-head h1, html body #page-title { font-size:27px !important; line-height:1.04 !important; }
+}
 
 </style>
 
@@ -35203,6 +35324,79 @@ function revisarLoteNuevo110() { const L = lotes.filter(l => l.nuevo110 && !edit
 (function () { const _c = closeModal; closeModal = function () { const r = _c.apply(this, arguments); try { if (lotes.some(l => l.nuevo110)) setTimeout(revisarLoteNuevo110, 0); } catch (e) {} return r; }; })();
 /* Ayuda de los formatos en la pestaña de coordenadas */
 (function () { const _e = abrirEditorForma; abrirEditorForma = function () { const r = _e.apply(this, arguments); try { const t = document.getElementById('ef-tab-gps'); if (t && !t.querySelector('.nl110-fmt')) t.insertAdjacentHTML('beforeend', `<div class="nl110-fmt"><b>Formatos que entiende</b><span>6.25184, -75.56359, 1720</span><span>6°15'06.6"N 75°33'48.9"O 1720</span><span>Origen Nacional: 2252840, 4838120 (Norte y Este en metros)</span></div>`); } catch (e) {} return r; }; })();
+
+/* ================= v112 · LA APP EN EL CELULAR =================
+   Piso de lectura: en pantallas angostas ningún texto queda por debajo de 13 px. Muchas cifras y notas se escribieron
+   a 10,5–11,5 px pensando en el computador; aquí se suben al dibujarse, sin tocar el diseño del computador.
+   Se revisa solo lo nuevo (una vez por elemento) y se deshace si la pantalla vuelve a ser ancha. */
+(function () {
+  const mq = window.matchMedia ? matchMedia('(max-width: 760px)') : { matches: false, addEventListener() {} };
+  const PISO = 13; let visto = new WeakSet(), cola = 0;
+  const conTexto = e => { for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) return true; return false; };
+  function revisar(raiz) {
+    if (!mq.matches || !raiz) return;
+    const L = raiz.querySelectorAll ? raiz.querySelectorAll('*') : [];
+    for (const e of L) {
+      if (visto.has(e)) continue; visto.add(e);
+      if (e.closest('svg, .tabbar, kbd, canvas, .no112') || !conTexto(e)) continue;
+      const fs = parseFloat(getComputedStyle(e).fontSize);
+      if (fs > 0 && fs < PISO) { const r = e.getBoundingClientRect(); if (r.width && r.width < 18) continue; e.style.setProperty('font-size', PISO + 'px', 'important'); e.dataset.p112 = fs; }
+    }
+  }
+  // En las fichas de tabla, las celdas sin dato («—», «–» o vacías) se ocultan en el celular; en el computador siguen igual.
+  function vacios(raiz) { raiz.querySelectorAll('table.apilable29 td[data-l]').forEach(td => { if (td.cellIndex === 0) return; const t = td.textContent.trim(); td.classList.toggle('v112-vacio', !td.querySelector('button, input, select, a, svg, img') && (t === '' || t === '—' || t === '–' || t === '-')); }); }
+  function todo() { cola = 0; ['topbar'].forEach(id => revisar(document.getElementById(id))); document.querySelectorAll('.view.active, .modal-box, .sheet, .hoja, [role=dialog]').forEach(r => { revisar(r); vacios(r); }); }
+  function pedir() { if (!cola) cola = (window.requestAnimationFrame || setTimeout)(() => setTimeout(todo, 30)); }
+  function deshacer() { document.querySelectorAll('[data-p112]').forEach(e => { e.style.removeProperty('font-size'); delete e.dataset.p112; }); visto = new WeakSet(); }
+  const iniciar = () => {
+    try { new MutationObserver(pedir).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    (mq.addEventListener ? mq.addEventListener('change', () => mq.matches ? pedir() : deshacer()) : mq.addListener && mq.addListener(() => mq.matches ? pedir() : deshacer()));
+    pedir();
+  };
+  if (document.body) iniciar(); else document.addEventListener('DOMContentLoaded', iniciar);
+  window.piso112 = { revisar, todo, deshacer };
+})();
+
+/* Menú del celular: el botón «Más» de la barra inferior abre las mismas áreas del menú lateral del computador,
+   agrupadas igual (Día a día, Cultivo y café, Negocio, Empresa), con cada página a un toque. Se arma leyendo el menú
+   lateral, así respeta el perfil de menú, las insignias y cualquier área que se agregue después. */
+function menu112() {
+  const nav = document.querySelector('.sidebar .nav27'); if (!nav) return false;
+  const actual = (location.hash || '#hoy').slice(1);
+  const ic = btn => { const u = btn && btn.querySelector('svg use'); return u ? `<svg aria-hidden="true"><use href="${u.getAttribute('href')}"/></svg>` : ''; };
+  const ir112 = k => `data-ir112="${esc(k)}"`;
+  let html = '', grupo = '';
+  const cerrarGrupo = () => { if (grupo) html += `<section class="m112-g"><h4>${grupo.t}</h4><div class="m112-c">${grupo.h}</div></section>`; grupo = ''; };
+  [...nav.children].forEach(el => {
+    if (el.classList.contains('sec95')) { cerrarGrupo(); grupo = { t: esc(el.textContent.trim()), h: '' }; return; }
+    if (!el.classList.contains('area27')) return; if (!grupo) grupo = { t: '', h: '' };
+    const h = el.querySelector('.area27-h'); const items = [...el.querySelectorAll('.area27-l .nav-item[data-nav]')];
+    if (!h || !items.length) return;
+    const nom = (h.querySelector('span') || h).textContent.trim();
+    const badge = el.querySelector('.area27-b:not([hidden])'); const n = badge && +badge.textContent ? `<i class="m112-b">${esc(badge.textContent.trim())}</i>` : '';
+    const activa = items.some(b => b.dataset.nav === actual);
+    const subs = items.length > 1 ? `<div class="m112-s">${items.map(b => `<button type="button" ${ir112(b.dataset.nav)} class="${b.dataset.nav === actual ? 'on' : ''}">${esc((b.childNodes[0] && b.childNodes[0].textContent || b.textContent).trim())}</button>`).join('')}</div>` : '';
+    grupo.h += `<div class="m112-a${activa ? ' on' : ''}"><button type="button" class="m112-h" ${ir112(items[0].dataset.nav)}>${ic(h)}<span>${esc(nom)}</span>${n}<svg class="m112-f" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>${subs}</div>`;
+  });
+  cerrarGrupo();
+  const finca = (document.getElementById('brand-finca') || {}).textContent || '';
+  openModal(`<div class="m112"><header><div><small>State Origen${finca ? ' · ' + esc(finca) : ''}</small><h3>Menú</h3></div><button type="button" class="m112-x" data-c112 aria-label="Cerrar">×</button></header>
+    <div class="m112-r"><button type="button" data-cmd112="buscar"><svg aria-hidden="true"><use href="#i-buscar"/></svg>Buscar o hacer algo</button><button type="button" data-cmd112="tema"><svg aria-hidden="true"><use href="#i-tema"/></svg>Día / noche</button></div>
+    ${html}</div>`);
+  const box = document.getElementById('modal-box'); box.classList.add('m112-box');
+  box.querySelectorAll('[data-ir112]').forEach(b => b.onclick = () => { closeModal(); box.classList.remove('m112-box'); try { ir(b.dataset.ir112); } catch (e) {} });
+  box.querySelectorAll('[data-c112]').forEach(b => b.onclick = () => { closeModal(); box.classList.remove('m112-box'); });
+  box.querySelectorAll('[data-cmd112]').forEach(b => b.onclick = () => { closeModal(); box.classList.remove('m112-box'); setTimeout(() => { try { b.dataset.cmd112 === 'buscar' ? abrirComandos() : cambiarTema(); } catch (e) {} }, 30); });
+  return true;
+}
+// Se instala cuando ya corrieron todas las versiones anteriores de abrirMas, para quedar por encima de ellas.
+window.addEventListener('load', () => setTimeout(() => {
+  const previo = window.abrirMas; if (typeof previo !== 'function' || previo.v112) return;
+  const nuevo = function () { if (window.matchMedia && matchMedia('(max-width: 900px)').matches && menu112()) return; return previo.apply(this, arguments); };
+  nuevo.v112 = true; window.abrirMas = nuevo; try { abrirMas = nuevo; } catch (e) {}
+  // al cerrar la ventana por fuera (fondo o gesto), la caja vuelve a su estilo normal
+  const ov = document.getElementById('modal-overlay'); if (ov) new MutationObserver(() => { if (!ov.classList.contains('open')) { const b = document.getElementById('modal-box'); b && b.classList.remove('m112-box'); } }).observe(ov, { attributes: true, attributeFilter: ['class'] });
+}, 0));
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
