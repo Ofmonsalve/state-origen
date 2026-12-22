@@ -1,7 +1,7 @@
 # v114 · Identidad «Origen»: letras propias (Fraunces para títulos y cifras, Instrument Sans para leer),
 # color de la barra del navegador acorde a la paleta y la marca nueva (un grano de café entre curvas de nivel).
 rep('<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">',
-    '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">')
+    '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">')
 rep('<meta name="theme-color" content="#0E1411">', '<meta name="theme-color" content="#16110D">')
 rep("m.content = A.sol ? '#F4F2EA' : '#0B0E0D'", "m.content = A.sol ? '#F3EEE4' : '#16110D'")
 i = s.find('<svg class="marca64"'); j = s.find('</svg>', i) + 6

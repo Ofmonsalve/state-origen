@@ -12,7 +12,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* Layout: barra lateral fija con módulos agrupados (escritorio) y barra de pestañas inferior con botón central "Registrar" (móvil).
    El contenido vive en un lienzo de tarjetas; la jerarquía la marcan el rol y la tipografía, no las sombras. */
@@ -4828,16 +4828,17 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 /* ================= v114 · Identidad «Origen · Cafetal» =================
    Concepto: la portada de cada pantalla es un amanecer (Día) o una noche estrellada (Noche) sobre la cordillera
    cafetera, con neblina entre las montañas y curvas de nivel en oro. Debajo, el libro de la finca: papel marfil
-   (Día) o verde monte casi negro (Noche), tarjetas con canto de oro, cifras en Fraunces y lectura en Instrument Sans.
+   (Día) o verde monte casi negro (Noche), tarjetas con canto de oro, títulos en Instrument Serif, cifras y lectura en Geist.
    Colores de la finca: verde monte, oro de pergamino, marfil y rojo cereza solo para lo urgente.
    Solo cambia la apariencia: ninguna función, dato, Firebase ni rutina de precios cambia.
    Se genera con arte114.py desde v114.plantilla.css (los dibujos van como SVG en línea). */
 
 /* ---------- 1. Paleta y letras ---------- */
 html:root:not(#_) {
-  --f-display:'Fraunces', 'Iowan Old Style', Georgia, serif;
-  --f-body:'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --f-semi:var(--f-body); --f-mono:var(--f-body); --f-serif:var(--f-display); --i-serif:var(--f-display);
+  --f-display:'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-title:'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --f-body:'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-semi:var(--f-body); --f-mono:var(--f-body); --f-serif:var(--f-title); --i-serif:var(--f-title);
   --o-monte:#16291F; --o-monte-2:#1F3A2C; --o-monte-3:#2B4C3A; --o-oro:#C9973F; --o-oro-vivo:#E3B967; --o-oro-claro:#F1D59A;
   --o-marfil:#FBF6EC; --o-crema:#F3EADB; --o-crema-2:#CFC3AD; --o-cereza:#B23A2E;
   --o-oro-grad:linear-gradient(135deg, #F0CF85 0%, #D6A64E 45%, #B07F2E 100%);
@@ -4885,7 +4886,7 @@ html:root[data-sol95="1"]:not(#_) {
   --o-card-sh:0 0 0 1px rgba(120,95,55,.10), 0 1px 2px rgba(90,65,30,.05), 0 16px 36px -22px rgba(90,65,30,.32);
   --sh1:var(--o-card-sh); --sh2:0 1px 2px rgba(90,65,30,.08), 0 12px 30px rgba(90,65,30,.14); --sh3:0 2px 6px rgba(90,65,30,.1), 0 26px 60px rgba(90,65,30,.22);
   --shadow-1:var(--sh1); --shadow-2:var(--sh3);
-  --o-cielo:radial-gradient(150px 120px at 80% 46%, rgba(255,226,160,.85), rgba(246,196,112,.35) 38%, transparent 70%), radial-gradient(600px 160px at 70% 62%, rgba(240,196,120,.35), transparent 70%), linear-gradient(180deg, #1C3B33 0%, #2F5446 34%, #6C7F5F 62%, #C79E5E 100%);
+  --o-cielo:radial-gradient(70px 70px at 82% 40%, rgba(255,236,190,.95), rgba(246,206,128,.45) 40%, transparent 72%), radial-gradient(260px 150px at 82% 42%, rgba(240,200,120,.22), transparent 70%), linear-gradient(180deg, #12302A 0%, #1B4436 40%, #285A45 72%, #3A6B50 100%);
   --o-montes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='xMidYMax slice'%3E%0A%3Cpath fill='%2376916F' d='M0 150C110 128 200 138 320 112S540 70 690 98S930 140 1050 106S1160 86 1200 92V260H0Z'/%3E%0A%3Cellipse cx='420' cy='150' rx='520' ry='22' fill='%23FFF1D2' opacity='0.24'/%3E%0A%3Cellipse cx='980' cy='142' rx='420' ry='18' fill='%23FFF1D2' opacity='0.24'/%3E%0A%3Cpath fill='%2341604B' d='M0 190C130 166 250 182 380 158S620 126 770 152S1010 188 1200 150V260H0Z'/%3E%0A%3Cellipse cx='260' cy='192' rx='460' ry='16' fill='%23FFF1D2' opacity='0.19'/%3E%0A%3Cpath fill='%231D3528' d='M0 228C160 204 300 222 450 204S720 182 880 206S1080 230 1200 208V260H0Z'/%3E%0A%3C/svg%3E");
   --o-curvas-papel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='220' viewBox='0 0 900 220' fill='none' stroke='%23A67A2E' stroke-width='1'%3E%3Cpath stroke-opacity='0.130' d='M-10 150c80-34 140-40 196-22s100 24 162-12 156-62 304-34 200 10 300-20'/%3E%3Cpath stroke-opacity='0.115' d='M-10 126c80-34 140-40 196-22s100 24 162-12 156-62 304-34 200 10 300-20'/%3E%3Cpath stroke-opacity='0.100' d='M-10 102c80-34 140-40 196-22s100 24 162-12 156-62 304-34 200 10 300-20'/%3E%3Cpath stroke-opacity='0.085' d='M-10 78c80-34 140-40 196-22s100 24 162-12 156-62 304-34 200 10 300-20'/%3E%3Cpath stroke-opacity='0.070' d='M-10 54c80-34 140-40 196-22s100 24 162-12 156-62 304-34 200 10 300-20'/%3E%3Cpath stroke-opacity='0.055' d='M-10 30c80-34 140-40 196-22s100 24 162-12 156-62 304-34 200 10 300-20'/%3E%3C/svg%3E");
 }
@@ -5120,7 +5121,7 @@ html body:not(#_) .o114-sp > div { font-size:12px !important; margin-top:4px !im
 html body:not(#_) .o114-sp > div em { font:600 12px var(--f-body) !important; }
 
 /* ---------- 17. Tipografía: una sola voz para las cifras y jerarquía clara ---------- */
-/* cifras protagonistas: todas en Fraunces, peso medio, cifras alineadas */
+/* cifras protagonistas: todas en Geist, peso medio, cifras alineadas */
 html body:not(#_) :is(.p60-n, .m67-g article > b, .t42-kpi > b, .t42-kpi b:first-of-type, .pz-v, .sc .n, .kpi-v, .k19-v) { font-family:var(--f-display) !important; font-weight:440 !important; font-variant-numeric:tabular-nums lining-nums !important; letter-spacing:-.015em !important; }
 html body:not(#_) .m67-g article > b small, html body:not(#_) .t42-kpi > b small, html body:not(#_) .p60-n small { font-family:var(--f-body) !important; font-weight:500 !important; letter-spacing:0 !important; color:var(--accent) !important; }
 html body:not(#_) .m67-pri > b { color:var(--accent) !important; }
@@ -5270,6 +5271,30 @@ html body:not(#_) .o114-ext { display:grid; grid-template-columns:repeat(3,1fr);
 html body:not(#_) .o114-ext > div { padding:12px 12px 11px; border-radius:16px; background:rgba(244,238,227,.07); border:1px solid rgba(241,213,154,.18); }
 html body:not(#_) .o114-ext b { display:block; font:440 26px/1 var(--f-display); color:#F4EEE3; font-variant-numeric:lining-nums tabular-nums; }
 html body:not(#_) .o114-ext span { display:block; margin-top:6px; font:600 11px/1.25 var(--f-body); color:rgba(244,238,227,.62); }
+
+/* ---------- 22. Refinamiento: una sola voz tipográfica, portada nítida y controles finos ----------
+   Instrument Serif solo en títulos de pantalla y de tarjeta (elegancia editorial, sin negrita falsa).
+   Geist para todo lo demás: cifras grandes en peso ligero con números tabulares, como un tablero de banca privada. */
+html body:not(#_) :is(#page-title, .page-head h1, .content h1, .content h2, .content h3, .modal-box h2, .modal-box h3, .m112 header h3, .card .title, .card-title) { font-family:var(--f-title) !important; font-weight:400 !important; letter-spacing:-.005em !important; }
+html body:not(#_) #page-title { font-size:40px !important; line-height:1 !important; letter-spacing:-.01em !important; }
+html body:not(#_) .tb-eyebrow { font-family:var(--f-body) !important; font-weight:600 !important; }
+html body:not(#_) :is(.kpi-v, .k19-v, .dl b, .kv b, .cinta60 b) { font-family:var(--f-display) !important; font-weight:400 !important; letter-spacing:-.025em !important; }
+html body:not(#_) .o114-v { font-family:var(--f-display) !important; font-weight:300 !important; letter-spacing:-.028em !important; font-size:clamp(46px, 14vw, 58px) !important; text-shadow:none !important; }
+html body:not(#_) .o114-u { font-family:var(--f-body) !important; font-weight:400 !important; }
+html body:not(#_) :is(.o114-f b, .o114-ext b, .o114-sem b, .o114-fila b) { font-family:var(--f-display) !important; font-weight:400 !important; letter-spacing:-.03em !important; }
+html body:not(#_) .o114-sal em { font-family:var(--f-title) !important; font-size:22px !important; font-weight:400 !important; }
+html body:not(#_) .o114-k:not(#_) { font-size:11px !important; letter-spacing:.18em !important; font-weight:500 !important; }
+html body:not(#_) :is(.o114-d em) { font-weight:600; padding:2px 8px; font-variant-numeric:tabular-nums; }
+/* gráfica: línea fina con brillo suave y punto final que late */
+html body:not(#_) .o114-big .o114-linea { stroke-width:1.8 !important; filter:drop-shadow(0 0 6px rgba(241,213,154,.55)) !important; }
+html body:not(#_) .o114-big .o114-prom { stroke:rgba(246,239,226,.16) !important; }
+/* periodo: control segmentado de cristal, más bajo y más fino */
+html body:not(#_) .topbar .o114-rg { width:max-content; margin:14px auto 0 !important; padding:3px !important; gap:2px !important; background:rgba(4,12,8,.34) !important; border:1px solid rgba(246,239,226,.12); }
+html body:not(#_) .topbar .o114-rg button { flex:0 0 auto !important; min-height:30px !important; padding:0 16px !important; border:0 !important; background:transparent !important; color:rgba(246,239,226,.7) !important; font:500 12.5px var(--f-body) !important; }
+html body:not(#_) .topbar .o114-rg button.on { background:rgba(246,239,226,.94) !important; color:#14231B !important; box-shadow:0 2px 10px -4px rgba(0,0,0,.45) !important; }
+/* Día: la portada es un verde nítido de madrugada, sin bruma parda; la hoja sigue en marfil */
+html:root[data-sol95="1"] body:not(#_) .topbar::before { opacity:.30 !important; }
+html:root[data-sol95="1"] body:not(#_) .topbar { box-shadow:inset 0 -1px 0 rgba(241,213,154,.30), 0 20px 40px -28px rgba(18,40,30,.7) !important; }
 
 </style>
 
@@ -36339,11 +36364,18 @@ const movil114 = () => window.matchMedia('(max-width:760px)').matches;
 const quieto114 = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function serieFNC114() { let M = {}; try { M = mercado67() || {}; } catch (e) {} return { M, P: (M.historial || []).map(h => [String(h.fecha || '').slice(0, 10), n0(h.v)]).filter(p => p[0] && p[1] > 0) }; }
 function recorte114(P, r) { if (r === 'Todo' || P.length < 3) return P; const ult = parseFecha(P[P.length - 1][0]); const d = new Date(ult.getTime()); d.setUTCMonth(d.getUTCMonth() - (r === '1M' ? 1 : 3)); const lim = d.toISOString().slice(0, 10); const Q = P.filter(p => p[0] >= lim); return Q.length >= 2 ? Q : P; }
+function suave114(Q) { if (Q.length < 3) return Q.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+  const n = Q.length, m = new Array(n), dk = []; for (let i = 0; i < n - 1; i++) dk.push((Q[i + 1][1] - Q[i][1]) / ((Q[i + 1][0] - Q[i][0]) || 1));
+  m[0] = dk[0]; m[n - 1] = dk[n - 2]; for (let i = 1; i < n - 1; i++) m[i] = dk[i - 1] * dk[i] <= 0 ? 0 : (dk[i - 1] + dk[i]) / 2;
+  for (let i = 0; i < n - 1; i++) { if (!dk[i]) { m[i] = m[i + 1] = 0; continue; } const a = m[i] / dk[i], b = m[i + 1] / dk[i], h = a * a + b * b; if (h > 9) { const t = 3 / Math.sqrt(h); m[i] = t * a * dk[i]; m[i + 1] = t * b * dk[i]; } }
+  let d = 'M' + Q[0][0].toFixed(1) + ',' + Q[0][1].toFixed(1);
+  for (let i = 0; i < n - 1; i++) { const h = (Q[i + 1][0] - Q[i][0]) / 3; d += ` C${(Q[i][0] + h).toFixed(1)},${(Q[i][1] + m[i] * h).toFixed(1)} ${(Q[i + 1][0] - h).toFixed(1)},${(Q[i + 1][1] - m[i + 1] * h).toFixed(1)} ${Q[i + 1][0].toFixed(1)},${Q[i + 1][1].toFixed(1)}`; }
+  return d; }
 function grande114(P) { const W = 360, H = 150, T = 14, Bm = 8; const V = P.map(p => p[1]), mn = Math.min(...V), mx = Math.max(...V), rg = (mx - mn) || 1;
   const x = i => i * W / (P.length - 1), y = v => T + (H - T - Bm) * (1 - (v - mn) / rg);
-  const d = P.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(p[1]).toFixed(1)).join(' ');
+  const d = suave114(P.map((p, i) => [x(i), y(p[1])]));
   const prom = V.reduce((a, b) => a + b, 0) / V.length;
-  return { W, H, x, y, svg: `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="o114-big" aria-hidden="true"><defs><linearGradient id="o114bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D59A" stop-opacity=".42"/><stop offset="1" stop-color="#F1D59A" stop-opacity="0"/></linearGradient></defs>
+  return { W, H, x, y, svg: `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="o114-big" aria-hidden="true"><defs><linearGradient id="o114bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D59A" stop-opacity=".26"/><stop offset=".55" stop-color="#F1D59A" stop-opacity=".07"/><stop offset="1" stop-color="#F1D59A" stop-opacity="0"/></linearGradient></defs>
     <line x1="0" x2="${W}" y1="${y(prom).toFixed(1)}" y2="${y(prom).toFixed(1)}" class="o114-prom" vector-effect="non-scaling-stroke"/>
     <path d="${d} L${W},${H} L0,${H} Z" fill="url(#o114bg)" class="o114-area"/><path d="${d}" class="o114-linea" pathLength="1" vector-effect="non-scaling-stroke"/>
     <line class="o114-cur" x1="0" x2="0" y1="0" y2="${H}" vector-effect="non-scaling-stroke" style="display:none"/></svg>` }; }

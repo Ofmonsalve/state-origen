@@ -55,11 +55,18 @@ const movil114 = () => window.matchMedia('(max-width:760px)').matches;
 const quieto114 = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function serieFNC114() { let M = {}; try { M = mercado67() || {}; } catch (e) {} return { M, P: (M.historial || []).map(h => [String(h.fecha || '').slice(0, 10), n0(h.v)]).filter(p => p[0] && p[1] > 0) }; }
 function recorte114(P, r) { if (r === 'Todo' || P.length < 3) return P; const ult = parseFecha(P[P.length - 1][0]); const d = new Date(ult.getTime()); d.setUTCMonth(d.getUTCMonth() - (r === '1M' ? 1 : 3)); const lim = d.toISOString().slice(0, 10); const Q = P.filter(p => p[0] >= lim); return Q.length >= 2 ? Q : P; }
+function suave114(Q) { if (Q.length < 3) return Q.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+  const n = Q.length, m = new Array(n), dk = []; for (let i = 0; i < n - 1; i++) dk.push((Q[i + 1][1] - Q[i][1]) / ((Q[i + 1][0] - Q[i][0]) || 1));
+  m[0] = dk[0]; m[n - 1] = dk[n - 2]; for (let i = 1; i < n - 1; i++) m[i] = dk[i - 1] * dk[i] <= 0 ? 0 : (dk[i - 1] + dk[i]) / 2;
+  for (let i = 0; i < n - 1; i++) { if (!dk[i]) { m[i] = m[i + 1] = 0; continue; } const a = m[i] / dk[i], b = m[i + 1] / dk[i], h = a * a + b * b; if (h > 9) { const t = 3 / Math.sqrt(h); m[i] = t * a * dk[i]; m[i + 1] = t * b * dk[i]; } }
+  let d = 'M' + Q[0][0].toFixed(1) + ',' + Q[0][1].toFixed(1);
+  for (let i = 0; i < n - 1; i++) { const h = (Q[i + 1][0] - Q[i][0]) / 3; d += ` C${(Q[i][0] + h).toFixed(1)},${(Q[i][1] + m[i] * h).toFixed(1)} ${(Q[i + 1][0] - h).toFixed(1)},${(Q[i + 1][1] - m[i + 1] * h).toFixed(1)} ${Q[i + 1][0].toFixed(1)},${Q[i + 1][1].toFixed(1)}`; }
+  return d; }
 function grande114(P) { const W = 360, H = 150, T = 14, Bm = 8; const V = P.map(p => p[1]), mn = Math.min(...V), mx = Math.max(...V), rg = (mx - mn) || 1;
   const x = i => i * W / (P.length - 1), y = v => T + (H - T - Bm) * (1 - (v - mn) / rg);
-  const d = P.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(p[1]).toFixed(1)).join(' ');
+  const d = suave114(P.map((p, i) => [x(i), y(p[1])]));
   const prom = V.reduce((a, b) => a + b, 0) / V.length;
-  return { W, H, x, y, svg: `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="o114-big" aria-hidden="true"><defs><linearGradient id="o114bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D59A" stop-opacity=".42"/><stop offset="1" stop-color="#F1D59A" stop-opacity="0"/></linearGradient></defs>
+  return { W, H, x, y, svg: `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="o114-big" aria-hidden="true"><defs><linearGradient id="o114bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D59A" stop-opacity=".26"/><stop offset=".55" stop-color="#F1D59A" stop-opacity=".07"/><stop offset="1" stop-color="#F1D59A" stop-opacity="0"/></linearGradient></defs>
     <line x1="0" x2="${W}" y1="${y(prom).toFixed(1)}" y2="${y(prom).toFixed(1)}" class="o114-prom" vector-effect="non-scaling-stroke"/>
     <path d="${d} L${W},${H} L0,${H} Z" fill="url(#o114bg)" class="o114-area"/><path d="${d}" class="o114-linea" pathLength="1" vector-effect="non-scaling-stroke"/>
     <line class="o114-cur" x1="0" x2="0" y1="0" y2="${H}" vector-effect="non-scaling-stroke" style="display:none"/></svg>` }; }
