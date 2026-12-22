@@ -72,7 +72,7 @@ blockquote{margin:10px 0 0;padding:12px 14px;border-left:3px solid var(--oro);ba
         <div class="val">${fmt(R.valor)}</div>
         <div class="cuenta">${num(R.kg)} kg de cereza${kilo ? `<em>×</em>${fmt(R.vKilo)} el kilo` : R.modo === 'jornal' ? `<em>·</em>jornal de ${fmt(R.vJornal)}` : ''}${R.alim ? ' · incluye alimentación' : ''}</div>${cta}</section>
       <section class="resp" id="resp"></section>
-      <details class="det"><summary>Ver el detalle de la liquidación</summary><div class="sec"><p class="ojo">Por lote</p>${lotes}</div>${pes}
+      <details class="det" open><summary>Ver el detalle de la liquidación</summary><div class="sec"><p class="ojo">Por lote</p>${lotes}</div>${pes}
         ${R.horas ? `<div class="sec"><p class="ojo">Jornada</p><div class="fila"><span>${R.ini && R.fin ? esc(R.ini) + ' a ' + esc(R.fin) : 'Horas trabajadas'}</span><b>${num(R.horas)} h${R.kgh ? ' · ' + num(R.kgh) + ' kg/h' : ''}</b></div></div>` : ''}
         <div class="sec"><p class="ojo">Estado de cuenta</p><div class="fila"><span>Ganado sin liquidar · ${num(R.kgAc)} kg</span><b>${fmt(R.bruto)}</b></div><div class="fila"><span>Anticipos y préstamos</span><b>${R.ant ? '−' + fmt(R.ant) : '$0'}</b></div><div class="fila total"><span>Neto a su favor</span><b>${fmt(R.neto)}</b></div></div>
         <p class="ver">${R.codigo ? 'Registro ' + esc(R.codigo) + ' · ' : ''}${d.version > 1 ? 'Liquidación corregida, versión ' + d.version : 'Versión ' + d.version}</p></details>
