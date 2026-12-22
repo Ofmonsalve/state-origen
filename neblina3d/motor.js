@@ -288,7 +288,7 @@ export async function createFinca(el, D, opt = {}) {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const camera = new THREE.PerspectiveCamera(40, 1, .5, 20000);
   const sky = new Sky(); sky.scale.setScalar(9000); scene.add(sky); const su = sky.material.uniforms; su.turbidity.value = 5; su.rayleigh.value = 1.4; su.mieCoefficient.value = .005; su.mieDirectionalG.value = .85;
-  scene.fog = new THREE.FogExp2(0xd5dfe2, 1.05 / SIZE);
+  scene.fog = new THREE.FogExp2(0xd5dfe2, .66 / SIZE);
 
   // terreno con la textura que pinta la app
   const geo = new THREE.PlaneGeometry(SIZE, SIZE, G, G); geo.rotateX(-Math.PI / 2);
@@ -330,6 +330,24 @@ export async function createFinca(el, D, opt = {}) {
   const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), sv = new THREE.Vector3(), pv = new THREE.Vector3(), colT = new THREE.Color();
   const placeTrees = () => { arb.forEach((t, i) => { const [x, z] = toS(t.x, t.y), s = t.r || 3, a = t.alto || s * 1.6; pv.set(x, yOf(t.x, t.y) + Math.max(s * .7, a * EX - s * .6), z); sv.set(s, s * (.85 + (i % 7) * .05) * Math.max(.8, Math.min(1.4, EX)), s); m4.compose(pv, q4, sv); trees.setMatrixAt(i, m4); }); trees.count = arb.length; trees.instanceMatrix.needsUpdate = true; };
   arb.forEach((t, i) => trees.setColorAt(i, colT.set(t.col || '#2c4a2a'))); placeTrees(); scene.add(trees);
+  // troncos de los árboles grandes
+  const trunkGeo = new THREE.CylinderGeometry(.16, .24, 1, 6), trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3626, roughness: 1 });
+  const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, Math.max(1, arb.length)); trunks.castShadow = true;
+  const placeTrunks = () => { let n = 0; arb.forEach((t, i) => { const s = t.r || 3, a = t.alto || s * 1.6; const hT = Math.max(s * .7, a * EX - s * .6); if (hT < 1.2) return; const [x, z] = toS(t.x, t.y);
+    pv.set(x, yOf(t.x, t.y) + hT / 2, z); sv.set(s * .9, hT, s * .9); m4.compose(pv, q4, sv); trunks.setMatrixAt(n++, m4); }); trunks.count = n; trunks.instanceMatrix.needsUpdate = true; };
+  placeTrunks(); scene.add(trunks);
+  // cafetos: cada planta del lote, en sus surcos
+  const shrubGeo = new THREE.IcosahedronGeometry(1, mobile ? 0 : 1), shrubMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .85, flatShading: true });
+  let plantas = [], shrubs = null, plantSel = null;
+  function setPlantas(list) {
+    plantas = list || []; if (shrubs) { scene.remove(shrubs); shrubs.dispose(); shrubs = null; } if (!plantas.length) return;
+    shrubs = new THREE.InstancedMesh(shrubGeo, shrubMat, plantas.length); shrubs.castShadow = !mobile || plantas.length < 6000; shrubs.receiveShadow = true;
+    plantas.forEach((p, i) => shrubs.setColorAt(i, colT.set(p.col || '#2f5e2a'))); placeShrubs(); scene.add(shrubs);
+  }
+  function placeShrubs() { if (!shrubs) return; plantas.forEach((p, i) => { const [x, z] = toS(p.x, p.y), r = (p.r || .62) * (p.cod === plantSel ? 1.6 : 1), h = (p.h || 1.7) * (p.cod === plantSel ? 1.25 : 1);
+    pv.set(x, yOf(p.x, p.y) + h * .5 * Math.max(1, EX * .75), z); sv.set(r, h * .5 * Math.max(1, EX * .75), r); m4.compose(pv, q4, sv); shrubs.setMatrixAt(i, m4); }); shrubs.instanceMatrix.needsUpdate = true; }
+  function colorPlantas(fn) { if (!shrubs) return; plantas.forEach((p, i) => { const c = fn(p); if (c) { p.col = c; shrubs.setColorAt(i, colT.set(c)); } }); if (shrubs.instanceColor) shrubs.instanceColor.needsUpdate = true; }
+  setPlantas(D.plantas);
 
   // construcciones de los puntos de la finca
   const grpB = new THREE.Group(); scene.add(grpB);
@@ -392,19 +410,21 @@ export async function createFinca(el, D, opt = {}) {
     anim = now => { const k = Math.min(1, (now - st) / dur), e = ease(k); controls.target.lerpVectors(t0, t1, e); camera.position.lerpVectors(c0, c1, e).y += Math.sin(k * Math.PI) * c0.distanceTo(c1) * .15; if (k >= 1) anim = null; };
   }
   const center = () => { const [x, z] = toS(D.fx ?? D.cx, D.fy ?? D.cy); return new THREE.Vector3(x, yOf(D.fx ?? D.cx, D.fy ?? D.cy), z); };
-  const homeDist = () => Math.min(SIZE * .9, (D.r || 120) * 2.7 + 120) * (el.clientWidth < 520 ? 1.4 : 1);
-  function home(dur = 1200) { moveCam(center(), homeDist(), THREE.MathUtils.degToRad(54), D.az ?? .6, dur); }
+  const homeDist = () => Math.min(SIZE * .85, (D.r || 120) * .62 * 4.2 + 200) * (el.clientWidth < 520 ? 1.08 : 1);
+  function home(dur = 1200) { moveCam(center(), homeDist(), THREE.MathUtils.degToRad(60), D.az ?? .6, dur); }
   controls.target.copy(center()); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(homeDist() * 1.5, THREE.MathUtils.degToRad(64), (D.az ?? .6) - .5)); controls.update();
   home(1800);
   controls.autoRotate = false; controls.autoRotateSpeed = .35;
-  function flyTo(x, y, dist) { const [sx, sz] = toS(x, y); moveCam(new THREE.Vector3(sx, yOf(x, y), sz), dist || Math.max(90, (D.r || 120) * 1.4), THREE.MathUtils.degToRad(50), controls.getAzimuthalAngle()); }
+  function flyTo(x, y, dist, polar) { const [sx, sz] = toS(x, y); moveCam(new THREE.Vector3(sx, yOf(x, y), sz), dist || Math.max(90, (D.r || 120) * 1.4), THREE.MathUtils.degToRad(polar || 52), controls.getAzimuthalAngle()); }
 
   // clic sobre el terreno: la app decide qué lote es
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const pick = ev => { const r = renderer.domElement.getBoundingClientRect(); ndc.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, camera); const t = ray.intersectObject(terrain)[0]; return t ? [t.point.x + D.cx, -t.point.z + D.cy] : null; };
   let downAt = null, lastMove = 0;
   renderer.domElement.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; controls.autoRotate = false; });
-  renderer.domElement.addEventListener('pointerup', e => { if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return; const w = pick(e); if (w && opt.onPick) opt.onPick(w[0], w[1]); });
+  renderer.domElement.addEventListener('pointerup', e => { if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return; const w = pick(e);
+    if (shrubs && opt.onPlant) { const h = ray.intersectObject(shrubs)[0]; if (h && h.instanceId != null && plantas[h.instanceId]) { opt.onPlant(plantas[h.instanceId].cod); return; } }
+    if (w && opt.onPick) opt.onPick(w[0], w[1]); });
   renderer.domElement.addEventListener('pointermove', e => { const now = performance.now(); if (now - lastMove < 70 || e.buttons) return; lastMove = now; if (!opt.onCursor) return; const w = pick(e); if (w) opt.onCursor(w[0], w[1], D.H(w[0], w[1])); });
 
   // tamaño y bucle
@@ -416,15 +436,18 @@ export async function createFinca(el, D, opt = {}) {
     if (anim) anim(now); controls.update(); const t = (now - t0) / 1000; mistT.offset.set(t * .004, t * .002);
     mist.visible = mist2.visible = Lyr.mist;
     const w = el.clientWidth, h = el.clientHeight, dist = camera.position.distanceTo(controls.target);
-    tags.forEach(g => { v.copy(g.v).project(camera); const vis = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 && (Lyr.labels || g.id === selId) && (!g.home || dist < (D.r || 120) * 2.4);
+    tags.forEach(g => { v.copy(g.v).project(camera); const vis = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 && (Lyr.labels || g.id === selId) && (!g.home || dist < (D.r || 120) * 2.4) && !(g.home && dist < (D.r || 120) * .9 && g.d.textContent !== (D.puntos[0] || {}).nombre);
       g.d.style.display = vis ? '' : 'none'; if (vis) g.d.style.transform = `translate(${(v.x + 1) / 2 * w}px,${(1 - v.y) / 2 * h}px)`; });
     if (opt.onFrame) opt.onFrame();
     renderer.render(scene, camera);
   }
   raf = requestAnimationFrame(frame);
   return {
-    setHour, home, flyTo, select,
-    setExag(e) { EX = e; U.uEx.value = e; setHeights(); buildSkirt(); placeTrees(); placeBuild(); placeMist(); buildTags(); select(selId); },
+    setHour, home, flyTo, select, setPlantas, colorPlantas,
+    selPlanta(cod) { plantSel = cod; placeShrubs(); },
+    _cam() { return { polar: controls.getPolarAngle() * 180 / Math.PI, dist: camera.position.distanceTo(controls.target), ty: controls.target.y, cy: camera.position.y, size: SIZE, ex: EX, zr: [D.zMin, D.zRef, D.zMax] }; },
+    homeAt(x, y, dist, polar) { D.fx = x; D.fy = y; const [sx, sz] = toS(x, y); moveCam(new THREE.Vector3(sx, yOf(x, y), sz), dist, THREE.MathUtils.degToRad(polar || 55), controls.getAzimuthalAngle()); },
+    setExag(e) { EX = e; U.uEx.value = e; setHeights(); buildSkirt(); placeTrees(); placeTrunks(); placeShrubs(); placeBuild(); placeMist(); buildTags(); select(selId); },
     setLayer(k, on) { if (k === 'contour') U.uContour.value = on ? 1 : 0; else Lyr[k] = on; },
     setTexture(cv) { const nt = new THREE.CanvasTexture(cv); nt.colorSpace = THREE.SRGBColorSpace; nt.anisotropy = tex.anisotropy; mat.map = nt; mat.needsUpdate = true; tex.dispose(); tex = nt; },
     spin(on) { controls.autoRotate = on; },
@@ -433,7 +456,7 @@ export async function createFinca(el, D, opt = {}) {
     north() { moveCam(controls.target.clone(), camera.position.distanceTo(controls.target), controls.getPolarAngle(), 0, 700); },
     heading() { return controls.getAzimuthalAngle(); },
     snapshot() { renderer.render(scene, camera); return renderer.domElement.toDataURL('image/jpeg', .9); },
-    dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); renderer.dispose(); pmrem.dispose(); envRT && envRT.dispose(); geo.dispose(); tex.dispose(); renderer.domElement.remove(); layer.remove(); }
+    dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); if (shrubs) shrubs.dispose(); trees.dispose(); trunks.dispose(); renderer.dispose(); pmrem.dispose(); envRT && envRT.dispose(); geo.dispose(); tex.dispose(); renderer.domElement.remove(); layer.remove(); }
   };
 }
 
