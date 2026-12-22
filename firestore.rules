@@ -1,6 +1,9 @@
 rules_version = '2';
 // State Origen · reglas de la base de datos (v104 + equipo de agentes)
 // · Cada persona lee y escribe solo sus datos, en usuarios/{su uid}/..., como en la v104.
+// · Visto bueno del recolector (v115): cada liquidación del día vive en recibos/{enlace}. Quien tiene el enlace
+//   la lee y solo puede responder una vez por versión: aceptarla o dejar una observación. Las cifras solo las
+//   escribe el dueño de la finca, y solo él puede listar sus liquidaciones.
 // · Lo que escriben los agentes (ejecuciones y propuestas) lo escribe solo el servidor,
 //   con su cuenta de servicio, que no pasa por estas reglas. La persona lo lee,
 //   y de una propuesta pendiente solo puede cambiar su decisión.
@@ -24,6 +27,21 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'decididaEn', 'nota'])
         && request.resource.data.decididaEn == request.time
         && (!('nota' in request.resource.data) || (request.resource.data.nota is string && request.resource.data.nota.size() <= 500));
+    }
+
+    // Visto bueno del recolector
+    match /recibos/{t} {
+      allow get: if true;
+      allow list: if request.auth != null && resource.data.dueno == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.dueno == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.dueno == request.auth.uid;
+      allow update: if (request.auth != null && resource.data.dueno == request.auth.uid && request.resource.data.dueno == request.auth.uid)
+        || (resource.data.estado == 'pendiente'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'respuesta', 'respondidoEn'])
+          && request.resource.data.respondidoEn == request.time
+          && ((request.resource.data.estado == 'aceptada' && request.resource.data.respuesta == null)
+            || (request.resource.data.estado == 'observada' && request.resource.data.respuesta is string
+              && request.resource.data.respuesta.size() > 0 && request.resource.data.respuesta.size() <= 600)));
     }
   }
 }

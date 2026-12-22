@@ -16,6 +16,6 @@ def rep(a, b, cnt=1):
 exec(P('ajustes115.py'))
 rep("\n</style>", "\n" + P("v115.css") + "\n</style>")
 M = "/* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */"
-rep(M, P('arreglos115.js') + "\n" + P('whatsapp115.js') + "\n" + P('periodo115.js') + "\n" + P('tarjeta115.js') + "\n" + M)
+rep(M, P('arreglos115.js') + "\n" + P('whatsapp115.js') + "\n" + P('periodo115.js') + "\n" + P('tarjeta115.js') + "\n" + P('recibo115.js') + "\n" + M)
 open(os.path.join(B, 'state-origen-v115.html'), 'w', encoding='utf-8').write(s)
 print('v115 ok', len(s))

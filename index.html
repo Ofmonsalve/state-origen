@@ -5418,6 +5418,16 @@ html body:not(#_) .t115-a { display:flex; gap:8px; }
 .t115-est button.on{opacity:1;background:#1F3B2C;color:#F6EFE2;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 html[data-sol95="1"] .t115-est button.on{background:#1F3B2C;color:#F6EFE2}
 .t115-i.t115-cambio img{opacity:.45;transition:opacity .2s}
+/* v115 · caras de la tarjeta, momento del envío y visto bueno */
+.t115-c{display:flex;gap:4px;margin:0 0 8px}.t115-c button{flex:1;min-height:34px;border-radius:999px;border:1px solid var(--line,rgba(127,127,127,.25));background:transparent;color:inherit;opacity:.7;font:600 12.5px/1 Geist,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer}
+.t115-c button.on{opacity:1;background:var(--surface-2,rgba(127,127,127,.14));border-color:transparent}
+.t115-m{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 4px;font:500 13px/1.3 Geist,system-ui,sans-serif;opacity:.9}.t115-m .t115-est{margin:0}.t115-m .t115-est button{padding:8px 12px}
+.r115-e{display:block;margin-top:3px;font-style:normal;font-size:12.5px;opacity:.75}.r115-e.ok{color:#5FA875;opacity:1}.r115-e.obs{color:#D8735E;opacity:1}
+.r115-q{margin:12px 0;padding:12px 14px;border-left:3px solid #C99A45;background:rgba(127,127,127,.08);border-radius:0 12px 12px 0;font:italic 400 18px/1.45 "Instrument Serif",Georgia,serif}
+.r115-k{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:10px 0;font-size:14px}.r115-k span{opacity:.7}.r115-k b{font-weight:600;text-align:right}
+.r115-p{margin:8px 0 4px;padding-left:20px;font-size:14px;line-height:1.5;opacity:.88}.r115-p li{margin:4px 0}
+.r115-hoy{margin:0 0 12px}.r115-c{border-color:rgba(216,115,94,.45) !important}.r115-i{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #D8735E;color:#D8735E;font:700 16px/1 Geist,system-ui,sans-serif}
+.r115-s header b{color:#D8735E}
 
 </style>
 
@@ -36977,12 +36987,12 @@ const TEMA115 = {
   dia: { cielo: ['#F7E7C6', '#F3ECDC', '#EEF0E4'], sierra: ['#A9BBA0', '#7F9A80', '#4E6E57'], niebla: 'rgba(255,253,246,.55)', astro: '#F2C66D', estrellas: false,
     fondo: ['#FBF7EF', '#F6F0E4', '#F1E9DA'], tinta: '#1B2A20', suave: 'rgba(27,42,32,.70)', tenue: 'rgba(27,42,32,.50)', oro: '#9A6A1E', oroT: '#8A5E18', oroG: ['#B98A3A', '#7E5414'],
     vidrio: 'rgba(255,255,255,.72)', canto: 'rgba(154,106,30,.30)', canto2: 'rgba(27,42,32,.12)', sep: 'rgba(27,42,32,.10)', bien: '#2F7D4A', mal: '#B23A2E', medio: '#A96F0C', sello: '#1F3B2C', selloT: '#F6EFE2', qrF: '#FFFFFF', qrT: '#1B2A20', marco: 'rgba(154,106,30,.22)', barra: 'rgba(31,59,44,.22)' } };
-function dibujarTarjeta115(D, estilo) { const T = TEMA115[estilo === 'dia' ? 'dia' : 'noche'], dia = estilo === 'dia';
+function dibujarTarjeta115(D, estilo, rev) { const T = TEMA115[estilo === 'dia' ? 'dia' : 'noche'], dia = estilo === 'dia';
   const hm = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
   const conHora = D.pesadas.filter(p => hm(p.h) != null), PL = D.porLote.length > 3 ? [...D.porLote.slice(0, 2), ['Otros ' + (D.porLote.length - 2) + ' lotes', D.porLote.slice(2).reduce((a, [, o]) => ({ kg: a.kg + o.kg, v: a.v + o.v, n: a.n + o.n }), { kg: 0, v: 0, n: 0 })]] : D.porLote;
   // ---- composición: cada bloque sabe su alto
   const W = 1080, M = 84, F = 28; const Y = {}; let yy = 0;
-  Y.portada = F; Y.finPortada = 660; yy = 700;
+  Y.portada = F; Y.finPortada = rev ? 380 : 660; yy = Y.finPortada + 40;
   Y.valor = yy; const vh = 500; yy += vh + 156;
   Y.ind = yy; yy += 60 + 360 + 90;
   if (conHora.length >= 2) { Y.jor = yy; yy += 60 + 210 + 40; }
@@ -37011,7 +37021,7 @@ function dibujarTarjeta115(D, estilo) { const T = TEMA115[estilo === 'dia' ? 'di
   g.fillStyle = grad(0, H, T.fondo); g.fillRect(0, 0, W, H);
   for (let i = 0; i < 2600; i++) { g.fillStyle = dia ? 'rgba(90,64,24,.028)' : 'rgba(255,255,255,.018)'; g.fillRect(rnd() * W, rnd() * H, 1.2, 1.2); }
   // ---- portada: cielo, astro, cordillera, curvas de nivel y rama de café
-  const PH = Y.finPortada; g.save(); g.beginPath(); g.rect(0, 0, W, PH); g.clip();
+  const PH = Y.finPortada; const dN = rev ? -270 : 0; g.save(); g.beginPath(); g.rect(0, 0, W, PH); g.clip(); if (rev) { g.lineWidth = 1.1; for (let k = 0; k < 9; k++) { g.strokeStyle = T.canto2; g.globalAlpha = .5 + k * .05; g.beginPath(); for (let x = 0; x <= W; x += 10) { const y = 150 + k * 26 - 34 * Math.sin(x / 190 + k * .45) - 9 * Math.sin(x / 57 + k); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } g.globalAlpha = 1; } else {
   g.fillStyle = grad(F, PH, T.cielo); g.fillRect(0, 0, W, PH);
   const ax0 = 520, ay0 = 210; const halo = g.createRadialGradient(ax0, ay0, 8, ax0, ay0, 340); halo.addColorStop(0, dia ? 'rgba(255,212,135,.75)' : 'rgba(241,213,154,.30)'); halo.addColorStop(.3, dia ? 'rgba(255,212,135,.20)' : 'rgba(241,213,154,.07)'); halo.addColorStop(1, 'rgba(241,213,154,0)'); g.fillStyle = halo; g.fillRect(0, 0, W, PH);
   if (T.estrellas) for (let i = 0; i < 120; i++) { const sx = rnd() * W, sy = rnd() * 320 + 30, r = rnd() * 1.5 + .3; g.beginPath(); g.arc(sx, sy, r, 0, Math.PI * 2); g.fillStyle = `rgba(246,239,226,${.2 + rnd() * .55})`; g.fill(); }
@@ -37033,10 +37043,10 @@ function dibujarTarjeta115(D, estilo) { const T = TEMA115[estilo === 'dia' ? 'di
     g.shadowBlur = 10; g.shadowOffsetY = 4;
     [[.3, ['roja', 'roja', 'pinton', 'roja', 'verde']], [.62, ['roja', 'pinton', 'roja', 'verde']], [.9, ['verde', 'roja', 'pinton']]].forEach(([t, ts]) => { const [x, y] = bz(t); ts.forEach((tp, i) => { const an = -1.1 + i * .62, rr = 13 + (i % 2) * 2; cereza(x + Math.cos(an) * 20 - 4, y + 16 + Math.sin(an) * 12 + i * 2, rr, tp); }); });
     g.restore(); }
-  g.restore();
+  } g.restore();
   { const lg = g.createLinearGradient(F, 0, W - F, 0); lg.addColorStop(0, 'rgba(227,185,103,0)'); lg.addColorStop(.5, 'rgba(227,185,103,.9)'); lg.addColorStop(1, 'rgba(227,185,103,0)'); g.fillStyle = lg; g.fillRect(F, PH - 1, W - 2 * F, 2); }
   // ---- encabezado
-  const cab = dia ? '#1B2A20' : '#F7F0E3', cabS = dia ? 'rgba(27,42,32,.64)' : 'rgba(246,239,226,.66)', cabO = dia ? '#8A5E18' : '#F1D59A';
+  const cab = dia || rev ? T.tinta : '#F7F0E3', cabS = dia ? 'rgba(27,42,32,.64)' : 'rgba(246,239,226,.66)', cabO = dia ? '#8A5E18' : '#F1D59A';
   g.save(); g.translate(M + 16, 112); g.rotate(.5); const gb = g.createLinearGradient(-18, -24, 18, 24); gb.addColorStop(0, '#F3D693'); gb.addColorStop(1, '#A87A2F'); g.fillStyle = gb; g.beginPath(); g.ellipse(0, 0, 17, 23, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = dia ? '#F7EBD2' : '#16291F'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(1, -21); g.bezierCurveTo(-8, -7, 8, 7, -1, 21); g.stroke(); g.restore();
   txt(ajusta(D.finca.toUpperCase(), '600 28px ' + SANS, 420), M + 50, 110, '600 28px ' + SANS, cabO, 'left', 7);
   if (D.lugar) txt(ajusta(D.lugar, '500 21px ' + SANS, 420), M + 50, 142, '500 21px ' + SANS, cabS, 'left', 1);
@@ -37046,13 +37056,13 @@ function dibujarTarjeta115(D, estilo) { const T = TEMA115[estilo === 'dia' ? 'di
   [[F + 30, F + 30, 1, 1], [W - F - 30, F + 30, -1, 1]].forEach(([x, y, sx, sy]) => { linea(x, y, x + 22 * sx, y, cabS, 1.2); linea(x, y, x, y + 22 * sy, cabS, 1.2); });
   // ---- nombre y distintivos
   g.save(); g.shadowColor = 'rgba(6,14,9,.5)'; g.shadowBlur = 20;
-  txt('COMPROBANTE DE RECOLECCIÓN', M, 470, '600 22px ' + SANS, '#F1D59A', 'left', 7);
-  let nomV = D.x.p.nombre; { const MAXN = W - 2 * M; const pw = nomV.trim().split(/\s+/); let f = encaja(nomV, '400', SERIF, MAXN, 124, 84); if (ancho(nomV, f) > MAXN && pw.length >= 3) { nomV = pw[0] + ' ' + pw[pw.length >= 4 ? pw.length - 2 : pw.length - 1]; f = encaja(nomV, '400', SERIF, MAXN, 124, 70); } txt(ajusta(nomV, f, MAXN), M - 4, 566, f, '#FBF6EC'); }
+  if (rev) g.shadowColor = 'transparent'; txt(rev ? 'DETALLE DE LA LIQUIDACIÓN' : 'COMPROBANTE DE RECOLECCIÓN', M, 470 + dN, '600 22px ' + SANS, rev ? T.oro : '#F1D59A', 'left', 7);
+  let nomV = D.x.p.nombre; { const MAXN = W - 2 * M; const pw = nomV.trim().split(/\s+/); let f = encaja(nomV, '400', SERIF, MAXN, 124, 84); if (ancho(nomV, f) > MAXN && pw.length >= 3) { nomV = pw[0] + ' ' + pw[pw.length >= 4 ? pw.length - 2 : pw.length - 1]; f = encaja(nomV, '400', SERIF, MAXN, 124, 70); } txt(ajusta(nomV, f, MAXN), M - 4, 566 + dN, f, rev ? T.tinta : '#FBF6EC'); }
   g.restore();
   let cx = M; const chips = [D.cod, D.ciclo, D.cond && D.cond !== 'Normal' ? D.cond : ''].filter(Boolean);
   const pues = D.nPers > 1 && D.puesto <= 3 ? (D.puesto === 1 ? 'Mejor del día' : 'Puesto ' + D.puesto + ' de ' + D.nPers) : '';
-  if (pues) { const w = ancho(pues, '600 20px ' + SANS, 1) + 34; caja(cx, 594, w, 40, 20, '#E3B967'); txt(pues, cx + 17, 621, '600 20px ' + SANS, '#1A140B', 'left', 1); cx += w + 10; }
-  chips.forEach(t => { const w = ancho(t, '500 20px ' + SANS) + 32; if (cx + w > W - M) return; caja(cx, 594, w, 40, 20, 'rgba(255,248,236,.10)', 'rgba(241,213,154,.48)', 1.3); txt(t, cx + 16, 621, '500 20px ' + SANS, 'rgba(251,246,236,.94)'); cx += w + 10; });
+  if (pues) { const w = ancho(pues, '600 20px ' + SANS, 1) + 34; caja(cx, 594 + dN, w, 40, 20, '#E3B967'); txt(pues, cx + 17, 621 + dN, '600 20px ' + SANS, '#1A140B', 'left', 1); cx += w + 10; }
+  chips.forEach(t => { const w = ancho(t, '500 20px ' + SANS) + 32; if (cx + w > W - M) return; caja(cx, 594 + dN, w, 40, 20, rev ? T.vidrio : 'rgba(255,248,236,.10)', rev ? T.canto : 'rgba(241,213,154,.48)', 1.3); txt(t, cx + 16, 621 + dN, '500 20px ' + SANS, rev ? T.tinta : 'rgba(251,246,236,.94)'); cx += w + 10; });
   // ---- panel de valor: la cuenta del día con fondo guilloché
   { const x = M - 14, y = Y.valor, w = W - 2 * M + 28, h = vh; sombra(true); caja(x, y, w, h, 34, dia ? '#FFFFFF' : '#13251B'); sombra(false);
     g.save(); g.beginPath(); g.roundRect(x, y, w, h, 34); g.clip();
@@ -37128,33 +37138,198 @@ function dibujarTarjeta115(D, estilo) { const T = TEMA115[estilo === 'dia' ? 'di
     oroTxt(iniciales(nomV), mx2, my2 + 20, '400 56px ' + SERIF, 'center', 50);
     oroTxt('State Origen', W - M, y + 172, 'italic 400 32px ' + SERIF, 'right', 30); }
   return cv; }
+/* Anverso de gala: paisaje cafetero ilustrado, el nombre y lo ganado en dorado */
+function anverso115(D, estilo) { const dia = estilo === 'dia', W = 1080, H = 1500, F = 36, SC = 800;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const SERIF = '"Instrument Serif", Georgia, serif', SANS = 'Geist, system-ui, sans-serif';
+  const ls = v => { if ('letterSpacing' in g) g.letterSpacing = (v || 0) + 'px'; };
+  const txt = (t, x, y, font, col, al, sp) => { g.font = font; g.fillStyle = col; g.textAlign = al || 'left'; ls(sp); g.fillText(t, x, y); ls(0); };
+  const ancho = (t, font, sp) => { g.font = font; ls(sp); const w = g.measureText(t).width; ls(0); return w; };
+  const encaja = (t, peso, fam, max, desde, hasta, sp) => { let f = desde; while (ancho(t, peso + ' ' + f + 'px ' + fam, sp) > max && f > hasta) f -= 2; return peso + ' ' + f + 'px ' + fam; };
+  const linea = (x1, y1, x2, y2, col, lw) => { g.strokeStyle = col; g.lineWidth = lw || 1; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+  let sem = 29; const rnd = () => (sem = (sem * 9301 + 49297) % 233280) / 233280;
+  const P = dia ? { cielo: ['#F4DDB2', '#F6E9CF', '#EEF0E2', '#DCE5D3'], capas: ['#C9D3C0', '#AFC0A9', '#8FA78E', '#6F8D74', '#4F7059', '#355640'], niebla: 'rgba(255,252,243,.34)', base: '#F6F0E4', base2: '#EFE6D3', tinta: '#1B2A20', suave: 'rgba(27,42,32,.66)', tenue: 'rgba(27,42,32,.46)', oro: ['#E6C27A', '#B8862F', '#7A5214', '#C99A45', '#8C6020'], fil: 'rgba(138,94,24,.55)', fil2: 'rgba(138,94,24,.22)', astro: 'rgba(255,226,160,.98)', halo: 'rgba(255,208,128,' }
+    : { cielo: ['#07110C', '#0C1C15', '#13291E', '#1C3627'], capas: ['#22392C', '#1E3528', '#1A3023', '#162A1F', '#12241A', '#0D1D14'], niebla: 'rgba(200,218,196,.10)', base: '#0D1A13', base2: '#0A140F', tinta: '#F7F0E3', suave: 'rgba(246,239,226,.70)', tenue: 'rgba(246,239,226,.48)', oro: ['#FBE7B4', '#E3B967', '#A8772C', '#F1D59A', '#C9973F'], fil: 'rgba(241,213,154,.55)', fil2: 'rgba(241,213,154,.20)', astro: 'rgba(246,232,200,.96)', halo: 'rgba(241,213,154,' };
+  const oro = (x0, y0, x1, y1) => { const gg = g.createLinearGradient(x0, y0, x1, y1); [0, .28, .52, .74, 1].forEach((s2, i) => gg.addColorStop(s2, P.oro[[0, 1, 2, 3, 4][i]])); return gg; };
+  // ---- base y cielo
+  g.fillStyle = P.base; g.fillRect(0, 0, W, H);
+  { const gc = g.createLinearGradient(0, 0, 0, SC); P.cielo.forEach((c, i) => gc.addColorStop(i / (P.cielo.length - 1), c)); g.fillStyle = gc; g.fillRect(0, 0, W, SC); }
+  const ax = 690, ay = 250; { const h = g.createRadialGradient(ax, ay, 10, ax, ay, 520); h.addColorStop(0, P.halo + (dia ? '.85)' : '.30)')); h.addColorStop(.22, P.halo + (dia ? '.30)' : '.08)')); h.addColorStop(1, P.halo + '0)'); g.fillStyle = h; g.fillRect(0, 0, W, SC); }
+  if (!dia) { g.save(); g.translate(W * .5, 260); g.rotate(-.32); const vl = g.createLinearGradient(0, -90, 0, 90); vl.addColorStop(0, 'rgba(210,220,230,0)'); vl.addColorStop(.5, 'rgba(210,220,230,.07)'); vl.addColorStop(1, 'rgba(210,220,230,0)'); g.fillStyle = vl; g.fillRect(-900, -90, 1800, 180); g.restore();
+    for (let i = 0; i < 260; i++) { const x = rnd() * W, y = rnd() * 520, r = rnd() < .94 ? rnd() * 1.1 + .3 : rnd() * 1.6 + 1.2; g.fillStyle = `rgba(246,239,226,${.18 + rnd() * .6})`; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); } }
+  else { g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 9; i++) { const a = -1.9 + i * .42; g.fillStyle = 'rgba(255,226,170,.035)'; g.beginPath(); g.moveTo(ax, ay); g.arc(ax, ay, 900, a, a + .12); g.closePath(); g.fill(); } g.restore(); }
+  g.beginPath(); g.arc(ax, ay, dia ? 58 : 48, 0, Math.PI * 2); g.fillStyle = P.astro; g.fill();
+  if (!dia) { g.save(); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = .7; g.beginPath(); g.arc(ax + 20, ay - 13, 42, 0, Math.PI * 2); g.fill(); g.restore(); g.save(); g.globalCompositeOperation = 'destination-over'; g.restore(); }
+  // ---- cordillera en seis planos con neblina y palmas de cera
+  const cresta = (i, x) => { const b = [400, 446, 496, 548, 600, 660][i], a = [70, 64, 58, 52, 50, 46][i], s = i * 1.7 + .4; return b - a * (.5 * Math.sin(x / (260 - i * 22) + s) + .3 * Math.sin(x / (97 - i * 6) + s * 1.9) + .13 * Math.sin(x / 29 + s) + .07 * Math.sin(x / 11 + s * 3)); };
+  for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 4) g.lineTo(x, cresta(i, x)); g.lineTo(W, H); g.closePath(); const gc = g.createLinearGradient(0, cresta(i, W / 2) - 70, 0, SC); gc.addColorStop(0, P.capas[i]); gc.addColorStop(1, P.capas[Math.min(5, i + 1)]); g.fillStyle = gc; g.fill();
+    if (i < 5) { const b = cresta(i, W / 2) + 40; const ng = g.createLinearGradient(0, b - 60, 0, b + 70); ng.addColorStop(0, 'rgba(0,0,0,0)'); ng.addColorStop(.55, P.niebla); ng.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = ng; g.fillRect(0, b - 60, W, 130); }
+    if (i === 2) [[150, 1], [196, .85], [905, .95]].forEach(([px, s]) => { const by = cresta(i, px) + 6, hh = 120 * s; g.strokeStyle = P.capas[3]; g.lineWidth = 2.4 * s; g.lineCap = 'round'; g.beginPath(); g.moveTo(px, by); g.quadraticCurveTo(px + 4, by - hh * .5, px + 2, by - hh); g.stroke(); g.lineWidth = 1.8 * s; for (let k = 0; k < 9; k++) { const an = -Math.PI / 2 + (k - 4) * .38, L = (26 + (k % 2) * 6) * s; g.beginPath(); g.moveTo(px + 2, by - hh); g.quadraticCurveTo(px + 2 + Math.cos(an) * L * .8, by - hh + Math.sin(an) * L * .8 - 6, px + 2 + Math.cos(an) * L * 1.25, by - hh + Math.sin(an) * L * .55 + 14); g.stroke(); } }); }
+  // ---- ladera cafetera en primer plano: surcos con matas en perspectiva
+  { const lad = x => 630 - 84 * Math.sin((x + 120) / 520) - 20 * Math.sin(x / 140); g.save(); g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 4) g.lineTo(x, lad(x)); g.lineTo(W, H); g.closePath(); const gl = g.createLinearGradient(0, 600, 0, SC); gl.addColorStop(0, dia ? '#557A55' : '#1A3424'); gl.addColorStop(1, dia ? '#2F5238' : '#0E2016'); g.fillStyle = gl; g.fill(); g.clip();
+    for (let r = 0; r < 16; r++) { const off = 10 + Math.pow(r, 1.55) * 7.5, rr = 2.6 + r * .75, paso = 11 + r * 2.6, tilt = .07; for (let x = -20; x <= W + 20; x += paso) { const y = lad(x) + off + (x - W / 2) * tilt * (r / 16); const gm = g.createRadialGradient(x - rr * .3, y - rr * .4, rr * .1, x, y, rr); gm.addColorStop(0, dia ? '#86A876' : '#2F5A3C'); gm.addColorStop(1, dia ? '#33573A' : '#11281A'); g.fillStyle = gm; g.beginPath(); g.ellipse(x, y, rr * 1.25, rr, 0, 0, Math.PI * 2); g.fill(); if (r > 8 && rnd() < .16) { g.fillStyle = '#C8432F'; g.beginPath(); g.arc(x + rr * .3, y + rr * .1, Math.max(1.2, rr * .18), 0, Math.PI * 2); g.fill(); } } }
+    g.restore(); }
+  // ---- rama de café en primer plano, esquina superior derecha
+  const hoja = (x, y, L2, a, tono) => { g.save(); g.translate(x, y); g.rotate(a); const gl = g.createLinearGradient(0, -L2 * .2, L2, L2 * .2); gl.addColorStop(0, tono[0]); gl.addColorStop(1, tono[1]); g.fillStyle = gl; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(L2 * .3, -L2 * .3, L2 * .78, -L2 * .26, L2, 0); g.bezierCurveTo(L2 * .78, L2 * .22, L2 * .3, L2 * .28, 0, 0); g.fill();
+    g.strokeStyle = dia ? 'rgba(232,240,214,.55)' : 'rgba(241,213,154,.30)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(L2 * .5, -L2 * .03, L2 * .97, 0); g.stroke(); g.lineWidth = 1; for (let i = 1; i < 7; i++) { const t = i / 7.5; g.beginPath(); g.moveTo(L2 * t, -L2 * .015); g.lineTo(L2 * (t + .09), -L2 * .17 * (1 - t * .5)); g.moveTo(L2 * t, L2 * .01); g.lineTo(L2 * (t + .09), L2 * .15 * (1 - t * .5)); g.stroke(); } g.restore(); };
+  const cereza = (x, y, r, tipo) => { const c = tipo === 'roja' ? ['#EC6A4E', '#9A2620'] : tipo === 'pinton' ? ['#EDAA52', '#B4542A'] : ['#B2C982', '#5C7C3A']; const gc = g.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); gc.addColorStop(0, c[0]); gc.addColorStop(1, c[1]); g.fillStyle = gc; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(255,255,255,.42)'; g.beginPath(); g.ellipse(x - r * .34, y - r * .38, r * .27, r * .17, -.6, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(40,20,10,.5)'; g.beginPath(); g.arc(x + r * .1, y + r * .72, r * .13, 0, Math.PI * 2); g.fill(); };
+  { const tv = dia ? ['#3E6A49', '#1F3D2A'] : ['#2C553B', '#12291A'], tv2 = dia ? ['#5E8C63', '#2C4F37'] : ['#386547', '#173521']; g.save(); g.shadowColor = 'rgba(0,0,0,.32)'; g.shadowBlur = 30; g.shadowOffsetY = 12;
+    const P0 = [W + 30, 170], P1 = [960, 240], P2 = [880, 300], P3 = [760, 330]; const bz = t => { const u = 1 - t; return [u * u * u * P0[0] + 3 * u * u * t * P1[0] + 3 * u * t * t * P2[0] + t * t * t * P3[0], u * u * u * P0[1] + 3 * u * u * t * P1[1] + 3 * u * t * t * P2[1] + t * t * t * P3[1]]; };
+    g.strokeStyle = dia ? '#6A4E2E' : '#4A3622'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(...P0); g.bezierCurveTo(...P1, ...P2, ...P3); g.stroke();
+    [[.06, -1.7, 170, tv], [.14, 1.45, 176, tv2], [.36, -2.2, 150, tv2], [.44, 1.15, 160, tv], [.66, -2.55, 128, tv], [.74, .85, 132, tv2], [.97, 2.85, 96, tv]].forEach(([t, a, L2, tn]) => { const [x, y] = bz(t); hoja(x, y, L2, a, tn); });
+    g.shadowBlur = 12; g.shadowOffsetY = 5;
+    [[.25, ['roja', 'roja', 'pinton', 'roja', 'roja', 'verde']], [.56, ['roja', 'pinton', 'roja', 'verde', 'roja']], [.86, ['verde', 'roja', 'pinton', 'roja']]].forEach(([t, ts]) => { const [x, y] = bz(t); ts.forEach((tp, i) => { const an = -1.25 + i * .55, rr = 16 + (i % 2) * 3; cereza(x + Math.cos(an) * 26 - 6, y + 20 + Math.sin(an) * 15 + i * 2, rr, tp); }); });
+    g.restore(); }
+  // ---- fundido del paisaje al papel
+  { const fd = g.createLinearGradient(0, 600, 0, SC + 40); fd.addColorStop(0, 'rgba(0,0,0,0)'); fd.addColorStop(1, P.base); g.fillStyle = fd; g.fillRect(0, 600, W, SC + 40 - 600); g.fillStyle = P.base; g.fillRect(0, SC + 40, W, H); const pb = g.createLinearGradient(0, SC, 0, H); pb.addColorStop(0, P.base); pb.addColorStop(1, P.base2); g.fillStyle = pb; g.fillRect(0, SC + 40, W, H); }
+  // viñeta y grano
+  { const vg = g.createRadialGradient(W / 2, H * .45, H * .3, W / 2, H * .45, H * .85); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, dia ? 'rgba(90,64,24,.16)' : 'rgba(0,0,0,.55)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); }
+  for (let i = 0; i < 9000; i++) { g.fillStyle = (rnd() < .5 ? 'rgba(255,255,255,' : 'rgba(0,0,0,') + (dia ? .035 : .045) + ')'; g.fillRect(rnd() * W, rnd() * H, 1.2, 1.2); }
+  // ---- marco de filete doble con esquinas
+  g.strokeStyle = P.fil; g.lineWidth = 1.6; g.strokeRect(F, F, W - 2 * F, H - 2 * F); g.strokeStyle = P.fil2; g.lineWidth = 1; g.strokeRect(F + 10, F + 10, W - 2 * F - 20, H - 2 * F - 20);
+  [[F, F], [W - F, F], [F, H - F], [W - F, H - F]].forEach(([x, y]) => { g.save(); g.translate(x, y); g.rotate(Math.PI / 4); g.fillStyle = oro(-8, -8, 8, 8); g.fillRect(-7, -7, 14, 14); g.restore(); });
+  // ---- encabezado
+  const cab = dia ? '#1B2A20' : '#F7F0E3', cabS = dia ? 'rgba(27,42,32,.62)' : 'rgba(246,239,226,.66)';
+  g.save(); g.translate(96, 112); g.rotate(.5); g.fillStyle = oro(-18, -24, 18, 24); g.beginPath(); g.ellipse(0, 0, 15, 21, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = dia ? '#F7EBD2' : '#0F1E16'; g.lineWidth = 3; g.beginPath(); g.moveTo(1, -19); g.bezierCurveTo(-7, -6, 7, 6, -1, 19); g.stroke(); g.restore();
+  txt(D.finca.toUpperCase(), 128, 121, '600 25px ' + SANS, cab, 'left', 8);
+  const fe = D.fecha.split('-'); txt(fe[2] + ' · ' + fe[1] + ' · ' + fe[0], W - 92, 121, '500 23px ' + SANS, cabS, 'right', 4);
+  // ---- nombre y lo ganado
+  const yN = SC + 40; txt('RECOLECCIÓN DEL ' + diaTxt32(D.fecha).toUpperCase(), W / 2, yN, '600 19px ' + SANS, P.oro[dia ? 2 : 1], 'center', 6);
+  let nom = D.x.p.nombre; { const pw = nom.trim().split(/\s+/); let f = encaja(nom, 'italic 400', SERIF, W - 240, 96, 72); if (ancho(nom, f) > W - 240 && pw.length >= 3) { nom = pw[0] + ' ' + pw[pw.length >= 4 ? pw.length - 2 : pw.length - 1]; f = encaja(nom, 'italic 400', SERIF, W - 240, 96, 60); } txt(nom, W / 2, yN + 86, f, P.tinta, 'center'); }
+  { const w0 = 120, y0 = yN + 120; linea(W / 2 - w0, y0, W / 2 - 14, y0, P.fil, 1.2); linea(W / 2 + 14, y0, W / 2 + w0, y0, P.fil, 1.2); g.save(); g.translate(W / 2, y0); g.rotate(Math.PI / 4); g.fillStyle = oro(-5, -5, 5, 5); g.fillRect(-4.5, -4.5, 9, 9); g.restore(); }
+  { const val = fmt(D.R.valor), y0 = yN + 300; const f = encaja(val, '400', SERIF, W - 220, 212, 120, -2); g.font = f; ls(-2); const w = g.measureText(val).width; g.textAlign = 'center';
+    g.fillStyle = dia ? 'rgba(80,52,10,.22)' : 'rgba(0,0,0,.55)'; g.fillText(val, W / 2 + 2, y0 + 4); g.fillStyle = oro(W / 2 - w / 2, y0 - 170, W / 2 + w / 2, y0 + 10); g.fillText(val, W / 2, y0);
+    g.save(); g.globalCompositeOperation = dia ? 'source-atop' : 'source-atop'; g.restore(); ls(0); }
+  { const y0 = yN + 372, esKilo = D.modo === 'kilo' && D.vKilo > 0; const a = num(redondear(D.R.kg, 1)) + ' kg de cereza', b = esKilo ? fmt(D.vKilo) + ' el kilo' : D.modo === 'jornal' ? 'jornal de ' + fmt(D.vJornal) : (D.tarifa || '');
+    const fa = '300 36px ' + SANS, wa = ancho(a, fa), wb = ancho(b, fa), gap = 64, x0 = W / 2 - (wa + gap + wb) / 2; txt(a, x0, y0, fa, P.tinta); txt(esKilo ? '×' : '·', x0 + wa + gap / 2, y0 - 2, 'italic 400 44px ' + SERIF, P.oro[dia ? 2 : 1], 'center'); txt(b, x0 + wa + gap, y0, fa, P.tinta); }
+  // ---- tres lecturas
+  { const y0 = yN + 418; linea(96, y0, W - 96, y0, P.fil2, 1); const cw = (W - 192) / 3;
+    const pc = D.prom ? D.R.kg / D.prom - 1 : null; const L = [['RENDIMIENTO', D.kgh != null ? num(redondear(D.kgh, 1)) + ' kg/h' : '—', D.franja || ''], ['FRENTE A SU PROMEDIO', pc != null ? (pc >= 0 ? '+' : '−') + num(redondear(Math.abs(pc) * 100, 0)) + ' %' : 'Primer día', pc != null ? 'de ' + num(Math.round(D.prom)) + ' kg' : ''], D.nPers > 1 && D.puesto <= 3 ? ['PUESTO EN LA FINCA', D.puesto + ' de ' + D.nPers, D.puesto === 1 ? 'el mejor del día' : 'entre ' + D.nPers + ' recolectores'] : ['JORNADA', D.R.horas ? num(redondear(D.R.horas, 1)) + ' h' : '—', D.ini && D.fin ? D.ini + ' a ' + D.fin : '']];
+    L.forEach(([l, v, s2], i) => { const cx = 96 + cw * (i + .5); if (i) linea(96 + cw * i, y0 + 24, 96 + cw * i, y0 + 112, P.fil2, 1); txt(l, cx, y0 + 46, '600 15px ' + SANS, P.tenue, 'center', 3); txt(v, cx, y0 + 90, 'italic 400 40px ' + SERIF, P.tinta, 'center'); if (s2) txt(s2, cx, y0 + 116, '500 16px ' + SANS, P.tenue, 'center'); }); }
+  txt('STATE ORIGEN  ·  DE LA FINCA A LA TAZA', W / 2, H - F - 28, '600 13px ' + SANS, P.tenue, 'center', 6);
+  return cv; }
 const estiloInicial115 = () => document.documentElement.getAttribute('data-sol95') === '1' ? 'dia' : 'noche';
-async function tarjetaBlob115(D) { await fuentes115(); const cv = dibujarTarjeta115(D, TJ115.estilo || estiloInicial115()); return new Promise(r => cv.toBlob(b => r(b), 'image/png')); }
-const archivo115 = D => 'Reporte ' + D.x.p.nombre.replace(/[^\p{L}\p{N} ]/gu, '') + ' ' + D.fecha + '.png';
+async function caras115(D) { await fuentes115(); const e = TJ115.estilo || estiloInicial115(); const aBlob = cv => new Promise(r => cv.toBlob(b => r(b), 'image/png'));
+  return { a: await aBlob(anverso115(D, e)), r: await aBlob(dibujarTarjeta115(D, e, true)) }; }
+async function tarjetaBlob115(D) { return (await caras115(D)).a; }
+const archivo115 = (D, cara) => 'Reporte ' + D.x.p.nombre.replace(/[^\p{L}\p{N} ]/gu, '') + ' ' + D.fecha + (cara === 'r' ? ' detalle' : '') + '.png';
 async function tarjetasDia115(fecha, ids) { fecha = fecha || [...new Set(registros.map(r => r.fecha))].sort().pop(); if (!fecha) { toast('Aún no hay recolección registrada.', 'err'); return; }
   ids = ids || [...new Set(registros.filter(r => r.fecha === fecha).map(r => r.trabajadorId))];
   const L = ids.map(id => datosTarjeta115(id, fecha)).filter(Boolean); if (!L.length) { toast('No hay recolección de esas personas ese día.', 'err'); return; }
-  TJ115.urls.forEach(u => URL.revokeObjectURL(u)); TJ115.urls = []; TJ115.L = L; TJ115.b = []; TJ115.estilo = TJ115.estilo || estiloInicial115();
-  openModal(`<h3>Tarjetas del día</h3><div class="t115-est" role="radiogroup" aria-label="Estilo de la tarjeta">${[['dia', 'Día'], ['noche', 'Noche']].map(([k, t]) => `<button type="button" role="radio" aria-checked="${TJ115.estilo === k}" class="${TJ115.estilo === k ? 'on' : ''}" onclick="estilo115('${k}')">${k === 'dia' ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'}<span>${t}</span></button>`).join('')}</div><p class="hint">${esc(diaTxt32(fecha).replace(/^./, c => c.toUpperCase()))} · ${L.length === 1 ? 'una persona' : L.length + ' personas'}. Cada tarjeta resume el día de recolección y lo que ganó. Al compartirla, el reporte del día queda como enviado.</p>
-    <div class="t115">${L.map((D, i) => `<figure class="t115-f"><div class="t115-i" id="t115-i${i}"><span>Preparando la tarjeta…</span></div><figcaption><b>${esc(D.x.p.nombre)}</b><span>${num(redondear(D.R.kg, 1))} kg · ${fmt(D.R.valor)}${(X32().wa[fecha] || {})[D.x.p.id] ? ' · enviada' : ''}</span></figcaption>
-      <div class="t115-a"><button class="btn primary small" onclick="compartir115(${i})">Compartir</button><button class="btn ghost small" onclick="descargar115(${i})">Descargar</button></div></figure>`).join('')}</div>
+  TJ115.urls.forEach(u => URL.revokeObjectURL(u)); TJ115.urls = []; TJ115.L = L; TJ115.b = []; TJ115.cara = []; TJ115.estilo = TJ115.estilo || estiloInicial115();
+  const ic = k => k === 'dia' ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  const mo = typeof momento115 === 'function' ? momento115() : 'pesada';
+  openModal(`<h3>Tarjetas del día</h3><div class="t115-est" role="radiogroup" aria-label="Estilo de la tarjeta">${[['dia', 'Día'], ['noche', 'Noche']].map(([k, t]) => `<button type="button" role="radio" aria-checked="${TJ115.estilo === k}" class="${TJ115.estilo === k ? 'on' : ''}" onclick="estilo115('${k}')">${ic(k)}<span>${t}</span></button>`).join('')}</div>
+    <p class="hint">${esc(diaTxt32(fecha).replace(/^./, c => c.toUpperCase()))} · ${L.length === 1 ? 'una persona' : L.length + ' personas'}. Cada tarjeta tiene dos caras: el frente con lo que ganó y el detalle de la liquidación. El mensaje lleva un enlace para que cada recolector la acepte o deje una observación.</p>
+    <div class="t115">${L.map((D, i) => { const x = D.x.p, tel = tel32(x.telefono), ml = typeof mailto115 === 'function' ? mailto115(x.id, fecha) : ''; return `<figure class="t115-f"><div class="t115-c" role="tablist"><button class="on" onclick="cara115(${i},'a',this)">Frente</button><button onclick="cara115(${i},'r',this)">Detalle</button></div><div class="t115-i" id="t115-i${i}"><span>Preparando la tarjeta…</span></div>
+      <figcaption><b>${esc(x.nombre)}</b><span>${num(redondear(D.R.kg, 1))} kg · ${fmt(D.R.valor)}${(X32().wa[fecha] || {})[x.id] ? ' · enviada' : ''}</span><span id="t115-e${i}">${typeof chipEstado115 === 'function' ? chipEstado115(fecha, x.id) : ''}</span></figcaption>
+      <div class="t115-a"><button class="btn primary small" onclick="compartir115(${i})">${tel ? 'Enviar por WhatsApp' : 'Compartir'}</button>${ml ? `<a class="btn ghost small" href="${esc(ml)}" onclick="correoEnviado115(${i})">Correo</a>` : `<button class="btn ghost small" onclick="contacto115('${x.id}')">${tel ? 'Agregar correo' : 'Agregar celular y correo'}</button>`}<button class="btn ghost small" onclick="descargar115(${i})">Descargar</button></div></figure>`; }).join('')}</div>
+    <div class="t115-m"><span>Abrir las tarjetas</span><div class="t115-est">${[['pesada', 'Al guardar cada pesada'], ['tarde', 'A las 5 p. m.']].map(([k, t]) => `<button type="button" class="${mo === k ? 'on' : ''}" onclick="setMomento115('${k}');this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))"><span>${t}</span></button>`).join('')}</div></div>
     <div class="modal-actions"><button class="btn primary" onclick="closeModal()">Listo</button></div>`, true);
   await pintarTarjetas115(); }
-async function pintarTarjetas115() { const L = TJ115.L || [], est = TJ115.estilo, gen = (TJ115.gen = (TJ115.gen || 0) + 1);
-  for (let i = 0; i < L.length; i++) { const b = await tarjetaBlob115(L[i]); if (gen !== TJ115.gen) return; TJ115.b[i] = b; const u = URL.createObjectURL(b); TJ115.urls.push(u); const h = document.getElementById('t115-i' + i); if (h) h.innerHTML = `<img src="${u}" alt="Tarjeta del día de ${esc(L[i].x.p.nombre)}, estilo ${est === 'dia' ? 'día' : 'noche'}">`; } }
-function estilo115(k) { if (TJ115.estilo === k) return; TJ115.estilo = k; TJ115.b = []; document.querySelectorAll('.t115-est button').forEach(b => { const on = b.getAttribute('onclick').includes("'" + k + "'"); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); document.querySelectorAll('.t115-i').forEach(h => { h.classList.add('t115-cambio'); }); pintarTarjetas115().then(() => document.querySelectorAll('.t115-i').forEach(h => h.classList.remove('t115-cambio'))); }
-async function compartir115(i) { const D = TJ115.L[i]; const b = TJ115.b[i] || await tarjetaBlob115(D); const file = new File([b], archivo115(D), { type: 'image/png' });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Reporte del día', text: msgDia32(D.x.p.id, D.fecha) }); marcarWa32(D.fecha, D.x.p.id); toast('Tarjeta compartida', 'ok'); } catch (e) { if (e && e.name !== 'AbortError') toast('No se pudo compartir: ' + e.message, 'err'); } return; }
-  descargar115(i); toast('Este navegador no comparte imágenes: la tarjeta se descargó para enviarla.', 'ok'); }
-async function descargar115(i) { const D = TJ115.L[i]; const b = TJ115.b[i] || await tarjetaBlob115(D); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = archivo115(D); document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+async function pintarTarjetas115() { const L = TJ115.L || [], gen = (TJ115.gen = (TJ115.gen || 0) + 1);
+  for (let i = 0; i < L.length; i++) { const c = await caras115(L[i]); if (gen !== TJ115.gen) return; TJ115.b[i] = c; mostrarCara115(i); } }
+function mostrarCara115(i) { const c = TJ115.b[i]; if (!c) return; const k = TJ115.cara[i] || 'a'; const u = URL.createObjectURL(c[k]); TJ115.urls.push(u); const h = document.getElementById('t115-i' + i); const D = TJ115.L[i];
+  if (h) h.innerHTML = `<img src="${u}" alt="${k === 'a' ? 'Frente' : 'Detalle'} de la tarjeta del día de ${esc(D.x.p.nombre)}, estilo ${TJ115.estilo === 'dia' ? 'día' : 'noche'}">`; }
+function cara115(i, k, el) { TJ115.cara[i] = k; el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); mostrarCara115(i); }
+function estilo115(k) { if (TJ115.estilo === k) return; TJ115.estilo = k; TJ115.b = []; document.querySelectorAll('.t115-est button[role=radio]').forEach(b => { const on = b.getAttribute('onclick').includes("'" + k + "'"); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); document.querySelectorAll('.t115-i').forEach(h => h.classList.add('t115-cambio')); pintarTarjetas115().then(() => document.querySelectorAll('.t115-i').forEach(h => h.classList.remove('t115-cambio'))); }
+function refrescarEstados115() { (TJ115.L || []).forEach((D, i) => { const e = document.getElementById('t115-e' + i); if (e && typeof chipEstado115 === 'function') e.innerHTML = chipEstado115(D.fecha, D.x.p.id); }); }
+async function compartir115(i) { const D = TJ115.L[i]; const c = TJ115.b[i] || await caras115(D); const tid = D.x.p.id;
+  if (typeof publicarRecibo115 === 'function') await publicarRecibo115(D.fecha, tid);
+  const files = [new File([c.a], archivo115(D, 'a'), { type: 'image/png' }), new File([c.r], archivo115(D, 'r'), { type: 'image/png' })], text = msgDia32(tid, D.fecha);
+  if (navigator.canShare && navigator.canShare({ files })) { try { await navigator.share({ files, title: 'Reporte del día', text }); marcarWa32(D.fecha, tid); toast('Tarjeta compartida', 'ok'); refrescarEstados115(); } catch (e) { if (e && e.name !== 'AbortError') toast('No se pudo compartir: ' + e.message, 'err'); } return; }
+  const tel = tel32(D.x.p.telefono); descargar115(i); if (tel) { window.open(wa32(tel, text), '_blank', 'noopener'); marcarWa32(D.fecha, tid); toast('Las imágenes se descargaron y WhatsApp se abrió con el mensaje y el enlace: adjunte las dos imágenes.', 'ok'); }
+  else toast('Este navegador no comparte imágenes: la tarjeta se descargó para enviarla.', 'ok'); }
+function correoEnviado115(i) { const D = TJ115.L[i]; if (!D) return; if (typeof publicarRecibo115 === 'function') publicarRecibo115(D.fecha, D.x.p.id); descargar115(i); toast('Su correo se abre con el mensaje y el enlace. Las dos imágenes se descargaron por si quiere adjuntarlas.', 'ok'); }
+async function descargar115(i) { const D = TJ115.L[i]; const c = TJ115.b[i] || await caras115(D); [['a', c.a], ['r', c.r]].forEach(([k, b], j) => setTimeout(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = archivo115(D, k); document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }, j * 400)); }
+function contacto115(id) { const x = persona32(id); if (!x) return; openModal(`<h3>Contacto de ${esc(x.p.nombre)}</h3><p class="hint">El celular con WhatsApp recibe la tarjeta y el enlace del visto bueno. El correo es opcional y recibe el mismo mensaje.</p>
+    <div class="fgrid"><label class="f">Celular<input id="c115-tel" inputmode="tel" value="${esc(x.p.telefono || '')}" placeholder="310 555 1234"></label><label class="f">Correo<input id="c115-mail" type="email" inputmode="email" autocomplete="off" value="${esc(x.p.correo || '')}" placeholder="nombre@correo.com"></label></div>
+    <div class="modal-actions"><button class="btn ghost" onclick="tarjetasDia115(TJ115.L[0].fecha, TJ115.L.map(D => D.x.p.id))">Volver</button><button class="btn primary" onclick="guardarContacto115('${id}')">Guardar</button></div>`); }
+function guardarContacto115(id) { const x = persona32(id); if (!x) return; const tel = document.getElementById('c115-tel').value.trim(), mail = document.getElementById('c115-mail').value.trim();
+  if (tel && !tel32(tel)) { toast('Escriba un celular de 10 dígitos.', 'err'); return; } if (mail && !(typeof correoOk115 === 'function' ? correoOk115(mail) : /@/.test(mail))) { toast('Revise el correo.', 'err'); return; }
+  const cambios = []; if ((x.p.telefono || '') !== tel) cambios.push('Teléfono: ' + (x.p.telefono || '—') + ' → ' + (tel || '—')); if ((x.p.correo || '') !== mail) cambios.push('Correo: ' + (x.p.correo || '—') + ' → ' + (mail || '—'));
+  x.p.telefono = tel; x.p.correo = mail; if (cambios.length) { x.p.modificado = ahoraISO(); try { registrarCambio(x.tipo, id, x.p.nombre, 'Edición', cambios.join(' · ')); } catch (e) {} guardarEstado(); try { renderTrabajadores(); } catch (e) {} }
+  tarjetasDia115(TJ115.L[0].fecha, TJ115.L.map(D => D.x.p.id)); }
 /* Al guardar recolección nueva, las tarjetas aparecen solas */
 (function () { const ini = () => { if (typeof datosCargados !== 'undefined' && datosCargados) { TJ115.conocidos = new Set(registros.map(r => r.id)); return; } setTimeout(ini, 600); }; setTimeout(ini, 600);
   if (typeof guardarEstado !== 'function') return; const _g = guardarEstado;
   guardarEstado = function () { const r = _g.apply(this, arguments);
     try { if (TJ115.conocidos) { const lim = Date.now() - 15 * 60000; const nuevos = registros.filter(x => !TJ115.conocidos.has(x.id) && n0(x.kg) > 0 && (!x.creado || Date.parse(x.creado) > lim)); registros.forEach(x => TJ115.conocidos.add(x.id));
-      if (nuevos.length && (W115().waCfg.tarjeta !== false)) { const f = nuevos[nuevos.length - 1].fecha; const ids = [...new Set(nuevos.filter(x => x.fecha === f).map(x => x.trabajadorId))];
+      if (nuevos.length && (W115().waCfg.tarjeta !== false) && (typeof momento115 !== 'function' || momento115() === 'pesada')) { const f = nuevos[nuevos.length - 1].fecha; const ids = [...new Set(nuevos.filter(x => x.fecha === f).map(x => x.trabajadorId))];
         const abrir = (n) => { if (document.querySelector('.modal-overlay.open') && n < 12) return setTimeout(() => abrir(n + 1), 700); tarjetasDia115(f, ids); }; setTimeout(() => abrir(0), 900); } } } catch (e) {}
     return r; }; })();
+
+/* ================= v115 · VISTO BUENO DEL RECOLECTOR =================
+   Cada reporte del día lleva un enlace propio (recibo.html#t=…). El recolector ve ahí su liquidación y responde
+   «Acepto» o deja una observación. La observación llega a la app; el administrador corrige y reenvía, y el
+   recolector vuelve a aceptar. Sin cuentas ni contraseñas: el enlace es largo y al azar, y las reglas de la
+   base de datos solo le dejan al recolector responder, nunca cambiar las cifras. */
+const RC115 = { lista: new Map(), escuchando: false, vistos: null };
+const real115 = () => typeof FB104 !== 'undefined' && FB104 && FB104.fs && FB104.user;
+const LS115 = 'so-recibos115';
+const leerLocal115 = () => { try { return JSON.parse(localStorage.getItem(LS115) || '{}'); } catch (e) { return {}; } };
+function tokenNuevo115() { const A = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789', a = new Uint8Array(22); crypto.getRandomValues(a); return Array.from(a, b => A[b % A.length]).join(''); }
+const mapaRecibos115 = () => { const x = X32(); x.recibos = x.recibos || {}; return x.recibos; };
+function tokenRecibo115(fecha, tid, crear) { const m = mapaRecibos115(); let t = (m[fecha] || {})[tid]; if (!t && crear !== false) { m[fecha] = m[fecha] || {}; t = m[fecha][tid] = tokenNuevo115(); Object.keys(m).sort().slice(0, -60).forEach(k => delete m[k]); try { guardarEstado(); } catch (e) {} } return t || null; }
+function urlRecibo115(t) { const base = location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, ''); return base + 'recibo.html#t=' + t; }
+function resumenRecibo115(D) { const r1 = v => redondear(n0(v), 1);
+  return { nombre: D.x.p.nombre, finca: D.finca, lugar: D.lugar || '', fecha: D.fecha, modo: D.modo, vKilo: n0(D.vKilo), vJornal: n0(D.vJornal), kg: r1(D.R.kg), valor: Math.round(n0(D.R.valor)), alim: Math.round(n0(D.alim)),
+    horas: r1(D.R.horas), ini: D.ini || '', fin: D.fin || '', pausa: n0(D.pausa), kgh: D.kgh != null ? r1(D.kgh) : null, franja: D.franja || '',
+    pesadas: D.pesadas.map(p => ({ h: p.h || '', kg: r1(p.kg) })), lotes: D.porLote.map(([l, o]) => ({ l, kg: r1(o.kg), v: Math.round(o.v), n: o.n, pase: o.pase || '' })),
+    bruto: Math.round(n0(D.R.bruto)), ant: Math.round(n0(D.R.ant)), neto: Math.round(n0(D.R.neto)), dias: D.R.dias, kgAc: r1(D.R.kgAc), codigo: D.codigo || '', cod: D.cod || '' }; }
+async function leerRecibo115(t) { if (real115()) { const s = await FB104.fs.collection('recibos').doc(t).get(); return s.exists ? s.data() : null; } return leerLocal115()[t] || null; }
+async function escribirRecibo115(t, d) { if (real115()) { await FB104.fs.collection('recibos').doc(t).set(d); } else { const L = leerLocal115(); L[t] = d; localStorage.setItem(LS115, JSON.stringify(L)); } RC115.lista.set(t, d); }
+/* Publica (o corrige) la liquidación de una persona en un día. Si las cifras cambiaron, sube la versión y vuelve a pedir el visto bueno. */
+async function publicarRecibo115(fecha, tid) { try { const D = datosTarjeta115(tid, fecha); if (!D) return null; const t = tokenRecibo115(fecha, tid); const res = resumenRecibo115(D); const prev = await leerRecibo115(t);
+    if (prev && JSON.stringify(prev.resumen) === JSON.stringify(res)) return t;
+    const hist = ((prev && prev.historial) || []).slice(); if (prev && prev.estado !== 'pendiente') hist.push({ version: prev.version, estado: prev.estado, respuesta: prev.respuesta || null, en: fechaTxt115(prev.respondidoEn) });
+    const d = { dueno: real115() ? FB104.user.uid : 'local', tid, fecha, version: ((prev && prev.version) || 0) + 1, resumen: res, estado: 'pendiente', respuesta: null, respondidoEn: null, actualizado: new Date().toISOString(), historial: hist.slice(-10) };
+    await escribirRecibo115(t, d); return t; } catch (e) { dlog && dlog('· No se pudo publicar la liquidación: ' + (e.message || e)); return null; } }
+const fechaTxt115 = v => !v ? '' : typeof v === 'string' ? v : v.toDate ? v.toDate().toISOString() : v.seconds ? new Date(v.seconds * 1000).toISOString() : String(v);
+function horaTxt115(v) { const s = fechaTxt115(v); if (!s) return ''; const d = new Date(s); return isNaN(d) ? '' : d.getDate() + ' ' + MESES[d.getMonth()] + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function estadoRecibo115(fecha, tid) { const t = tokenRecibo115(fecha, tid, false); return t ? RC115.lista.get(t) || null : null; }
+/* Escucha las respuestas de los recolectores */
+function escucharRecibos115() { if (RC115.escuchando) return; const aplicar = pares => { const antes = new Map([...RC115.lista].map(([k, v]) => [k, v.estado + v.version])); RC115.lista = new Map(pares); avisoNuevos115(antes); try { pintarWa32(); } catch (e) {} if (document.querySelector('.t115')) refrescarEstados115(); };
+  if (real115()) { RC115.escuchando = true; FB104.fs.collection('recibos').where('dueno', '==', FB104.user.uid).onSnapshot(q => aplicar(q.docs.map(d => [d.id, d.data()])), e => { RC115.escuchando = false; dlog && dlog('· Visto bueno sin conexión: ' + (e.code || e.message)); }); }
+  else { RC115.escuchando = true; aplicar(Object.entries(leerLocal115())); window.addEventListener('storage', ev => { if (ev.key === LS115) aplicar(Object.entries(leerLocal115())); }); } }
+function avisoNuevos115(antes) { if (!antes.size) return; RC115.lista.forEach((d, t) => { const a = antes.get(t); if (a && a !== d.estado + d.version && d.estado !== 'pendiente') toast(pn115(d.resumen.nombre) + (d.estado === 'aceptada' ? ' aceptó su liquidación del ' : ' dejó una observación sobre el ') + diaTxt32(d.fecha) + '.', d.estado === 'aceptada' ? 'ok' : 'err'); }); }
+const observaciones115 = () => [...RC115.lista.entries()].filter(([, d]) => d.estado === 'observada').sort((a, b) => fechaTxt115(b[1].respondidoEn).localeCompare(fechaTxt115(a[1].respondidoEn)));
+/* El mensaje del día lleva el enlace para dar el visto bueno */
+(function () { if (typeof msgDia32 !== 'function') return; const base = msgDia32;
+  msgDia32 = function (tid, fecha) { let m = base.apply(this, arguments); const t = tokenRecibo115(fecha, tid); if (!t) return m; const cola = 'Si encuentra alguna diferencia, responda este mensaje. Gracias por su trabajo.';
+    const link = 'Revise su liquidación y dé su visto bueno, o escriba si algo no está bien:\n' + urlRecibo115(t) + '\n\nGracias por su trabajo.'; return m.includes(cola) ? m.replace(cola, link) : m + '\n\n' + link; }; })();
+(function () { if (typeof marcarWa32 !== 'function') return; const base = marcarWa32; marcarWa32 = function (fecha, id) { const r = base.apply(this, arguments); publicarRecibo115(fecha, id); return r; }; })();
+/* Etiqueta de estado para listas */
+function chipEstado115(fecha, tid) { const d = estadoRecibo115(fecha, tid); if (!d) return ''; const v = d.version > 1 ? ' · versión ' + d.version : '';
+  return d.estado === 'aceptada' ? `<em class="r115-e ok">Aceptada ${esc(horaTxt115(d.respondidoEn))}${v}</em>` : d.estado === 'observada' ? `<em class="r115-e obs">Observación: «${esc(String(d.respuesta || '').slice(0, 80))}»</em>` : `<em class="r115-e">Esperando visto bueno${v}</em>`; }
+/* Revisar una observación y reenviar la liquidación corregida */
+function observacion115(t) { const d = RC115.lista.get(t); if (!d) return; const R = d.resumen, x = persona32(d.tid);
+  openModal(`<h3>Observación de ${esc(R.nombre)}</h3><p class="hint">Sobre su liquidación del ${esc(diaTxt32(d.fecha))}, versión ${d.version}. Respondió el ${esc(horaTxt115(d.respondidoEn))}.</p>
+    <blockquote class="r115-q">${esc(d.respuesta || '')}</blockquote>
+    <div class="r115-k"><span>Liquidación enviada</span><b>${num(R.kg)} kg · ${fmt(R.valor)}</b><span>Neto a su favor</span><b>${fmt(R.neto)}</b></div>
+    <ol class="r115-p"><li>Corrija en <b>Registro de cosecha</b> lo que haga falta (una pesada, el lote, la tarifa o un anticipo).</li><li>Vuelva aquí y envíe la liquidación corregida. ${esc(pn115(R.nombre))} recibe el mismo enlace con las cifras nuevas y vuelve a dar su visto bueno.</li></ol>
+    <div class="modal-actions"><button class="btn ghost" onclick="closeModal();irRegistros115('${esc(d.fecha)}')">Corregir la recolección</button><button class="btn primary" onclick="reenviar115('${t}')">Enviar liquidación corregida</button></div>`); }
+function irRegistros115(fecha) { try { if (typeof navegar === 'function') navegar('registro'); else if (typeof cambiarVista === 'function') cambiarVista('registro'); else location.hash = '#registro'; } catch (e) {} toast('Corrija la recolección del ' + diaTxt32(fecha) + ' y vuelva a Avisos por WhatsApp para reenviar.', 'ok'); }
+async function reenviar115(t) { const d = RC115.lista.get(t); if (!d) return; const t2 = await publicarRecibo115(d.fecha, d.tid); const n = RC115.lista.get(t);
+  if (n && n.version === d.version && n.estado === d.estado) { // las cifras no cambiaron: igual se vuelve a pedir el visto bueno
+    const hist = (n.historial || []).concat([{ version: n.version, estado: n.estado, respuesta: n.respuesta || null, en: fechaTxt115(n.respondidoEn) }]).slice(-10); await escribirRecibo115(t, Object.assign({}, n, { version: n.version + 1, estado: 'pendiente', respuesta: null, respondidoEn: null, actualizado: new Date().toISOString(), historial: hist })); }
+  closeModal(); tarjetasDia115(d.fecha, [d.tid]); toast('Liquidación corregida lista: envíela de nuevo para su visto bueno.', 'ok'); }
+/* Correo: se abre la aplicación de correo con el mensaje y el enlace listos */
+const correoOk115 = c => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(c || '').trim());
+function mailto115(tid, fecha) { const x = persona32(tid); if (!x || !correoOk115(x.p.correo)) return ''; const f = fincasActivas()[0] || {}; return 'mailto:' + encodeURIComponent(x.p.correo.trim()) + '?subject=' + encodeURIComponent((f.nombre || 'Finca') + ' · Su liquidación del ' + diaTxt32(fecha)) + '&body=' + encodeURIComponent(msgDia32(tid, fecha).replace(/\*/g, '')); }
+/* Momento del envío: al guardar cada pesada, o al final de la tarde */
+const momento115 = () => (W115().waCfg.momento === 'tarde' ? 'tarde' : 'pesada');
+function setMomento115(v) { W115().waCfg.momento = v; guardarEstado(); toast(v === 'tarde' ? 'Las tarjetas se abrirán a las 5 p. m. para enviarlas.' : 'Las tarjetas se abrirán al guardar cada pesada.', 'ok'); if (document.querySelector('.w115')) centroWa115(); }
+setInterval(() => { try { if (momento115() !== 'tarde' || !W115().waCfg.dia || new Date().getHours() < 17) return; const f = hoyLocal(); if (TJ115.tarde === f || document.querySelector('.modal-overlay.open')) return; const env = (X32().wa[f] || {}); const ids = [...new Set(registros.filter(r => r.fecha === f && n0(r.kg) > 0).map(r => r.trabajadorId))].filter(id => !env[id]); TJ115.tarde = f; if (ids.length) tarjetasDia115(f, ids); } catch (e) {} }, 60000);
+/* Arranque */
+(function () { let n = 0; const go = () => { if ((typeof datosCargados !== 'undefined' && datosCargados) || n > 40) { try { escucharRecibos115(); } catch (e) {} return; } n++; setTimeout(go, 700); }; setTimeout(go, 1500); })();
+/* Observaciones: arriba en «Avisos por WhatsApp» y como aviso en Hoy */
+function seccionObs115() { const O = observaciones115(); if (!O.length) return '';
+  return `<section class="w115-t r115-s"><header><div><b>${O.length === 1 ? 'Una observación' : O.length + ' observaciones'} de los recolectores</b><span>Revise, corrija si hace falta y reenvíe la liquidación para su visto bueno.</span></div></header><div class="w115-l">${O.map(([t, d]) => { const x = persona32(d.tid); return `<div class="w115-r">${x ? avatar32(x.p) : ''}<div class="w115-n"><b>${esc(d.resumen.nombre)}</b><span>${esc(diaTxt32(d.fecha))}: «${esc(String(d.respuesta || '').slice(0, 90))}»</span></div><div class="w115-a"><button class="btn primary small" onclick="observacion115('${t}')">Revisar</button></div></div>`; }).join('')}</div></section>`; }
+(function () { if (typeof centroWa115 !== 'function') return; const base = centroWa115; centroWa115 = function () { const r = base.apply(this, arguments); const w = document.querySelector('.w115'); const h = seccionObs115(); if (w && h) w.insertAdjacentHTML('afterbegin', h); return r; }; })();
+(function () { if (typeof pintarWa32 !== 'function') return; const base = pintarWa32; pintarWa32 = function () { const r = base.apply(this, arguments); try { const sec = document.getElementById('view-hoy'); if (!sec) return r; const O = observaciones115(); let el = sec.querySelector('.r115-hoy');
+      if (!O.length) { if (el) el.remove(); return r; } const [t, d] = O[0]; const html = `<div class="wa32-c r115-c"><span class="r115-i">!</span><div><b>${O.length === 1 ? esc(pn115(d.resumen.nombre)) + ' dejó una observación' : O.length + ' recolectores dejaron observaciones'}</b><span>«${esc(String(d.respuesta || '').slice(0, 70))}»</span></div><button class="btn primary small" onclick="${O.length === 1 ? `observacion115('${t}')` : 'centroWa115()'}">Revisar</button></div>`;
+      if (!el) { el = document.createElement('div'); el.className = 'r115-hoy'; sec.insertAdjacentElement('afterbegin', el); } if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; } } catch (e) {} return r; }; })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {

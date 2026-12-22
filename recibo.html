@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Su liquidación del día</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0D1A13;--papel:#13251B;--tinta:#F7F0E3;--suave:rgba(246,239,226,.70);--tenue:rgba(246,239,226,.48);--oro:#E3B967;--oro2:#F6DFA6;--oro3:#A8772C;--linea:rgba(241,213,154,.18);--linea2:rgba(246,239,226,.09);--bien:#9ED0A8;--mal:#EE8A74;--boton:#E3B967;--botonT:#1A140B;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--fondo:#F3ECDD;--papel:#FFFDF8;--tinta:#1B2A20;--suave:rgba(27,42,32,.70);--tenue:rgba(27,42,32,.50);--oro:#9A6A1E;--oro2:#C99A45;--oro3:#7A5214;--linea:rgba(154,106,30,.26);--linea2:rgba(27,42,32,.10);--bien:#2F7D4A;--mal:#B23A2E;--boton:#1F3B2C;--botonT:#F6EFE2;color-scheme:light}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--fondo);color:var(--tinta);font:400 16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:22px 18px 40px}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:6px 4px 18px;border-bottom:1px solid var(--linea)}
+.cab b{font:600 13px/1.2 Geist;letter-spacing:.32em;color:var(--oro);text-transform:uppercase}.cab span{display:block;font-size:13px;color:var(--tenue);margin-top:4px}
+.cab i{font:italic 400 20px/1.2 "Instrument Serif",serif;color:var(--suave);text-align:right}
+.hoja{margin-top:22px;background:var(--papel);border:1px solid var(--linea);border-radius:26px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.22);position:relative;overflow:hidden}
+.hoja:before{content:"";position:absolute;inset:8px;border:1px solid var(--linea2);border-radius:20px;pointer-events:none}
+.ojo{font:600 11.5px/1 Geist;letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
+h1{font:italic 400 44px/1.05 "Instrument Serif",serif;margin:10px 0 2px;letter-spacing:-.01em}
+.val{font:400 72px/1 "Instrument Serif",serif;margin:22px 0 6px;background:linear-gradient(180deg,var(--oro2),var(--oro3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cuenta{font-size:17px;color:var(--suave)}.cuenta em{font:italic 400 22px "Instrument Serif",serif;color:var(--oro);padding:0 6px}
+.sec{margin-top:26px}.sec>p{margin:0 0 8px}
+.fila{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--linea2);font-size:15.5px}.fila span{color:var(--suave)}.fila b{font-weight:500;white-space:nowrap}
+.fila.total{border-bottom:0;border-top:2px double var(--linea);margin-top:4px;padding-top:14px}.fila.total b{font:400 30px/1 "Instrument Serif",serif;color:var(--oro)}
+.pes{display:flex;flex-wrap:wrap;gap:8px}.pes span{border:1px solid var(--linea);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--suave)}.pes b{color:var(--tinta);font-weight:500}
+.ver{margin-top:14px;font-size:13px;color:var(--tenue)}
+.resp{margin-top:22px;background:var(--papel);border:1px solid var(--linea);border-radius:22px;padding:22px}
+.resp h2{font:400 28px/1.15 "Instrument Serif",serif;margin:0 0 6px}.resp p{margin:0 0 16px;color:var(--suave)}
+.btns{display:grid;gap:10px}
+button{font:600 16px/1 Geist;border-radius:16px;min-height:56px;padding:0 18px;cursor:pointer;border:1px solid var(--linea);background:transparent;color:var(--tinta)}
+button.si{background:var(--boton);color:var(--botonT);border-color:transparent;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+button:disabled{opacity:.55}
+textarea{width:100%;min-height:120px;border-radius:16px;border:1px solid var(--linea);background:transparent;color:var(--tinta);font:400 16px/1.5 Geist;padding:14px;margin:4px 0 12px;resize:vertical}
+.estado{display:flex;gap:14px;align-items:flex-start}.estado .s{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--oro)}
+.estado.ok .s{border-color:var(--bien);color:var(--bien)}.estado.obs .s{border-color:var(--mal);color:var(--mal)}
+blockquote{margin:10px 0 0;padding:12px 14px;border-left:3px solid var(--oro);background:rgba(127,127,127,.07);border-radius:0 12px 12px 0;font:italic 400 19px/1.4 "Instrument Serif",serif}
+.pie{margin-top:26px;text-align:center;font:600 11px/1.6 Geist;letter-spacing:.3em;color:var(--tenue);text-transform:uppercase}
+.vacio{margin-top:60px;text-align:center;color:var(--suave)}
+</style>
+</head>
+<body>
+<main id="app"><p class="vacio">Cargando su liquidación…</p></main>
+<script src="firebase-config.js"></script>
+<script>
+(function () {
+  const $ = s => document.querySelector(s), app = $('#app');
+  const t = (location.hash.match(/t=([A-Za-z0-9]{16,40})/) || [])[1];
+  const fmt = n => '$' + Math.round(Number(n) || 0).toLocaleString('es-CO');
+  const num = n => (Math.round((Number(n) || 0) * 10) / 10).toLocaleString('es-CO');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const dia = f => { const [y, m, d] = String(f).split('-').map(Number); const D = new Date(Date.UTC(y, m - 1, d)); return DIAS[D.getUTCDay()] + ' ' + d + ' de ' + MES[m - 1]; };
+  const cuando = v => { if (!v) return ''; const d = v.toDate ? v.toDate() : new Date(v.seconds ? v.seconds * 1000 : v); return isNaN(d) ? '' : d.getDate() + ' de ' + MES[d.getMonth()] + ' a las ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  const cfg = window.SO_FIREBASE || {}, nube = !!cfg.apiKey && !/[?&]local\b/.test(location.search);
+  let db = null;
+  const carga = src => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
+  async function base() { if (!nube) return null; if (db) return db; const SDK = 'https://www.gstatic.com/firebasejs/10.14.1/'; await carga(SDK + 'firebase-app-compat.js'); await carga(SDK + 'firebase-firestore-compat.js'); firebase.initializeApp(cfg); db = firebase.firestore(); return db; }
+  async function leer() { const b = await base(); if (!b) { const L = JSON.parse(localStorage.getItem('so-recibos115') || '{}'); return L[t] || null; } const s = await b.collection('recibos').doc(t).get(); return s.exists ? s.data() : null; }
+  async function responder(estado, texto) { const b = await base(); if (!b) { const L = JSON.parse(localStorage.getItem('so-recibos115') || '{}'); Object.assign(L[t], { estado, respuesta: texto || null, respondidoEn: new Date().toISOString() }); localStorage.setItem('so-recibos115', JSON.stringify(L)); return; }
+    await b.collection('recibos').doc(t).update({ estado, respuesta: texto || null, respondidoEn: firebase.firestore.FieldValue.serverTimestamp() }); }
+  function pintar(d) { const R = d.resumen, kilo = R.modo === 'kilo' && R.vKilo > 0; document.title = 'Liquidación de ' + R.nombre.split(' ')[0] + ' · ' + R.finca;
+    const lotes = R.lotes.map(o => `<div class="fila"><span>${esc(o.l)}${o.pase ? ' · pase ' + esc(o.pase) : ''} · ${num(o.kg)} kg</span><b>${fmt(o.v)}</b></div>`).join('');
+    const pes = R.pesadas.length ? `<div class="sec"><p class="ojo">Pesadas</p><div class="pes">${R.pesadas.map(p => `<span>${p.h ? esc(p.h) + ' · ' : ''}<b>${num(p.kg)} kg</b></span>`).join('')}</div></div>` : '';
+    app.innerHTML = `<header class="cab"><div><b>${esc(R.finca)}</b><span>${esc(R.lugar)}</span></div><i>${esc(dia(R.fecha).replace(/^./, c => c.toUpperCase()))}</i></header>
+      <section class="hoja"><p class="ojo">Liquidación de su recolección</p><h1>${esc(R.nombre)}</h1>
+        <div class="val">${fmt(R.valor)}</div>
+        <div class="cuenta">${num(R.kg)} kg de cereza${kilo ? `<em>×</em>${fmt(R.vKilo)} el kilo` : R.modo === 'jornal' ? `<em>·</em>jornal de ${fmt(R.vJornal)}` : ''}${R.alim ? ' · incluye alimentación' : ''}</div>
+        <div class="sec"><p class="ojo">Por lote</p>${lotes}</div>${pes}
+        ${R.horas ? `<div class="sec"><p class="ojo">Jornada</p><div class="fila"><span>${R.ini && R.fin ? esc(R.ini) + ' a ' + esc(R.fin) : 'Horas trabajadas'}</span><b>${num(R.horas)} h${R.kgh ? ' · ' + num(R.kgh) + ' kg/h' : ''}</b></div></div>` : ''}
+        <div class="sec"><p class="ojo">Estado de cuenta</p><div class="fila"><span>Ganado sin liquidar · ${R.dias} ${R.dias === 1 ? 'día' : 'días'}, ${num(R.kgAc)} kg</span><b>${fmt(R.bruto)}</b></div><div class="fila"><span>Anticipos y préstamos</span><b>${R.ant ? '−' + fmt(R.ant) : '$0'}</b></div><div class="fila total"><span>Neto a su favor</span><b>${fmt(R.neto)}</b></div></div>
+        <p class="ver">${R.codigo ? 'Registro ' + esc(R.codigo) + ' · ' : ''}${d.version > 1 ? 'Liquidación corregida, versión ' + d.version : 'Versión ' + d.version}</p></section>
+      <section class="resp" id="resp"></section><p class="pie">State Origen · de la finca a la taza</p>`;
+    pintarResp(d); }
+  function pintarResp(d) { const box = $('#resp'), nom = esc(d.resumen.nombre.split(' ')[0]);
+    if (d.estado === 'aceptada') { box.innerHTML = `<div class="estado ok"><span class="s">✓</span><div><h2>Liquidación aceptada</h2><p>Usted dio su visto bueno el ${esc(cuando(d.respondidoEn))}. Gracias, ${nom}.</p></div></div>`; return; }
+    if (d.estado === 'observada') { box.innerHTML = `<div class="estado obs"><span class="s">!</span><div><h2>Observación enviada</h2><p>La finca la revisa y le envía la liquidación corregida a este mismo enlace.</p><blockquote>${esc(d.respuesta || '')}</blockquote></div></div>`; return; }
+    box.innerHTML = `<h2>¿Está de acuerdo con su liquidación?</h2><p>Si todo está bien, acéptela. Si falta algo o no se tuvo en cuenta alguna cosa, escríbalo y la finca lo corrige.</p>
+      <div class="btns"><button class="si" id="b-si">Acepto la liquidación</button><button id="b-no">Tengo una observación</button></div>`;
+    $('#b-si').onclick = async e => { e.target.disabled = true; try { await responder('aceptada'); d.estado = 'aceptada'; d.respondidoEn = new Date().toISOString(); pintarResp(d); } catch (er) { e.target.disabled = false; alert('No se pudo enviar. Revise la conexión e intente de nuevo.'); } };
+    $('#b-no').onclick = () => { box.innerHTML = `<h2>Su observación</h2><p>Cuéntenos qué falta o qué no está bien. Por ejemplo: faltó una pesada de la tarde, el lote no es ese o no se descontó bien un anticipo.</p>
+      <textarea id="obs" maxlength="600" placeholder="Escriba aquí su observación"></textarea><div class="btns"><button class="si" id="b-env">Enviar observación</button><button id="b-vol">Volver</button></div>`;
+      $('#b-vol').onclick = () => pintarResp(d); $('#obs').focus();
+      $('#b-env').onclick = async e => { const v = $('#obs').value.trim(); if (!v) { $('#obs').focus(); return; } e.target.disabled = true; try { await responder('observada', v.slice(0, 600)); d.estado = 'observada'; d.respuesta = v.slice(0, 600); pintarResp(d); } catch (er) { e.target.disabled = false; alert('No se pudo enviar. Revise la conexión e intente de nuevo.'); } }; }; }
+  if (!t) { app.innerHTML = '<p class="vacio">Este enlace no está completo. Pida a la finca que se lo envíe de nuevo.</p>'; return; }
+  leer().then(d => d ? pintar(d) : (app.innerHTML = '<p class="vacio">No encontramos esta liquidación. Pida a la finca que se la envíe de nuevo.</p>')).catch(() => { app.innerHTML = '<p class="vacio">No se pudo cargar la liquidación. Revise la conexión e intente de nuevo.</p>'; });
+})();
+</script>
+</body>
+</html>
