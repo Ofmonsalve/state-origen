@@ -104,7 +104,7 @@ html body:not(#_) .topbar .page-head > *:not(h1):not(#eyebrow27):not(p) { border
 html body:not(#_) .top-actions .sl100::before, html body:not(#_) .top-actions .sl100::after { font:500 13px var(--f-body) !important; color:rgba(246,239,226,.6) !important; }
 html body:not(#_) .top-actions .sl100[aria-pressed="true"]::before, html body:not(#_) .top-actions .sl100[aria-pressed="false"]::after { color:#FFF8EC !important; text-decoration-color:var(--o-oro-vivo) !important; }
 html body:not(#_) .top-actions :is(.search-btn, .icon-btn) { background:rgba(246,239,226,.10) !important; border:1px solid rgba(246,239,226,.22) !important; border-radius:14px !important; box-shadow:none !important; color:#FFF8EC !important;
-  -webkit-backdrop-filter:blur(10px) !important; backdrop-filter:blur(10px) !important; }
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
 html body:not(#_) .top-actions .search-btn :is(.lbl, kbd) { color:rgba(246,239,226,.75) !important; }
 html body:not(#_) .top-actions .sync { color:rgba(246,239,226,.7) !important; }
 @media (max-width:760px) {
@@ -279,3 +279,56 @@ html body:not(#_) .j44-top :is(.j44-close, .btn) { background:rgba(246,239,226,.
   html body:not(#_) :is(.btn, .tabbar .fab-tab):active { transform:scale(.97); }
 }
 html body:not(#_) .h46-cab h2 .o114-sal { font-style:italic; font-weight:420; color:var(--accent); }
+
+/* ---------- 16. Series de tiempo del mercado ---------- */
+html body:not(#_) .o114-sp { padding-top:10px; }
+html body:not(#_) .o114-sv { display:block; width:100%; height:auto; overflow:visible; }
+html body:not(#_) .o114-sv .o114-gr { stroke:var(--grid); stroke-width:1; stroke-dasharray:2 4; }
+html body:not(#_) .o114-sv .o114-gr.m { stroke-dasharray:1 5; opacity:.7; }
+html body:not(#_) .o114-sv .o114-ln { fill:none; stroke:var(--o114-c); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+html body:not(#_) .o114-sv .o114-pt { fill:var(--o114-c); stroke:var(--surface); stroke-width:1.5; }
+html body:not(#_) .o114-sv .o114-halo { fill:var(--o114-c); opacity:.18; }
+html body:not(#_) .o114-sv .o114-tx { font:500 10.5px var(--f-body); fill:var(--text-faint); font-variant-numeric:tabular-nums; }
+html body:not(#_) .o114-sp > div { font-size:12px !important; margin-top:4px !important; color:var(--text-faint) !important; }
+html body:not(#_) .o114-sp > div em { font:600 12px var(--f-body) !important; }
+
+/* ---------- 17. Tipografía: una sola voz para las cifras y jerarquía clara ---------- */
+/* cifras protagonistas: todas en Fraunces, peso medio, cifras alineadas */
+html body:not(#_) :is(.p60-n, .m67-g article > b, .t42-kpi > b, .t42-kpi b:first-of-type, .pz-v, .sc .n, .kpi-v, .k19-v) { font-family:var(--f-display) !important; font-weight:440 !important; font-variant-numeric:tabular-nums lining-nums !important; letter-spacing:-.015em !important; }
+html body:not(#_) .m67-g article > b small, html body:not(#_) .t42-kpi > b small, html body:not(#_) .p60-n small { font-family:var(--f-body) !important; font-weight:500 !important; letter-spacing:0 !important; color:var(--accent) !important; }
+html body:not(#_) .m67-pri > b { color:var(--accent) !important; }
+/* títulos: nunca más pesados que 600 y con tamaños escalonados */
+html body:not(#_) .content :is(h1, h2, h3, h4, .week-title) { font-weight:560 !important; }
+html body:not(#_) .content h4 { font-family:var(--f-body) !important; font-weight:600 !important; font-size:15px; }
+/* etiquetas pequeñas: un poco más grandes y separadas para leerse al sol */
+html body:not(#_) .cinta60 span { font-size:11.5px !important; }
+html body:not(#_) .cinta60 span:not(#_) { letter-spacing:.11em !important; }
+html body:not(#_) :is(.k19-l, .t42-kpi > span, .m67-g article > span) { font-size:13px !important; color:var(--text-soft) !important; letter-spacing:.005em; }
+html body:not(#_) :is(.k19-s, .t42-kpi small:not(b small), .m67-f) { font-size:12.5px !important; color:var(--text-faint) !important; }
+html body:not(#_) .content { line-height:1.5; }
+html body:not(#_) .content p { max-width:68ch; }
+
+/* ---------- 18. Cabecera del celular: el título con todo el ancho ---------- */
+@media (max-width:760px) {
+  html body:not(#_) .topbar { flex-wrap:wrap !important; align-items:flex-start !important; padding-top:12px !important; }
+  html body:not(#_) .topbar .page-head { flex:1 1 100% !important; min-width:0 !important; order:1; }
+  html body:not(#_) .topbar .top-actions { position:absolute !important; top:12px; right:max(14px, env(safe-area-inset-right, 0px)); z-index:2; gap:8px !important; }
+  html body:not(#_) .topbar .top-actions :is(.search-btn, .icon-btn) { min-width:42px !important; min-height:42px !important; width:42px; height:42px; padding:0 !important; }
+  html body:not(#_) #eyebrow27 { display:flex !important; align-items:center; min-height:42px; max-width:calc(100% - 196px); white-space:normal !important; line-height:1.25 !important; }
+  html body:not(#_) #page-title { margin-top:6px !important; font-size:clamp(28px, 8.4vw, 34px) !important; white-space:normal; }
+  html body:not(#_) .cinta60 { order:3; flex:1 1 100% !important; }
+}
+@media (max-width:760px) {
+  html body:not(#_) #eyebrow27:not(#_) { overflow:hidden !important; font-size:11px !important; letter-spacing:.1em !important; max-width:calc(100% - 190px) !important; gap:8px; flex-wrap:nowrap !important; white-space:nowrap !important; }
+  html body:not(#_) #eyebrow27 .o114-eb { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  html body:not(#_) #eyebrow27 > :is(svg, .ay98b) { flex:none; }
+}
+@media (max-width:760px) {
+html body:not(#_) .topbar .ay98b { display:inline-grid !important; place-items:center; width:24px !important; height:24px !important; min-width:24px !important; min-height:24px !important; padding:0 !important; margin-left:8px !important;
+  border:1px solid rgba(241,213,154,.45) !important; border-radius:50% !important; background:rgba(246,239,226,.08) !important; color:var(--o-oro-claro) !important; box-shadow:none !important; }
+html body:not(#_) .topbar .ay98b::before { color:var(--o-oro-claro) !important; font:600 11.5px var(--f-body) !important; }
+}
+html body:not(#_) .topbar #eyebrow27 > :is(i, .sep, span:empty) { display:none !important; }
+html body:not(#_) .topbar #eyebrow27 { border:0 !important; }
+html body:not(#_) .topbar #eyebrow27 * { border-left:0 !important; border-right:0 !important; }
+html body:not(#_) #eyebrow27 .o114-eb:not(#_) { text-transform:uppercase !important; letter-spacing:inherit !important; font:inherit !important; }
