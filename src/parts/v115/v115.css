@@ -1,0 +1,98 @@
+/* ================= v115 · Arreglos del celular =================
+   Correcciones de lo que se veía mal al abrir la app publicada en un Android (360 a 412 px), en Día y en Noche.
+   Solo apariencia y orden: ningún dato, cálculo, Firebase ni rutina de precios cambia. */
+
+/* La lista de páginas del área se oculta cuando el área tiene una sola página (la marca hidden no se respetaba). */
+html body:not(#_) #subnav27[hidden] { display:none !important; }
+
+/* Ventanas en Día: el título iba sobre una franja casi negra con letra oscura y no se leía. */
+html[data-sol95="1"] body:not(#_) :is(.modal-box > h3, .modal-box > div > h3.mh31, .modal-box > h3.mh31) { background:rgba(251,247,240,.96) !important; color:var(--text) !important; border-bottom:1px solid var(--border) !important; }
+
+/* «Esta semana en la finca» (Hoy): las dos barras volvían a la forma de la gráfica de meses y solo se leía «E» y «S». */
+html body:not(#_) .o114-sem .o114-barras { display:grid; grid-template-columns:1fr; height:auto; align-items:stretch; gap:8px; margin:0 0 14px; }
+html body:not(#_) .o114-sem .o114-barras span { white-space:nowrap; }
+
+/* Tarjeta de reportes por WhatsApp en Hoy: el ícono se estiraba como una franja verde de lado a lado. */
+html body:not(#_) .h65-pie .wa32-c > .wa32-i { flex:0 0 38px !important; width:38px !important; height:38px !important; border-radius:11px !important; display:inline-grid !important; place-items:center; }
+html body:not(#_) .h65-pie .wa32-c > .wa32-i + div { flex:1 1 calc(100% - 52px) !important; min-width:0; }
+
+/* Gráficas: lo que se escribe al borde (unidades, la última cifra) ya no se corta. */
+html body:not(#_) .view svg.e65, html body:not(#_) .view svg.e115 { overflow:visible; }
+html body:not(#_) svg.e115 .a45-tx { font-size:calc(10.5px * var(--k115, 1)) !important; }
+html body:not(#_) svg.e115 .p60-ax { font-size:calc(10.5px * var(--k115, 1)) !important; }
+
+/* Del ingreso al resultado, en filas (celular) */
+html body:not(#_) .c115 { display:grid; gap:2px; margin-top:6px; }
+html body:not(#_) .c115-f { display:grid; grid-template-columns:minmax(0, 1fr) auto; grid-template-rows:auto 10px; column-gap:12px; row-gap:6px; padding:10px 0; border-bottom:1px solid var(--sep); }
+html body:not(#_) .c115-f:last-child { border-bottom:0; }
+html body:not(#_) .c115-f > span { font:500 14px/1.3 var(--f-body); color:var(--text-soft); }
+html body:not(#_) .c115-f.tot > span { font-weight:600; color:var(--text); }
+html body:not(#_) .c115-f > b { font:500 16px/1.3 var(--f-display) !important; font-variant-numeric:tabular-nums lining-nums; color:var(--text); }
+html body:not(#_) .c115-f > b.neg { color:var(--danger); }
+html body:not(#_) .c115-f > i { grid-column:1 / -1; position:relative; display:block; height:10px; border-radius:6px; background:var(--fill); }
+html body:not(#_) .c115-f > i u { position:absolute; top:0; bottom:0; border-radius:6px; }
+html body:not(#_) .c115-f > i u.t { background:var(--accent); } html body:not(#_) .c115-f > i u.n { background:var(--danger); }
+html body:not(#_) .c115-f > i u.m { background:var(--c3); } html body:not(#_) .c115-f > i u.r { background:var(--c2); }
+html body:not(#_) .c115-f > i s { position:absolute; top:-3px; bottom:-3px; width:1px; background:var(--border-strong); }
+
+/* ---------- Avisos por WhatsApp: una sola ventana, cuatro avisos con propósito ---------- */
+html body:not(#_) .w115 { display:grid; gap:12px; margin:4px 0 2px; }
+html body:not(#_) .w115-t { border:1px solid var(--border); border-radius:16px; padding:14px 14px 10px; background:var(--surface); }
+html body:not(#_) .w115-t.off { opacity:.72; }
+html body:not(#_) .w115-t > header { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+html body:not(#_) .w115-t > header b { display:block; font:600 15px/1.3 var(--f-body); color:var(--text); }
+html body:not(#_) .w115-t > header span { display:block; margin-top:3px; font:400 13px/1.4 var(--f-body); color:var(--text-soft); }
+html body:not(#_) .w115-sw { position:relative; flex:none; width:44px; height:26px; margin-top:2px; cursor:pointer; }
+html body:not(#_) .w115-sw input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+html body:not(#_) .w115-sw i { position:absolute; inset:0; border-radius:20px; background:var(--fill); border:1px solid var(--border-strong); transition:background .18s; }
+html body:not(#_) .w115-sw i::after { content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--text-faint); transition:transform .18s, background .18s; }
+html body:not(#_) .w115-sw input:checked + i { background:var(--accent); border-color:var(--accent); }
+html body:not(#_) .w115-sw input:checked + i::after { transform:translateX(18px); background:var(--accent-ink, #17110A); }
+html body:not(#_) .w115-sw input:focus-visible + i { outline:2px solid var(--accent); outline-offset:2px; }
+html body:not(#_) .w115-l { margin-top:10px; border-top:1px solid var(--sep); }
+html body:not(#_) .w115-r { display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:center; gap:4px 12px; padding:10px 0; border-bottom:1px solid var(--sep); }
+html body:not(#_) .w115-r:last-child { border-bottom:0; }
+html body:not(#_) .w115-n b { display:block; font:600 14.5px/1.3 var(--f-body); color:var(--text); }
+html body:not(#_) .w115-n span { display:block; font:400 13px/1.35 var(--f-body); color:var(--text-faint); }
+html body:not(#_) .w115-r.ok .w115-n span { color:var(--good); }
+html body:not(#_) .w115-a { display:flex; gap:8px; justify-content:flex-end; }
+html body:not(#_) .w115-v { margin:10px 0 2px; font:400 13px/1.4 var(--f-body); color:var(--text-faint); }
+html body:not(#_) .w115-c { margin:8px 0 0; font:600 12.5px var(--f-body); letter-spacing:.04em; color:var(--accent); }
+html body:not(#_) .w115-m { white-space:pre-wrap; font:400 14px/1.5 var(--f-body); color:var(--text); background:var(--fill); border:1px solid var(--border); border-radius:14px; padding:14px 16px; max-height:52vh; overflow:auto; }
+html body:not(#_) .w115-h { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid var(--sep); }
+html body:not(#_) .w115-h > span { flex-basis:100%; font:600 11.5px var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:var(--text-faint); }
+html body:not(#_) .w115-card > div span { font-size:13px; }
+@media (min-width:761px) { html body:not(#_) .w115-r { grid-template-columns:auto minmax(0, 1fr) auto; } }
+@media (max-width:760px) { html body:not(#_) .w115-a { grid-column:2; justify-content:flex-start; } }
+
+@media (max-width:760px) {
+  /* Encabezado: «‹ Volver» y la ayuda, sin el nombre del área recortado con «…» (el título grande ya dice dónde está). */
+  html body:not(#_) #eyebrow27:has(> #vol100) { font-size:0 !important; overflow:visible !important; text-overflow:clip !important; }
+  html body:not(#_) #eyebrow27:has(> #vol100) > .o114-eb, html body:not(#_) #eyebrow27:has(> #vol100) > svg { display:none !important; }
+  html body:not(#_) #eyebrow27 > #vol100 { font-size:13px !important; margin-right:6px; }
+  html body:not(#_) #eyebrow27 > #vol100 { max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  /* Agenda de la semana: «Vie» quedaba a 10 px porque es la palabra más corta. */
+  html body:not(#_) .h46-dia header span { font-size:13px !important; }
+
+  /* Indicadores en dos columnas: el nombre y la nota se leen completos en lugar de cortarse con «…». */
+  html body:not(#_) .t42-kpi :is(span, i, small) { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; }
+
+  /* Franjas que se deslizan: desvanecido en el lado donde hay más. */
+  html body:not(#_) .v115-d:not(.v115-i) { -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 44px), transparent) !important; mask-image:linear-gradient(90deg, #000 calc(100% - 44px), transparent) !important; }
+  html body:not(#_) .v115-i:not(.v115-d) { -webkit-mask-image:linear-gradient(90deg, transparent, #000 44px) !important; mask-image:linear-gradient(90deg, transparent, #000 44px) !important; }
+  html body:not(#_) .v115-i.v115-d { -webkit-mask-image:linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent) !important; mask-image:linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent) !important; }
+
+  /* Tablas de Finanzas (semáforo) y Análisis: en el celular se leen como fichas, igual que las demás tablas,
+     en lugar de una tabla ancha donde la cifra y el estado quedaban fuera de la pantalla. */
+  html body:not(#_) .a45-tw:has(> table.apilable29) { overflow:visible !important; -webkit-mask-image:none !important; mask-image:none !important; }
+  html body:not(#_) .a45-tw table.apilable29, html body:not(#_) .a45-tw table.apilable29 > tbody, html body:not(#_) .a45-tw table.apilable29 > tfoot { display:block !important; width:100% !important; min-width:0 !important; }
+  html body:not(#_) .a45-tw table.apilable29 > thead { display:none !important; }
+  html body:not(#_) .a45-tw table.apilable29 tbody tr, html body:not(#_) .a45-tw table.apilable29 tfoot tr { display:grid !important; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px 16px; padding:14px 2px !important; box-shadow:0 .5px 0 var(--sep); background:none; }
+  html body:not(#_) .a45-tw table.apilable29 tbody tr:last-child { box-shadow:none; }
+  html body:not(#_) .a45-tw table.apilable29 td { display:flex !important; flex-direction:column; align-items:flex-start !important; justify-content:flex-start !important; gap:3px !important; text-align:left !important; white-space:normal !important; padding:0 !important; border:0 !important; min-width:0; font-size:15px; overflow-wrap:anywhere; }
+  html body:not(#_) .a45-tw table.apilable29 td[data-l]::before { content:attr(data-l) !important; display:block !important; font:500 12.5px/1.2 var(--f-body) !important; color:var(--text-faint) !important; letter-spacing:0 !important; text-transform:none !important; }
+  html body:not(#_) .a45-tw table.apilable29 td:first-child { grid-column:1 / -1; }
+  html body:not(#_) .a45-tw table.apilable29 td:first-child::before { display:none !important; }
+  html body:not(#_) .a45-tw table.apilable29 td:first-child small { display:block; margin-top:2px; }
+}

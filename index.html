@@ -5296,6 +5296,105 @@ html body:not(#_) .topbar .o114-rg button.on { background:rgba(246,239,226,.94) 
 html:root[data-sol95="1"] body:not(#_) .topbar::before { opacity:.30 !important; }
 html:root[data-sol95="1"] body:not(#_) .topbar { box-shadow:inset 0 -1px 0 rgba(241,213,154,.30), 0 20px 40px -28px rgba(18,40,30,.7) !important; }
 
+/* ================= v115 · Arreglos del celular =================
+   Correcciones de lo que se veía mal al abrir la app publicada en un Android (360 a 412 px), en Día y en Noche.
+   Solo apariencia y orden: ningún dato, cálculo, Firebase ni rutina de precios cambia. */
+
+/* La lista de páginas del área se oculta cuando el área tiene una sola página (la marca hidden no se respetaba). */
+html body:not(#_) #subnav27[hidden] { display:none !important; }
+
+/* Ventanas en Día: el título iba sobre una franja casi negra con letra oscura y no se leía. */
+html[data-sol95="1"] body:not(#_) :is(.modal-box > h3, .modal-box > div > h3.mh31, .modal-box > h3.mh31) { background:rgba(251,247,240,.96) !important; color:var(--text) !important; border-bottom:1px solid var(--border) !important; }
+
+/* «Esta semana en la finca» (Hoy): las dos barras volvían a la forma de la gráfica de meses y solo se leía «E» y «S». */
+html body:not(#_) .o114-sem .o114-barras { display:grid; grid-template-columns:1fr; height:auto; align-items:stretch; gap:8px; margin:0 0 14px; }
+html body:not(#_) .o114-sem .o114-barras span { white-space:nowrap; }
+
+/* Tarjeta de reportes por WhatsApp en Hoy: el ícono se estiraba como una franja verde de lado a lado. */
+html body:not(#_) .h65-pie .wa32-c > .wa32-i { flex:0 0 38px !important; width:38px !important; height:38px !important; border-radius:11px !important; display:inline-grid !important; place-items:center; }
+html body:not(#_) .h65-pie .wa32-c > .wa32-i + div { flex:1 1 calc(100% - 52px) !important; min-width:0; }
+
+/* Gráficas: lo que se escribe al borde (unidades, la última cifra) ya no se corta. */
+html body:not(#_) .view svg.e65, html body:not(#_) .view svg.e115 { overflow:visible; }
+html body:not(#_) svg.e115 .a45-tx { font-size:calc(10.5px * var(--k115, 1)) !important; }
+html body:not(#_) svg.e115 .p60-ax { font-size:calc(10.5px * var(--k115, 1)) !important; }
+
+/* Del ingreso al resultado, en filas (celular) */
+html body:not(#_) .c115 { display:grid; gap:2px; margin-top:6px; }
+html body:not(#_) .c115-f { display:grid; grid-template-columns:minmax(0, 1fr) auto; grid-template-rows:auto 10px; column-gap:12px; row-gap:6px; padding:10px 0; border-bottom:1px solid var(--sep); }
+html body:not(#_) .c115-f:last-child { border-bottom:0; }
+html body:not(#_) .c115-f > span { font:500 14px/1.3 var(--f-body); color:var(--text-soft); }
+html body:not(#_) .c115-f.tot > span { font-weight:600; color:var(--text); }
+html body:not(#_) .c115-f > b { font:500 16px/1.3 var(--f-display) !important; font-variant-numeric:tabular-nums lining-nums; color:var(--text); }
+html body:not(#_) .c115-f > b.neg { color:var(--danger); }
+html body:not(#_) .c115-f > i { grid-column:1 / -1; position:relative; display:block; height:10px; border-radius:6px; background:var(--fill); }
+html body:not(#_) .c115-f > i u { position:absolute; top:0; bottom:0; border-radius:6px; }
+html body:not(#_) .c115-f > i u.t { background:var(--accent); } html body:not(#_) .c115-f > i u.n { background:var(--danger); }
+html body:not(#_) .c115-f > i u.m { background:var(--c3); } html body:not(#_) .c115-f > i u.r { background:var(--c2); }
+html body:not(#_) .c115-f > i s { position:absolute; top:-3px; bottom:-3px; width:1px; background:var(--border-strong); }
+
+/* ---------- Avisos por WhatsApp: una sola ventana, cuatro avisos con propósito ---------- */
+html body:not(#_) .w115 { display:grid; gap:12px; margin:4px 0 2px; }
+html body:not(#_) .w115-t { border:1px solid var(--border); border-radius:16px; padding:14px 14px 10px; background:var(--surface); }
+html body:not(#_) .w115-t.off { opacity:.72; }
+html body:not(#_) .w115-t > header { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+html body:not(#_) .w115-t > header b { display:block; font:600 15px/1.3 var(--f-body); color:var(--text); }
+html body:not(#_) .w115-t > header span { display:block; margin-top:3px; font:400 13px/1.4 var(--f-body); color:var(--text-soft); }
+html body:not(#_) .w115-sw { position:relative; flex:none; width:44px; height:26px; margin-top:2px; cursor:pointer; }
+html body:not(#_) .w115-sw input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+html body:not(#_) .w115-sw i { position:absolute; inset:0; border-radius:20px; background:var(--fill); border:1px solid var(--border-strong); transition:background .18s; }
+html body:not(#_) .w115-sw i::after { content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--text-faint); transition:transform .18s, background .18s; }
+html body:not(#_) .w115-sw input:checked + i { background:var(--accent); border-color:var(--accent); }
+html body:not(#_) .w115-sw input:checked + i::after { transform:translateX(18px); background:var(--accent-ink, #17110A); }
+html body:not(#_) .w115-sw input:focus-visible + i { outline:2px solid var(--accent); outline-offset:2px; }
+html body:not(#_) .w115-l { margin-top:10px; border-top:1px solid var(--sep); }
+html body:not(#_) .w115-r { display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:center; gap:4px 12px; padding:10px 0; border-bottom:1px solid var(--sep); }
+html body:not(#_) .w115-r:last-child { border-bottom:0; }
+html body:not(#_) .w115-n b { display:block; font:600 14.5px/1.3 var(--f-body); color:var(--text); }
+html body:not(#_) .w115-n span { display:block; font:400 13px/1.35 var(--f-body); color:var(--text-faint); }
+html body:not(#_) .w115-r.ok .w115-n span { color:var(--good); }
+html body:not(#_) .w115-a { display:flex; gap:8px; justify-content:flex-end; }
+html body:not(#_) .w115-v { margin:10px 0 2px; font:400 13px/1.4 var(--f-body); color:var(--text-faint); }
+html body:not(#_) .w115-c { margin:8px 0 0; font:600 12.5px var(--f-body); letter-spacing:.04em; color:var(--accent); }
+html body:not(#_) .w115-m { white-space:pre-wrap; font:400 14px/1.5 var(--f-body); color:var(--text); background:var(--fill); border:1px solid var(--border); border-radius:14px; padding:14px 16px; max-height:52vh; overflow:auto; }
+html body:not(#_) .w115-h { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid var(--sep); }
+html body:not(#_) .w115-h > span { flex-basis:100%; font:600 11.5px var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:var(--text-faint); }
+html body:not(#_) .w115-card > div span { font-size:13px; }
+@media (min-width:761px) { html body:not(#_) .w115-r { grid-template-columns:auto minmax(0, 1fr) auto; } }
+@media (max-width:760px) { html body:not(#_) .w115-a { grid-column:2; justify-content:flex-start; } }
+
+@media (max-width:760px) {
+  /* Encabezado: «‹ Volver» y la ayuda, sin el nombre del área recortado con «…» (el título grande ya dice dónde está). */
+  html body:not(#_) #eyebrow27:has(> #vol100) { font-size:0 !important; overflow:visible !important; text-overflow:clip !important; }
+  html body:not(#_) #eyebrow27:has(> #vol100) > .o114-eb, html body:not(#_) #eyebrow27:has(> #vol100) > svg { display:none !important; }
+  html body:not(#_) #eyebrow27 > #vol100 { font-size:13px !important; margin-right:6px; }
+  html body:not(#_) #eyebrow27 > #vol100 { max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  /* Agenda de la semana: «Vie» quedaba a 10 px porque es la palabra más corta. */
+  html body:not(#_) .h46-dia header span { font-size:13px !important; }
+
+  /* Indicadores en dos columnas: el nombre y la nota se leen completos en lugar de cortarse con «…». */
+  html body:not(#_) .t42-kpi :is(span, i, small) { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; }
+
+  /* Franjas que se deslizan: desvanecido en el lado donde hay más. */
+  html body:not(#_) .v115-d:not(.v115-i) { -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 44px), transparent) !important; mask-image:linear-gradient(90deg, #000 calc(100% - 44px), transparent) !important; }
+  html body:not(#_) .v115-i:not(.v115-d) { -webkit-mask-image:linear-gradient(90deg, transparent, #000 44px) !important; mask-image:linear-gradient(90deg, transparent, #000 44px) !important; }
+  html body:not(#_) .v115-i.v115-d { -webkit-mask-image:linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent) !important; mask-image:linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent) !important; }
+
+  /* Tablas de Finanzas (semáforo) y Análisis: en el celular se leen como fichas, igual que las demás tablas,
+     en lugar de una tabla ancha donde la cifra y el estado quedaban fuera de la pantalla. */
+  html body:not(#_) .a45-tw:has(> table.apilable29) { overflow:visible !important; -webkit-mask-image:none !important; mask-image:none !important; }
+  html body:not(#_) .a45-tw table.apilable29, html body:not(#_) .a45-tw table.apilable29 > tbody, html body:not(#_) .a45-tw table.apilable29 > tfoot { display:block !important; width:100% !important; min-width:0 !important; }
+  html body:not(#_) .a45-tw table.apilable29 > thead { display:none !important; }
+  html body:not(#_) .a45-tw table.apilable29 tbody tr, html body:not(#_) .a45-tw table.apilable29 tfoot tr { display:grid !important; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px 16px; padding:14px 2px !important; box-shadow:0 .5px 0 var(--sep); background:none; }
+  html body:not(#_) .a45-tw table.apilable29 tbody tr:last-child { box-shadow:none; }
+  html body:not(#_) .a45-tw table.apilable29 td { display:flex !important; flex-direction:column; align-items:flex-start !important; justify-content:flex-start !important; gap:3px !important; text-align:left !important; white-space:normal !important; padding:0 !important; border:0 !important; min-width:0; font-size:15px; overflow-wrap:anywhere; }
+  html body:not(#_) .a45-tw table.apilable29 td[data-l]::before { content:attr(data-l) !important; display:block !important; font:500 12.5px/1.2 var(--f-body) !important; color:var(--text-faint) !important; letter-spacing:0 !important; text-transform:none !important; }
+  html body:not(#_) .a45-tw table.apilable29 td:first-child { grid-column:1 / -1; }
+  html body:not(#_) .a45-tw table.apilable29 td:first-child::before { display:none !important; }
+  html body:not(#_) .a45-tw table.apilable29 td:first-child small { display:block; margin-top:2px; }
+}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -19047,7 +19146,7 @@ function guardarTel32(id) { const x = persona32(id); const v = document.getEleme
 function pintarWa32() { const dias = [...new Set(registros.map(r => r.fecha))].sort(); const f = dias[dias.length - 1]; const ids = f ? [...new Set(registros.filter(r => r.fecha === f).map(r => r.trabajadorId))] : []; const env = f ? (X32().wa[f] || {}) : {}; const faltan = ids.filter(id => !env[id]).length;
   const html = `<div class="wa32-c"><span class="wa32-i"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Zm-3 5.2c.2 0 .5 0 .7.5l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.7 2.6l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 1-.9 1.8-1.9 1.8-3.300 0-6.4-3.300-6.4-6.3 0-1 .7-1.900 1.500-1.900Z" fill="currentColor"/></svg></span><div><b>Reportes por WhatsApp</b><span>${!f ? 'Cuando registre pesadas, envíe a cada persona su reporte del día.' : faltan ? faltan + (faltan === 1 ? ' reporte' : ' reportes') + ' por enviar del ' + esc(diaTxt32(f)) : 'Reportes del ' + esc(diaTxt32(f)) + ' enviados'}</span></div>
     <button class="btn ${faltan ? 'primary' : 'ghost'} small" onclick="reportesDia32()">${faltan ? 'Enviar reportes' : 'Abrir'}</button><button class="btn ghost small" onclick="modoTrabajador32()">Modo trabajador</button><button class="btn ghost small" onclick="repCarnes32()">Carnés (PDF)</button></div>`;
-  ['view-personal', 'view-hoy'].forEach(v => { const sec = document.getElementById(v); if (!sec) return; let h = sec.querySelector(':scope > .wa32-h'); if (!h) { h = document.createElement('div'); h.className = 'wa32-h'; const ancla = v === 'view-hoy' ? sec.querySelector('.hoy-head, .page-head, header') : null; if (ancla) ancla.insertAdjacentElement('afterend', h); else sec.insertAdjacentElement('afterbegin', h); } if (h.dataset.h !== html) { h.dataset.h = html; h.innerHTML = html; } }); }
+  ['view-personal', 'view-hoy'].forEach(v => { const sec = document.getElementById(v); if (!sec) return; const hs115 = sec.querySelectorAll('.wa32-h'); let h = hs115[0] || null; for (let i = 1; i < hs115.length; i++) hs115[i].remove(); if (!h) { h = document.createElement('div'); h.className = 'wa32-h'; const ancla = v === 'view-hoy' ? sec.querySelector('.hoy-head, .page-head, header') : null; if (ancla) ancla.insertAdjacentElement('afterend', h); else sec.insertAdjacentElement('afterbegin', h); } if (h.dataset.h !== html) { h.dataset.h = html; h.innerHTML = html; } }); }
 const _renderTrab32 = renderTrabajadores; renderTrabajadores = function () { _renderTrab32.apply(this, arguments); try { pintarWa32(); } catch (e) {} };
 const _renderHoy32 = renderHoy; renderHoy = function () { _renderHoy32.apply(this, arguments); try { pintarWa32(); } catch (e) {} };
 /* Avatares con foto en toda la app y acceso al carné */
@@ -35878,8 +35977,8 @@ function revisarLoteNuevo110() { const L = lotes.filter(l => l.nuevo110 && !edit
     if (!mq.matches || !raiz) return;
     const L = raiz.querySelectorAll ? raiz.querySelectorAll('*') : [];
     for (const e of L) {
-      if (visto.has(e)) continue; visto.add(e);
-      if (e.closest('svg, .tabbar, kbd, canvas, .no112') || !conTexto(e)) continue;
+      if (visto.has(e)) continue;
+      if (e.closest('svg, .tabbar, kbd, canvas, .no112') || !conTexto(e)) continue; visto.add(e);
       const fs = parseFloat(getComputedStyle(e).fontSize);
       if (fs > 0 && fs < PISO) { const r = e.getBoundingClientRect(); if (r.width && r.width < 18) continue; e.style.setProperty('font-size', PISO + 'px', 'important'); e.dataset.p112 = fs; }
     }
@@ -36612,6 +36711,113 @@ function portada114(vista) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ini); else ini();
   window.addEventListener('resize', pedir);
 })();
+
+/* ================= v115 · ARREGLOS DEL CELULAR =================
+   1. «Del ingreso al resultado» en el celular: en lugar de siete columnas con nombres encimados, una lista con
+      el nombre de cada paso, su barra en escala y la cifra (en el computador sigue la cascada de siempre).
+   2. Letras de las gráficas de Análisis y de la curva de Hoy al tamaño de lectura (antes quedaban de 5 a 6 px).
+   3. Franjas de pestañas que se deslizan: un desvanecido en el borde avisa que hay más opciones a ese lado. */
+(function () {
+  const mq = window.matchMedia ? matchMedia('(max-width: 760px)') : { matches: false };
+  window.movil115 = () => mq.matches;
+  // 1. Cascada en filas
+  if (typeof gCascada === 'function') {
+    const _cas = gCascada;
+    gCascada = function (items) {
+      if (!mq.matches) return _cas.apply(this, arguments);
+      let acc = 0; const pts = items.map(it => { if (it.total) { acc = it.v; return { a: 0, b: it.v, it }; } const p = { a: acc, b: acc + it.v, it }; acc += it.v; return p; });
+      const vals = pts.flatMap(p => [p.a, p.b]); const lo = Math.min(0, ...vals), hi = Math.max(1, ...vals); const x = v => (v - lo) / ((hi - lo) || 1) * 100;
+      return `<div class="c115" role="img" aria-label="Del ingreso al resultado">${pts.map(p => {
+        const iz = Math.min(x(p.a), x(p.b)), an = Math.max(Math.abs(x(p.b) - x(p.a)), p.it.v ? 1.2 : 0);
+        const tipo = p.it.total ? (p.b >= 0 ? 't' : 'n') : (p.it.v >= 0 ? 'm' : 'r');
+        return `<div class="c115-f ${p.it.total ? 'tot' : ''}"><span>${esc(p.it.t)}</span><b class="${p.it.v < 0 ? 'neg' : ''}">${p.it.v < 0 ? '−' : ''}${fmtCorto(Math.abs(p.it.v))}</b><i><u class="${tipo}" style="left:${iz.toFixed(2)}%;width:${an.toFixed(2)}%"></u>${lo < 0 ? `<s style="left:${x(0).toFixed(2)}%"></s>` : ''}</i></div>`; }).join('')}</div>`;
+    };
+  }
+  // 2. Letras de gráficas que el escalado general no alcanzaba
+  function letras() { if (!mq.matches) return; document.querySelectorAll('.view.active svg.a45-svg, .view.active svg.p60-svg').forEach(svg => { const vb = svg.viewBox && svg.viewBox.baseVal, w = svg.clientWidth; if (!vb || !vb.width || !w || svg.dataset.e115 === String(w)) return; svg.dataset.e115 = String(w); svg.style.setProperty('--k115', Math.min(vb.width / w, 2.6).toFixed(3)); svg.classList.add('e115'); }); }
+  // Si dos rótulos de una gráfica se tocan, se deja uno sí y otro no (las cifras siguen en el detalle al tocar).
+  function despejar() { if (!mq.matches) return; document.querySelectorAll('.view.active svg.e65, .view.active svg.e115').forEach(svg => { const w = String(svg.clientWidth); if (svg.dataset.d115 === w) return; svg.dataset.d115 = w;
+    const ts = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim()); ts.forEach(t => t.style.removeProperty('visibility'));
+    const cajas = ts.map(t => ({ t, r: t.getBoundingClientRect() })).filter(o => o.r.width);
+    const caja = (svg.closest('.card, .t42-p, section') || svg).getBoundingClientRect(); const lim = Math.min(innerWidth, caja.right) - 2;
+    const vistos = []; cajas.filter(o => { if (o.r.right > lim || o.r.left < Math.max(0, caja.left) - 2) { o.t.style.setProperty('visibility', 'hidden'); return false; } return true; }).sort((a, b) => (a.r.top - b.r.top) || (a.r.left - b.r.left)).forEach(o => { const choca = vistos.some(v => Math.min(v.right, o.r.right) - Math.max(v.left, o.r.left) > -2 && Math.min(v.bottom, o.r.bottom) - Math.max(v.top, o.r.top) > 1); if (choca) o.t.style.setProperty('visibility', 'hidden'); else vistos.push(o.r); }); }); }
+  // 3. Desvanecido en las franjas que se deslizan
+  const FR = '.subnav, .subnav27, .cs-tabs, .capas, .tb-nav, .cinta60, .o114-fichas, .a45-tw, .pf82-g, .chip-row';
+  function franjas() { document.querySelectorAll(FR).forEach(e => { if (!e.getClientRects().length) return; const sw = e.scrollWidth, cw = e.clientWidth; const o = getComputedStyle(e).overflowX; const mov = mq.matches && (o === 'auto' || o === 'scroll') && sw > cw + 4;
+    e.classList.toggle('v115-d', mov && e.scrollLeft + cw < sw - 4); e.classList.toggle('v115-i', mov && e.scrollLeft > 4); }); }
+  let cola = 0; const todo = () => { cola = 0; try { letras(); franjas(); despejar(); } catch (e) {} };
+  const pedir = () => { if (!cola) cola = setTimeout(todo, 120); };
+  const iniciar = () => {
+    try { new MutationObserver(pedir).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    document.addEventListener('scroll', ev => { const t = ev.target; if (t && t.nodeType === 1 && t.matches && t.matches(FR)) { const sw = t.scrollWidth, cw = t.clientWidth; t.classList.toggle('v115-d', mq.matches && t.scrollLeft + cw < sw - 4); t.classList.toggle('v115-i', mq.matches && t.scrollLeft > 4); } }, { capture: true, passive: true });
+    addEventListener('resize', pedir, { passive: true }); pedir();
+  };
+  if (document.body) iniciar(); else document.addEventListener('DOMContentLoaded', iniciar);
+})();
+
+/* ================= v115 · WHATSAPP CON UN PROPÓSITO CLARO =================
+   La app usa WhatsApp para cuatro avisos, nada más, y cada uno tiene a quién va, cuándo y qué lleva:
+     1. Reporte del día      → a cada recolector con pesadas ese día: sus kilos, el valor, lo acumulado y el neto.
+     2. Comprobante de pago  → a cada persona liquidada: periodo, kilos, valor, descuentos y lo que recibió.
+     3. Orden de trabajo     → a cada persona asignada a una orden: la labor, el lote, la fecha y cómo hacerla.
+     4. Pendientes del jefe  → al jefe de campo, una vez al día: órdenes por alistar, en ejecución y por revisar.
+   La app prepara el mensaje y el usuario lo envía desde su propio WhatsApp (nada sale solo). Todo vive en una sola
+   ventana, «Avisos por WhatsApp». En Hoy la tarjeta aparece solo cuando hay avisos listos para enviar; en Personal
+   queda siempre, con el modo trabajador y los carnés aparte, porque no son WhatsApp. Cada aviso se puede apagar. */
+const TIPOS115 = [
+  { k: 'dia', t: 'Reporte del día', a: 'Cada recolector', c: 'al cerrar el día de cosecha', q: 'kilos, valor, acumulado sin liquidar y neto' },
+  { k: 'pago', t: 'Comprobante de pago', a: 'Cada persona liquidada', c: 'al liquidar', q: 'periodo, kilos, valor, descuentos y valor recibido' },
+  { k: 'ot', t: 'Orden de trabajo', a: 'Las personas asignadas', c: 'al enviar la orden', q: 'labor, lote, fecha, insumos y cómo hacerla' },
+  { k: 'jefe', t: 'Pendientes del jefe de campo', a: 'El jefe de campo', c: 'una vez al día', q: 'órdenes por alistar, en ejecución y por revisar' }];
+const W115 = () => { const x = X32(); x.waCfg = Object.assign({ dia: true, pago: true, ot: true, jefe: true }, x.waCfg || {}); x.waPago = x.waPago || {}; x.waJefe = x.waJefe || ''; return x; };
+const pn115 = n => String(n || '').trim().split(/\s+/)[0] || '';
+function msgPago115(p) { const x = persona32(p.trabajadorId) || { p: { nombre: nombreTrabajador ? nombreTrabajador(p.trabajadorId) : '' } }; const f = fincasActivas()[0] || {};
+  const L = ['*' + (f.nombre || 'Finca') + ' · Comprobante de pago*' + (p.codigo ? ' ' + p.codigo : ''), 'Hola ' + pn115(x.p.nombre) + ', este es el detalle de su pago del ' + diaTxt32(p.fecha) + ':', ''];
+  if (p.periodoInicio && p.periodoFin) L.push('• Periodo: ' + diaTxt32(p.periodoInicio) + ' al ' + diaTxt32(p.periodoFin));
+  if (n0(p.kgTotal)) L.push('• Cereza recogida: ' + num(redondear(p.kgTotal, 1)) + ' kg');
+  L.push('• Valor ganado: ' + fmt(n0(p.valorBruto)));
+  if (n0(p.adelantosDescontados)) L.push('• Anticipos y descuentos: −' + fmt(n0(p.adelantosDescontados)));
+  L.push('', '*Valor pagado: ' + fmt(n0(p.valorNeto)) + '*'); if (n0(p.deudaRestante)) L.push('Saldo que aún debe: ' + fmt(n0(p.deudaRestante)));
+  L.push('', 'Si encuentra alguna diferencia, responda este mensaje.'); return L.join('\n'); }
+function pendientes115() { const W = W115(), C = W.waCfg, hoy = hoyLocal(), out = { dia: [], pago: [], ot: [], jefe: [], fecha: null };
+  const dias = [...new Set(registros.map(r => r.fecha))].sort(); const f = dias[dias.length - 1];
+  if (C.dia && f && f >= sumarDias(hoy, -2)) { out.fecha = f; const env = W.wa[f] || {}; [...new Set(registros.filter(r => r.fecha === f).map(r => r.trabajadorId))].forEach(id => { const x = persona32(id); if (x) { const R = resumenDia32(id, f); out.dia.push({ id, x, ok: env[id], det: num(redondear(R.kg, 1)) + ' kg · ' + fmt(R.valor), msg: () => msgDia32(id, f), marcar: () => marcarWa32(f, id) }); } }); }
+  if (C.pago) pagos.filter(p => !p.anulado && p.fecha && p.fecha >= sumarDias(hoy, -14) && persona32(p.trabajadorId)).forEach(p => out.pago.push({ id: p.trabajadorId, x: persona32(p.trabajadorId), ok: W.waPago[p.id], det: fmt(n0(p.valorNeto)) + ' · ' + diaTxt32(p.fecha), msg: () => msgPago115(p), marcar: () => { W115().waPago[p.id] = ahoraISO(); guardarEstado(); } }));
+  if (C.ot) ordenes.filter(o => !['Cerrada', 'Cancelada'].includes(o.estado) && (o.asignados || []).length && String(o.fechaProgramada || '') >= sumarDias(hoy, -7)).forEach(o => (o.asignados || []).forEach(pid => { const x = persona32(pid); if (x) out.ot.push({ id: pid, x, ok: (o.avisos32 || {})[pid], det: o.numero + ' · ' + o.tipo, msg: () => msgOT32(o, pid), marcar: () => avisoOT32(o.id, pid) }); }));
+  if (C.jefe && typeof jefe85 === 'function') { const J = jefe85(); let tot = 0; try { const g = centro85().g; tot = g.alist.length + g.env.length + g.ejec.length + g.rev.length; } catch (e) {}
+    if (J && tot) out.jefe.push({ id: J.id, x: { p: J, tipo: 'empleado', rol: J.cargo || 'Jefe de campo' }, ok: W.waJefe === hoy ? hoy : '', det: tot + (tot === 1 ? ' orden por atender' : ' órdenes por atender'), msg: () => msgJefe85(), marcar: () => { W115().waJefe = hoyLocal(); guardarEstado(); } }); }
+  out.por = TIPOS115.reduce((s, T) => s + out[T.k].filter(r => !r.ok).length, 0); return out; }
+let wa115 = {};
+function centroWa115() { const P = pendientes115(), W = W115(); wa115 = {};
+  const fila = (T, r, i) => { const tel = tel32(r.x.p.telefono); const key = T.k + i; wa115[key] = r;
+    return `<div class="w115-r ${r.ok ? 'ok' : ''}">${avatar32(r.x.p)}<div class="w115-n"><b>${esc(r.x.p.nombre)}</b><span>${esc(r.det || '')}${r.ok ? (r.det ? ' · ' : '') + 'enviado ' + esc(String(r.ok).length > 10 ? String(r.ok).slice(11, 16) : 'hoy') : ''}</span></div>
+      <div class="w115-a">${tel ? `<a class="btn ${r.ok ? 'ghost' : 'primary'} small" target="_blank" rel="noopener" href="${wa32(tel, r.msg())}" onclick="enviado115('${key}')">${r.ok ? 'Reenviar' : 'Enviar'}</a>` : `<button class="btn ghost small" onclick="telefono115('${r.id}')">Agregar celular</button>`}<button class="btn ghost small" onclick="ver115('${key}')">Ver</button></div></div>`; };
+  const bloques = TIPOS115.map(T => { const xs = P[T.k]; const on = W.waCfg[T.k]; const por = xs.filter(r => !r.ok).length;
+    const det = T.k === 'dia' && P.fecha ? ' del ' + diaTxt32(P.fecha) : '';
+    return `<section class="w115-t ${on ? '' : 'off'}"><header><div><b>${T.t}${det}</b><span>${T.a}, ${T.c}: ${T.q}.</span></div><label class="w115-sw" title="${on ? 'Apagar' : 'Encender'} este aviso"><input type="checkbox" ${on ? 'checked' : ''} onchange="tipo115('${T.k}', this.checked)"><i></i></label></header>
+      ${on ? (xs.length ? `<div class="w115-l">${xs.map((r, i) => fila(T, r, i)).join('')}</div>` : `<p class="w115-v">${{ dia: 'No hay pesadas recientes por reportar.', pago: 'No hay pagos de las últimas dos semanas.', ot: 'No hay órdenes con personas asignadas.', jefe: typeof jefe85 === 'function' && jefe85() ? 'El jefe no tiene órdenes pendientes.' : 'Elija un jefe de campo en Personal para usar este aviso.' }[T.k]}</p>`) + (por ? `<p class="w115-c">${por} por enviar</p>` : '') : '<p class="w115-v">Apagado.</p>'}</section>`; }).join('');
+  openModal(`<h3>Avisos por WhatsApp</h3><p class="hint">La app prepara cada mensaje con los datos de la finca; usted lo revisa y lo envía desde su WhatsApp. Nada se envía solo.</p>
+    <div class="w115">${bloques}</div>
+    <div class="modal-actions"><button class="btn ghost" onclick="reportesDia32()">Reportes de otro día</button><button class="btn primary" onclick="closeModal()">Listo</button></div>`, true); hidratar32(document.getElementById('modal-box')); }
+function enviado115(key) { const r = wa115[key]; if (!r) return; try { r.marcar(); } catch (e) {} setTimeout(() => { if (document.querySelector('.w115')) centroWa115(); try { pintarWa32(); } catch (e) {} }, 450); }
+function ver115(key) { const r = wa115[key]; if (!r) return; openModal(`<h3>Mensaje para ${esc(pn115(r.x.p.nombre))}</h3><div class="w115-m">${esc(r.msg())}</div><div class="modal-actions"><button class="btn ghost" onclick="centroWa115()">Volver</button><button class="btn primary" onclick="copiar115('${key}')">Copiar</button></div>`); }
+function copiar115(key) { const r = wa115[key]; if (!r) return; const t = r.msg(); try { navigator.clipboard.writeText(t).then(() => toast('Mensaje copiado: péguelo en WhatsApp.', 'ok'), () => toast('No se pudo copiar; selecciónelo y cópielo.', 'err')); } catch (e) {} }
+function tipo115(k, on) { W115().waCfg[k] = !!on; guardarEstado(); centroWa115(); try { pintarWa32(); } catch (e) {} }
+function telefono115(id) { const x = persona32(id) || (typeof jefe85 === 'function' && jefe85() && jefe85().id === id ? { p: jefe85(), tipo: 'empleado' } : null); if (!x) return;
+  openModal(`<h3>Celular de ${esc(x.p.nombre)}</h3><p class="hint">Número con WhatsApp, de 10 dígitos (por ejemplo 310 555 1234). El indicativo de Colombia (+57) se agrega solo.</p><div class="fgrid"><label class="f">Celular<input id="t115-tel" inputmode="tel" value="${esc(x.p.telefono || '')}" placeholder="310 555 1234"></label></div>
+    <div class="modal-actions"><button class="btn ghost" onclick="centroWa115()">Volver</button><button class="btn primary" onclick="guardarTel115('${id}')">Guardar</button></div>`); }
+function guardarTel115(id) { const x = persona32(id) || (typeof jefe85 === 'function' && jefe85() && jefe85().id === id ? { p: jefe85(), tipo: 'empleado' } : null); if (!x) return; const v = document.getElementById('t115-tel').value.trim(); if (!tel32(v)) { toast('Escriba un celular de 10 dígitos.', 'err'); return; }
+  const antes = x.p.telefono || '—'; x.p.telefono = v; x.p.modificado = ahoraISO(); registrarCambio(x.tipo, id, x.p.nombre, 'Edición', 'Teléfono: ' + antes + ' → ' + v); guardarEstado(); try { renderTrabajadores(); } catch (e) {} centroWa115(); }
+/* Tarjeta: en Hoy solo con avisos por enviar; en Personal siempre, con sus herramientas aparte. */
+pintarWa32 = function () { const P = pendientes115(); const ico = '<span class="wa32-i"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Zm-3 5.2c.2 0 .5 0 .7.5l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.7 2.6l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 1-.9 1.8-1.9 1.8-3.3 0-6.4-3.3-6.4-6.3 0-1 .7-1.9 1.5-1.9Z" fill="currentColor"/></svg></span>';
+  const partes = TIPOS115.map(T => { const n = P[T.k].filter(r => !r.ok).length; return n ? n + ' ' + { dia: n === 1 ? 'reporte del día' : 'reportes del día', pago: n === 1 ? 'comprobante de pago' : 'comprobantes de pago', ot: n === 1 ? 'aviso de orden' : 'avisos de orden', jefe: 'resumen para el jefe' }[T.k] : ''; }).filter(Boolean);
+  const tarjeta = (conHerr) => `<div class="wa32-c w115-card">${ico}<div><b>${P.por ? P.por + (P.por === 1 ? ' aviso listo' : ' avisos listos') + ' para WhatsApp' : 'Avisos por WhatsApp al día'}</b><span>${P.por ? esc(partes.join(' · ')) : 'Reportes del día, comprobantes de pago, órdenes y pendientes del jefe.'}</span></div>
+    <button class="btn ${P.por ? 'primary' : 'ghost'} small" onclick="centroWa115()">${P.por ? 'Revisar y enviar' : 'Abrir'}</button></div>${conHerr ? `<div class="w115-h"><span>Herramientas del personal</span><button class="btn ghost small" onclick="modoTrabajador32()">Modo trabajador</button><button class="btn ghost small" onclick="repCarnes32()">Carnés (PDF)</button></div>` : ''}`;
+  ['view-personal', 'view-hoy'].forEach(v => { const sec = document.getElementById(v); if (!sec) return; const hs = sec.querySelectorAll('.wa32-h'); let h = hs[0] || null; for (let i = 1; i < hs.length; i++) hs[i].remove();
+    const html = v === 'view-hoy' ? (P.por ? tarjeta(false) : '') : tarjeta(true);
+    if (!html) { if (h) { const c = h.querySelector('#c85-hoy'); if (c) h.replaceWith(c); else h.remove(); } return; }
+    if (!h) { h = document.createElement('div'); h.className = 'wa32-h'; sec.insertAdjacentElement('afterbegin', h); }
+    if (h.dataset.h !== html) { const c = h.querySelector('#c85-hoy'); h.dataset.h = html; h.innerHTML = html; if (c) h.insertAdjacentElement('afterbegin', c); } }); };
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
