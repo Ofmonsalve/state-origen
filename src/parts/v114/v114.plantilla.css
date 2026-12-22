@@ -1,0 +1,281 @@
+/* ================= v114 · Identidad «Origen · Cafetal» =================
+   Concepto: la portada de cada pantalla es un amanecer (Día) o una noche estrellada (Noche) sobre la cordillera
+   cafetera, con neblina entre las montañas y curvas de nivel en oro. Debajo, el libro de la finca: papel marfil
+   (Día) o verde monte casi negro (Noche), tarjetas con canto de oro, cifras en Fraunces y lectura en Instrument Sans.
+   Colores de la finca: verde monte, oro de pergamino, marfil y rojo cereza solo para lo urgente.
+   Solo cambia la apariencia: ninguna función, dato, Firebase ni rutina de precios cambia.
+   Se genera con arte114.py desde v114.plantilla.css (los dibujos van como SVG en línea). */
+
+/* ---------- 1. Paleta y letras ---------- */
+html:root:not(#_) {
+  --f-display:'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --f-body:'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-semi:var(--f-body); --f-mono:var(--f-body); --f-serif:var(--f-display); --i-serif:var(--f-display);
+  --o-monte:#16291F; --o-monte-2:#1F3A2C; --o-monte-3:#2B4C3A; --o-oro:#C9973F; --o-oro-vivo:#E3B967; --o-oro-claro:#F1D59A;
+  --o-marfil:#FBF6EC; --o-crema:#F3EADB; --o-crema-2:#CFC3AD; --o-cereza:#B23A2E;
+  --o-oro-grad:linear-gradient(135deg, #F0CF85 0%, #D6A64E 45%, #B07F2E 100%);
+  --o-r:20px; --o-r-s:14px;
+}
+html:root:not([data-sol95="1"]):not(#_) {
+  color-scheme:dark;
+  --bg:#0C120F; --surface:#141C18; --surface-2:#18221D; --surface-3:#1E2A24;
+  --border:rgba(233,220,190,.10); --border-strong:rgba(233,220,190,.18); --sep:rgba(233,220,190,.07); --hair:rgba(233,220,190,.09);
+  --fill:rgba(233,220,190,.05); --fill-2:rgba(233,220,190,.03);
+  --text:#F2EBDD; --text-soft:#C9BFAC; --text-faint:#948B7A;
+  --accent:#DDB15E; --accent-hover:#E9C273; --accent-ink:#17110A; --accent-soft:rgba(221,177,94,.13); --lime:#DDB15E;
+  --good:#8FC79A; --warn:#E6B65A; --danger:#EE8A74; --info:#8CB8D6;
+  --good-soft:rgba(143,199,154,.12); --warn-soft:rgba(230,182,90,.12); --danger-soft:rgba(238,138,116,.12); --info-soft:rgba(140,184,214,.12);
+  --c1:#DDB15E; --c2:#E08D6B; --c3:#8FC79A; --c4:#8CB8D6; --c5:#C9A0DC;
+  --s1:#DDB15E; --s2:#EE8A74; --s3:#C9A072; --s4:#8CB8D6; --s5:#8FC79A; --s6:#C9A0DC;
+  --r1:#DDB15E; --r2:#8CB8D6; --r3:#C9A0DC; --r4:#8FC79A;
+  --cereza:#EE8A74; --pergamino:#DDB15E; --miel:#E6B65A; --grid:rgba(233,220,190,.07); --axis:#948B7A;
+  --bar:#0C120F; --side-bg:#0F1814; --sb-bg:#0F1814; --sb-bg2:#132019; --monte:#141C18; --monte-2:#18221D;
+  --glass:rgba(20,28,24,.86); --scrim:rgba(4,8,6,.62);
+  --o-card:linear-gradient(180deg, #17201C 0%, #131A17 100%);
+  --o-card-sh:0 1px 0 rgba(255,244,220,.045) inset, 0 0 0 1px rgba(233,220,190,.07), 0 18px 40px -24px rgba(0,0,0,.8);
+  --sh1:var(--o-card-sh); --sh2:0 2px 6px rgba(0,0,0,.4), 0 14px 34px rgba(0,0,0,.45); --sh3:0 4px 12px rgba(0,0,0,.45), 0 28px 64px rgba(0,0,0,.6);
+  --shadow-1:var(--sh1); --shadow-2:var(--sh3);
+  --o-cielo:radial-gradient(130px 130px at 84% 30%, rgba(241,213,154,.30), rgba(241,213,154,.08) 45%, transparent 70%), @@ESTRELLAS@@ top center / 1200px 260px repeat-x, linear-gradient(180deg, #08110D 0%, #0D1B15 55%, #15291F 100%);
+  --o-montes:@@MONTES_NOCHE@@;
+  --o-curvas-papel:none;
+}
+html:root[data-sol95="1"]:not(#_) {
+  color-scheme:light;
+  --bg:#F4EEE3; --surface:#FFFFFF; --surface-2:#FBF7F0; --surface-3:#F1EADD;
+  --border:#E9E0D0; --border-strong:#D6C8B0; --sep:#EFE8DB; --hair:rgba(40,30,15,.08);
+  --fill:rgba(40,30,15,.045); --fill-2:rgba(40,30,15,.025);
+  --text:#1D1912; --text-soft:#554C3F; --text-faint:#80766A;
+  --accent:#9B6F22; --accent-hover:#825C1B; --accent-ink:#FFFFFF; --accent-soft:rgba(176,127,46,.11); --lime:#9B6F22;
+  --good:#2F6B45; --warn:#9A5F08; --danger:#A8352A; --info:#2C5F84;
+  --good-soft:#E3EEE2; --warn-soft:#F5E9CF; --danger-soft:#F6E0DA; --info-soft:#E0EAF1;
+  --c1:#9B6F22; --c2:#B85F3A; --c3:#3E7A55; --c4:#3A6C92; --c5:#7E5A9B;
+  --s1:#9B6F22; --s2:#A8352A; --s3:#B5803F; --s4:#3A6C92; --s5:#3E7A55; --s6:#7E5A9B;
+  --r1:#9B6F22; --r2:#3A6C92; --r3:#7E5A9B; --r4:#3E7A55;
+  --cereza:#A8352A; --pergamino:#9B6F22; --miel:#9A5F08; --grid:rgba(40,30,15,.07); --axis:#80766A;
+  --bar:#F4EEE3; --side-bg:#16291F; --sb-bg:#16291F; --sb-bg2:#1F3A2C; --monte:#FBF7F0; --monte-2:#F1EADD;
+  --glass:rgba(255,255,255,.9); --scrim:rgba(22,41,31,.42);
+  --o-card:#FFFFFF;
+  --o-card-sh:0 0 0 1px rgba(120,95,55,.10), 0 1px 2px rgba(90,65,30,.05), 0 16px 36px -22px rgba(90,65,30,.32);
+  --sh1:var(--o-card-sh); --sh2:0 1px 2px rgba(90,65,30,.08), 0 12px 30px rgba(90,65,30,.14); --sh3:0 2px 6px rgba(90,65,30,.1), 0 26px 60px rgba(90,65,30,.22);
+  --shadow-1:var(--sh1); --shadow-2:var(--sh3);
+  --o-cielo:radial-gradient(150px 120px at 80% 46%, rgba(255,226,160,.85), rgba(246,196,112,.35) 38%, transparent 70%), radial-gradient(600px 160px at 70% 62%, rgba(240,196,120,.35), transparent 70%), linear-gradient(180deg, #1C3B33 0%, #2F5446 34%, #6C7F5F 62%, #C79E5E 100%);
+  --o-montes:@@MONTES_DIA@@;
+  --o-curvas-papel:@@CURVAS_PAPEL@@;
+}
+/* Acentos que se pueden elegir en Apariencia */
+html:root[data-acc95="cereza"]:not(#_) { --accent:#EE8A74; --accent-hover:#F39D89; --accent-soft:rgba(238,138,116,.13); --c1:#EE8A74; --s1:#EE8A74; --lime:#EE8A74; }
+html:root[data-acc95="hoja"]:not(#_) { --accent:#8FC79A; --accent-hover:#A3D3AC; --accent-soft:rgba(143,199,154,.13); --c1:#8FC79A; --s1:#8FC79A; --lime:#8FC79A; }
+html:root[data-acc95="cielo"]:not(#_) { --accent:#8CB8D6; --accent-hover:#A2C6DF; --accent-soft:rgba(140,184,214,.13); --c1:#8CB8D6; --s1:#8CB8D6; --lime:#8CB8D6; }
+html:root[data-acc95="miel"]:not(#_) { --accent:#E6B65A; --accent-hover:#EEC575; --accent-soft:rgba(230,182,90,.13); --c1:#E6B65A; --s1:#E6B65A; --lime:#E6B65A; }
+html:root[data-sol95="1"][data-acc95="cereza"]:not(#_) { --accent:#A8352A; --accent-hover:#8D2C23; --accent-soft:rgba(168,53,42,.1); --c1:#A8352A; --s1:#A8352A; --lime:#A8352A; }
+html:root[data-sol95="1"][data-acc95="hoja"]:not(#_) { --accent:#2F6B45; --accent-hover:#265939; --accent-soft:rgba(47,107,69,.1); --c1:#2F6B45; --s1:#2F6B45; --lime:#2F6B45; }
+html:root[data-sol95="1"][data-acc95="cielo"]:not(#_) { --accent:#2C5F84; --accent-hover:#244E6D; --accent-soft:rgba(44,95,132,.1); --c1:#2C5F84; --s1:#2C5F84; --lime:#2C5F84; }
+html:root[data-sol95="1"][data-acc95="miel"]:not(#_) { --accent:#9A5F08; --accent-hover:#804F07; --accent-soft:rgba(154,95,8,.1); --c1:#9A5F08; --s1:#9A5F08; --lime:#9A5F08; }
+
+/* Piezas oscuras (portada, cinta, menú, barra inferior): sus propios tonos en Día y en Noche */
+html body:not(#_) :is(.topbar, .cinta60, .tb-brief, .hoy57-acc > button.todo, .j44-top, .tabbar, .sidebar) {
+  --text:#F6EFE2; --text-soft:#D8CDB8; --text-faint:#ABA08B; --border:rgba(243,234,219,.16); --border-strong:rgba(243,234,219,.26); --sep:rgba(243,234,219,.10);
+  --fill:rgba(243,234,219,.07); --fill-2:rgba(243,234,219,.04); --surface:rgba(243,234,219,.07); --surface-2:rgba(243,234,219,.05); --surface-3:rgba(243,234,219,.10);
+  --accent:#E8C073; --accent-soft:rgba(232,192,115,.18); --good:#A6D9AE; --danger:#F5A08B; --warn:#EDC36E; color:var(--text); }
+
+/* ---------- 2. Base ---------- */
+html body:not(#_) { background:radial-gradient(1100px 600px at 50% -200px, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%), var(--bg) !important;
+  color:var(--text); font-family:var(--f-body) !important; font-size:15px; line-height:1.5; font-variant-numeric:tabular-nums lining-nums; -webkit-font-smoothing:antialiased; }
+html body:not(#_) ::selection { background:color-mix(in srgb, var(--accent) 28%, transparent); }
+html body:not(#_) :is(#page-title, .page-head h1, .content h1, .content h2, .content h3, .modal-box h2, .modal-box h3, .m112 header h3) { font-family:var(--f-display) !important; font-weight:560 !important; font-optical-sizing:auto; letter-spacing:-.014em !important; }
+html body:not(#_) :is(.content h3, .modal-box h3) { font-weight:540 !important; }
+html body:not(#_) :is(.kpi-v, .k19-v, .dl b, .kv b) { font-family:var(--f-display) !important; font-weight:440 !important; font-variant-numeric:tabular-nums lining-nums; letter-spacing:-.015em !important; }
+html body:not(#_) :is(.card .title, .card-title, .tb-eyebrow) { font-family:var(--f-display) !important; font-weight:560 !important; letter-spacing:-.006em !important; }
+html body:not(#_) :is(.btn, label, .nav-item, .dtable th, input, select, textarea, button) { font-family:var(--f-body) !important; }
+
+/* ---------- 3. Portada: cielo, cordillera con neblina y curvas de nivel ---------- */
+html body:not(#_) .topbar { position:relative; isolation:isolate; overflow:hidden;
+  background:@@CURVAS_ORO@@ right -60px top -40px / 900px 220px no-repeat, var(--o-cielo) !important;
+  border:0 !important; box-shadow:0 18px 40px -26px rgba(10,20,14,.7) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; color:var(--text) !important; }
+html body:not(#_) .topbar::before { content:''; position:absolute; inset:auto 0 0 0; height:var(--o-montes-h, 170px); z-index:-1; pointer-events:none; background:var(--o-montes) center bottom / auto 100% repeat-x; opacity:.96; }
+html:root:not([data-sol95="1"]) body:not(#_) .topbar { box-shadow:inset 0 -1px 0 rgba(241,213,154,.22), 0 18px 40px -26px rgba(0,0,0,.8) !important; }
+html body:not(#_) .topbar::after { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(180deg, rgba(0,0,0,.18), transparent 35%, transparent 60%, rgba(0,0,0,.22)); }
+html body:not(#_) #page-title { color:#FFF8EC !important; text-shadow:0 2px 18px rgba(0,0,0,.25); font-size:36px !important; line-height:1.02 !important; }
+html body:not(#_) #page-sub { color:rgba(246,239,226,.78) !important; font-size:13.5px !important; }
+html body:not(#_) #eyebrow27:not(#_) { font:600 11.5px/1.2 var(--f-body) !important; text-transform:uppercase !important; letter-spacing:.16em !important; color:var(--o-oro-claro) !important; }
+html body:not(#_) .topbar :is(#eyebrow27 svg, .ay98b, .vol100) { color:var(--o-oro-claro) !important; stroke:var(--o-oro-claro) !important; border-color:rgba(241,213,154,.3) !important; }
+html body:not(#_) .topbar :is(.ay98b, .vol100, .eyebrow27 ~ *) { color:rgba(246,239,226,.8) !important; }
+html body:not(#_) .topbar .page-head > *:not(h1):not(#eyebrow27):not(p) { border-color:rgba(246,239,226,.25) !important; }
+html body:not(#_) .top-actions .sl100::before, html body:not(#_) .top-actions .sl100::after { font:500 13px var(--f-body) !important; color:rgba(246,239,226,.6) !important; }
+html body:not(#_) .top-actions .sl100[aria-pressed="true"]::before, html body:not(#_) .top-actions .sl100[aria-pressed="false"]::after { color:#FFF8EC !important; text-decoration-color:var(--o-oro-vivo) !important; }
+html body:not(#_) .top-actions :is(.search-btn, .icon-btn) { background:rgba(246,239,226,.10) !important; border:1px solid rgba(246,239,226,.22) !important; border-radius:14px !important; box-shadow:none !important; color:#FFF8EC !important;
+  -webkit-backdrop-filter:blur(10px) !important; backdrop-filter:blur(10px) !important; }
+html body:not(#_) .top-actions .search-btn :is(.lbl, kbd) { color:rgba(246,239,226,.75) !important; }
+html body:not(#_) .top-actions .sync { color:rgba(246,239,226,.7) !important; }
+@media (max-width:760px) {
+  html body:not(#_) .topbar { --o-montes-h:180px; border-radius:0 0 30px 30px !important; padding-bottom:30px !important; margin-bottom:8px !important; }
+  html body:not(#_) #page-title { font-size:clamp(26px, 8vw, 32px) !important; }
+  html body:not(#_) .topbar .page-head { flex:1 1 0 !important; min-width:0 !important; }
+  html body:not(#_) #eyebrow27:not(#_) { letter-spacing:.12em !important; }
+}
+@media (min-width:761px) {
+  html body:not(#_) .topbar { --o-montes-h:190px; margin:12px 16px 4px !important; border-radius:26px !important; padding-top:20px !important; padding-bottom:34px !important; }
+  html body:not(#_) #page-title { font-size:44px !important; }
+}
+
+/* ---------- 4. Cinta de precios: vidrio sobre la montaña ---------- */
+html body:not(#_) .cinta60 { background:rgba(8,16,12,.38) !important; border:1px solid rgba(241,213,154,.30) !important; border-radius:18px !important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.3) !important; backdrop-filter:blur(14px) saturate(1.3) !important;
+  box-shadow:0 1px 0 rgba(255,244,220,.10) inset, 0 14px 30px -18px rgba(0,0,0,.6) !important; padding:0 !important; gap:0 !important; overflow:hidden; color:var(--text) !important; }
+html body:not(#_) .cinta60 button { background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; color:var(--text) !important; }
+html body:not(#_) .cinta60 button + button { border-left:1px solid rgba(241,213,154,.16) !important; }
+html body:not(#_) .cinta60 span { color:var(--o-oro-claro) !important; font:600 10.5px/1.2 var(--f-body) !important; opacity:.92; }
+html body:not(#_) .cinta60 span:not(#_) { text-transform:uppercase !important; letter-spacing:.14em !important; }
+html body:not(#_) .cinta60 b { font-family:var(--f-display) !important; font-weight:520 !important; color:#FFFAF0 !important; font-variant-numeric:tabular-nums lining-nums; letter-spacing:-.01em !important; }
+html body:not(#_) .cinta60 b small { font-family:var(--f-body) !important; font-weight:400 !important; color:rgba(246,239,226,.7) !important; }
+html body:not(#_) .cinta60 em { font-style:normal !important; font-weight:600 !important; }
+html body:not(#_) .cinta60 em.up { color:#B4E3B5 !important; } html body:not(#_) .cinta60 em.dn { color:#F7AC98 !important; } html body:not(#_) .cinta60 em.wa { color:var(--o-oro-claro) !important; }
+@media (min-width:761px) {
+  html body:not(#_) .cinta60 { display:flex !important; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-top:16px !important; }
+  html body:not(#_) .cinta60 button { padding:13px 18px !important; display:flex; flex-direction:column; align-items:flex-start; gap:3px; flex:1 0 auto; }
+  html body:not(#_) .cinta60 b { font-size:18px !important; }
+}
+@media (max-width:760px) {
+  html body:not(#_) .cinta60 { margin:12px 0 0 !important; -webkit-mask-image:none !important; mask-image:none !important; overflow-x:auto !important; }
+  html body:not(#_) .cinta60 button, html body:not(#_) .cinta60 button:first-child, html body:not(#_) .cinta60 button:last-child { min-width:134px !important; min-height:74px; padding:12px 16px !important; border:0 !important; margin:0 !important; }
+  html body:not(#_) .cinta60 button + button { border-left:1px solid rgba(241,213,154,.16) !important; }
+  html body:not(#_) .cinta60 b { font-size:20px !important; }
+}
+
+/* ---------- 5. Pestañas: cápsula con la elegida en relieve ---------- */
+html body:not(#_) .subnav27 { display:inline-flex !important; gap:4px !important; padding:4px !important; border:1px solid var(--border) !important; border-radius:999px !important; background:var(--surface-2) !important; box-shadow:var(--sh1) !important; max-width:100%; }
+html body:not(#_) .subnav27 > button { background:transparent !important; border:0 !important; box-shadow:none !important; border-radius:999px !important; padding:0 16px !important; min-height:40px !important; color:var(--text-faint) !important; font:600 14px var(--f-body) !important; }
+html body:not(#_) .subnav27 > button svg { color:currentColor !important; stroke:currentColor !important; }
+html body:not(#_) .subnav27 > button.on { background:var(--o-monte) !important; color:#FFF8EC !important; box-shadow:0 6px 14px -8px rgba(22,41,31,.8), inset 0 0 0 1px rgba(241,213,154,.28) !important; }
+html body:not(#_) .subnav27 > button.on svg { color:var(--o-oro-claro) !important; stroke:var(--o-oro-claro) !important; }
+html:root:not([data-sol95="1"]) body:not(#_) .subnav27 > button.on { background:var(--o-oro-grad) !important; color:#17110A !important; box-shadow:0 8px 18px -10px rgba(221,177,94,.7) !important; }
+html:root:not([data-sol95="1"]) body:not(#_) .subnav27 > button.on svg { color:#17110A !important; stroke:#17110A !important; }
+/* pestañas dentro de cada pantalla: subrayado en oro */
+html body:not(#_) .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) { background:transparent !important; border:0 !important; border-bottom:1px solid var(--border) !important; border-radius:0 !important; padding:0 !important; gap:20px !important; box-shadow:none !important; }
+html body:not(#_) .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) > button { position:relative; background:transparent !important; border:0 !important; border-radius:0 !important; padding:0 1px !important; min-height:42px; color:var(--text-faint) !important; font:600 14px var(--f-body) !important; box-shadow:none !important; }
+html body:not(#_) .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) > button:hover { color:var(--text) !important; }
+html body:not(#_) .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) > button:is(.on, .active, [aria-selected="true"], [aria-pressed="true"]) { background:transparent !important; color:var(--text) !important; box-shadow:inset 0 -2.5px 0 var(--accent) !important; }
+html body:not(#_) .content #tb-periodos { border-bottom:0 !important; gap:6px !important; }
+html body:not(#_) .content #tb-periodos > button { padding:0 14px !important; min-height:36px; border:1px solid var(--border) !important; border-radius:999px !important; background:var(--surface) !important; }
+html body:not(#_) .content #tb-periodos > button:is(.on, .active, [aria-selected="true"], [aria-pressed="true"]) { background:var(--o-monte) !important; color:#FFF8EC !important; border-color:var(--o-monte) !important; box-shadow:none !important; }
+html:root:not([data-sol95="1"]) body:not(#_) .content #tb-periodos > button:is(.on, .active, [aria-selected="true"], [aria-pressed="true"]) { background:var(--o-oro-grad) !important; color:#17110A !important; border-color:transparent !important; }
+
+/* ---------- 6. Tarjetas con canto de oro ---------- */
+html body:not(#_) :is(.card, .kpi, .m67, .hoy57-acc) { background:var(--o-card) !important; border:0 !important; border-radius:var(--o-r) !important; box-shadow:var(--o-card-sh) !important; position:relative; }
+html body:not(#_) :is(.card, .m67)::before { content:''; position:absolute; top:0; left:22px; right:22px; height:1px; pointer-events:none; background:linear-gradient(90deg, transparent, rgba(201,151,63,.55), transparent); }
+html body:not(#_) .card .title, html body:not(#_) .card-title { font-size:19px !important; color:var(--text) !important; }
+html body:not(#_) :is(.card .sub, .card .hint, .hint) { color:var(--text-faint); }
+html body:not(#_) .m67 > header h3 { font-size:22px !important; }
+html body:not(#_) .m67-g { background:var(--border) !important; border-radius:14px !important; overflow:hidden; }
+html body:not(#_) .k19-v small, html body:not(#_) .kpi-v small { color:var(--accent) !important; font-family:var(--f-body) !important; font-weight:600 !important; }
+html body:not(#_) .tb-brief { background:@@GRANOS@@ right 10px top 10px / 120px 120px repeat, linear-gradient(160deg, var(--o-monte-2), var(--o-monte)) !important; color:var(--text) !important; box-shadow:0 0 0 1px rgba(241,213,154,.22), 0 20px 44px -26px rgba(10,20,14,.8) !important; }
+html body:not(#_) .tb-brief .tb-eyebrow { color:var(--o-oro-claro) !important; }
+html body:not(#_) .h46-cab h2 { font-size:31px !important; line-height:1.08 !important; font-weight:480 !important; letter-spacing:-.02em !important; }
+html body:not(#_) .h46-cab p { color:var(--text-soft) !important; font-size:14.5px !important; }
+
+/* accesos rápidos de Hoy: medallones de oro */
+html body:not(#_) .hoy57-acc { overflow:hidden; }
+html body:not(#_) .hoy57-acc > button { background:transparent !important; border-color:var(--sep) !important; }
+html body:not(#_) .hoy57-acc > button:not(.todo) i { display:inline-grid !important; place-items:center; width:42px !important; height:42px !important; border-radius:50% !important;
+  background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 22%, transparent), var(--accent-soft)) !important; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent) !important; }
+html body:not(#_) .hoy57-acc > button:not(.todo) :is(i, svg) { color:var(--accent) !important; stroke:var(--accent) !important; }
+html body:not(#_) .hoy57-acc > button:not(.todo) svg { width:21px !important; height:21px !important; }
+html body:not(#_) .hoy57-acc > button b { font-family:var(--f-body) !important; font-weight:600 !important; font-size:15px !important; color:var(--text) !important; }
+html body:not(#_) .hoy57-acc > button.todo { background:@@GRANOS@@ right -10px center / 120px 120px repeat, linear-gradient(120deg, var(--o-monte-3), var(--o-monte)) !important; color:var(--text) !important; }
+html body:not(#_) .hoy57-acc > button.todo b { color:#FFFAF0 !important; font-family:var(--f-display) !important; font-weight:540 !important; font-size:18px !important; }
+html body:not(#_) .hoy57-acc > button.todo small { color:rgba(246,239,226,.72) !important; }
+html body:not(#_) .hoy57-acc > button.todo i { background:var(--o-oro-grad) !important; color:#17110A !important; border-radius:50% !important; box-shadow:0 6px 14px -6px rgba(0,0,0,.5) !important; }
+html body:not(#_) .hoy57-acc > button.todo svg { color:#17110A !important; stroke:#17110A !important; }
+
+/* ---------- 7. Botones ---------- */
+html body:not(#_) .btn { border-radius:14px !important; font-weight:600 !important; letter-spacing:.005em; }
+html body:not(#_) .btn.primary { background:linear-gradient(180deg, var(--o-monte-3), var(--o-monte)) !important; color:#FFF8EC !important; border:1px solid rgba(241,213,154,.32) !important;
+  box-shadow:0 1px 0 rgba(255,244,220,.12) inset, 0 10px 22px -12px rgba(22,41,31,.75) !important; }
+html body:not(#_) .btn.primary:hover { filter:none !important; border-color:var(--o-oro) !important; }
+html:root:not([data-sol95="1"]) body:not(#_) .btn.primary, html body:not(#_) .sidebar .btn.primary { background:var(--o-oro-grad) !important; color:#17110A !important; border:1px solid rgba(255,236,190,.55) !important; box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 12px 26px -14px rgba(221,177,94,.75) !important; }
+html body:not(#_) .btn.ghost { background:var(--surface) !important; border:1px solid var(--border) !important; color:var(--text) !important; box-shadow:var(--sh1) !important; }
+html body:not(#_) .btn.ghost:hover { border-color:var(--border-strong) !important; }
+html body:not(#_) .btn.danger { background:var(--danger) !important; color:#FFF8EC !important; border:0 !important; }
+
+/* ---------- 8. Campos ---------- */
+html body:not(#_) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea) { background-color:var(--surface) !important; border:1px solid var(--border-strong) !important; border-radius:14px !important; color:var(--text) !important; }
+html body:not(#_) :is(input, select, textarea):focus { border-color:var(--accent) !important; box-shadow:0 0 0 3px var(--accent-soft) !important; outline:none !important; }
+html body:not(#_) :is(input[type=checkbox], input[type=radio], input[type=range]) { accent-color:var(--accent); }
+
+/* ---------- 9. Tablas ---------- */
+html body:not(#_) .dtable th { font:600 11px/1.2 var(--f-body) !important; color:var(--text-faint) !important; }
+html body:not(#_) .dtable th:not(#_) { text-transform:uppercase !important; letter-spacing:.1em !important; }
+html body:not(#_) .dtable td { border-color:var(--sep) !important; }
+
+/* ---------- 10. Estados vacíos ---------- */
+html body:not(#_) :is(.badge, .pill, .chip) { font-family:var(--f-body) !important; }
+html body:not(#_) .empty { color:var(--text-faint) !important; font-family:var(--f-display) !important; font-style:italic; font-weight:400 !important; font-size:15.5px !important;
+  background:@@GRANOS@@ center / 120px 120px repeat, var(--surface-2) !important; border:1px dashed var(--border-strong) !important; border-radius:16px !important; }
+
+/* ---------- 11. Barra inferior flotante con sello de oro ---------- */
+@media (max-width:900px) {
+  html body:not(#_) .tabbar { left:12px !important; right:12px !important; bottom:calc(10px + env(safe-area-inset-bottom, 0px)) !important; width:auto !important; border-radius:26px !important; padding-bottom:0 !important;
+    background:linear-gradient(180deg, rgba(31,58,44,.96), rgba(17,31,24,.97)) !important; border:1px solid rgba(241,213,154,.28) !important;
+    box-shadow:0 1px 0 rgba(255,244,220,.10) inset, 0 18px 40px -14px rgba(5,10,7,.65) !important; -webkit-backdrop-filter:blur(16px) !important; backdrop-filter:blur(16px) !important; }
+  html body:not(#_) .tabbar button { color:rgba(246,239,226,.6) !important; font:600 11px var(--f-body) !important; position:relative; }
+  html body:not(#_) .tabbar button svg { color:currentColor !important; stroke:currentColor !important; }
+  html body:not(#_) .tabbar button.active { color:var(--o-oro-claro) !important; }
+  html body:not(#_) .tabbar button.active:not(.fab-tab)::before { content:''; position:absolute; top:3px; left:50%; width:4px; height:4px; margin-left:-2px; border-radius:50%; background:var(--o-oro-vivo); box-shadow:0 0 8px var(--o-oro-vivo); }
+  html body:not(#_) .tabbar .fab-tab { width:60px !important; height:60px !important; min-height:60px !important; border-radius:50% !important; margin-top:-26px !important; padding:0 !important; flex:0 0 60px !important;
+    background:var(--o-oro-grad) !important; color:#17110A !important; border:4px solid var(--bg) !important;
+    box-shadow:0 0 0 1px rgba(241,213,154,.6), 0 14px 26px -8px rgba(120,80,20,.55), inset 0 2px 0 rgba(255,255,255,.4) !important; }
+  html body:not(#_) .tabbar .fab-tab svg { width:25px !important; height:25px !important; }
+  html body:not(#_) .content { padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+/* ---------- 12. Menú «Más», Registrar y hojas ---------- */
+html body:not(#_) .modal-box { background:var(--surface-2) !important; border:1px solid var(--hair) !important; }
+html body:not(#_) .m112 header { background:var(--surface-2) !important; border-bottom:1px solid var(--sep); margin-bottom:12px; }
+html body:not(#_) .m112 header small:not(#_) { font:600 11px var(--f-body) !important; text-transform:uppercase !important; letter-spacing:.16em !important; color:var(--accent) !important; }
+html body:not(#_) .m112 header h3 { font-size:32px !important; }
+html body:not(#_) .m112-g h4:not(#_) { font:600 11px var(--f-body) !important; text-transform:uppercase !important; letter-spacing:.16em !important; color:var(--text-faint) !important; margin-top:8px; }
+html body:not(#_) .m112-c { background:var(--o-card) !important; border:0 !important; box-shadow:var(--o-card-sh) !important; border-radius:20px !important; }
+html body:not(#_) .m112-a + .m112-a { border-color:var(--sep) !important; }
+html body:not(#_) .m112-h { font:600 16px var(--f-body) !important; }
+html body:not(#_) .m112-h svg:first-child { color:var(--accent) !important; }
+html body:not(#_) .m112-a.on .m112-h span { color:var(--text) !important; font-family:var(--f-display) !important; font-weight:560 !important; font-size:17.5px; }
+html body:not(#_) .m112-s button { background:var(--surface-2) !important; color:var(--text-soft) !important; border-color:var(--border) !important; }
+html body:not(#_) .m112-s button.on { background:var(--o-monte) !important; color:#FFF8EC !important; border-color:var(--o-monte) !important; }
+html:root:not([data-sol95="1"]) body:not(#_) .m112-s button.on { background:var(--o-oro-grad) !important; color:#17110A !important; border-color:transparent !important; }
+html body:not(#_) .m112-r button { background:var(--o-card) !important; box-shadow:var(--o-card-sh) !important; border:0 !important; font-size:14px !important; line-height:1.2; }
+html body:not(#_) .m112-b { background:var(--o-cereza) !important; color:#FFF8EC !important; }
+html body:not(#_) .cr57-q { background:var(--surface) !important; border:1px solid var(--border-strong) !important; border-radius:16px !important; box-shadow:var(--sh1) !important; color:var(--text) !important; }
+html body:not(#_) .cr57-q svg { color:var(--accent) !important; stroke:var(--accent) !important; }
+html body:not(#_) .cr57-q input { background:transparent !important; border:0 !important; box-shadow:none !important; }
+html body:not(#_) .cr57-q:focus-within { border-color:var(--accent) !important; box-shadow:0 0 0 3px var(--accent-soft) !important; }
+/* planilla de jornada: cabecera en verde monte */
+html body:not(#_) .j44-top { background:@@CURVAS_ORO@@ right -80px top -60px / 900px 220px no-repeat, linear-gradient(160deg, var(--o-monte-2), var(--o-monte)) !important; border-bottom:1px solid rgba(241,213,154,.3) !important; }
+html body:not(#_) .j44-top .j44-tt span:not(#_) { color:var(--o-oro-claro) !important; font-size:12.5px !important; font-weight:600 !important; letter-spacing:.02em !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html body:not(#_) .j44-top h2 { color:#FFF8EC !important; }
+html body:not(#_) .j44-top h2 small { color:rgba(246,239,226,.72) !important; font-family:var(--f-body) !important; }
+html body:not(#_) .j44-top :is(.j44-close, .btn) { background:rgba(246,239,226,.10) !important; color:#FFF8EC !important; border:1px solid rgba(246,239,226,.22) !important; box-shadow:none !important; }
+
+/* ---------- 13. Menú lateral del computador: verde monte con oro ---------- */
+@media (min-width:901px) {
+  html body:not(#_) .sidebar { background:@@CURVAS_ORO@@ left -200px bottom -60px / 900px 220px no-repeat, linear-gradient(180deg, #1F3A2C 0%, #142519 55%, #0F1D15 100%) !important; border:1px solid rgba(241,213,154,.22) !important; color:var(--text) !important; box-shadow:0 24px 60px -30px rgba(10,20,14,.8) !important; }
+  html body:not(#_) .sidebar :is(.nav-item, .area27-h) { color:rgba(246,239,226,.76) !important; }
+  html body:not(#_) .sidebar :is(.nav-item, .area27-h):hover { background:rgba(246,239,226,.07) !important; color:#FFF8EC !important; }
+  html body:not(#_) .sidebar .nav-item.active { background:rgba(232,192,115,.15) !important; color:#FFF8EC !important; box-shadow:inset 2px 0 0 var(--o-oro-vivo) !important; }
+  html body:not(#_) .sidebar .nav-item.active svg { color:var(--o-oro-vivo) !important; stroke:var(--o-oro-vivo) !important; }
+  html body:not(#_) .sidebar :is(.nav-group, .area27-g, small) { color:rgba(241,213,154,.62) !important; }
+  html body:not(#_) .sidebar .wm64 b { font-family:var(--f-display) !important; font-weight:560 !important; font-size:18px !important; color:#FFF8EC !important; letter-spacing:-.01em !important; }
+  html body:not(#_) .sidebar .wm64 b span { color:var(--o-oro-claro) !important; font-style:italic; font-weight:460 !important; }
+  html body:not(#_) .sidebar .wm64 small { color:rgba(246,239,226,.65) !important; }
+  html body:not(#_) .sidebar :is(.area27-l, .area27-c) button, html body:not(#_) .sidebar .area27-l a { color:rgba(246,239,226,.64) !important; }
+  html body:not(#_) .sidebar :is(.area27-l, .area27-c) :is(.on, .active) { color:#FFF8EC !important; }
+  html body:not(#_) .sidebar .side-foot { border-top:1px solid var(--sep) !important; }
+  html body:not(#_) .sidebar .side-foot :is(b, strong) { color:#FFF8EC !important; }
+  html body:not(#_) .sidebar .side-foot span { color:var(--text-faint) !important; }
+  html body:not(#_) .sidebar .ficha60 { background:var(--surface) !important; border:1px solid var(--border) !important; border-radius:14px !important; }
+  html body:not(#_) .sidebar :is(hr, .sep) { border-color:var(--sep) !important; background:var(--sep) !important; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html body:not(#_) :is(.btn, .tabbar button, .subnav27 > button) { transition:background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .12s; }
+  html body:not(#_) :is(.btn, .tabbar .fab-tab):active { transform:scale(.97); }
+}
+html body:not(#_) .h46-cab h2 .o114-sal { font-style:italic; font-weight:420; color:var(--accent); }
