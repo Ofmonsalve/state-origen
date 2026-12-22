@@ -5,91 +5,187 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0D1A13">
 <title>Su liquidación del día</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Su liquidación del día">
+<meta property="og:description" content="Ábrala, revise lo que ganó y acéptela, o escriba su observación.">
+<meta property="og:image" content="https://ofmonsalve.github.io/state-origen/recibo-portada.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--fondo:#0D1A13;--papel:#13251B;--tinta:#F7F0E3;--suave:rgba(246,239,226,.70);--tenue:rgba(246,239,226,.48);--oro:#E3B967;--oro2:#F6DFA6;--oro3:#A8772C;--linea:rgba(241,213,154,.18);--linea2:rgba(246,239,226,.09);--bien:#9ED0A8;--mal:#EE8A74;--boton:#E3B967;--botonT:#1A140B;color-scheme:dark}
-@media (prefers-color-scheme:light){:root{--fondo:#F3ECDD;--papel:#FFFDF8;--tinta:#1B2A20;--suave:rgba(27,42,32,.70);--tenue:rgba(27,42,32,.50);--oro:#9A6A1E;--oro2:#C99A45;--oro3:#7A5214;--linea:rgba(154,106,30,.26);--linea2:rgba(27,42,32,.10);--bien:#2F7D4A;--mal:#B23A2E;--boton:#1F3B2C;--botonT:#F6EFE2;color-scheme:light}}
-*{box-sizing:border-box}html,body{margin:0;background:var(--fondo);color:var(--tinta);font:400 16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:560px;margin:0 auto;padding:22px 18px 40px}
-.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:6px 4px 18px;border-bottom:1px solid var(--linea)}
-.cab b{font:600 13px/1.2 Geist;letter-spacing:.32em;color:var(--oro);text-transform:uppercase}.cab span{display:block;font-size:13px;color:var(--tenue);margin-top:4px}
-.cab i{font:italic 400 20px/1.2 "Instrument Serif",serif;color:var(--suave);text-align:right}
-.hoja{margin-top:18px;background:var(--papel);border:1px solid var(--linea);border-radius:26px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.22);position:relative;overflow:hidden}
-.hoja:before{content:"";position:absolute;inset:8px;border:1px solid var(--linea2);border-radius:20px;pointer-events:none}
-.ojo{font:600 11.5px/1 Geist;letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
-h1{font:italic 400 44px/1.05 "Instrument Serif",serif;margin:10px 0 2px;letter-spacing:-.01em}
-.val{font:400 64px/1 "Instrument Serif",serif;margin:22px 0 6px;background:linear-gradient(180deg,var(--oro2),var(--oro3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.cuenta{font-size:17px;color:var(--suave)}.cuenta em{font:italic 400 22px "Instrument Serif",serif;color:var(--oro);padding:0 6px}
-.sec{margin-top:26px}.sec>p{margin:0 0 8px}
-.fila{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--linea2);font-size:15.5px}.fila span{color:var(--suave)}.fila b{font-weight:500;white-space:nowrap}
-.fila.total{border-bottom:0;border-top:2px double var(--linea);margin-top:4px;padding-top:14px}.fila.total b{font:400 30px/1 "Instrument Serif",serif;color:var(--oro)}
-.pes{display:flex;flex-wrap:wrap;gap:8px}.pes span{border:1px solid var(--linea);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--suave)}.pes b{color:var(--tinta);font-weight:500}
-.ver{margin-top:14px;font-size:13px;color:var(--tenue)}
-.resp{margin-top:14px;background:var(--papel);border:1px solid var(--linea);border-radius:22px;padding:22px}
-.resp h2{font:400 28px/1.15 "Instrument Serif",serif;margin:0 0 6px}.resp p{margin:0 0 16px;color:var(--suave)}
+:root{--fondo:#0D1A13;--fondo2:#0A140F;--vidrio:rgba(20,38,28,.78);--tinta:#F7F0E3;--suave:rgba(246,239,226,.72);--tenue:rgba(246,239,226,.50);--oro:#E3B967;--o1:#FBE7B4;--o2:#E3B967;--o3:#A8772C;--fil:rgba(241,213,154,.42);--fil2:rgba(241,213,154,.16);--lin:rgba(246,239,226,.09);--bien:#9ED0A8;--mal:#EE8A74;--btn:linear-gradient(180deg,#F1D59A,#C9973F);--btnT:#1A140B;--sombra:0 30px 80px rgba(0,0,0,.45);color-scheme:dark}
+html[data-t=dia]{--fondo:#F6F0E4;--fondo2:#EFE6D3;--vidrio:rgba(255,253,247,.86);--tinta:#1B2A20;--suave:rgba(27,42,32,.72);--tenue:rgba(27,42,32,.52);--oro:#8A5E18;--o1:#D9B062;--o2:#A8772C;--o3:#6E4A12;--fil:rgba(138,94,24,.45);--fil2:rgba(138,94,24,.18);--lin:rgba(27,42,32,.10);--bien:#2F7D4A;--mal:#B23A2E;--btn:linear-gradient(180deg,#2E5A40,#1B3A28);--btnT:#F6EFE2;--sombra:0 26px 70px rgba(70,50,20,.18);color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--fondo);color:var(--tinta);font:400 16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:linear-gradient(180deg,var(--fondo) 0%,var(--fondo2) 100%)}
+.hero{position:relative;height:min(118vw,620px);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.niebla{position:absolute;left:-30%;right:-30%;top:42%;height:22%;background:radial-gradient(60% 50% at 30% 50%,rgba(220,232,214,.10),transparent 70%),radial-gradient(50% 50% at 75% 60%,rgba(220,232,214,.08),transparent 70%);animation:deriva 26s ease-in-out infinite alternate;pointer-events:none}
+html[data-t=dia] .niebla{background:radial-gradient(60% 50% at 30% 50%,rgba(255,252,243,.45),transparent 70%),radial-gradient(50% 50% at 75% 60%,rgba(255,252,243,.35),transparent 70%)}
+@keyframes deriva{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.marca{position:absolute;top:calc(18px + env(safe-area-inset-top));left:20px;right:20px;display:flex;align-items:center;gap:10px;z-index:2}
+.marca svg{flex:0 0 auto}.marca b{font:600 12.5px/1 Geist;letter-spacing:.34em;text-transform:uppercase}.marca span{display:block;font:500 11.5px/1.25 Geist;letter-spacing:.06em;opacity:.72;margin-top:3px}
+.tema{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--fil);background:rgba(0,0,0,.12);color:inherit;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.quien{position:absolute;left:0;right:0;bottom:64px;text-align:center;padding:0 22px;z-index:2}
+.ojo{font:600 11px/1.3 Geist;letter-spacing:.32em;text-transform:uppercase;color:var(--oro);margin:0}
+h1{font:italic 400 clamp(44px,13vw,64px)/1 "Instrument Serif",serif;margin:10px 0 0;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.adorno{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 0}.adorno i{width:70px;height:1px;background:var(--fil)}.adorno em{width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--o1),var(--o3))}
+main{max-width:520px;margin:0 auto;padding-bottom:110px}
+.tarjeta{position:relative;margin:-40px 14px 0;padding:34px 22px 26px;background:var(--vidrio);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--fil);border-radius:30px;box-shadow:var(--sombra);z-index:3}
+.tarjeta:before{content:"";position:absolute;inset:9px;border:1px solid var(--fil2);border-radius:23px;pointer-events:none}
+.esq{position:absolute;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--o1),var(--o3))}.esq.a{top:-5px;left:50%;margin-left:-4.5px}
+.c{text-align:center}
+.val{position:relative;text-align:center;font:400 clamp(70px,21vw,100px)/1 "Instrument Serif",serif;letter-spacing:-.02em;margin:12px 0 6px;background:linear-gradient(100deg,var(--o3) 0%,var(--o1) 22%,var(--o2) 45%,var(--o3) 62%,var(--o1) 80%,var(--o2) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 3.2s ease-out .4s 1 both}
+@keyframes brillo{from{background-position:100% 0}to{background-position:0 0}}
+.eq{display:flex;justify-content:center;align-items:baseline;gap:10px;flex-wrap:wrap;font:300 19px/1.3 Geist;color:var(--suave)}.eq b{font-weight:500;color:var(--tinta)}.eq i{font:italic 400 26px/1 "Instrument Serif",serif;color:var(--oro)}
+.lect{display:grid;grid-template-columns:repeat(3,1fr);margin:24px -6px 0;border-top:1px solid var(--lin);border-bottom:1px solid var(--lin)}
+.lect div{padding:14px 6px;text-align:center}.lect div+div{border-left:1px solid var(--lin)}.lect span{display:block;font:600 9.5px/1.3 Geist;letter-spacing:.18em;text-transform:uppercase;color:var(--tenue)}.lect b em{font:inherit}.lect b{display:block;font:italic 400 27px/1.15 "Instrument Serif",serif;margin-top:4px}.lect small{display:block;font-size:11.5px;color:var(--tenue)}
+.bien{color:var(--bien)}.mal{color:var(--mal)}
+.bl{margin-top:26px}.bl h2{display:flex;align-items:center;gap:12px;font:600 11px/1 Geist;letter-spacing:.3em;text-transform:uppercase;color:var(--oro);margin:0 0 10px}.bl h2:after{content:"";flex:1;height:1px;background:var(--lin)}.bl h2 em{font:italic 400 15px "Instrument Serif",serif;letter-spacing:0;text-transform:none;color:var(--tenue);order:2}
+svg.g{width:100%;height:auto;display:block;overflow:visible}
+.fila{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--lin);font-size:15px}.fila span{color:var(--suave)}.fila b{font-weight:500;white-space:nowrap}
+.libro .fila{border:0;padding:8px 0}.libro .fila span{flex:0 1 auto}.libro .fila i{flex:1;border-bottom:1.5px dotted var(--tenue);opacity:.55;transform:translateY(-4px)}
+.libro .neto{margin-top:6px;padding-top:14px;border-top:3px double var(--fil)}.libro .neto span{color:var(--tinta);font-weight:500;font-size:16px}.libro .neto b{font:400 34px/1 "Instrument Serif",serif;background:linear-gradient(180deg,var(--o1),var(--o3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.resp{margin-top:28px;padding:22px 18px;border-radius:22px;border:1px solid var(--fil);background:linear-gradient(180deg,rgba(227,185,103,.08),rgba(227,185,103,.02))}
+.resp h3{font:400 27px/1.15 "Instrument Serif",serif;margin:0 0 6px;text-align:center}.resp p{margin:0 0 16px;color:var(--suave);text-align:center;font-size:15px}
 .btns{display:grid;gap:10px}
-button{font:600 16px/1 Geist;border-radius:16px;min-height:56px;padding:0 18px;cursor:pointer;border:1px solid var(--linea);background:transparent;color:var(--tinta)}
-button.si{background:var(--boton);color:var(--botonT);border-color:transparent;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-button:disabled{opacity:.55}
-textarea{width:100%;min-height:120px;border-radius:16px;border:1px solid var(--linea);background:transparent;color:var(--tinta);font:400 16px/1.5 Geist;padding:14px;margin:4px 0 12px;resize:vertical}
-.estado{display:flex;gap:14px;align-items:flex-start}.estado .s{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--oro)}
-.estado.ok .s{border-color:var(--bien);color:var(--bien)}.estado.obs .s{border-color:var(--mal);color:var(--mal)}
-blockquote{margin:10px 0 0;padding:12px 14px;border-left:3px solid var(--oro);background:rgba(127,127,127,.07);border-radius:0 12px 12px 0;font:italic 400 19px/1.4 "Instrument Serif",serif}
-.cta{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--linea)}.cta span{display:block;font:600 10.5px/1.3 Geist;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}.cta b{display:block;margin-top:4px;font:400 19px/1.2 Geist;white-space:nowrap}.cta b.o{font:400 28px/1 "Instrument Serif",serif;color:var(--oro)}
-.det{margin-top:16px;border:1px solid var(--linea2);border-radius:18px;padding:4px 18px}.det summary{cursor:pointer;list-style:none;padding:14px 0;font:500 15px/1.2 Geist;color:var(--suave)}.det summary::-webkit-details-marker{display:none}.det summary:after{content:"+";float:right;color:var(--oro);font-size:20px;line-height:15px}.det[open] summary:after{content:"–"}.det .sec:first-of-type{margin-top:4px}.det .ver{margin-bottom:14px}
-.pie{margin-top:26px;text-align:center;font:600 11px/1.6 Geist;letter-spacing:.3em;color:var(--tenue);text-transform:uppercase}
-.vacio{margin-top:60px;text-align:center;color:var(--suave)}
+button.b{font:600 16.5px/1 Geist;border-radius:18px;min-height:58px;padding:0 18px;cursor:pointer;border:1px solid var(--fil);background:transparent;color:var(--tinta);display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s}
+button.b:active{transform:scale(.98)}button.si{background:var(--btn);color:var(--btnT);border-color:transparent;box-shadow:0 10px 28px rgba(0,0,0,.22)}button.b:disabled{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}.chips button{font:500 13.5px/1 Geist;padding:10px 14px;border-radius:999px;border:1px solid var(--fil);background:transparent;color:var(--tinta);cursor:pointer}.chips button.on{background:var(--fil2);border-color:var(--oro)}
+textarea{width:100%;min-height:110px;border-radius:16px;border:1px solid var(--fil);background:rgba(127,127,127,.06);color:var(--tinta);font:400 16px/1.5 Geist;padding:14px;margin:0 0 12px;resize:vertical}
+.hecho{display:flex;gap:16px;align-items:center;text-align:left}.hecho p{text-align:left;margin:0}.hecho h3{text-align:left}
+.sello{flex:0 0 74px;height:74px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--bien);color:var(--bien);font:600 9.5px/1.2 Geist;letter-spacing:.14em;text-align:center;transform:rotate(-10deg);animation:sello .5s cubic-bezier(.2,1.6,.4,1) both;box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5px var(--bien)}
+.sello.obs{border-color:var(--mal);color:var(--mal);box-shadow:inset 0 0 0 5px var(--mal)}
+@keyframes sello{from{transform:rotate(-10deg) scale(1.6);opacity:0}to{transform:rotate(-10deg) scale(1);opacity:1}}
+blockquote{margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--oro);background:rgba(127,127,127,.07);border-radius:0 12px 12px 0;font:italic 400 19px/1.4 "Instrument Serif",serif}
+.pie{margin-top:24px;text-align:center;color:var(--tenue);font-size:12px;line-height:1.6}.pie b{display:block;font:italic 400 22px "Instrument Serif",serif;color:var(--oro);margin-top:6px}
+.barra{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1.25fr 1fr;gap:10px;background:linear-gradient(180deg,transparent,var(--fondo) 38%);z-index:9;transition:transform .3s,opacity .3s}
+.barra.fuera{transform:translateY(110%);opacity:0;pointer-events:none}.barra button.b{min-height:54px;font-size:15px}
+.vista{margin:-12px 0 18px;padding:12px 16px;border-radius:14px;border:1px dashed var(--fil);font-size:13.5px;color:var(--suave);text-align:center}
+.vacio{padding:120px 24px;text-align:center;color:var(--suave)}
+html[data-t=dia] .quien h1,html[data-t=dia] .quien .ojo{text-shadow:0 0 22px rgba(250,245,234,.95),0 0 6px rgba(250,245,234,.9)}
+.barra button.b:not(.si){font-size:14px}
+@media (prefers-reduced-motion:reduce){.niebla,.val,.sello{animation:none}}
 </style>
 </head>
+
 <body>
 <main id="app"><p class="vacio">Cargando su liquidación…</p></main>
 <script src="firebase-config.js"></script>
 <script>
 (function () {
-  const $ = s => document.querySelector(s), app = $('#app');
-  const t = (location.hash.match(/t=([A-Za-z0-9]{16,40})/) || [])[1];
+  const $ = s => document.querySelector(s), app = $('#app'), Q = new URLSearchParams(location.search);
+  const raiz = document.documentElement; const temaGuardado = localStorage.getItem('so-recibo-tema');
+  raiz.dataset.t = temaGuardado || (matchMedia('(prefers-color-scheme: light)').matches ? 'dia' : 'noche');
+  const t = (location.hash.match(/t=([A-Za-z0-9]{16,40})/) || [])[1], vista = Q.has('vista');
   const fmt = n => '$' + Math.round(Number(n) || 0).toLocaleString('es-CO');
   const num = n => (Math.round((Number(n) || 0) * 10) / 10).toLocaleString('es-CO');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  const dia = f => { const [y, m, d] = String(f).split('-').map(Number); const D = new Date(Date.UTC(y, m - 1, d)); return DIAS[D.getUTCDay()] + ' ' + d + ' de ' + MES[m - 1]; };
+  const fd = f => { const [y, m, d] = String(f).split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+  const dia = f => { const D = fd(f); return DIAS[D.getUTCDay()] + ' ' + D.getUTCDate() + ' de ' + MES[D.getUTCMonth()]; };
   const cuando = v => { if (!v) return ''; const d = v.toDate ? v.toDate() : new Date(v.seconds ? v.seconds * 1000 : v); return isNaN(d) ? '' : d.getDate() + ' de ' + MES[d.getMonth()] + ' a las ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
-  const cfg = window.SO_FIREBASE || {}, nube = !!cfg.apiKey && !/[?&]local\b/.test(location.search);
-  let db = null;
+  /* ---- paisaje cafetero (el mismo de la tarjeta de la app) ---- */
+  function escena(g, H, dy) { const dia = raiz.dataset.t === 'dia', W = 1080, SC = 800; let sem = 29; const rnd = () => (sem = (sem * 9301 + 49297) % 233280) / 233280;
+  const P = dia ? { cielo: ['#F4DDB2', '#F6E9CF', '#EEF0E2', '#DCE5D3'], capas: ['#C9D3C0', '#AFC0A9', '#8FA78E', '#6F8D74', '#4F7059', '#355640'], niebla: 'rgba(255,252,243,.34)', base: '#F6F0E4', base2: '#EFE6D3', tinta: '#1B2A20', suave: 'rgba(27,42,32,.66)', tenue: 'rgba(27,42,32,.46)', oro: ['#E6C27A', '#B8862F', '#7A5214', '#C99A45', '#8C6020'], fil: 'rgba(138,94,24,.55)', fil2: 'rgba(138,94,24,.22)', astro: 'rgba(255,226,160,.98)', halo: 'rgba(255,208,128,' }
+    : { cielo: ['#07110C', '#0C1C15', '#13291E', '#1C3627'], capas: ['#22392C', '#1E3528', '#1A3023', '#162A1F', '#12241A', '#0D1D14'], niebla: 'rgba(200,218,196,.10)', base: '#0D1A13', base2: '#0A140F', tinta: '#F7F0E3', suave: 'rgba(246,239,226,.70)', tenue: 'rgba(246,239,226,.48)', oro: ['#FBE7B4', '#E3B967', '#A8772C', '#F1D59A', '#C9973F'], fil: 'rgba(241,213,154,.55)', fil2: 'rgba(241,213,154,.20)', astro: 'rgba(246,232,200,.96)', halo: 'rgba(241,213,154,' };
+
+    g.fillStyle = P.base; g.fillRect(0, 0, W, H); if (dy > 0) { const gt = g.createLinearGradient(0, 0, 0, dy + 2); gt.addColorStop(0, dia ? P.cielo[0] : '#050C08'); gt.addColorStop(1, P.cielo[0]); g.fillStyle = gt; g.fillRect(0, 0, W, dy + 2); if (!dia) for (let i = 0; i < 140; i++) { g.fillStyle = `rgba(246,239,226,${.15 + rnd() * .55})`; g.beginPath(); g.arc(rnd() * W, rnd() * dy, rnd() * 1.3 + .3, 0, 6.3); g.fill(); } } g.save(); g.translate(0, dy);
+  // ---- base y cielo
+  { const gc = g.createLinearGradient(0, 0, 0, SC); P.cielo.forEach((c, i) => gc.addColorStop(i / (P.cielo.length - 1), c)); g.fillStyle = gc; g.fillRect(0, 0, W, SC); }
+  const ax = 690, ay = 250; { const h = g.createRadialGradient(ax, ay, 10, ax, ay, 520); h.addColorStop(0, P.halo + (dia ? '.85)' : '.30)')); h.addColorStop(.22, P.halo + (dia ? '.30)' : '.08)')); h.addColorStop(1, P.halo + '0)'); g.fillStyle = h; g.fillRect(0, 0, W, SC); }
+  if (!dia) { g.save(); g.translate(W * .5, 260); g.rotate(-.32); const vl = g.createLinearGradient(0, -90, 0, 90); vl.addColorStop(0, 'rgba(210,220,230,0)'); vl.addColorStop(.5, 'rgba(210,220,230,.07)'); vl.addColorStop(1, 'rgba(210,220,230,0)'); g.fillStyle = vl; g.fillRect(-900, -90, 1800, 180); g.restore();
+    for (let i = 0; i < 260; i++) { const x = rnd() * W, y = rnd() * 520, r = rnd() < .94 ? rnd() * 1.1 + .3 : rnd() * 1.6 + 1.2; g.fillStyle = `rgba(246,239,226,${.18 + rnd() * .6})`; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); } }
+  else { g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 9; i++) { const a = -1.9 + i * .42; g.fillStyle = 'rgba(255,226,170,.035)'; g.beginPath(); g.moveTo(ax, ay); g.arc(ax, ay, 900, a, a + .12); g.closePath(); g.fill(); } g.restore(); }
+  g.beginPath(); g.arc(ax, ay, dia ? 58 : 48, 0, Math.PI * 2); g.fillStyle = P.astro; g.fill();
+  if (!dia) { g.save(); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = .7; g.beginPath(); g.arc(ax + 20, ay - 13, 42, 0, Math.PI * 2); g.fill(); g.restore(); g.save(); g.globalCompositeOperation = 'destination-over'; g.restore(); }
+  // ---- cordillera en seis planos con neblina y palmas de cera
+  const cresta = (i, x) => { const b = [400, 446, 496, 548, 600, 660][i], a = [70, 64, 58, 52, 50, 46][i], s = i * 1.7 + .4; return b - a * (.5 * Math.sin(x / (260 - i * 22) + s) + .3 * Math.sin(x / (97 - i * 6) + s * 1.9) + .13 * Math.sin(x / 29 + s) + .07 * Math.sin(x / 11 + s * 3)); };
+  for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 4) g.lineTo(x, cresta(i, x)); g.lineTo(W, H); g.closePath(); const gc = g.createLinearGradient(0, cresta(i, W / 2) - 70, 0, SC); gc.addColorStop(0, P.capas[i]); gc.addColorStop(1, P.capas[Math.min(5, i + 1)]); g.fillStyle = gc; g.fill();
+    if (i < 5) { const b = cresta(i, W / 2) + 40; const ng = g.createLinearGradient(0, b - 60, 0, b + 70); ng.addColorStop(0, 'rgba(0,0,0,0)'); ng.addColorStop(.55, P.niebla); ng.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = ng; g.fillRect(0, b - 60, W, 130); }
+    if (i === 2) [[150, 1], [196, .85], [905, .95]].forEach(([px, s]) => { const by = cresta(i, px) + 6, hh = 120 * s; g.strokeStyle = P.capas[3]; g.lineWidth = 2.4 * s; g.lineCap = 'round'; g.beginPath(); g.moveTo(px, by); g.quadraticCurveTo(px + 4, by - hh * .5, px + 2, by - hh); g.stroke(); g.lineWidth = 1.8 * s; for (let k = 0; k < 9; k++) { const an = -Math.PI / 2 + (k - 4) * .38, L = (26 + (k % 2) * 6) * s; g.beginPath(); g.moveTo(px + 2, by - hh); g.quadraticCurveTo(px + 2 + Math.cos(an) * L * .8, by - hh + Math.sin(an) * L * .8 - 6, px + 2 + Math.cos(an) * L * 1.25, by - hh + Math.sin(an) * L * .55 + 14); g.stroke(); } }); }
+  // ---- ladera cafetera en primer plano: surcos con matas en perspectiva
+  { const lad = x => 630 - 84 * Math.sin((x + 120) / 520) - 20 * Math.sin(x / 140); g.save(); g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 4) g.lineTo(x, lad(x)); g.lineTo(W, H); g.closePath(); const gl = g.createLinearGradient(0, 600, 0, SC); gl.addColorStop(0, dia ? '#557A55' : '#1A3424'); gl.addColorStop(1, dia ? '#2F5238' : '#0E2016'); g.fillStyle = gl; g.fill(); g.clip();
+    for (let r = 0; r < 16; r++) { const off = 10 + Math.pow(r, 1.55) * 7.5, rr = 2.6 + r * .75, paso = 11 + r * 2.6, tilt = .07; for (let x = -20; x <= W + 20; x += paso) { const y = lad(x) + off + (x - W / 2) * tilt * (r / 16); const gm = g.createRadialGradient(x - rr * .3, y - rr * .4, rr * .1, x, y, rr); gm.addColorStop(0, dia ? '#86A876' : '#2F5A3C'); gm.addColorStop(1, dia ? '#33573A' : '#11281A'); g.fillStyle = gm; g.beginPath(); g.ellipse(x, y, rr * 1.25, rr, 0, 0, Math.PI * 2); g.fill(); if (r > 8 && rnd() < .16) { g.fillStyle = '#C8432F'; g.beginPath(); g.arc(x + rr * .3, y + rr * .1, Math.max(1.2, rr * .18), 0, Math.PI * 2); g.fill(); } } }
+    g.restore(); }
+  // ---- rama de café en primer plano, esquina superior derecha
+  const hoja = (x, y, L2, a, tono) => { g.save(); g.translate(x, y); g.rotate(a); const gl = g.createLinearGradient(0, -L2 * .2, L2, L2 * .2); gl.addColorStop(0, tono[0]); gl.addColorStop(1, tono[1]); g.fillStyle = gl; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(L2 * .3, -L2 * .3, L2 * .78, -L2 * .26, L2, 0); g.bezierCurveTo(L2 * .78, L2 * .22, L2 * .3, L2 * .28, 0, 0); g.fill();
+    g.strokeStyle = dia ? 'rgba(232,240,214,.55)' : 'rgba(241,213,154,.30)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(L2 * .5, -L2 * .03, L2 * .97, 0); g.stroke(); g.lineWidth = 1; for (let i = 1; i < 7; i++) { const t = i / 7.5; g.beginPath(); g.moveTo(L2 * t, -L2 * .015); g.lineTo(L2 * (t + .09), -L2 * .17 * (1 - t * .5)); g.moveTo(L2 * t, L2 * .01); g.lineTo(L2 * (t + .09), L2 * .15 * (1 - t * .5)); g.stroke(); } g.restore(); };
+  const cereza = (x, y, r, tipo) => { const c = tipo === 'roja' ? ['#EC6A4E', '#9A2620'] : tipo === 'pinton' ? ['#EDAA52', '#B4542A'] : ['#B2C982', '#5C7C3A']; const gc = g.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); gc.addColorStop(0, c[0]); gc.addColorStop(1, c[1]); g.fillStyle = gc; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(255,255,255,.42)'; g.beginPath(); g.ellipse(x - r * .34, y - r * .38, r * .27, r * .17, -.6, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(40,20,10,.5)'; g.beginPath(); g.arc(x + r * .1, y + r * .72, r * .13, 0, Math.PI * 2); g.fill(); };
+  { const tv = dia ? ['#3E6A49', '#1F3D2A'] : ['#2C553B', '#12291A'], tv2 = dia ? ['#5E8C63', '#2C4F37'] : ['#386547', '#173521']; g.save(); g.shadowColor = 'rgba(0,0,0,.32)'; g.shadowBlur = 30; g.shadowOffsetY = 12;
+    const P0 = [W + 30, 170], P1 = [960, 240], P2 = [880, 300], P3 = [760, 330]; const bz = t => { const u = 1 - t; return [u * u * u * P0[0] + 3 * u * u * t * P1[0] + 3 * u * t * t * P2[0] + t * t * t * P3[0], u * u * u * P0[1] + 3 * u * u * t * P1[1] + 3 * u * t * t * P2[1] + t * t * t * P3[1]]; };
+    g.strokeStyle = dia ? '#6A4E2E' : '#4A3622'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(...P0); g.bezierCurveTo(...P1, ...P2, ...P3); g.stroke();
+    [[.06, -1.7, 170, tv], [.14, 1.45, 176, tv2], [.36, -2.2, 150, tv2], [.44, 1.15, 160, tv], [.66, -2.55, 128, tv], [.74, .85, 132, tv2], [.97, 2.85, 96, tv]].forEach(([t, a, L2, tn]) => { const [x, y] = bz(t); hoja(x, y, L2, a, tn); });
+    g.shadowBlur = 12; g.shadowOffsetY = 5;
+    [[.25, ['roja', 'roja', 'pinton', 'roja', 'roja', 'verde']], [.56, ['roja', 'pinton', 'roja', 'verde', 'roja']], [.86, ['verde', 'roja', 'pinton', 'roja']]].forEach(([t, ts]) => { const [x, y] = bz(t); ts.forEach((tp, i) => { const an = -1.25 + i * .55, rr = 16 + (i % 2) * 3; cereza(x + Math.cos(an) * 26 - 6, y + 20 + Math.sin(an) * 15 + i * 2, rr, tp); }); });
+    g.restore(); }
+  // ---- fundido del paisaje al papel
+  { const fd = g.createLinearGradient(0, 600, 0, SC + 40); fd.addColorStop(0, 'rgba(0,0,0,0)'); fd.addColorStop(1, P.base); g.fillStyle = fd; g.fillRect(0, 600, W, SC + 40 - 600); g.fillStyle = P.base; g.fillRect(0, SC + 40, W, H); const pb = g.createLinearGradient(0, SC, 0, H); pb.addColorStop(0, P.base); pb.addColorStop(1, P.base2); g.fillStyle = pb; g.fillRect(0, SC + 40, W, H); }
+
+    g.restore(); }
+  function pintarCielo() { const cv = $('#cielo'); if (!cv) return; const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    const g = cv.getContext('2d'), k = cv.width / 1080, H = cv.height / k; g.setTransform(k, 0, 0, k, 0, 0); escena(g, H, H - 980); }
+  if (Q.has('og')) { document.body.innerHTML = '<canvas id="og" width="1200" height="630" style="display:block"></canvas>'; document.fonts.ready.then(() => { const cv = $('#og'), g = cv.getContext('2d'), k = 1200 / 1080; g.setTransform(k, 0, 0, k, 0, 0); escena(g, 630 / k, -250); g.setTransform(1, 0, 0, 1, 0, 0);
+      const dk = raiz.dataset.t !== 'dia'; g.textAlign = 'center'; g.shadowColor = dk ? 'rgba(0,0,0,.6)' : 'rgba(255,250,240,.8)'; g.shadowBlur = 24; g.fillStyle = dk ? '#F7F0E3' : '#1B2A20'; g.font = 'italic 400 92px "Instrument Serif"'; g.fillText('Su liquidación del día', 600, 300);
+      g.font = '600 22px Geist'; if ('letterSpacing' in g) g.letterSpacing = '9px'; g.fillStyle = dk ? '#F1D59A' : '#8A5E18'; g.fillText('STATE ORIGEN', 600, 360); document.title = 'og-listo'; }); return; }
+  const cfg = window.SO_FIREBASE || {}, nube = !!cfg.apiKey && !Q.has('local'); let db = null;
   const carga = src => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
   async function base() { if (!nube) return null; if (db) return db; const SDK = 'https://www.gstatic.com/firebasejs/10.14.1/'; await carga(SDK + 'firebase-app-compat.js'); await carga(SDK + 'firebase-firestore-compat.js'); firebase.initializeApp(cfg); db = firebase.firestore(); return db; }
   async function leer() { const b = await base(); if (!b) { const L = JSON.parse(localStorage.getItem('so-recibos115') || '{}'); return L[t] || null; } const s = await b.collection('recibos').doc(t).get(); return s.exists ? s.data() : null; }
   async function responder(estado, texto) { const b = await base(); if (!b) { const L = JSON.parse(localStorage.getItem('so-recibos115') || '{}'); Object.assign(L[t], { estado, respuesta: texto || null, respondidoEn: new Date().toISOString() }); localStorage.setItem('so-recibos115', JSON.stringify(L)); return; }
     await b.collection('recibos').doc(t).update({ estado, respuesta: texto || null, respondidoEn: firebase.firestore.FieldValue.serverTimestamp() }); }
-  function pintar(d) { const R = d.resumen, kilo = R.modo === 'kilo' && R.vKilo > 0; document.title = 'Liquidación de ' + R.nombre.split(' ')[0] + ' · ' + R.finca;
-    const lotes = R.lotes.map(o => `<div class="fila"><span>${esc(o.l)}${o.pase ? ' · pase ' + esc(o.pase) : ''} · ${num(o.kg)} kg</span><b>${fmt(o.v)}</b></div>`).join('');
-    const pes = R.pesadas.length ? `<div class="sec"><p class="ojo">Pesadas</p><div class="pes">${R.pesadas.map(p => `<span>${p.h ? esc(p.h) + ' · ' : ''}<b>${num(p.kg)} kg</b></span>`).join('')}</div></div>` : '';
-    const cta = `<div class="cta"><div><span>Sin liquidar</span><b>${fmt(R.bruto)}</b></div><div><span>Anticipos</span><b>${R.ant ? '−' + fmt(R.ant) : '$0'}</b></div><div><span>Neto a su favor</span><b class="o">${fmt(R.neto)}</b></div></div>`;
-    app.innerHTML = `<header class="cab"><div><b>${esc(R.finca)}</b><span>${esc(R.lugar)}</span></div><i>${esc(dia(R.fecha).replace(/^./, c => c.toUpperCase()))}</i></header>
-      <section class="hoja"><p class="ojo">Su recolección del día</p><h1>${esc(R.nombre)}</h1>
-        <div class="val">${fmt(R.valor)}</div>
-        <div class="cuenta">${num(R.kg)} kg de cereza${kilo ? `<em>×</em>${fmt(R.vKilo)} el kilo` : R.modo === 'jornal' ? `<em>·</em>jornal de ${fmt(R.vJornal)}` : ''}${R.alim ? ' · incluye alimentación' : ''}</div>${cta}</section>
-      <section class="resp" id="resp"></section>
-      <details class="det" open><summary>Ver el detalle de la liquidación</summary><div class="sec"><p class="ojo">Por lote</p>${lotes}</div>${pes}
-        ${R.horas ? `<div class="sec"><p class="ojo">Jornada</p><div class="fila"><span>${R.ini && R.fin ? esc(R.ini) + ' a ' + esc(R.fin) : 'Horas trabajadas'}</span><b>${num(R.horas)} h${R.kgh ? ' · ' + num(R.kgh) + ' kg/h' : ''}</b></div></div>` : ''}
-        <div class="sec"><p class="ojo">Estado de cuenta</p><div class="fila"><span>Ganado sin liquidar · ${num(R.kgAc)} kg</span><b>${fmt(R.bruto)}</b></div><div class="fila"><span>Anticipos y préstamos</span><b>${R.ant ? '−' + fmt(R.ant) : '$0'}</b></div><div class="fila total"><span>Neto a su favor</span><b>${fmt(R.neto)}</b></div></div>
-        <p class="ver">${R.codigo ? 'Registro ' + esc(R.codigo) + ' · ' : ''}${d.version > 1 ? 'Liquidación corregida, versión ' + d.version : 'Versión ' + d.version}</p></details>
-      <p class="pie">State Origen · de la finca a la taza</p>`;
+  const grano = '<svg width="22" height="28" viewBox="-12 -16 24 32" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D693"/><stop offset="1" stop-color="#A87A2F"/></linearGradient></defs><g transform="rotate(28)"><ellipse rx="10" ry="14" fill="url(#gg)"/><path d="M1 -12 C-5 -4 5 4 -1 12" stroke="rgba(0,0,0,.35)" stroke-width="2.2" fill="none"/></g></svg>';
+  const solLuna = () => raiz.dataset.t === 'dia' ? '<svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  function svgPesadas(R) { const hm = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; }; const P = R.pesadas.filter(p => hm(p.h) != null); if (P.length < 2) return '';
+    const t0 = Math.min(hm(R.ini) ?? 1e9, ...P.map(p => hm(p.h))), t1 = Math.max(hm(R.fin) ?? 0, ...P.map(p => hm(p.h))), X = m => 14 + (m - t0) / ((t1 - t0) || 1) * 312, mk = Math.max(...P.map(p => p.kg), 1); let s = '', prev = -99;
+    for (let h = Math.ceil(t0 / 60) * 60; h <= t1; h += 60) s += `<line x1="${X(h)}" y1="100" x2="${X(h)}" y2="104" stroke="var(--tenue)"/><text x="${X(h)}" y="118" font-size="10" fill="var(--tenue)" text-anchor="middle">${String(h / 60).padStart(2, '0')}</text>`;
+    P.forEach(p => { const x = X(hm(p.h)), y = 92 - (16 + p.kg / mk * 42), cerca = x - prev < 34; s += `<line x1="${x}" y1="92" x2="${x}" y2="${y}" stroke="var(--oro)" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="9" fill="none" stroke="var(--fil)"/><circle cx="${x}" cy="${y}" r="4.5" fill="var(--oro)"/><text x="${x}" y="${y - 14}" font-size="11.5" font-weight="600" fill="var(--tinta)" text-anchor="middle">${num(p.kg)}</text>${cerca ? '' : `<text x="${x}" y="${y - 28}" font-size="9.5" fill="var(--tenue)" text-anchor="middle">${esc(p.h)}</text>`}`; prev = x; });
+    return `<div class="bl"><h2>Pesadas del día<em>${R.ini && R.fin ? esc(R.ini) + ' a ' + esc(R.fin) : ''}</em></h2><svg class="g" viewBox="0 0 340 122" role="img" aria-label="Pesadas del día"><rect x="4" y="89" width="332" height="6" rx="3" fill="var(--lin)"/>${s}</svg></div>`; }
+  function svgDias(R) { const D = R.ultimos || []; if (D.length < 2) return ''; const mx = Math.max(...D.map(d => d[1]), 1), n = D.length, bw = 340 / n, w = Math.min(26, bw - 16); let s = '';
+    if (R.prom) { const y = 78 - R.prom / mx * 56; s += `<line x1="0" y1="${y}" x2="340" y2="${y}" stroke="var(--fil)" stroke-dasharray="3 5"/>`; }
+    D.forEach(([f, k], i) => { const x = (i + .5) * bw, h = Math.max(4, k / mx * 56), hoy = f === R.fecha, dd = fd(f); s += `<rect x="${x - w / 2}" y="${78 - h}" width="${w}" height="${h}" rx="5" fill="${hoy ? 'url(#og1)' : 'var(--lin)'}"/><text x="${x}" y="${72 - h}" font-size="10.5" ${hoy ? 'font-weight="600" fill="var(--oro)"' : 'fill="var(--suave)"'} text-anchor="middle">${Math.round(k)}</text><text x="${x}" y="96" font-size="9.5" ${hoy ? 'font-weight="600" fill="var(--oro)"' : 'fill="var(--tenue)"'} text-anchor="middle">${DIAS[dd.getUTCDay()].slice(0, 3)} ${dd.getUTCDate()}</text>`; });
+    return `<div class="bl"><h2>Sus últimos días<em>${R.prom ? 'promedio ' + Math.round(R.prom) + ' kg' : ''}</em></h2><svg class="g" viewBox="0 0 340 100" role="img" aria-label="Kilos de sus últimos días"><defs><linearGradient id="og1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--o1)"/><stop offset="1" stop-color="var(--o3)"/></linearGradient></defs>${s}</svg></div>`; }
+  function pintar(d) { const R = d.resumen, kilo = R.modo === 'kilo' && R.vKilo > 0, pn = esc(String(R.nombre).split(' ')[0]); document.title = 'Liquidación de ' + R.nombre.split(' ')[0] + ' · ' + R.finca;
+    const pc = R.prom ? R.kg / R.prom - 1 : null;
+    const L3 = [['Rendimiento', R.kgh ? num(R.kgh) + ' kg/h' : '—', R.franja || (R.horas ? num(R.horas) + ' h' : '')], ['Frente a su promedio', pc != null ? `<em class="${pc >= 0 ? 'bien' : 'mal'}">${pc >= 0 ? '+' : '−'}${Math.round(Math.abs(pc) * 100)} %</em>` : 'Primer día', pc != null ? 'de ' + Math.round(R.prom) + ' kg' : ''], R.nPers > 1 && R.puesto ? ['Puesto en la finca', R.puesto + ' de ' + R.nPers, R.puesto === 1 ? 'el mejor del día' : 'recolectores hoy'] : ['Pergamino', num(R.perg || 0) + ' kg', 'estimado']];
+    const lotes = R.lotes.map(o => `<div class="fila"><span>${esc(o.l)}${o.pase ? ' · pase ' + esc(o.pase) : ''}</span><span>${num(o.kg)} kg</span><b>${fmt(o.v)}</b></div>`).join('');
+    app.innerHTML = `<header class="hero"><canvas id="cielo" aria-hidden="true"></canvas><div class="niebla"></div>
+        <div class="marca">${grano}<div><b>${esc(R.finca)}</b><span>${esc(dia(R.fecha).replace(/^./, c => c.toUpperCase()))}</span>${R.lugar ? `<span>${esc(R.lugar)}</span>` : ''}</div><button class="tema" id="tema" aria-label="Cambiar a estilo ${raiz.dataset.t === 'dia' ? 'noche' : 'día'}">${solLuna()}</button></div>
+        <div class="quien"><p class="ojo">Su liquidación del día</p><h1>${esc(R.nombre)}</h1><div class="adorno"><i></i><em></em><i></i></div></div></header>
+      <section class="tarjeta"><span class="esq a"></span>${vista ? `<p class="vista">Vista previa: así ve ${pn} su liquidación. Desde aquí no se puede responder por ${pn}.</p>` : ''}
+        <p class="ojo c">Ganó hoy</p><div class="val">${fmt(R.valor)}</div>
+        <div class="eq"><span><b>${num(R.kg)}</b> kg de cereza</span>${kilo ? `<i>×</i><span><b>${fmt(R.vKilo)}</b> el kilo</span>` : R.modo === 'jornal' ? `<i>·</i><span>jornal de <b>${fmt(R.vJornal)}</b></span>` : ''}</div>
+        ${R.alim ? `<p class="c" style="margin:6px 0 0;font-size:13px;color:var(--tenue)">Incluye alimentación por ${fmt(R.alim)}</p>` : ''}
+        <div class="lect">${L3.map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><small>${esc(c)}</small></div>`).join('')}</div>
+        ${svgPesadas(R)}
+        <div class="bl"><h2>Por lote</h2>${lotes}</div>
+        <div class="bl libro"><h2>Su cuenta a la fecha</h2><div class="fila"><span>Ganado sin liquidar · ${R.dias} ${R.dias === 1 ? 'día' : 'días'}</span><i></i><b>${fmt(R.bruto)}</b></div><div class="fila"><span>Anticipos y préstamos</span><i></i><b>${R.ant ? '−' + fmt(R.ant) : '$0'}</b></div><div class="fila neto"><span>Neto a su favor</span><i></i><b>${fmt(R.neto)}</b></div></div>
+        ${svgDias(R)}
+        <div class="resp" id="resp"></div>
+        <p class="pie">${R.codigo ? 'Registro ' + esc(R.codigo) + '<br>' : ''}${d.version > 1 ? 'Liquidación corregida · versión ' + d.version : 'Versión ' + d.version}<b>State Origen</b></p>
+      </section>
+      <div class="barra fuera" id="barra"><button class="b si" id="bb-si">Acepto</button><button class="b" id="bb-no">Tengo una observación</button></div>`;
+    pintarCielo(); addEventListener('resize', () => { clearTimeout(pintar._r); pintar._r = setTimeout(pintarCielo, 150); });
+    $('#tema').onclick = () => { raiz.dataset.t = raiz.dataset.t === 'dia' ? 'noche' : 'dia'; localStorage.setItem('so-recibo-tema', raiz.dataset.t); $('#tema').innerHTML = solLuna(); pintarCielo(); };
     pintarResp(d); }
-  function pintarResp(d) { const box = $('#resp'), nom = esc(d.resumen.nombre.split(' ')[0]);
-    if (d.estado === 'aceptada') { box.innerHTML = `<div class="estado ok"><span class="s">✓</span><div><h2>Liquidación aceptada</h2><p>Usted dio su visto bueno el ${esc(cuando(d.respondidoEn))}. Gracias, ${nom}.</p></div></div>`; return; }
-    if (d.estado === 'observada') { box.innerHTML = `<div class="estado obs"><span class="s">!</span><div><h2>Observación enviada</h2><p>La finca la revisa y le envía la liquidación corregida a este mismo enlace.</p><blockquote>${esc(d.respuesta || '')}</blockquote></div></div>`; return; }
-    box.innerHTML = `<h2>¿Está de acuerdo con su liquidación?</h2><p>Si todo está bien, acéptela. Si falta algo o no se tuvo en cuenta alguna cosa, escríbalo y la finca lo corrige.</p>
-      <div class="btns"><button class="si" id="b-si">Acepto la liquidación</button><button id="b-no">Tengo una observación</button></div>`;
-    $('#b-si').onclick = async e => { e.target.disabled = true; try { await responder('aceptada'); d.estado = 'aceptada'; d.respondidoEn = new Date().toISOString(); pintarResp(d); } catch (er) { e.target.disabled = false; alert('No se pudo enviar. Revise la conexión e intente de nuevo.'); } };
-    $('#b-no').onclick = () => { box.innerHTML = `<h2>Su observación</h2><p>Cuéntenos qué falta o qué no está bien. Por ejemplo: faltó una pesada de la tarde, el lote no es ese o no se descontó bien un anticipo.</p>
-      <textarea id="obs" maxlength="600" placeholder="Escriba aquí su observación"></textarea><div class="btns"><button class="si" id="b-env">Enviar observación</button><button id="b-vol">Volver</button></div>`;
-      $('#b-vol').onclick = () => pintarResp(d); $('#obs').focus();
-      $('#b-env').onclick = async e => { const v = $('#obs').value.trim(); if (!v) { $('#obs').focus(); return; } e.target.disabled = true; try { await responder('observada', v.slice(0, 600)); d.estado = 'observada'; d.respuesta = v.slice(0, 600); pintarResp(d); } catch (er) { e.target.disabled = false; alert('No se pudo enviar. Revise la conexión e intente de nuevo.'); } }; }; }
+  function barra(d, visible) { const b = $('#barra'); if (!b) return; b.classList.toggle('fuera', !visible || d.estado !== 'pendiente' || vista); }
+  function pintarResp(d) { const box = $('#resp'), pn = esc(d.resumen.nombre.split(' ')[0]);
+    if (d.estado === 'aceptada') { box.innerHTML = `<div class="hecho"><span class="sello">ACEPTADA<br>${esc(cuando(d.respondidoEn).split(' a las')[0])}</span><div><h3>Liquidación aceptada</h3><p>Usted dio su visto bueno el ${esc(cuando(d.respondidoEn))}. Gracias, ${pn}.</p></div></div>`; barra(d, false); return; }
+    if (d.estado === 'observada') { box.innerHTML = `<div class="hecho"><span class="sello obs">EN<br>REVISIÓN</span><div><h3>Observación enviada</h3><p>La finca la revisa y le manda la liquidación corregida a este mismo enlace.</p></div></div><blockquote>${esc(d.respuesta || '')}</blockquote>`; barra(d, false); return; }
+    box.innerHTML = `<h3>¿Está de acuerdo, ${pn}?</h3><p>Si todo está bien, acéptela. Si falta algo, escríbalo y la finca lo corrige.</p><div class="btns"><button class="b si" id="b-si" ${vista ? 'disabled' : ''}>Acepto la liquidación</button><button class="b" id="b-no" ${vista ? 'disabled' : ''}>Tengo una observación</button></div>`;
+    const acepto = async e => { if (vista) return; e.target.disabled = true; try { await responder('aceptada'); d.estado = 'aceptada'; d.respondidoEn = new Date().toISOString(); pintarResp(d); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (er) { e.target.disabled = false; alert('No se pudo enviar. Revise la conexión e intente de nuevo.'); } };
+    const obs = () => { if (vista) return; const ops = ['Faltó una pesada', 'El lote no es ese', 'No se descontó bien un anticipo', 'El valor del kilo no es ese'];
+      box.innerHTML = `<h3>Su observación</h3><p>Toque lo que pasó o escríbalo con sus palabras.</p><div class="chips">${ops.map(o => `<button type="button">${o}</button>`).join('')}</div><textarea id="obs" maxlength="600" placeholder="Por ejemplo: faltó la pesada de la tarde, unos 9 kilos en La Loma."></textarea><div class="btns"><button class="b si" id="b-env">Enviar observación</button><button class="b" id="b-vol">Volver</button></div>`;
+      box.querySelectorAll('.chips button').forEach(c => c.onclick = () => { c.classList.toggle('on'); const sel = [...box.querySelectorAll('.chips button.on')].map(x => x.textContent); const ta = $('#obs'); const libre = ta.value.split('\n').filter(l => !ops.some(o => l.startsWith(o))).join('\n').trim(); ta.value = sel.map(s2 => s2 + '.').join('\n') + (libre ? (sel.length ? '\n' : '') + libre : ''); ta.focus(); });
+      $('#b-vol').onclick = () => pintarResp(d); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('#obs') && $('#obs').focus({ preventScroll: true }), 350); barra(d, false);
+      $('#b-env').onclick = async e => { const v = $('#obs').value.trim(); if (!v) { $('#obs').focus(); return; } e.target.disabled = true; try { await responder('observada', v.slice(0, 600)); d.estado = 'observada'; d.respuesta = v.slice(0, 600); pintarResp(d); } catch (er) { e.target.disabled = false; alert('No se pudo enviar. Revise la conexión e intente de nuevo.'); } }; };
+    if ($('#b-si')) { $('#b-si').onclick = acepto; $('#b-no').onclick = obs; $('#bb-si').onclick = acepto; $('#bb-no').onclick = obs;
+      const io = new IntersectionObserver(es => es.forEach(en => barra(d, !en.isIntersecting && d.estado === 'pendiente'))); io.observe(box); } }
   if (!t) { app.innerHTML = '<p class="vacio">Este enlace no está completo. Pida a la finca que se lo envíe de nuevo.</p>'; return; }
-  leer().then(d => d ? pintar(d) : (app.innerHTML = '<p class="vacio">No encontramos esta liquidación. Pida a la finca que se la envíe de nuevo.</p>')).catch(() => { app.innerHTML = '<p class="vacio">No se pudo cargar la liquidación. Revise la conexión e intente de nuevo.</p>'; });
+  const ir = () => leer().then(d => d ? pintar(d) : (app.innerHTML = '<p class="vacio">No encontramos esta liquidación. Pida a la finca que se la envíe de nuevo.</p>')).catch(() => { app.innerHTML = '<p class="vacio">No se pudo cargar la liquidación. Revise la conexión e intente de nuevo.</p>'; });
+  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(ir);
 })();
 </script>
 </body>
