@@ -5373,9 +5373,9 @@ html body:not(#_) .o115-nota { margin:6px 0 0; font:500 12.5px/1.4 var(--f-body)
 /* ---------- Tarjetas del día ---------- */
 html body:not(#_) .t115 { display:grid; gap:18px; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); margin:6px 0 4px; }
 html body:not(#_) .t115-f { margin:0; display:grid; gap:10px; }
-html body:not(#_) .t115-i { aspect-ratio:4 / 5; border-radius:18px; overflow:hidden; background:linear-gradient(160deg, #1B3326, #0D1913); box-shadow:0 18px 40px -22px rgba(0,0,0,.55), 0 0 0 1px rgba(241,213,154,.22); display:grid; place-items:center; }
+html body:not(#_) .t115-i { aspect-ratio:2 / 3; border-radius:18px; overflow:hidden; background:linear-gradient(160deg, #1B3326, #0D1913); box-shadow:0 18px 40px -22px rgba(0,0,0,.55), 0 0 0 1px rgba(241,213,154,.22); display:grid; place-items:center; }
 html body:not(#_) .t115-i span { font:500 13px var(--f-body); color:rgba(246,239,226,.6); }
-html body:not(#_) .t115-i img { display:block; width:100%; height:100%; object-fit:cover; }
+html body:not(#_) .t115-i:has(img) { aspect-ratio:auto; } html body:not(#_) .t115-i img { display:block; width:100%; height:auto; }
 html body:not(#_) .t115-f figcaption b { display:block; font:600 15px/1.3 var(--f-body); color:var(--text); }
 html body:not(#_) .t115-f figcaption span { display:block; font:400 13px/1.35 var(--f-body); color:var(--text-faint); }
 html body:not(#_) .t115-a { display:flex; gap:8px; }
@@ -36943,59 +36943,112 @@ portada114 = function (vista) {
 /* ================= v115 · TARJETA DEL DÍA DE CADA RECOLECTOR =================
    Al guardar la recolección del día, la app arma para cada persona una tarjeta con su día: kilos, horas, rendimiento,
    lo que ganó, el detalle por lote, lo acumulado sin liquidar, los anticipos y el neto, y sus últimos días de cosecha.
-   Es una imagen (1080 × 1350, el formato que WhatsApp muestra completo) para compartir desde el celular; al compartirla
+   Es una imagen de 1080 px de ancho y alto según el contenido para compartir desde el celular; al compartirla
    el reporte del día queda marcado como enviado. También se abre desde «Avisos por WhatsApp». */
 const TJ115 = { conocidos: null, urls: [] };
 const C115 = { monte: '#16291F', monte2: '#0D1913', oro: '#E3B967', oroC: '#F1D59A', marfil: '#F6EFE2', suave: 'rgba(246,239,226,.66)', tenue: 'rgba(246,239,226,.42)', linea: 'rgba(241,213,154,.22)' };
 async function fuentes115() { try { await Promise.all(['400 96px "Instrument Serif"', 'italic 400 60px "Instrument Serif"', '400 40px Geist', '500 40px Geist', '600 40px Geist'].map(f => document.fonts.load(f))); } catch (e) {} }
 function datosTarjeta115(tid, fecha) { const x = persona32(tid); if (!x) return null; const R = resumenDia32(tid, fecha); if (!R.rs.length) return null;
-  const porLote = new Map(); R.rs.forEach(r => { const k = r.loteNombre || nombreLote(r.loteId); const o = porLote.get(k) || { kg: 0, v: 0, pase: r.pasada }; o.kg += n0(r.kg); o.v += costoRegistro(r); porLote.set(k, o); });
+  const porLote = new Map(); R.rs.forEach(r => { const k = r.loteNombre || nombreLote(r.loteId); const o = porLote.get(k) || { kg: 0, v: 0, pase: r.pasada, n: 0 }; o.kg += n0(r.kg); o.v += costoRegistro(r); o.n += Math.max(1, (r.pesadas || []).length); porLote.set(k, o); });
+  const deDia = registros.filter(r => r.fecha === fecha); const porPers = new Map(); deDia.forEach(r => porPers.set(r.trabajadorId, (porPers.get(r.trabajadorId) || 0) + n0(r.kg)));
+  const orden = [...porPers.entries()].sort((a, b) => b[1] - a[1]); const puesto = orden.findIndex(e => e[0] === tid) + 1; const totFinca = [...porPers.values()].reduce((s, v) => s + v, 0);
   const dias = [...new Set(registros.filter(r => r.trabajadorId === tid && r.fecha <= fecha).map(r => r.fecha))].sort().slice(-7).map(f => [f, registros.filter(r => r.trabajadorId === tid && r.fecha === f).reduce((s, r) => s + n0(r.kg), 0)]);
-  let tarifa = ''; try { tarifa = txtPagoReg(R.rs[0]); } catch (e) {}
-  const f = (fincasActivas()[0] || {}); return { x, R, porLote: [...porLote.entries()], dias, tarifa, finca: f.nombre || 'La finca', fecha, codigo: (R.rs[0] || {}).codigo || '', cod: codigoPersona32(tid) }; }
-function dibujarTarjeta115(D) { const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
-  const SERIF = '"Instrument Serif", Georgia, serif', SANS = 'Geist, system-ui, sans-serif';
-  const txt = (t, x, y, font, col, al, ls) => { g.font = font; g.fillStyle = col; g.textAlign = al || 'left'; if ('letterSpacing' in g) g.letterSpacing = ls ? ls + 'px' : '0px'; g.fillText(t, x, y); if ('letterSpacing' in g) g.letterSpacing = '0px'; };
-  const caja = (x, y, w, h, r, fill, stroke) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = 2; g.stroke(); } };
+  const prev = dias.filter(d => d[0] < fecha); const prom = prev.length ? prev.reduce((s, d) => s + d[1], 0) / prev.length : null;
+  const r0 = R.rs[0]; let est = null; try { est = estandar22(r0.tipo, r0.condicion); } catch (e) {} const kgh = R.horas ? R.kg / R.horas : null; let franja = null; try { franja = franja22(kgh, est); } catch (e) {}
+  const ini = R.rs.map(r => r.horaInicio).filter(Boolean).sort()[0] || '', fin = R.rs.map(r => r.horaFin).filter(Boolean).sort().pop() || ''; const pausa = R.rs.reduce((s, r) => s + n0(r.pausaMin), 0);
+  const pesadas = R.rs.flatMap(r => (r.pesadas || []).map(p => ({ h: p.h || '', kg: n0(p.kg) }))).filter(p => p.kg > 0).sort((a, b) => String(a.h).localeCompare(String(b.h)));
+  let factor = 5; try { factor = n0(metas().metaFactor) || 5; } catch (e) {} const verdes = R.rs.map(r => r.verdes).filter(v => v != null && isFinite(v));
+  let tarifa = ''; try { tarifa = txtPagoReg(r0); } catch (e) {}
+  const f = (fincasActivas()[0] || {}); let sem = ''; try { sem = semanaISO(fecha); } catch (e) {}
+  return { x, R, porLote: [...porLote.entries()], dias, prom, puesto, nPers: orden.length, totFinca, est, kgh, franja, ini, fin, pausa, pesadas, factor, verdes: verdes.length ? verdes.reduce((s, v) => s + n0(v), 0) / verdes.length : null,
+    ciclo: (typeof CICLO_TXT === 'function' ? CICLO_TXT(r0.tipo) : (r0.tipo || 'Cosecha')) + (r0.pasada ? ' · pase ' + r0.pasada : ''), cond: r0.condicion || '', tarifa, finca: f.nombre || 'La finca', lugar: [f.municipio, f.departamento].filter(Boolean).join(', '), sem, fecha, codigo: r0.codigo || '', cod: codigoPersona32(tid) }; }
+function dibujarTarjeta115(D) { const hm = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
+  const conHora = D.pesadas.filter(p => hm(p.h) != null), nPL = Math.min(2, D.porLote.length), yLiq = 1222 + 70 + (conHora.length >= 2 ? 196 : 0) + 12 + 50 * nPL + 54;
+  const W = 1080, H = yLiq + (D.dias.length >= 2 ? 510 : 330), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const SERIF = '"Instrument Serif", Georgia, serif', SANS = 'Geist, system-ui, sans-serif', M = 72;
+  const ls = v => { if ('letterSpacing' in g) g.letterSpacing = (v || 0) + 'px'; };
+  const txt = (t, x, y, font, col, al, sp) => { g.font = font; g.fillStyle = col; g.textAlign = al || 'left'; ls(sp); g.fillText(t, x, y); ls(0); };
+  const ancho = (t, font, sp) => { g.font = font; ls(sp); const w = g.measureText(t).width; ls(0); return w; };
   const ajusta = (t, font, max) => { g.font = font; let s = String(t); while (g.measureText(s).width > max && s.length > 3) s = s.slice(0, -2) + '…'; return s; };
-  // fondo: monte de noche, resplandor de oro y curvas de nivel
-  const fondo = g.createLinearGradient(0, 0, 0, H); fondo.addColorStop(0, '#1B3326'); fondo.addColorStop(.55, C115.monte); fondo.addColorStop(1, C115.monte2); g.fillStyle = fondo; g.fillRect(0, 0, W, H);
-  const sol = g.createRadialGradient(900, 170, 10, 900, 170, 420); sol.addColorStop(0, 'rgba(241,213,154,.26)'); sol.addColorStop(.45, 'rgba(241,213,154,.07)'); sol.addColorStop(1, 'rgba(241,213,154,0)'); g.fillStyle = sol; g.fillRect(0, 0, W, H);
-  g.lineWidth = 1.6; for (let k = 0; k < 9; k++) { g.strokeStyle = `rgba(241,213,154,${.035 + k * .008})`; g.beginPath(); const y0 = 1010 + k * 40; for (let xx = -20; xx <= W + 20; xx += 20) { const yy = y0 + Math.sin(xx / 170 + k * .7) * 18 + Math.sin(xx / 61 + k) * 5; xx < 0 ? g.moveTo(xx, yy) : g.lineTo(xx, yy); } g.stroke(); }
-  // marca y encabezado
-  g.save(); g.translate(96, 112); g.rotate(.5); g.fillStyle = C115.oro; g.beginPath(); g.ellipse(0, 0, 17, 23, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = C115.monte; g.lineWidth = 3.4; g.beginPath(); g.moveTo(1, -21); g.bezierCurveTo(-8, -7, 8, 7, -1, 21); g.stroke(); g.restore();
-  txt(ajusta(D.finca.toUpperCase(), '600 30px ' + SANS, 520), 134, 123, '600 30px ' + SANS, C115.oroC, 'left', 6);
-  txt(diaTxt32(D.fecha).replace(/^./, c => c.toUpperCase()) + ' de ' + D.fecha.slice(0, 4), W - 80, 123, '500 30px ' + SANS, C115.suave, 'right');
-  g.strokeStyle = C115.linea; g.lineWidth = 2; g.beginPath(); g.moveTo(80, 168); g.lineTo(W - 80, 168); g.stroke();
-  // persona
-  txt('REPORTE DE RECOLECCIÓN', 80, 250, '600 28px ' + SANS, C115.oro, 'left', 7);
-  txt(ajusta(D.x.p.nombre, '400 112px ' + SERIF, 760), 80, 360, '400 112px ' + SERIF, C115.marfil);
-  txt([D.cod, D.tarifa].filter(Boolean).join('  ·  '), 80, 414, '500 30px ' + SANS, C115.suave);
-  g.beginPath(); g.arc(W - 150, 318, 70, 0, Math.PI * 2); g.fillStyle = 'rgba(241,213,154,.10)'; g.fill(); g.strokeStyle = C115.oro; g.lineWidth = 3; g.stroke();
-  txt(iniciales(D.x.p.nombre), W - 150, 340, '400 64px ' + SERIF, C115.oroC, 'center');
-  // cifras del día
-  caja(64, 462, W - 128, 300, 36, 'rgba(255,248,236,.055)', 'rgba(241,213,154,.24)');
-  txt('CEREZA RECOGIDA', 112, 530, '600 26px ' + SANS, C115.tenue, 'left', 5);
-  const kg = num(redondear(D.R.kg, 1)); txt(kg, 106, 668, '400 150px ' + SANS, C115.marfil); g.font = '400 150px ' + SANS; const wkg = g.measureText(kg).width; txt('kg', 106 + wkg + 16, 668, '500 44px ' + SANS, C115.suave);
-  txt(D.R.horas ? num(redondear(D.R.horas, 1)) + ' h de trabajo · ' + num(redondear(D.R.kg / D.R.horas, 1)) + ' kg por hora' : 'Día de recolección', 112, 724, '500 30px ' + SANS, C115.suave);
-  g.strokeStyle = C115.linea; g.beginPath(); g.moveTo(632, 506); g.lineTo(632, 718); g.stroke();
-  txt('GANÓ HOY', 676, 530, '600 26px ' + SANS, C115.tenue, 'left', 5);
-  txt(fmt(D.R.valor), 672, 640, '400 92px ' + SERIF, C115.oroC);
-  txt(D.R.rs.length === 1 ? 'una pesada' : D.R.rs.length + ' pesadas', 676, 700, '500 28px ' + SANS, C115.tenue);
-  // detalle por lote (dos filas como máximo; si recogió en más lotes se resumen)
-  let y = 820; txt('DETALLE DEL DÍA', 80, y, '600 26px ' + SANS, C115.oro, 'left', 6);
-  const PL = D.porLote.length > 2 ? [D.porLote[0], ['Otros ' + (D.porLote.length - 1) + ' lotes', D.porLote.slice(1).reduce((a, [, o]) => ({ kg: a.kg + o.kg, v: a.v + o.v }), { kg: 0, v: 0 })]] : D.porLote;
-  PL.forEach(([lote, o]) => { y += 52; txt(ajusta(lote + (o.pase ? '  ·  pase ' + o.pase : ''), '500 33px ' + SANS, 540), 80, y, '500 33px ' + SANS, C115.marfil); txt(num(redondear(o.kg, 1)) + ' kg', 760, y, '500 33px ' + SANS, C115.suave, 'right'); txt(fmt(o.v), W - 80, y, '600 33px ' + SANS, C115.marfil, 'right'); g.strokeStyle = 'rgba(246,239,226,.08)'; g.beginPath(); g.moveTo(80, y + 20); g.lineTo(W - 80, y + 20); g.stroke(); });
-  // saldo
-  y += 82; const cols = [['Sin liquidar · ' + D.R.dias + (D.R.dias === 1 ? ' día' : ' días'), fmt(D.R.bruto), num(redondear(D.R.kgAc, 1)) + ' kg'], ['Anticipos y préstamos', D.R.ant ? '−' + fmt(D.R.ant) : '$0', 'por descontar'], ['Neto a la fecha', fmt(D.R.neto), D.R.neto >= 0 ? 'a su favor' : 'saldo pendiente']];
-  const cw = (W - 160) / 3; cols.forEach((c, i) => { const x0 = 80 + i * cw; txt(c[0], x0, y, '500 25px ' + SANS, C115.tenue); txt(c[1], x0, y + 50, i === 2 ? '600 42px ' + SANS : '500 40px ' + SANS, i === 2 ? C115.oroC : C115.marfil); txt(c[2], x0, y + 84, '500 24px ' + SANS, C115.tenue); });
-  // sus últimos días de cosecha
-  if (D.dias.length >= 2) { txt('SUS ÚLTIMOS DÍAS DE COSECHA', 80, 1152, '600 22px ' + SANS, C115.tenue, 'left', 5);
-    const bx = 80, by = 1266, bw = W - 160, bh = 72, mx = Math.max(...D.dias.map(d => d[1]), 1), n = D.dias.length, w = Math.min(64, bw / n - 30);
-    D.dias.forEach(([f, k], i) => { const cx = bx + (i + .5) * bw / n, hh = Math.max(6, k / mx * bh); const hoy = f === D.fecha; g.fillStyle = hoy ? C115.oro : 'rgba(241,213,154,.32)'; g.beginPath(); g.roundRect(cx - w / 2, by - hh, w, hh, 8); g.fill();
-      txt(num(Math.round(k)), cx, by - hh - 10, (hoy ? '600 ' : '500 ') + '21px ' + SANS, hoy ? C115.oroC : C115.suave, 'center');
-      txt(DIAS_LARGOS[(parseFecha(f).getUTCDay() + 6) % 7].slice(0, 3).toLowerCase() + ' ' + parseFecha(f).getUTCDate(), cx, by + 30, (hoy ? '600 ' : '500 ') + '21px ' + SANS, hoy ? C115.oroC : C115.tenue, 'center'); }); }
-  txt('State Origen', W / 2, H - 22, '500 20px ' + SANS, 'rgba(246,239,226,.30)', 'center', 3);
+  const caja = (x, y, w, h, r, fill, stroke, lw) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw || 2; g.stroke(); } };
+  const linea = (x1, y1, x2, y2, col, lw, dash) => { g.save(); g.strokeStyle = col; g.lineWidth = lw || 1.5; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore(); };
+  const vidrio = 'rgba(255,248,236,.05)', canto = 'rgba(241,213,154,.22)';
+  // ---- fondo: monte nocturno, resplandor, grano y curvas de nivel
+  const fondo = g.createLinearGradient(0, 0, W, H); fondo.addColorStop(0, '#1E3a2B'); fondo.addColorStop(.45, '#142a1f'); fondo.addColorStop(1, '#0B1611'); g.fillStyle = fondo; g.fillRect(0, 0, W, H);
+  const sol = g.createRadialGradient(880, 150, 10, 880, 150, 520); sol.addColorStop(0, 'rgba(241,213,154,.24)'); sol.addColorStop(.4, 'rgba(241,213,154,.07)'); sol.addColorStop(1, 'rgba(241,213,154,0)'); g.fillStyle = sol; g.fillRect(0, 0, W, H);
+  for (let k = 0; k < 14; k++) { g.strokeStyle = `rgba(241,213,154,${.028 + (k % 4) * .009})`; g.lineWidth = 1.4; g.beginPath(); const y0 = 40 + k * 22; for (let xx = 520; xx <= W + 20; xx += 16) { const yy = y0 + Math.sin(xx / 120 + k * .55) * 14 + Math.cos(xx / 47 + k) * 4; xx === 520 ? g.moveTo(xx, yy) : g.lineTo(xx, yy); } g.stroke(); }
+  let sem = 7; for (let i = 0; i < 1400; i++) { sem = (sem * 9301 + 49297) % 233280; const rx = sem / 233280 * W; sem = (sem * 9301 + 49297) % 233280; const ry = sem / 233280 * H; g.fillStyle = 'rgba(255,255,255,.018)'; g.fillRect(rx, ry, 1.4, 1.4); }
+  caja(22, 22, W - 44, H - 44, 34, null, 'rgba(241,213,154,.16)', 1.5); caja(32, 32, W - 64, H - 64, 28, null, 'rgba(241,213,154,.07)', 1);
+  // ---- encabezado
+  g.save(); g.translate(M + 18, 106); g.rotate(.5); const gb = g.createLinearGradient(-18, -24, 18, 24); gb.addColorStop(0, '#F3D693'); gb.addColorStop(1, '#B9873A'); g.fillStyle = gb; g.beginPath(); g.ellipse(0, 0, 17, 23, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#142a1f'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(1, -21); g.bezierCurveTo(-8, -7, 8, 7, -1, 21); g.stroke(); g.restore();
+  txt(ajusta(D.finca.toUpperCase(), '600 30px ' + SANS, 460), M + 54, 104, '600 30px ' + SANS, '#F1D59A', 'left', 6);
+  if (D.lugar) txt(ajusta(D.lugar, '500 22px ' + SANS, 460), M + 54, 136, '500 22px ' + SANS, 'rgba(246,239,226,.5)', 'left', 1);
+  const dTxt = diaTxt32(D.fecha).replace(/^./, c => c.toUpperCase()); txt(dTxt, W - M, 104, '500 28px ' + SANS, 'rgba(246,239,226,.8)', 'right');
+  txt(D.fecha.slice(0, 4) + (D.sem ? '  ·  semana ' + D.sem : ''), W - M, 136, '500 22px ' + SANS, 'rgba(246,239,226,.5)', 'right', 1);
+  linea(M, 172, W - M, 172, 'rgba(241,213,154,.24)', 1.5);
+  // ---- persona
+  txt('REPORTE DIARIO DE RECOLECCIÓN', M, 236, '600 24px ' + SANS, '#E3B967', 'left', 7);
+  { let fn = 108; while (ancho(D.x.p.nombre, '400 ' + fn + 'px ' + SERIF) > 700 && fn > 64) fn -= 4; txt(ajusta(D.x.p.nombre, '400 ' + fn + 'px ' + SERIF, 720), M - 4, 340, '400 ' + fn + 'px ' + SERIF, '#F7F0E3'); }
+  let cx = M, cy = 372; [D.cod, D.tarifa, D.ciclo, D.cond && D.cond !== 'Normal' ? D.cond : ''].filter(Boolean).forEach(t => { const w = ancho(t, '500 22px ' + SANS) + 32; if (cx + w > W - 250) return; caja(cx, cy, w, 42, 21, 'rgba(241,213,154,.07)', 'rgba(241,213,154,.28)', 1.4); txt(t, cx + 16, cy + 29, '500 22px ' + SANS, 'rgba(246,239,226,.86)'); cx += w + 10; });
+  const ax = W - M - 78, ay = 300; const ra = g.createLinearGradient(ax - 80, ay - 80, ax + 80, ay + 80); ra.addColorStop(0, '#F3D693'); ra.addColorStop(1, '#9C6E2A');
+  g.beginPath(); g.arc(ax, ay, 78, 0, Math.PI * 2); g.fillStyle = 'rgba(241,213,154,.08)'; g.fill(); g.lineWidth = 4; g.strokeStyle = ra; g.stroke(); g.beginPath(); g.arc(ax, ay, 66, 0, Math.PI * 2); g.lineWidth = 1; g.strokeStyle = 'rgba(241,213,154,.35)'; g.stroke();
+  txt(iniciales(D.x.p.nombre), ax, ay + 24, '400 70px ' + SERIF, '#F1D59A', 'center');
+  if (D.nPers > 1 && D.puesto <= 3) { const t = D.puesto === 1 ? 'Mejor del día' : 'Puesto ' + D.puesto + ' de ' + D.nPers; const w = ancho(t, '600 20px ' + SANS, 1) + 30; caja(ax - w / 2, ay + 92, w, 36, 18, '#E3B967'); txt(t, ax, ay + 117, '600 20px ' + SANS, '#1A140B', 'center', 1); }
+  // ---- cifras del día
+  const hy = 452, hh = 312; caja(M - 8, hy, W - 2 * M + 16, hh, 34, vidrio, canto);
+  txt('CEREZA RECOLECTADA', M + 34, hy + 62, '600 22px ' + SANS, 'rgba(246,239,226,.5)', 'left', 5);
+  const kg = num(redondear(D.R.kg, 1)); txt(kg, M + 26, hy + 196, '300 156px ' + SANS, '#F7F0E3', 'left', -4); txt('kg', M + 34 + ancho(kg, '300 156px ' + SANS, -4), hy + 196, '500 42px ' + SANS, 'rgba(246,239,226,.6)');
+  txt((() => { const np = D.R.rs.reduce((s, r) => s + Math.max(1, (r.pesadas || []).length), 0); return np + (np === 1 ? ' pesada' : ' pesadas'); })() + '  ·  ' + D.porLote.length + (D.porLote.length === 1 ? ' lote' : ' lotes'), M + 34, hy + 232, '500 24px ' + SANS, 'rgba(246,239,226,.6)');
+  linea(600, hy + 40, 600, hy + 262, 'rgba(241,213,154,.2)', 1.5);
+  txt('GANÓ HOY', 640, hy + 62, '600 22px ' + SANS, 'rgba(246,239,226,.5)', 'left', 5);
+  const val = fmt(D.R.valor); let fv = 96; while (ancho(val, '400 ' + fv + 'px ' + SERIF) > W - M - 640 - 10 && fv > 60) fv -= 4; const gv = g.createLinearGradient(640, hy + 100, 640, hy + 190); gv.addColorStop(0, '#F6DFA6'); gv.addColorStop(1, '#D3A24E');
+  g.font = '400 ' + fv + 'px ' + SERIF; g.fillStyle = gv; g.textAlign = 'left'; g.fillText(val, 636, hy + 186);
+  txt(D.tarifa ? 'a ' + D.tarifa.replace('/kg', ' por kilo') : 'valor del día', 640, hy + 244, '500 24px ' + SANS, 'rgba(246,239,226,.6)');
+  if (D.totFinca > 0 && D.nPers > 1) { const p = D.R.kg / D.totFinca; const bx = M + 34, bw = W - 2 * M - 60, by = hy + hh - 30; caja(bx, by, bw, 8, 4, 'rgba(246,239,226,.08)'); const gg = g.createLinearGradient(bx, 0, bx + bw, 0); gg.addColorStop(0, '#B9873A'); gg.addColorStop(1, '#F1D59A'); caja(bx, by, Math.max(10, bw * p), 8, 4, gg);
+    txt(num(redondear(p * 100, 0)) + ' % de la cosecha de la finca hoy (' + num(Math.round(D.totFinca)) + ' kg)', bx, by - 14, '500 20px ' + SANS, 'rgba(246,239,226,.5)'); }
+  // ---- indicadores técnicos (2 × 2)
+  const ty = hy + hh + 26, tw = (W - 2 * M - 20) / 2, th = 196; const tile = (i, j) => { const x = M + i * (tw + 20), y = ty + j * (th + 20); caja(x, y, tw, th, 26, vidrio, 'rgba(241,213,154,.16)', 1.4); return [x + 28, y]; };
+  { const [x, y] = tile(0, 0); txt('RENDIMIENTO', x, y + 44, '600 20px ' + SANS, 'rgba(246,239,226,.5)', 'left', 4);
+    const v = D.kgh != null ? num(redondear(D.kgh, 1)) : '—'; txt(v, x, y + 118, '300 64px ' + SANS, '#F7F0E3', 'left', -1); txt('kg/h', x + ancho(v, '300 64px ' + SANS, -1) + 10, y + 118, '500 24px ' + SANS, 'rgba(246,239,226,.6)');
+    if (D.est && D.kgh != null) { const gx = x + tw - 120, gy = y + 122, r = 64, mx = D.est.alto * 1.25; const ang = v => Math.PI + Math.min(1, Math.max(0, v / mx)) * Math.PI;
+      [[0, D.est.min, 'rgba(238,138,116,.55)'], [D.est.min, D.est.opt, 'rgba(230,182,90,.6)'], [D.est.opt, D.est.alto, 'rgba(143,199,154,.7)'], [D.est.alto, mx, 'rgba(241,213,154,.85)']].forEach(([a, b, c]) => { g.beginPath(); g.arc(gx, gy, r, ang(a) + .02, ang(b) - .02); g.strokeStyle = c; g.lineWidth = 11; g.lineCap = 'round'; g.stroke(); });
+      const an = ang(D.kgh); g.lineCap = 'butt'; g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + Math.cos(an) * (r - 4), gy + Math.sin(an) * (r - 4)); g.strokeStyle = '#F7F0E3'; g.lineWidth = 4; g.stroke(); g.beginPath(); g.arc(gx, gy, 8, 0, Math.PI * 2); g.fillStyle = '#F7F0E3'; g.fill(); }
+    txt((D.franja ? D.franja : 'Sin horas registradas') + (D.est ? '  ·  estándar ' + num(D.est.opt) + ' kg/h' : ''), x, y + 166, '500 21px ' + SANS, D.franja === 'Bajo' ? '#EE8A74' : D.franja === 'Bajo-óptimo' ? '#E6B65A' : '#9ED0A8'); }
+  { const [x, y] = tile(1, 0); txt('JORNADA', x, y + 44, '600 20px ' + SANS, 'rgba(246,239,226,.5)', 'left', 4);
+    const hrs = D.R.horas ? num(redondear(D.R.horas, 1)) : '—'; txt(hrs, x, y + 118, '300 64px ' + SANS, '#F7F0E3', 'left', -1); txt('horas', x + ancho(hrs, '300 64px ' + SANS, -1) + 10, y + 118, '500 24px ' + SANS, 'rgba(246,239,226,.6)');
+    txt(D.ini && D.fin ? D.ini + ' a ' + D.fin + (D.pausa ? '  ·  pausa ' + num(D.pausa) + ' min' : '') : 'Horario sin registrar', x, y + 166, '500 21px ' + SANS, 'rgba(246,239,226,.66)'); }
+  { const [x, y] = tile(0, 1); txt('PERGAMINO ESTIMADO', x, y + 44, '600 20px ' + SANS, 'rgba(246,239,226,.5)', 'left', 4); const pg = D.R.kg / D.factor;
+    const v = num(redondear(pg, 1)); txt(v, x, y + 118, '300 64px ' + SANS, '#F7F0E3', 'left', -1); txt('kg', x + ancho(v, '300 64px ' + SANS, -1) + 10, y + 118, '500 24px ' + SANS, 'rgba(246,239,226,.6)');
+    txt('≈ ' + num(redondear(pg / 12.5, 1)) + ' @  ·  factor ' + num(D.factor) + (D.verdes != null ? '  ·  verdes ' + num(redondear(D.verdes, 1)) + ' %' : ''), x, y + 166, '500 21px ' + SANS, 'rgba(246,239,226,.66)'); }
+  { const [x, y] = tile(1, 1); txt('FRENTE A SU PROMEDIO', x, y + 44, '600 20px ' + SANS, 'rgba(246,239,226,.5)', 'left', 4);
+    if (D.prom) { const pc = (D.R.kg / D.prom - 1) * 100; const t = (pc >= 0 ? '+' : '−') + num(redondear(Math.abs(pc), 0)) + ' %'; txt(t, x, y + 118, '300 64px ' + SANS, pc >= 0 ? '#9ED0A8' : '#EE8A74', 'left', -1);
+      txt('promedio de ' + D.dias.filter(d => d[0] < D.fecha).length + ' días: ' + num(Math.round(D.prom)) + ' kg', x, y + 166, '500 21px ' + SANS, 'rgba(246,239,226,.66)'); }
+    else { txt('Primer día', x, y + 118, '400 56px ' + SERIF, '#F1D59A'); txt('aún no hay días anteriores', x, y + 166, '500 21px ' + SANS, 'rgba(246,239,226,.66)'); } }
+  // ---- recorrido del día: pesadas en el tiempo (o detalle por lote si no hay horas)
+  let y = ty + 2 * th + 20 + 70;
+  if (conHora.length >= 2) { txt('PESADAS DEL DÍA', M, y, '600 22px ' + SANS, '#E3B967', 'left', 6); const t0 = Math.min(hm(D.ini) ?? 1e9, ...conHora.map(p => hm(p.h))), t1 = Math.max(hm(D.fin) ?? 0, ...conHora.map(p => hm(p.h))); const lx = M + 20, lw = W - 2 * M - 40, ly = y + 86, mk = Math.max(...conHora.map(p => p.kg), 1);
+    linea(lx, ly, lx + lw, ly, 'rgba(241,213,154,.35)', 2); txt(D.ini || '', lx, ly + 44, '500 20px ' + SANS, 'rgba(246,239,226,.5)', 'left'); txt(D.fin || '', lx + lw, ly + 44, '500 20px ' + SANS, 'rgba(246,239,226,.5)', 'right');
+    conHora.forEach(p => { const px = lx + (hm(p.h) - t0) / ((t1 - t0) || 1) * lw, rr = 8 + p.kg / mk * 14; g.beginPath(); g.arc(px, ly, rr, 0, Math.PI * 2); g.fillStyle = 'rgba(241,213,154,.18)'; g.fill(); g.beginPath(); g.arc(px, ly, 6, 0, Math.PI * 2); g.fillStyle = '#F1D59A'; g.fill(); txt(num(redondear(p.kg, 1)), px, ly - rr - 10, '600 20px ' + SANS, '#F7F0E3', 'center'); });
+    y += 196; }
+  txt('DETALLE POR LOTE', M, y, '600 22px ' + SANS, '#E3B967', 'left', 6); y += 12;
+  const PL = D.porLote.length > 2 ? [D.porLote[0], ['Otros ' + (D.porLote.length - 1) + ' lotes', D.porLote.slice(1).reduce((a, [, o]) => ({ kg: a.kg + o.kg, v: a.v + o.v, n: a.n + o.n }), { kg: 0, v: 0, n: 0 })]] : D.porLote;
+  PL.forEach(([lote, o]) => { y += 50; txt(ajusta(lote + (o.pase ? '  ·  pase ' + o.pase : ''), '500 30px ' + SANS, 470), M, y, '500 30px ' + SANS, '#F7F0E3'); txt(o.n + (o.n === 1 ? ' pesada' : ' pesadas'), 650, y, '500 24px ' + SANS, 'rgba(246,239,226,.5)', 'right'); txt(num(redondear(o.kg, 1)) + ' kg', 820, y, '500 30px ' + SANS, 'rgba(246,239,226,.75)', 'right'); txt(fmt(o.v), W - M, y, '600 30px ' + SANS, '#F7F0E3', 'right'); linea(M, y + 18, W - M, y + 18, 'rgba(246,239,226,.08)', 1.2); });
+  // ---- liquidación
+  y += 54; caja(M - 8, y, W - 2 * M + 16, 150, 28, 'rgba(241,213,154,.06)', 'rgba(241,213,154,.3)', 1.6); const cw = (W - 2 * M) / 3;
+  [['Sin liquidar · ' + D.R.dias + (D.R.dias === 1 ? ' día' : ' días'), fmt(D.R.bruto), num(redondear(D.R.kgAc, 1)) + ' kg de cereza'], ['Anticipos y préstamos', D.R.ant ? '−' + fmt(D.R.ant) : '$0', 'se descuentan al liquidar'], ['Neto a su favor', fmt(D.R.neto), 'a la fecha']].forEach((c, i) => { const x0 = M + 24 + i * cw; if (i) linea(M + i * cw, y + 26, M + i * cw, y + 124, 'rgba(241,213,154,.18)', 1.2);
+    txt(c[0], x0, y + 44, '500 21px ' + SANS, 'rgba(246,239,226,.55)'); txt(c[1], x0, y + 96, i === 2 ? '600 40px ' + SANS : '500 38px ' + SANS, i === 2 ? '#F1D59A' : '#F7F0E3'); txt(c[2], x0, y + 128, '500 19px ' + SANS, 'rgba(246,239,226,.45)'); });
+  // ---- últimos días
+  y += 196; if (D.dias.length >= 2) { txt('SUS ÚLTIMOS DÍAS DE COSECHA', M, y, '600 20px ' + SANS, 'rgba(246,239,226,.5)', 'left', 5);
+    const bx = M, bw = W - 2 * M, by = y + 128, bh = 76, mx = Math.max(...D.dias.map(d => d[1]), 1), n = D.dias.length, w = Math.min(60, bw / n - 34);
+    if (D.prom) { const yp = by - D.prom / mx * bh; linea(bx, yp, bx + bw, yp, 'rgba(241,213,154,.38)', 1.4, [6, 6]); }
+    D.dias.forEach(([f, k], i) => { const cxx = bx + (i + .5) * bw / n, h2 = Math.max(6, k / mx * bh); const hoy = f === D.fecha; const gb2 = g.createLinearGradient(0, by - h2, 0, by); gb2.addColorStop(0, hoy ? '#F3D693' : 'rgba(241,213,154,.42)'); gb2.addColorStop(1, hoy ? '#B9873A' : 'rgba(241,213,154,.16)'); g.fillStyle = gb2; g.beginPath(); g.roundRect(cxx - w / 2, by - h2, w, h2, 8); g.fill();
+      txt(num(Math.round(k)), cxx, by - h2 - 10, (hoy ? '600 ' : '500 ') + '20px ' + SANS, hoy ? '#F1D59A' : 'rgba(246,239,226,.66)', 'center');
+      txt(DIAS_LARGOS[(parseFecha(f).getUTCDay() + 6) % 7].slice(0, 3).toLowerCase() + ' ' + parseFecha(f).getUTCDate(), cxx, by + 30, (hoy ? '600 ' : '500 ') + '20px ' + SANS, hoy ? '#F1D59A' : 'rgba(246,239,226,.45)', 'center'); }); }
+  // ---- pie: código verificable
+  const fy = H - 104; linea(M, fy - 22, W - M, fy - 22, 'rgba(241,213,154,.18)', 1.2);
+  let qx = M; try { const Q = D.codigo && typeof qrMatriz32 === 'function' ? qrMatriz32(D.codigo) : null; if (Q) { const sz = 64, c = sz / Q.n; caja(M - 6, fy - 6, sz + 12, sz + 12, 8, '#F7F0E3'); g.fillStyle = '#142a1f'; for (let r = 0; r < Q.n; r++) for (let k = 0; k < Q.n; k++) if (Q.d(r, k)) g.fillRect(M + k * c, fy + r * c, Math.ceil(c), Math.ceil(c)); qx = M + sz + 30; } } catch (e) {}
+  if (D.codigo) { txt('Código del registro', qx, fy + 24, '500 19px ' + SANS, 'rgba(246,239,226,.45)'); txt(D.codigo, qx, fy + 56, '600 22px ' + SANS, 'rgba(246,239,226,.8)', 'left', 1); }
+  txt('State Origen', W - M, fy + 24, '400 30px ' + SERIF, '#F1D59A', 'right'); txt('Si ve alguna diferencia, responda este mensaje', W - M, fy + 56, '500 19px ' + SANS, 'rgba(246,239,226,.45)', 'right');
   return cv; }
 async function tarjetaBlob115(D) { await fuentes115(); const cv = dibujarTarjeta115(D); return new Promise(r => cv.toBlob(b => r(b), 'image/png')); }
 const archivo115 = D => 'Reporte ' + D.x.p.nombre.replace(/[^\p{L}\p{N} ]/gu, '') + ' ' + D.fecha + '.png';

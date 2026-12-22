@@ -75,9 +75,9 @@ html body:not(#_) .o115-nota { margin:6px 0 0; font:500 12.5px/1.4 var(--f-body)
 /* ---------- Tarjetas del día ---------- */
 html body:not(#_) .t115 { display:grid; gap:18px; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); margin:6px 0 4px; }
 html body:not(#_) .t115-f { margin:0; display:grid; gap:10px; }
-html body:not(#_) .t115-i { aspect-ratio:4 / 5; border-radius:18px; overflow:hidden; background:linear-gradient(160deg, #1B3326, #0D1913); box-shadow:0 18px 40px -22px rgba(0,0,0,.55), 0 0 0 1px rgba(241,213,154,.22); display:grid; place-items:center; }
+html body:not(#_) .t115-i { aspect-ratio:2 / 3; border-radius:18px; overflow:hidden; background:linear-gradient(160deg, #1B3326, #0D1913); box-shadow:0 18px 40px -22px rgba(0,0,0,.55), 0 0 0 1px rgba(241,213,154,.22); display:grid; place-items:center; }
 html body:not(#_) .t115-i span { font:500 13px var(--f-body); color:rgba(246,239,226,.6); }
-html body:not(#_) .t115-i img { display:block; width:100%; height:100%; object-fit:cover; }
+html body:not(#_) .t115-i:has(img) { aspect-ratio:auto; } html body:not(#_) .t115-i img { display:block; width:100%; height:auto; }
 html body:not(#_) .t115-f figcaption b { display:block; font:600 15px/1.3 var(--f-body); color:var(--text); }
 html body:not(#_) .t115-f figcaption span { display:block; font:400 13px/1.35 var(--f-body); color:var(--text-faint); }
 html body:not(#_) .t115-a { display:flex; gap:8px; }
