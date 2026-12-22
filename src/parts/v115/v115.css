@@ -113,3 +113,10 @@ html body:not(#_) .t115-a { display:flex; gap:8px; }
   html body:not(#_) .a45-tw table.apilable29 td:first-child::before { display:none !important; }
   html body:not(#_) .a45-tw table.apilable29 td:first-child small { display:block; margin-top:2px; }
 }
+
+/* v115 · selector Día / Noche de las tarjetas */
+.t115-est{display:inline-flex;gap:4px;padding:4px;margin:2px 0 12px;border-radius:999px;background:var(--surface-2,rgba(127,127,127,.12));border:1px solid var(--border,rgba(127,127,127,.22))}
+.t115-est button{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border:0;border-radius:999px;background:transparent;color:inherit;opacity:.72;font:600 13px/1 Geist,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;transition:background .2s,opacity .2s,color .2s}
+.t115-est button.on{opacity:1;background:#1F3B2C;color:#F6EFE2;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+html[data-sol95="1"] .t115-est button.on{background:#1F3B2C;color:#F6EFE2}
+.t115-i.t115-cambio img{opacity:.45;transition:opacity .2s}
