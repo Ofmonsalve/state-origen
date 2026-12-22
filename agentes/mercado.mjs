@@ -16,7 +16,7 @@ import { pathToFileURL } from 'node:url';
 export const URL_FNC = 'https://caldas.federaciondecafeteros.org/precio-delcafe/';
 export const URL_FNC_PRINCIPAL = 'https://federaciondecafeteros.org/';
 export const FUENTES_FNC = [URL_FNC_PRINCIPAL, URL_FNC];
-export const URL_TRM = 'https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=10';
+export const URL_TRM = 'https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=400';
 const URL_YAHOO = s => 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(s) + '?range=1d&interval=5m';
 const UA = { 'user-agent': 'Mozilla/5.0 (StateOrigen mercado)', accept: 'text/html,application/json' };
 
@@ -134,7 +134,7 @@ export function armarMercado(previo, f, ahoraMs = Date.now()) {
   }
   hist.sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
   trmHist.sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
-  d.historial = hist.slice(-60); d.trmHist = trmHist.slice(-30);
+  d.historial = hist.slice(-1100); d.trmHist = trmHist.slice(-400); // unos tres años de precio y uno de TRM, para que la app muestre el periodo que se elija
   d.actualizado = isoBogota(ahoraMs);
   d.errores = f.errores || [];
   return d;

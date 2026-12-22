@@ -65,6 +65,23 @@ html body:not(#_) .w115-card > div span { font-size:13px; }
 @media (min-width:761px) { html body:not(#_) .w115-r { grid-template-columns:auto minmax(0, 1fr) auto; } }
 @media (max-width:760px) { html body:not(#_) .w115-a { grid-column:2; justify-content:flex-start; } }
 
+/* ---------- Apertura serena: las entradas animadas solo en la primera pintura ---------- */
+html.v115-quieto body:not(#_) :is(.o114-in, .o114-hoja, .o114-big .o114-linea, .o114-big .o114-area, .o114-bm i) { animation:none !important; opacity:1 !important; transform:none !important; stroke-dashoffset:0 !important; }
+/* Portada: tramo del periodo sin datos, periodo de 4 opciones y nota */
+html body:not(#_) .o114-big .o115-sin { fill:rgba(241,213,154,.045); }
+html body:not(#_) .o115-rg button { padding-left:12px !important; padding-right:12px !important; }
+html body:not(#_) .o115-nota { margin:6px 0 0; font:500 12.5px/1.4 var(--f-body); color:rgba(246,239,226,.62); text-align:center; }
+
+/* ---------- Tarjetas del día ---------- */
+html body:not(#_) .t115 { display:grid; gap:18px; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); margin:6px 0 4px; }
+html body:not(#_) .t115-f { margin:0; display:grid; gap:10px; }
+html body:not(#_) .t115-i { aspect-ratio:4 / 5; border-radius:18px; overflow:hidden; background:linear-gradient(160deg, #1B3326, #0D1913); box-shadow:0 18px 40px -22px rgba(0,0,0,.55), 0 0 0 1px rgba(241,213,154,.22); display:grid; place-items:center; }
+html body:not(#_) .t115-i span { font:500 13px var(--f-body); color:rgba(246,239,226,.6); }
+html body:not(#_) .t115-i img { display:block; width:100%; height:100%; object-fit:cover; }
+html body:not(#_) .t115-f figcaption b { display:block; font:600 15px/1.3 var(--f-body); color:var(--text); }
+html body:not(#_) .t115-f figcaption span { display:block; font:400 13px/1.35 var(--f-body); color:var(--text-faint); }
+html body:not(#_) .t115-a { display:flex; gap:8px; }
+
 @media (max-width:760px) {
   /* Encabezado: «‹ Volver» y la ayuda, sin el nombre del área recortado con «…» (el título grande ya dice dónde está). */
   html body:not(#_) #eyebrow27:has(> #vol100) { font-size:0 !important; overflow:visible !important; text-overflow:clip !important; }
