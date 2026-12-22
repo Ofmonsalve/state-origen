@@ -1,0 +1,128 @@
+/* ================= v116 · Registro de la planta con concepto técnico y código de trazabilidad ================= */
+/* Código explicado por partes (ficha de la planta) */
+.cd116 { margin:2px 0 14px; padding:12px 14px 10px; border-radius:var(--o-r-s, 14px); border:1px solid var(--border); background:linear-gradient(180deg, var(--accent-soft), transparent 75%); }
+.cd116-t { display:block; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:8px; }
+.cd116-p { display:flex; align-items:stretch; gap:4px; flex-wrap:wrap; }
+.cd116-p > i { align-self:flex-start; font-style:normal; color:var(--text-faint); font-size:22px; line-height:30px; }
+.cd116-p > div { display:flex; flex-direction:column; min-width:0; }
+.cd116-p b { font-family:var(--f-body); font-variant-numeric:tabular-nums; font-size:22px; line-height:30px; letter-spacing:.02em; color:var(--text); font-weight:650; }
+.cd116-p small { font-size:11px; color:var(--accent); text-transform:uppercase; letter-spacing:.08em; margin-top:2px; }
+.cd116-p em { font-style:normal; font-size:12.5px; color:var(--text-soft); max-width:16ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cd116 p { margin:8px 0 0; font-size:12.5px; color:var(--text-faint); line-height:1.45; }
+
+/* Cabecera del registro */
+.cp116-h { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:-2px 0 12px; padding-bottom:12px; border-bottom:1px solid var(--sep); }
+.cp116-k { display:block; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+.cp116-h h3 { margin:4px 0 2px !important; font-family:var(--f-title); font-weight:400; font-size:28px; line-height:1.1; letter-spacing:.005em; }
+.cp116-h h3 b { font-family:var(--f-body); font-weight:600; font-size:.72em; letter-spacing:.03em; font-variant-numeric:tabular-nums; color:var(--accent); white-space:nowrap; }
+.cp116-h p { margin:0; font-size:13.5px; color:var(--text-soft); }
+.cp116-i { margin:0 0 14px; font-size:14px; line-height:1.5; color:var(--text-soft); }
+.cp116-av { margin:0 0 12px; padding:10px 12px; border-radius:12px; background:var(--warn-soft); color:var(--text); font-size:13.5px; line-height:1.45; border:1px solid color-mix(in srgb, var(--warn) 35%, transparent); }
+
+/* Tres formas de registrar */
+.cp116-op { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
+.cp116-t { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px; min-height:132px; padding:18px 8px 14px; border-radius:18px; cursor:pointer; text-align:center;
+  border:1px solid var(--border-strong); background:linear-gradient(180deg, var(--surface-2), var(--surface)); color:var(--text); font:inherit; transition:transform .15s, border-color .15s, box-shadow .15s; }
+.cp116-t:hover, .cp116-t:focus-visible { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); outline:none; }
+.cp116-t:active { transform:scale(.98); }
+.cp116-t > i { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:var(--o-oro-grad, var(--accent)); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 6px 16px rgba(0,0,0,.18); margin-bottom:4px; }
+.cp116-t > i svg { width:24px; height:24px; fill:none; stroke:var(--accent-ink); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.cp116-t b { font-size:15px; font-weight:600; line-height:1.2; }
+.cp116-t small { font-size:12.5px; color:var(--text-faint); }
+.cp116-ya { margin-top:14px; }
+.cp116-ya > span { display:block; font-size:12.5px; color:var(--text-faint); margin-bottom:8px; }
+.cp116-ya > div { display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; }
+.cp116-ya button { flex:0 0 auto; display:flex; flex-direction:column; gap:4px; align-items:center; padding:0; border:0; background:none; cursor:pointer; color:var(--text-soft); font:inherit; }
+.cp116-ya img { width:72px; height:72px; object-fit:cover; border-radius:12px; border:1px solid var(--border-strong); }
+.cp116-ya small { font-size:12px; }
+.cp116-tip { display:flex; gap:10px; align-items:flex-start; margin-top:14px; padding:12px 14px; border-radius:14px; background:var(--fill); border:1px solid var(--sep); }
+.cp116-tip svg { flex:0 0 20px; width:20px; height:20px; fill:none; stroke:var(--good); stroke-width:1.6; stroke-linecap:round; margin-top:1px; }
+.cp116-tip p { margin:0; font-size:13.5px; line-height:1.45; color:var(--text-soft); }
+.cp116-tip b { color:var(--text); font-weight:600; }
+
+/* Analizando */
+.cp116-an { display:grid; grid-template-columns:minmax(0, 1fr); gap:14px; }
+.cp116-ft { position:relative; overflow:hidden; border-radius:18px; border:1px solid var(--border-strong); max-height:52vh; }
+.cp116-ft img { display:block; width:100%; height:100%; max-height:52vh; object-fit:cover; }
+.cp116-scan { position:absolute; left:0; right:0; top:0; height:34%; background:linear-gradient(180deg, transparent, rgba(227,185,103,.32) 85%, rgba(241,213,154,.9) 100%); animation:cp116s 2.2s ease-in-out infinite alternate; pointer-events:none; }
+@keyframes cp116s { from { transform:translateY(-100%); } to { transform:translateY(300%); } }
+.cp116-w { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; align-items:center; padding:4px 2px; }
+.cp116-w b { font-size:16px; font-weight:600; }
+.cp116-w small { grid-column:2; font-size:13px; color:var(--text-faint); line-height:1.4; }
+.cp116-pulse { grid-row:span 2; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 var(--accent-soft); animation:cp116p 1.4s infinite; }
+@keyframes cp116p { 0% { box-shadow:0 0 0 0 rgba(221,177,94,.45); } 100% { box-shadow:0 0 0 14px rgba(221,177,94,0); } }
+@media (prefers-reduced-motion: reduce) { .cp116-scan, .cp116-pulse { animation:none; } }
+
+/* Concepto editable */
+.cp116-ed { display:grid; grid-template-columns:minmax(0, 300px) minmax(0, 1fr); gap:18px; align-items:start; }
+.cp116-ed:not(:has(.cp116-fx)) { grid-template-columns:minmax(0, 1fr); }
+.cp116-fx { position:sticky; top:0; border-radius:18px; overflow:hidden; border:1px solid var(--border-strong); background:var(--surface-2); }
+.cp116-fx img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
+.cp116-badge { position:absolute; left:10px; right:10px; bottom:10px; display:grid; grid-template-columns:auto 1fr; gap:0 8px; align-items:center; padding:9px 12px 10px; border-radius:12px;
+  background:rgba(12,18,15,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); color:#F2EBDD; border:1px solid rgba(241,213,154,.28); }
+.cp116-badge b { font-size:13px; font-weight:650; color:#F1D59A; letter-spacing:.02em; }
+.cp116-badge span { font-size:12.5px; opacity:.9; text-align:right; }
+.cp116-badge i { grid-column:1 / -1; height:3px; margin-top:7px; border-radius:3px; background:linear-gradient(90deg, #F0CF85 var(--p), rgba(255,255,255,.16) var(--p)); }
+.cp116-fm { min-width:0; }
+.cp116-f { margin-bottom:13px; }
+.cp116-f > label { display:flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); font-weight:600; margin-bottom:7px; }
+.cp116-c { display:flex; flex-wrap:wrap; gap:6px; }
+.cp116-c button { min-height:40px; padding:0 13px; border-radius:999px; border:1px solid var(--border-strong); background:var(--fill); color:var(--text); font:inherit; font-size:14px; cursor:pointer; transition:background .12s, border-color .12s, color .12s; }
+.cp116-c button:hover { border-color:var(--accent); }
+.cp116-c button.on { background:var(--o-oro-grad, var(--accent)); border-color:transparent; color:#1C1408; font-weight:600; box-shadow:inset 0 1px 0 rgba(255,255,255,.3); }
+.cp116-c button::first-letter, .cpt116-k b::first-letter { text-transform:uppercase; }
+.cpt116-k b { display:inline-block; }
+.cp116-min .cp116-c button:not(.on) { opacity:.72; }
+.cp116-2 { display:grid; grid-template-columns:minmax(0, 1fr) 140px; gap:12px; }
+.cp116-n { display:flex; align-items:center; gap:8px; }
+.cp116-n input { width:100%; min-height:42px; }
+.cp116-n span { color:var(--text-faint); font-size:14px; }
+.cp116-fm textarea { width:100%; font-size:15px; line-height:1.5; min-height:44px; }
+.cp116-aj, .cp116-ia { font-style:normal; font-size:10.5px; letter-spacing:.06em; padding:2px 7px; border-radius:999px; text-transform:uppercase; font-weight:650; }
+.cp116-ia { color:var(--accent); background:var(--accent-soft); }
+.cp116-aj { color:var(--info); background:var(--info-soft); }
+.cp116-ley { margin:2px 0 0; font-size:12.5px; color:var(--text-faint); display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+
+/* Tarjeta del concepto vigente en la ficha */
+.cpt116 { margin:10px 0 12px; padding:12px 14px; border-radius:14px; border:1px solid var(--border); background:var(--fill-2); }
+.cpt116-h { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.cpt116-o { font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:650; padding:3px 9px; border-radius:999px; color:var(--accent); background:var(--accent-soft); }
+.cpt116-o.ajustado { color:var(--info); background:var(--info-soft); }
+.cpt116-o.manual { color:var(--text-soft); background:var(--fill); }
+.cpt116-h time { font-size:12.5px; color:var(--text-faint); }
+.cpt116-b { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:12px; align-items:start; }
+.cpt116-b:not(:has(img)) { grid-template-columns:minmax(0, 1fr); }
+.cpt116-b img { width:84px; height:104px; object-fit:cover; border-radius:12px; border:1px solid var(--border-strong); }
+.cpt116-k { display:flex; flex-wrap:wrap; gap:4px 14px; margin:8px 0 6px; font-size:12.5px; color:var(--text-faint); }
+.cpt116-k b { color:var(--text); font-weight:600; }
+.cpt116 p { margin:6px 0 0; font-size:14px; line-height:1.5; color:var(--text); }
+.cpt116 p.r { color:var(--text-soft); padding-left:10px; border-left:2px solid var(--accent); }
+.cpt116-x { display:block; margin-top:6px; font-size:12px; color:var(--info); }
+.cpt116-e { margin-top:8px; font-size:13.5px; }
+.cp116-tr > span { display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); font-weight:600; margin-bottom:8px; }
+.cp116-tr > div { display:flex; flex-wrap:wrap; gap:8px; }
+.cp116-tr .btn { display:inline-flex; align-items:center; gap:7px; }
+.cp116-tr .btn svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+
+/* Celular */
+@media (max-width: 640px) {
+  .cp116-ed { grid-template-columns:minmax(0, 1fr); gap:14px; }
+  .cp116-fx { position:relative; }
+  .cp116-fx img { aspect-ratio:4/3; }
+  .cp116-op { gap:8px; }
+  .cp116-t { min-height:124px; padding:14px 4px 12px; border-radius:16px; }
+  .cp116-t > i { width:46px; height:46px; }
+  .cp116-t b { font-size:14px; }
+  .cp116-t small { font-size:12px; }
+  .cp116-h h3 { font-size:25px; }
+  .cp116-2 { grid-template-columns:minmax(0, 1fr); }
+  .cp116-n input { max-width:150px; }
+  .cd116-p b { font-size:19px; }
+  .cd116-p em { max-width:11ch; }
+  .cp116-acc { flex-wrap:wrap; }
+  .cp116-acc .btn.primary { flex:1 1 100%; order:-1; min-height:48px; }
+  .cp116-tr > div .btn { flex:1 1 auto; justify-content:center; min-height:42px; }
+  .cpt116-b { grid-template-columns:minmax(0, 1fr); }
+  .cpt116-b img { width:100%; height:auto; aspect-ratio:16/10; max-height:200px; }
+}
+@media (max-width: 360px) { .cp116-op { grid-template-columns:minmax(0, 1fr); } .cp116-t { flex-direction:row; justify-content:flex-start; min-height:64px; padding:10px 14px; gap:12px; text-align:left; } .cp116-t > i { margin:0; width:42px; height:42px; } }
