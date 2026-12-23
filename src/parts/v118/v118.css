@@ -41,3 +41,6 @@
   .lq109-cifras > div.fam118-c { border-right:0; border-bottom:1px solid var(--border); }
   .lq118-link { flex-direction:column; align-items:stretch; }
 }
+.tag118-b { border:0; cursor:pointer; margin-top:4px; font:inherit; font-size:12px; font-weight:600; }
+.r118-pre .f { margin:12px 0 0; }
+.d118 .link { background:none; border:0; padding:0; color:var(--accent); font:inherit; font-weight:600; cursor:pointer; text-decoration:underline; }
