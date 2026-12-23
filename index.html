@@ -5690,6 +5690,50 @@ html.ux117 body:not(#_):not(#__) .cr57-l > button { min-height:56px; }
   html.ux117 body:not(#_):not(#__) .subnav27:has(> button:nth-child(5)) > button { border-radius:14px !important; }
 }
 
+/* ================= v118 · Propietario con dos papeles y mano de obra familiar (sistema «Bitácora») ================= */
+.r118-ant { display:block; font-size:var(--u-t1, 12px); font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:4px; }
+.r118 h3 { margin-bottom:4px !important; }
+.r118 .hint { margin:0 0 14px; }
+.r118-ayuda { font-size:12px; color:var(--text-faint); font-weight:400; }
+.r118-papel { margin-top:14px; border:1px solid var(--border); border-radius:var(--u-r2, 14px); background:var(--surface-2); padding:4px 14px 12px; }
+.r118-sw { display:flex; gap:12px; align-items:flex-start; padding:12px 0 8px; cursor:pointer; min-height:var(--u-tap, 48px); }
+.r118-sw input { width:22px; height:22px; margin-top:2px; accent-color:var(--u-brand, #1D3A2C); flex:none; }
+.r118-sw span { display:flex; flex-direction:column; gap:3px; }
+.r118-sw b { font-size:var(--u-t3, 16px); font-weight:600; color:var(--text); }
+.r118-sw small { font-size:var(--u-t2, 14px); color:var(--text-soft); line-height:1.4; }
+.r118-sub { margin-top:4px; }
+.r118-sub[hidden] { display:none !important; }
+.r118-nota { margin:2px 0 0; font-size:var(--u-t2, 14px); color:var(--text-soft); line-height:1.45; }
+.r118-aviso { margin-top:14px; padding:12px 14px; border-radius:var(--u-r2, 14px); background:var(--warn-soft); color:var(--text); font-size:var(--u-t2, 14px); line-height:1.45; border:1px solid color-mix(in srgb, var(--warn) 30%, transparent); }
+.r118-aviso.liq { background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 30%, transparent); margin:12px 0 0; }
+
+.d118 { margin:0 0 16px; padding:16px 18px; border-radius:var(--u-r3, 22px); background:var(--o-card, var(--surface)); box-shadow:var(--o-card-sh); display:flex; flex-direction:column; gap:12px; }
+.d118-vacio { flex-direction:row; align-items:center; justify-content:space-between; gap:16px; border-left:3px solid var(--u-gold, var(--accent)); }
+.d118 h4 { margin:0; font-size:var(--u-t4, 20px); font-weight:600; color:var(--text); letter-spacing:-.01em; }
+.d118 p { margin:6px 0 0; font-size:var(--u-t2, 14px); color:var(--text-soft); line-height:1.5; }
+.d118-h { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.d118-g { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; }
+.d118-p { display:flex; flex-direction:column; gap:3px; padding:12px 14px; border-radius:var(--u-r2, 14px); background:var(--surface-2); }
+.d118-p > span { font-size:var(--u-t1, 12px); color:var(--text-faint); font-weight:600; letter-spacing:.02em; }
+.d118-p > b { font:300 var(--u-t5, 25px)/1.15 var(--f-mono, inherit); letter-spacing:-.02em; color:var(--text); }
+.d118-p > b small { font-size:var(--u-t2, 14px); font-weight:400; color:var(--text-soft); letter-spacing:0; }
+.d118-p > small { font-size:13px; color:var(--text-soft); line-height:1.4; }
+.d118-ck { margin:0 !important; padding-top:10px; border-top:1px solid var(--sep); }
+.d118-ck b { color:var(--text); }
+
+.tag118 { display:inline-block; margin:2px 0; font-size:12px; font-weight:600; padding:2px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent); vertical-align:middle; white-space:nowrap; }
+.worker-card.fam118 { border-left:3px solid var(--u-gold, var(--accent)); }
+.lq109-cifras .fam118-c b { color:var(--accent); }
+.lq109-cifras > div.fam118-c { padding:14px 16px; display:flex; flex-direction:column; gap:3px; border-right:1px solid var(--border); min-width:0; }
+.pill.fam118 { background:var(--accent-soft); color:var(--accent); }
+.lq118-link { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 14px; padding:12px 16px; border-radius:var(--u-r2, 14px); background:var(--surface-2); font-size:var(--u-t2, 14px); color:var(--text-soft); }
+@media (max-width: 700px) {
+  .d118-vacio { flex-direction:column; align-items:stretch; }
+  .d118-vacio .btn { width:100%; min-height:var(--u-tap, 48px); }
+  .lq109-cifras > div.fam118-c { border-right:0; border-bottom:1px solid var(--border); }
+  .lq118-link { flex-direction:column; align-items:stretch; }
+}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -11851,7 +11895,7 @@ const PUC = [
   ['5235', 'Transporte y fletes de venta', 'G'], ['5305', 'Gastos financieros (intereses, comisiones, 4×1000)', 'G'],
   ['6105', 'Costo del café vendido', 'C'],
   ['7105', 'Insumos agrícolas', 'Q'], ['7205', 'Mano de obra de recolección', 'Q'], ['7210', 'Jornales de labores', 'Q'], ['7215', 'Nómina fija de campo', 'Q'], ['7220', 'Prestaciones y seguridad social de campo', 'Q'], ['7230', 'Labores contratadas (sin detalle)', 'Q'],
-  ['7310', 'Depreciación de producción', 'Q'], ['7315', 'Mantenimiento, combustible y herramientas', 'Q'], ['7320', 'Beneficio y secado', 'Q'], ['7325', 'Amortización de plantaciones', 'Q'], ['7395', 'Otros costos de producción', 'Q'],
+  ['7310', 'Depreciación de producción', 'Q'], ['7315', 'Mantenimiento, combustible y herramientas', 'Q'], ['7320', 'Beneficio y secado', 'Q'], ['7325', 'Amortización de plantaciones', 'Q'], ['7395', 'Otros costos de producción', 'Q'], ['7335', 'Administración de la finca (propietario y director)', 'Q'],
 ];
 const CLASE_NOM = { A: 'Activo', P: 'Pasivo', K: 'Patrimonio', I: 'Ingreso', G: 'Gasto', C: 'Costo de ventas', Q: 'Costo de producción' };
 function cuentas() { const m = new Map(PUC.map(c => [c[0], { cod: c[0], nombre: c[1], clase: c[2] }])); (cuentasExtra || []).forEach(c => m.set(c.cod, { cod: c.cod, nombre: c.nombre, clase: c.clase || claseDeCodigo(c.cod) })); return m; }
@@ -11905,6 +11949,9 @@ function libroDiario() {
     const sal = n0(e.salario) * (m === desde.slice(0, 7) ? Math.max(0, (30 - Number(desde.slice(8, 10)) + 1) / 30) : 1); const fp = /prestaci|servicio|jornal/i.test(e.contrato || '') ? 0 : n0(cf.factorPrestacional); const adm = areaEmpleado(e) === 'adm';
     asiento(f, 'Nómina', 'Nómina de ' + e.nombre + ' · ' + mesCorto(m), [[adm ? '5105' : '7215', sal, 0], [adm ? '5105' : '7220', sal * fp, 0], ['2505', 0, sal], ['2610', 0, sal * fp]], { tercero: e.id });
     if (cf.nominaPagadaAuto) asiento(f, 'Pago de nómina', 'Pago de nómina de ' + e.nombre, [['2505', sal, 0], ['1105', 0, sal]], { tercero: e.id }); }); });
+  // v118: administración del propietario y director (valor mensual opcional, sin salida de caja)
+  try { trabajadores.forEach(t => { const P = t.propietario118; if (!P || !P.director || !n0(P.valorMes)) return; const desde = P.desde || hoyS.slice(0, 7); meses.forEach(m => { if (m < desde) return; const fm = finDeMes(m); if (fm > hoyS && m !== hoyS.slice(0, 7)) return; const f = fm > hoyS ? hoyS : fm;
+    asiento(f, 'Administración', 'Administración de la finca · ' + t.nombre + ' (propietario y director) · ' + mesCorto(m), [['7335', n0(P.valorMes), 0], ['3105', 0, n0(P.valorMes)]], { tercero: t.id, ref: 'adm118-' + t.id + '-' + m }); }); }); } catch (e) {}
   // Activos: alta (si no vienen de un movimiento) y depreciación mensual
   activos.forEach(a => { const cta = cuentaActivo(a); if (!a.movId && n0(a.costo)) asiento(a.fecha || ini, 'Activo', 'Alta de ' + a.nombre + ' (aporte del propietario)', [[cta, n0(a.costo), 0], ['3105', 0, n0(a.costo)]]);
     const dep = depreciacionAnual(a) / 12; if (!dep || cta === '1504') return; const d0 = (a.fecha || ini).slice(0, 7); let acum = 0; const tope = n0(a.costo) - n0(a.valorResidual);
@@ -13102,7 +13149,7 @@ function generarPDFTirilla(trabajador, pago, adelantosAplicados) {
   R.tabla({ cols: [{ t: 'Fecha', w: 1.1 }, { t: 'Lote', w: 1.5 }, { t: 'Horas', a: 'right', w: 0.7 }, { t: 'Kilos', a: 'right', w: 0.8 }, { t: 'Valor', a: 'right', w: 1.1 }], fs: 7.8,
     filas: rs.map(x => [fechaPDF(x.fecha), nombreLote(x.loteId) || x.lote || '—', num(x.horas || 0), num(redondear(x.kg, 1)), pdfPesos(pagoRegistro(x))]), total: ['Total', '', num(redondear(rs.reduce((a, x) => a + n0(x.horas), 0), 1)), num(redondear(pago.kgTotal, 1)), pdfPesos(pago.valorBruto)], vacio: 'Pago sin detalle de días.' });
   if ((adelantosAplicados || []).length) R.tabla({ titulo: 'Adelantos descontados', cols: [{ t: 'Fecha' }, { t: 'Motivo', w: 1.8 }, { t: 'Valor', a: 'right' }], fs: 7.8, filas: adelantosAplicados.map(a => [fechaPDF(a.fecha), a.motivo || '—', '−' + pdfPesos(a.valor)]) });
-  R.asegurar(22); const d = R.doc; R.fill(PDFC.marcaOsc); d.roundedRect(R.x0, R.y, R.cw, 17, 2, 2, 'F'); R.espaciado(0.6); R.f('bold', 7, PDFC.oro); R.texto('NETO A PAGAR', R.x0 + 5, R.y + 7); R.espaciado(0); R.f('black', 16, PDFC.blanco); R.texto(pdfPesos(pago.valorNeto), R.x1 - 5, R.y + 11.5, { align: 'right' });
+  R.asegurar(22); const d = R.doc; R.fill(PDFC.marcaOsc); d.roundedRect(R.x0, R.y, R.cw, 17, 2, 2, 'F'); R.espaciado(0.6); R.f('bold', 7, PDFC.oro); R.texto(typeof pago !== 'undefined' && pago && pago.familiar ? 'MANO DE OBRA FAMILIAR · SIN PAGO EN EFECTIVO' : 'NETO A PAGAR', R.x0 + 5, R.y + 7); R.espaciado(0); R.f('black', 16, PDFC.blanco); R.texto(pdfPesos(pago.valorNeto), R.x1 - 5, R.y + 11.5, { align: 'right' });
   R.f('normal', 6.8, [190, 214, 200]); R.texto(num(redondear(pago.kgTotal, 1)) + ' kg de cereza', R.x0 + 5, R.y + 12.5); R.y += 22;
   R.firmas([['Firma del trabajador', trabajador.nombre], ['Entrega', R.finca.nombre]]);
   R.guardar('tirilla-pago-' + trabajador.nombre.replace(/\s+/g, '-') + '-' + pago.fecha + '.pdf');
@@ -14438,16 +14485,16 @@ function renderLiquidacion22(host) {
   const C = csSt.semana; const L = personasSemana(C).map(id => liqPersona(id, C)); const T = k => L.reduce((s, x) => s + n0(x[k]), 0);
   const pendientes = L.filter(x => x.pend.length && x.neto > 0.5 || (x.pend.length && !x.pagoSem.length));
   const movsSem = adelantos.filter(a => a.fecha >= sumarDias(C, -6) && a.fecha <= C).sort((a, b) => a.fecha.localeCompare(b.fecha));
-  host.innerHTML = `<div class="cs-bar"><div class="chip-row" style="margin:0"><label class="f" style="flex-direction:row;align-items:center;gap:8px;margin:0">Semana que cierra el <select onchange="csSt.semana=this.value;renderCosecha()">${sems.map(s => `<option value="${s}" ${s === C ? 'selected' : ''}>${diaSemana(s)} ${fechaCorta(s)} ${s.slice(0, 4)}</option>`).join('')}</select></label><span class="hint" style="margin:0">del ${fechaCorta(sumarDias(C, -6))} al ${fechaCorta(C)}</span></div>
+  host.innerHTML = `<div class="lq118-link"><span>¿Por pase, por cosecha principal o mitaca, o definitiva? Ahí también entran las demás labores.</span><button class="btn ghost small" onclick="ir('personal');setTimeout(()=>showPer('liquidaciones'),60)">Abrir todas las liquidaciones</button></div><div class="cs-bar"><div class="chip-row" style="margin:0"><label class="f" style="flex-direction:row;align-items:center;gap:8px;margin:0">Semana que cierra el <select onchange="csSt.semana=this.value;renderCosecha()">${sems.map(s => `<option value="${s}" ${s === C ? 'selected' : ''}>${diaSemana(s)} ${fechaCorta(s)} ${s.slice(0, 4)}</option>`).join('')}</select></label><span class="hint" style="margin:0">del ${fechaCorta(sumarDias(C, -6))} al ${fechaCorta(C)}</span></div>
       <div class="mp-actions"><button class="btn ghost small" onclick="abrirMovimiento22()">+ Anticipo, préstamo o descuento</button><button class="btn ghost small" onclick="planillaLiquidacion22('${C}')">Planilla de la semana (PDF)</button><button class="btn primary small" onclick="liquidarTodos22('${C}')" ${pendientes.length ? '' : 'disabled'}>Liquidar a todos (${pendientes.length})</button></div></div>
     <div class="k19-grid">${kpi19('Personas a liquidar', L.length, 'con actividad o saldo en la semana', '', 'i-personal')}${kpi19('Cereza de la semana', num(Math.round(T('kg'))) + ' <small>kg</small>', fmt(T('recoleccion')) + ' en recolección', '', 'i-cosecha')}${kpi19('Saldo de semanas anteriores', fmtCorto(T('anterior')), 'registros sin pagar antes del ' + fechaCorta(sumarDias(C, -6)), T('anterior') ? 'medio' : '', 'i-calendario')}
-      ${kpi19('Descuentos', fmtCorto(T('ant') + T('des') + T('cuotaMan') + T('cuotaSug')), 'anticipos ' + fmtCorto(T('ant')) + ' · cuotas ' + fmtCorto(T('cuotaMan') + T('cuotaSug')) + ' · otros ' + fmtCorto(T('des')), '', 'i-cuentas')}${kpi19('Neto por pagar', fmtCorto(L.filter(x => x.pend.length).reduce((s, x) => s + Math.max(0, x.neto), 0)), pendientes.length + ' persona(s) pendientes', pendientes.length ? 'mal' : 'bien', 'i-finanzas')}${kpi19('Pagado en la semana', fmtCorto(T('pagado')), L.filter(x => x.pagoSem.length).length + ' comprobante(s)', '', 'i-reporte')}</div>
+      ${kpi19('Descuentos', fmtCorto(T('ant') + T('des') + T('cuotaMan') + T('cuotaSug')), 'anticipos ' + fmtCorto(T('ant')) + ' · cuotas ' + fmtCorto(T('cuotaMan') + T('cuotaSug')) + ' · otros ' + fmtCorto(T('des')), '', 'i-cuentas')}${kpi19('Neto por pagar', fmtCorto(L.filter(x => x.pend.length && !x.fam118).reduce((s, x) => s + Math.max(0, x.neto), 0)), pendientes.length + ' persona(s) pendientes', pendientes.length ? 'mal' : 'bien', 'i-finanzas')}${kpi19('Pagado en la semana', fmtCorto(L.filter(x => !x.fam118).reduce((s, x) => s + n0(x.pagado), 0)), L.filter(x => x.pagoSem.length).length + ' comprobante(s)', '', 'i-reporte')}</div>
     <div class="card"><div class="title">Liquidación de la semana <span class="sub">saldo anterior + recolección − anticipos − cuotas − descuentos + bonificación</span></div><div class="tscroll"><table class="dtable"><thead><tr><th>Persona</th><th class="num">Días</th><th class="num">Kg</th><th class="num">kg/h</th><th class="num">Recolección</th><th class="num">Saldo anterior</th><th class="num">Anticipos</th><th class="num">Cuota préstamo</th><th class="num">Descuentos</th><th class="num">Bonificación</th><th class="num">Neto</th><th class="num">Pagado</th><th>Estado</th><th class="num">Deuda restante</th><th></th></tr></thead><tbody>
       ${L.map(x => { const t = trabajadores.find(y => y.id === x.tid); const v = dispLiq(x); const pagado = v.pagado; return `<tr><td><b>${esc(t.nombre)}</b><br><span class="mono" style="font-size:10.5px;color:var(--text-faint)">${esc(codPersona(t))}</span></td><td class="num">${x.dias}</td><td class="num">${num(redondear(x.kg, 1))}</td><td class="num">${x.kgh ? num(redondear(x.kgh, 1)) : '—'}</td><td class="num">${fmt(x.recoleccion)}</td><td class="num">${x.anterior ? fmt(x.anterior) : '—'}</td>
         <td class="num">${v.ant ? '−' + fmt(v.ant) : '—'}${pagado && x.movs.length ? `<br><small style="color:var(--warn)" title="Se descuenta en el próximo pago">pendiente ${fmtCorto(x.ant + x.des)}</small>` : ''}</td><td class="num">${v.cuota ? '−' + fmt(v.cuota) + (!pagado && x.cuotaSug ? '<br><small style="color:var(--text-faint)">sugerida</small>' : '') : '—'}</td><td class="num">${v.des ? '−' + fmt(v.des) : '—'}</td><td class="num">${v.bon ? '+' + fmt(v.bon) : '—'}</td>
         <td class="num"><b>${v.neto != null ? fmt(v.neto) : '—'}</b>${!pagado && x.pend.length && x.neto < -0.5 ? `<br><small style="color:var(--danger)" title="El anticipo supera lo ganado: la diferencia se descuenta la semana siguiente">saldo a favor ${fmtCorto(-x.neto)}</small>` : ''}</td><td class="num">${x.pagado ? fmt(x.pagado) : '—'}</td>
-        <td>${pagado ? '<span class="pill cerrada">Pagado</span>' : x.pend.length ? '<span class="pill ejecucion">Pendiente</span>' : (x.movs.length ? '<span class="pill">Por descontar</span>' : '<span class="pill">Sin recolección</span>')}</td><td class="num">${v.deuda ? fmt(v.deuda) : '—'}</td>
-        <td class="actions">${x.pend.length ? `<button class="btn primary small" onclick="abrirLiquidar22('${x.tid}','${C}')">Liquidar</button>` : ''}${x.pagoSem.map(p => `<button class="btn ghost small" onclick="reimprimirPago('${p.id}')">Comprobante</button>`).join('')}<button class="btn ghost small" onclick="estadoCuenta22('${x.tid}')">Cuenta</button></td></tr>`; }).join('') || '<tr><td colspan="15" class="tb-na">Nadie tiene recolección ni saldo en esta semana.</td></tr>'}
+        <td>${x.fam118 ? '<span class="pill fam118">Familiar · sin efectivo</span><br>' : ''}${pagado ? '<span class="pill cerrada">' + (x.fam118 ? 'Registrado' : 'Pagado') + '</span>' : x.pend.length ? '<span class="pill ejecucion">Pendiente</span>' : (x.movs.length ? '<span class="pill">Por descontar</span>' : '<span class="pill">Sin recolección</span>')}</td><td class="num">${v.deuda ? fmt(v.deuda) : '—'}</td>
+        <td class="actions">${x.pend.length ? `<button class="btn primary small" onclick="abrirLiquidar22('${x.tid}','${C}')">${x.fam118 ? 'Registrar' : 'Liquidar'}</button>` : ''}${x.pagoSem.map(p => `<button class="btn ghost small" onclick="reimprimirPago('${p.id}')">Comprobante</button>`).join('')}<button class="btn ghost small" onclick="estadoCuenta22('${x.tid}')">Cuenta</button></td></tr>`; }).join('') || '<tr><td colspan="15" class="tb-na">Nadie tiene recolección ni saldo en esta semana.</td></tr>'}
       ${L.length ? (() => { const V = L.map(dispLiq); const S = k => V.reduce((s, v) => s + n0(v[k]), 0); return `<tr class="tot22"><td>Total · ${L.length} personas</td><td></td><td class="num">${num(redondear(T('kg'), 1))}</td><td></td><td class="num">${fmt(T('recoleccion'))}</td><td class="num">${fmt(T('anterior'))}</td><td class="num">${fmt(S('ant'))}</td><td class="num">${fmt(S('cuota'))}</td><td class="num">${fmt(S('des'))}</td><td class="num">${fmt(S('bon'))}</td><td class="num">${fmt(S('neto'))}</td><td class="num">${fmt(T('pagado'))}</td><td></td><td></td><td></td></tr>`; })() : ''}
     </tbody></table></div><p class="hint" style="margin:10px 0 0">Cada liquidación marca como pagadas las pesadas incluidas, aplica los anticipos y la cuota del préstamo, y genera un comprobante con código para firmar. Si se equivoca, anule el pago con su motivo: todo vuelve a quedar pendiente.</p></div>
     <div class="card"><div class="title">Anticipos, préstamos y descuentos de la semana</div>${tablaMovs22(movsSem)}</div>`;
@@ -14502,10 +14549,10 @@ function totLiq22(tid, C) { const x = liqPersona(tid, C); const e = document.get
 async function confirmarLiquidar22(tid, C, silencioso) {
   const t = trabajadores.find(x => x.id === tid); const x = liqPersona(tid, C); if (!x.pend.length) return null;
   const g = id => { const e = document.getElementById(id); return e ? e.value : null; }; const cuota = Math.max(0, Math.min(silencioso ? x.cuotaSug : n0(g('lq-cuota')), Math.max(0, x.deuda - x.cuotaMan)));
-  const fecha = (silencioso ? null : g('lq-fecha')) || hoyLocal(); const medio = (silencioso ? null : g('lq-medio')) || 'Caja'; const tipoLiq = (silencioso ? null : g('lq-tipo')) || 'Semanal';
+  const fecha = (silencioso ? null : g('lq-fecha')) || hoyLocal(); const medio = esFam118(tid) ? MEDIO_FAM118 : ((silencioso ? null : g('lq-medio')) || 'Caja'); const tipoLiq = (silencioso ? null : g('lq-tipo')) || 'Semanal';
   let ant = x.ant; let neto = x.bruto - x.ant - x.des - x.cuotaMan - cuota + x.bon; let arrastre = 0; if (neto < 0) { arrastre = -neto; ant = x.ant - arrastre; neto = 0; }
   const pago = { id: uid('pg'), tipoLiq, semana: C, trabajadorId: tid, periodoInicio: x.pend[0].fecha, periodoFin: x.pend[x.pend.length - 1].fecha, kgTotal: redondear(x.pend.reduce((a, r) => a + n0(r.kg), 0), 2), valorBruto: Math.round(x.bruto), anticipos: Math.round(ant), cuota: Math.round(x.cuotaMan + cuota), descuentos: Math.round(x.des), bonificacion: Math.round(x.bon), adelantosDescontados: Math.round(ant + x.des + x.cuotaMan + cuota), valorNeto: Math.round(neto), medio, fecha, motivo: tipoLiq === 'Retiro' ? 'Liquidación por retiro' : tipoLiq === 'Pase' ? 'Fin de pase' : 'Pago semanal', registroIds: x.pend.map(r => r.id), adelantoIds: x.movs.map(a => a.id), deudaRestante: Math.max(0, x.deuda - x.cuotaMan - cuota), creado: ahoraISO() };
-  pago.codigo = codigoLiquidacion(pago); pagos.push(pago); x.pend.forEach(r => { r.pagoId = pago.id; }); x.movs.forEach(a => { a.aplicado = true; a.pagoId = pago.id; });
+  if (esFam118(tid)) pago.familiar = true; pago.codigo = codigoLiquidacion(pago); pagos.push(pago); x.pend.forEach(r => { r.pagoId = pago.id; }); x.movs.forEach(a => { a.aplicado = true; a.pagoId = pago.id; });
   if (cuota > 0) { const n = adelantos.filter(a => a.trabajadorId === tid && tipoMov(a) === 'Cuota préstamo' && a.aplicado).length + 1; const m = { id: uid('ad'), trabajadorId: tid, fecha, tipo: 'Cuota préstamo', valor: Math.round(cuota), motivo: 'Cuota ' + n + ' del préstamo', aplicado: true, pagoId: pago.id, generado: true, creado: ahoraISO() }; m.codigo = codigoMovimiento(m); adelantos.push(m); pago.adelantoIds.push(m.id); }
   if (arrastre > 0) { const m = { id: uid('ad'), trabajadorId: tid, fecha: sumarDias(C, 1), tipo: 'Anticipo', valor: Math.round(arrastre), motivo: 'Saldo del anticipo que superó lo ganado en la semana del ' + fechaCorta(C), aplicado: false, arrastre: true, generado: true, origenPago: pago.id, creado: ahoraISO() }; m.codigo = codigoMovimiento(m); adelantos.push(m); }
   registrarCambio('pago', pago.id, 'Pago a ' + t.nombre, 'Creación', pago.codigo + ' · ' + pago.registroIds.length + ' pesadas · ' + num(pago.kgTotal) + ' kg · bruto ' + fmt(pago.valorBruto) + ' · descuentos ' + fmt(pago.adelantosDescontados) + (pago.bonificacion ? ' · bonificación ' + fmt(pago.bonificacion) : '') + ' · neto ' + fmt(pago.valorNeto) + ' · ' + medio, { trabajadorId: tid, registroIds: pago.registroIds });
@@ -14553,7 +14600,7 @@ function comprobante22(pago) {
     filas: rs.map(x => [fechaPDF(x.fecha), codigoPesada(x), num(x.horas || 0), num(redondear(x.kg, 1)), pdfPesos(pagoRegistro(x))]), total: ['Total', '', num(redondear(rs.reduce((a, x) => a + n0(x.horas), 0), 1)), num(redondear(pago.kgTotal, 1)), pdfPesos(pago.valorBruto)], vacio: 'Pago sin detalle de días.' });
   const ded = [['Anticipos', pago.anticipos != null ? pago.anticipos : pago.adelantosDescontados, '−'], ['Cuota de préstamo', pago.cuota, '−'], ['Otros descuentos', pago.descuentos, '−'], ['Bonificación', pago.bonificacion, '+']].filter(x => n0(x[1]));
   if (ded.length) R.tabla({ titulo: 'Descuentos y bonificaciones', cols: [{ t: 'Concepto', w: 2 }, { t: 'Valor', a: 'right' }], fs: 7.4, filas: ded.map(x => [x[0], x[2] + pdfPesos(x[1])]) });
-  R.asegurar(22); const d = R.doc; R.fill(PDFC.marcaOsc); d.roundedRect(R.x0, R.y, R.cw, 17, 2, 2, 'F'); R.espaciado(0.6); R.f('bold', 7, PDFC.oro); R.texto('NETO A PAGAR', R.x0 + 5, R.y + 7); R.espaciado(0); R.f('black', 16, PDFC.blanco); R.texto(pdfPesos(pago.valorNeto), R.x1 - 5, R.y + 11.5, { align: 'right' });
+  R.asegurar(22); const d = R.doc; R.fill(PDFC.marcaOsc); d.roundedRect(R.x0, R.y, R.cw, 17, 2, 2, 'F'); R.espaciado(0.6); R.f('bold', 7, PDFC.oro); R.texto(typeof pago !== 'undefined' && pago && pago.familiar ? 'MANO DE OBRA FAMILIAR · SIN PAGO EN EFECTIVO' : 'NETO A PAGAR', R.x0 + 5, R.y + 7); R.espaciado(0); R.f('black', 16, PDFC.blanco); R.texto(pdfPesos(pago.valorNeto), R.x1 - 5, R.y + 11.5, { align: 'right' });
   R.f('normal', 6.8, [190, 214, 200]); R.texto(num(redondear(pago.kgTotal, 1)) + ' kg de cereza' + (n0(pago.deudaRestante) ? ' · deuda restante ' + pdfPesos(pago.deudaRestante) : ''), R.x0 + 5, R.y + 12.5); R.y += 22;
   R.firmas([['Firma del trabajador', t.nombre], ['Entrega', R.finca.nombre]]);
   R.guardar(nombreArchivo('comprobante-' + (pago.codigo || t.nombre)));
@@ -15392,7 +15439,7 @@ function indicesGestion24() {
   I.push({ k: 'plan', t: 'Plan agronómico', v: acts.length ? Math.round(ej / acts.length * 100) : null, d: acts.length ? ej + ' de ' + acts.length + ' actividades ejecutadas a la fecha' : 'Sin plan del año', ir: "ir('agronomia')" });
   const ots = ordenes.filter(o => String(o.fechaProgramada).slice(0, 4) === an && o.estado !== 'Cancelada'); const malas = ots.filter(o => o.estado === 'Rehacer' || (o.fechaProgramada < hoy && !['Cerrada', 'Por aprobar'].includes(o.estado))).length;
   I.push({ k: 'operacion', t: 'Órdenes de trabajo', v: ots.length ? Math.round(100 * (1 - malas / ots.length)) : null, d: ots.length ? malas + ' de ' + ots.length + ' vencidas o para rehacer' : 'Sin órdenes en el año', ir: "ir('planeacion')" });
-  const kgPag = regA.filter(r => modalidadDe(r) !== 'nomina'); const atras = kgPag.filter(r => !pagoDeRegistro(r) && r.fecha < sumarDias(hoy, -14)).reduce((s, r) => s + n0(r.kg), 0); const totK = kgPag.reduce((s, r) => s + n0(r.kg), 0);
+  const kgPag = regA.filter(r => modalidadDe(r) !== 'nomina' && !(typeof esFam118 === 'function' && esFam118(r.trabajadorId))); const atras = kgPag.filter(r => !pagoDeRegistro(r) && r.fecha < sumarDias(hoy, -14)).reduce((s, r) => s + n0(r.kg), 0); const totK = kgPag.reduce((s, r) => s + n0(r.kg), 0);
   I.push({ k: 'personal', t: 'Pagos al personal', v: totK ? Math.round(100 * (1 - atras / totK)) : null, d: totK ? (atras ? num(Math.round(atras)) + ' kg con más de 2 semanas sin pagar' : 'Pagos al día') : 'Sin cosecha en el año', ir: "csSt.tab='liquidacion';ir('panel')" });
   const viejos = registros.filter(r => r.fecha < sumarDias(hoy, -20) && String(r.fecha).slice(0, 4) === an); const cBen = viejos.length ? viejos.filter(r => r.beneficioId).reduce((s, r) => s + n0(r.kg), 0) / (viejos.reduce((s, r) => s + n0(r.kg), 0) || 1) * 100 : null;
   const vA = ventas.filter(v => String(v.fecha).slice(0, 4) === an); const cLC = vA.length ? vA.filter(v => (v.partidas || []).length).reduce((s, v) => s + n0(v.kg), 0) / (vA.reduce((s, v) => s + n0(v.kg), 0) || 1) * 100 : null; const tz = [cBen, cLC].filter(x => x != null);
@@ -36023,14 +36070,14 @@ function renderLiq109() {
       <div><span>Recolección</span><b>${fmtCorto(T('recol'))}</b><small>${num(Math.round(T('kg')))} kg de cereza</small></div>
       <div><span>Otras labores</span><b>${fmtCorto(T('otras'))}</b><small>${L.reduce((s, x) => s + x.ls.length, 0)} registros de labor</small></div>
       <div><span>Ya pagado</span><b>${fmtCorto(T('pagadoYa'))}</b><small>en liquidaciones anteriores</small></div>
-      <div class="lq109-neto"><span>Neto por pagar</span><b>${fmtCorto(L.filter(x => x.bruto > 0).reduce((s, x) => s + Math.max(0, x.neto), 0))}</b><small>descontados anticipos y cuotas</small></div>
+      <div class="lq109-neto"><span>Neto por pagar</span><b>${fmtCorto(L.filter(x => x.bruto > 0 && !x.fam118).reduce((s, x) => s + Math.max(0, x.neto), 0))}</b><small>descontados anticipos y cuotas</small></div>
     </div>
     <div class="card lq109-tabla"><div class="tscroll"><table class="dtable"><thead><tr><th>Persona</th><th class="num">Kg</th><th class="num">Recolección</th><th class="num">Otras labores</th><th class="num">Descuentos</th><th class="num">Bonificación</th><th class="num">Ya pagado</th><th class="num">Neto pendiente</th><th></th></tr></thead><tbody>
-      ${L.map(x => { const t = trabajadores.find(y => y.id === x.tid) || {}; const desc = x.ant + x.des + x.cuotaMan + x.cuotaSug; return `<tr><td><b>${esc(t.nombre || '—')}</b><br><span class="mono lq109-cod">${esc(codPersona(t))}</span></td>
+      ${L.map(x => { const t = trabajadores.find(y => y.id === x.tid) || {}; const desc = x.ant + x.des + x.cuotaMan + x.cuotaSug; return `<tr><td><b>${esc(t.nombre || '—')}</b><br><span class="mono lq109-cod">${esc(codPersona(t))}</span>${x.fam118 ? '<br><span class="pill fam118">Familiar · sin efectivo</span>' : ''}</td>
         <td class="num">${x.kg ? num(redondear(x.kg, 1)) : '—'}</td><td class="num">${x.recol ? fmt(x.recol) : '—'}</td><td class="num">${x.otras ? fmt(x.otras) : '—'}${x.porLabor.length ? `<br><small class="lq109-sub">${esc(x.porLabor.slice(0, 2).map(o => o.tipo.split(' ')[0].toLowerCase()).join(', '))}${x.porLabor.length > 2 ? '…' : ''}</small>` : ''}</td>
         <td class="num">${desc && x.bruto ? '−' + fmt(desc) : '—'}</td><td class="num">${x.bon && x.bruto ? '+' + fmt(x.bon) : '—'}</td><td class="num">${x.pagadoYa ? fmt(x.pagadoYa) : '—'}</td>
         <td class="num"><b>${x.bruto ? fmt(Math.max(0, x.neto)) : '—'}</b>${x.bruto && x.neto < -0.5 ? `<br><small class="lq109-alerta">anticipo mayor que lo ganado</small>` : ''}</td>
-        <td class="actions"><button class="btn ${x.bruto ? 'primary' : 'ghost'} small" onclick="detalle109('${x.tid}')">${x.bruto ? 'Liquidar' : 'Ver'}</button></td></tr>`; }).join('') || `<tr><td colspan="9"><div class="empty">Nadie tiene recolección ni labores en este corte.</div></td></tr>`}
+        <td class="actions"><button class="btn ${x.bruto ? 'primary' : 'ghost'} small" onclick="detalle109('${x.tid}')">${x.bruto ? (x.fam118 ? 'Registrar' : 'Liquidar') : 'Ver'}</button></td></tr>`; }).join('') || `<tr><td colspan="9"><div class="empty">Nadie tiene recolección ni labores en este corte.</div></td></tr>`}
     </tbody></table></div><p class="hint">Cada liquidación marca como pagadas las pesadas y labores incluidas, aplica anticipos y cuotas y deja un comprobante con código. Si se equivoca, anule el pago desde el estado de cuenta: todo vuelve a quedar pendiente.</p></div>`}
     ${D ? tablaLabores109(laboresPersona109(D.definitiva ? D.tid : null).filter(l => l.fecha >= D.desde && l.fecha <= D.hasta)) : ''}
   </section>`;
@@ -36073,14 +36120,14 @@ function tot109(tid) { const D = definicionCorte109(LQ109.corte, LQ109.ref); con
 async function pagar109(tid, silencioso) {
   const D = definicionCorte109(LQ109.corte, LQ109.ref); const x = liq109(tid, D); const t = trabajadores.find(y => y.id === tid); const prA = x.prest && x.prest.aplica ? x.prest.total : 0; if ((!x.bruto && !prA) || !t) return null;
   const g = id => { const e = document.getElementById(id); return e ? e.value : null; }; const cuota = silencioso ? Math.max(0, Math.min(x.cuotaSug, x.deuda - x.cuotaMan)) : cuotaElegida109(x);
-  const fecha = (!silencioso && g('lq109-fecha')) || hoyLocal(), medio = (!silencioso && g('lq109-medio')) || 'Caja'; const pr = x.prest && x.prest.aplica ? x.prest.total : 0;
+  const fecha = (!silencioso && g('lq109-fecha')) || hoyLocal(), medio = esFam118(tid) ? MEDIO_FAM118 : ((!silencioso && g('lq109-medio')) || 'Caja'); const pr = x.prest && x.prest.aplica ? x.prest.total : 0;
   let ant = x.ant; let neto = x.bruto - x.ant - x.des - x.cuotaMan - cuota + x.bon + pr; let arrastre = 0; if (neto < 0) { arrastre = -neto; ant = x.ant - arrastre; neto = 0; }
   const fs = x.rp.map(r => r.fecha).concat(x.lp.map(l => l.fecha)).sort(); if (!fs.length) fs.push(x.prest ? x.prest.ing : fecha, D.hasta); const tipoLiq = { semana: 'Semanal', pase: 'Pase', cosecha: 'Cosecha', definitiva: 'Retiro' }[LQ109.corte];
   const pago = { id: uid('pg'), tipoLiq, corte109: LQ109.corte, corteRef: LQ109.ref, semana: LQ109.corte === 'semana' ? LQ109.ref : null, trabajadorId: tid, fecha, medio, periodoInicio: fs[0], periodoFin: fs[fs.length - 1],
     kgTotal: redondear(x.rp.reduce((s, r) => s + n0(r.kg), 0), 2), valorRecoleccion: Math.round(x.recolPend), valorLabores: Math.round(x.otrasPend), valorBruto: Math.round(x.bruto), anticipos: Math.round(ant), cuota: Math.round(x.cuotaMan + cuota), descuentos: Math.round(x.des), bonificacion: Math.round(x.bon),
     prestaciones: Math.round(pr), prestacionesDetalle: pr ? x.prest.L.map(l => ({ k: l.k, v: l.v, d: l.d })) : null, adelantosDescontados: Math.round(ant + x.des + x.cuotaMan + cuota), valorNeto: Math.round(neto), registroIds: x.rp.map(r => r.id), laborIds: x.lp.map(l => l.id), adelantoIds: x.movs.map(a => a.id),
     deudaRestante: Math.max(0, Math.round(x.deuda - x.cuotaMan - cuota)), motivo: 'Liquidación ' + nombreCorte109(LQ109.corte).toLowerCase() + ' · ' + D.titulo, creado: ahoraISO() };
-  pago.codigo = codigoLiquidacion(pago).replace('-LQ-S', LQ109.corte === 'cosecha' ? '-LQ-C' : '-LQ-S'); pagos.push(pago);
+  if (esFam118(tid)) pago.familiar = true; pago.codigo = codigoLiquidacion(pago).replace('-LQ-S', LQ109.corte === 'cosecha' ? '-LQ-C' : '-LQ-S'); pagos.push(pago);
   x.rp.forEach(r => { r.pagoId = pago.id; }); x.lp.forEach(l => { l.pagoId = pago.id; }); x.movs.forEach(a => { a.aplicado = true; a.pagoId = pago.id; });
   if (cuota > 0) { const n = adelantos.filter(a => a.trabajadorId === tid && tipoMov(a) === 'Cuota préstamo' && a.aplicado).length + 1; const m = { id: uid('ad'), trabajadorId: tid, fecha, tipo: 'Cuota préstamo', valor: Math.round(cuota), motivo: 'Cuota ' + n + ' del préstamo', aplicado: true, pagoId: pago.id, generado: true, creado: ahoraISO() }; m.codigo = codigoMovimiento(m); adelantos.push(m); }
   if (arrastre > 0) { const m = { id: uid('ad'), trabajadorId: tid, fecha: sumarDias(fecha, 1), tipo: 'Anticipo', valor: Math.round(arrastre), motivo: 'Saldo del anticipo que superó lo ganado en ' + D.titulo, aplicado: false, arrastre: true, generado: true, origenPago: pago.id, creado: ahoraISO() }; m.codigo = codigoMovimiento(m); adelantos.push(m); }
@@ -36158,7 +36205,7 @@ function comprobante109(pago) {
   if (pago.prestaciones) R.tabla({ titulo: 'Prestaciones sociales (cálculo confirmado al pagar)', cols: [{ t: 'Concepto', w: 2.4 }, { t: 'Días', a: 'right', w: 0.6 }, { t: 'Valor', a: 'right', w: 1 }], fs: 7, filas: (pago.prestacionesDetalle || []).map(l => [l.k, num(l.d), pdfPesos(l.v)]), total: ['Total', '', pdfPesos(pago.prestaciones)] });
   const ded = [['Anticipos', pago.anticipos, '−'], ['Cuota de préstamo', pago.cuota, '−'], ['Otros descuentos', pago.descuentos, '−'], ['Bonificación', pago.bonificacion, '+']].filter(x => n0(x[1]));
   if (ded.length) R.tabla({ titulo: 'Descuentos y bonificaciones', cols: [{ t: 'Concepto', w: 2 }, { t: 'Valor', a: 'right' }], fs: 7.4, filas: ded.map(x => [x[0], x[2] + pdfPesos(x[1])]) });
-  R.asegurar(22); const d = R.doc; R.fill(PDFC.marcaOsc); d.roundedRect(R.x0, R.y, R.cw, 17, 2, 2, 'F'); R.espaciado(0.6); R.f('bold', 7, PDFC.oro); R.texto('NETO A PAGAR', R.x0 + 5, R.y + 7); R.espaciado(0); R.f('black', 16, PDFC.blanco); R.texto(pdfPesos(pago.valorNeto), R.x1 - 5, R.y + 11.5, { align: 'right' });
+  R.asegurar(22); const d = R.doc; R.fill(PDFC.marcaOsc); d.roundedRect(R.x0, R.y, R.cw, 17, 2, 2, 'F'); R.espaciado(0.6); R.f('bold', 7, PDFC.oro); R.texto(typeof pago !== 'undefined' && pago && pago.familiar ? 'MANO DE OBRA FAMILIAR · SIN PAGO EN EFECTIVO' : 'NETO A PAGAR', R.x0 + 5, R.y + 7); R.espaciado(0); R.f('black', 16, PDFC.blanco); R.texto(pdfPesos(pago.valorNeto), R.x1 - 5, R.y + 11.5, { align: 'right' });
   R.f('normal', 6.8, [190, 214, 200]); R.texto((pago.kgTotal ? num(redondear(pago.kgTotal, 1)) + ' kg de cereza · ' : '') + (ls.length ? ls.length + ' labores' : 'sin otras labores') + (n0(pago.deudaRestante) ? ' · deuda restante ' + pdfPesos(pago.deudaRestante) : ''), R.x0 + 5, R.y + 12.5); R.y += 22;
   R.firmas([['Firma del trabajador', t.nombre], ['Entrega', R.finca.nombre]]);
   R.guardar(nombreArchivo('liquidacion-' + (pago.codigo || pago.id)));
@@ -37076,8 +37123,8 @@ function msgPago115(p) { const x = persona32(p.trabajadorId) || { p: { nombre: n
   L.push('', 'Si encuentra alguna diferencia, responda este mensaje.'); return L.join('\n'); }
 function pendientes115() { const W = W115(), C = W.waCfg, hoy = hoyLocal(), out = { dia: [], pago: [], ot: [], jefe: [], fecha: null };
   const dias = [...new Set(registros.map(r => r.fecha))].sort(); const f = dias[dias.length - 1];
-  if (C.dia && f && f >= sumarDias(hoy, -2)) { out.fecha = f; const env = W.wa[f] || {}; [...new Set(registros.filter(r => r.fecha === f).map(r => r.trabajadorId))].forEach(id => { const x = persona32(id); if (x) { const R = resumenDia32(id, f); out.dia.push({ id, x, ok: env[id], det: num(redondear(R.kg, 1)) + ' kg · ' + fmt(R.valor), msg: () => msgDia32(id, f), marcar: () => marcarWa32(f, id) }); } }); }
-  if (C.pago) pagos.filter(p => !p.anulado && p.fecha && p.fecha >= sumarDias(hoy, -14) && persona32(p.trabajadorId)).forEach(p => out.pago.push({ id: p.trabajadorId, x: persona32(p.trabajadorId), ok: W.waPago[p.id], det: fmt(n0(p.valorNeto)) + ' · ' + diaTxt32(p.fecha), msg: () => msgPago115(p), marcar: () => { W115().waPago[p.id] = ahoraISO(); guardarEstado(); } }));
+  if (C.dia && f && f >= sumarDias(hoy, -2)) { out.fecha = f; const env = W.wa[f] || {}; [...new Set(registros.filter(r => r.fecha === f).map(r => r.trabajadorId))].filter(id => !esFam118(id)).forEach(id => { const x = persona32(id); if (x) { const R = resumenDia32(id, f); out.dia.push({ id, x, ok: env[id], det: num(redondear(R.kg, 1)) + ' kg · ' + fmt(R.valor), msg: () => msgDia32(id, f), marcar: () => marcarWa32(f, id) }); } }); }
+  if (C.pago) pagos.filter(p => !p.anulado && !p.familiar && p.fecha && p.fecha >= sumarDias(hoy, -14) && persona32(p.trabajadorId)).forEach(p => out.pago.push({ id: p.trabajadorId, x: persona32(p.trabajadorId), ok: W.waPago[p.id], det: fmt(n0(p.valorNeto)) + ' · ' + diaTxt32(p.fecha), msg: () => msgPago115(p), marcar: () => { W115().waPago[p.id] = ahoraISO(); guardarEstado(); } }));
   if (C.ot) ordenes.filter(o => !['Cerrada', 'Cancelada'].includes(o.estado) && (o.asignados || []).length && String(o.fechaProgramada || '') >= sumarDias(hoy, -7)).forEach(o => (o.asignados || []).forEach(pid => { const x = persona32(pid); if (x) out.ot.push({ id: pid, x, ok: (o.avisos32 || {})[pid], det: o.numero + ' · ' + o.tipo, msg: () => msgOT32(o, pid), marcar: () => avisoOT32(o.id, pid) }); }));
   if (C.jefe && typeof jefe85 === 'function') { const J = jefe85(); let tot = 0; try { const g = centro85().g; tot = g.alist.length + g.env.length + g.ejec.length + g.rev.length; } catch (e) {}
     if (J && tot) out.jefe.push({ id: J.id, x: { p: J, tipo: 'empleado', rol: J.cargo || 'Jefe de campo' }, ok: W.waJefe === hoy ? hoy : '', det: tot + (tot === 1 ? ' orden por atender' : ' órdenes por atender'), msg: () => msgJefe85(), marcar: () => { W115().waJefe = hoyLocal(); guardarEstado(); } }); }
@@ -37508,7 +37555,7 @@ function guardarContacto115(id) { const x = persona32(id); if (!x) return; const
   if (typeof guardarEstado !== 'function') return; const _g = guardarEstado;
   guardarEstado = function () { const r = _g.apply(this, arguments);
     try { if (TJ115.conocidos) { const lim = Date.now() - 15 * 60000; const nuevos = registros.filter(x => !TJ115.conocidos.has(x.id) && n0(x.kg) > 0 && (!x.creado || Date.parse(x.creado) > lim)); registros.forEach(x => TJ115.conocidos.add(x.id));
-      if (nuevos.length && (W115().waCfg.tarjeta !== false) && (typeof momento115 !== 'function' || momento115() === 'pesada')) { const f = nuevos[nuevos.length - 1].fecha; const ids = [...new Set(nuevos.filter(x => x.fecha === f).map(x => x.trabajadorId))];
+      if (nuevos.length && (W115().waCfg.tarjeta !== false) && (typeof momento115 !== 'function' || momento115() === 'pesada')) { const f = nuevos[nuevos.length - 1].fecha; const ids = [...new Set(nuevos.filter(x => x.fecha === f).map(x => x.trabajadorId))].filter(id => !(typeof esFam118 === 'function' && esFam118(id))); if (!ids.length) return r;
         const abrir = (n) => { if (document.querySelector('.modal-overlay.open') && n < 12) return setTimeout(() => abrir(n + 1), 700); tarjetasDia115(f, ids); }; setTimeout(() => abrir(0), 900); } } } catch (e) {}
     return r; }; })();
 
@@ -37757,6 +37804,148 @@ function hoy117() {
   const ini = () => { try { nombres117(); tabbar117(); cabecera117(); marcar117(); } catch (e) { try { dlog('✗ inicio 117: ' + e.message, 'err'); } catch (x) {} } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ini); else ini();
 })();
+
+/* ================= v118 · El propietario con dos papeles y la mano de obra familiar =================
+   El dueño se registra una sola vez, como una persona, con uno o los dos papeles:
+   1. Propietario y director: su gestión y administración van como administración de la finca. No entra en
+      liquidaciones. Si quiere, le asigna un valor mensual: cada mes entra al costo de producción (cuenta 7335,
+      repartido por lotes como los costos comunes) contra su capital (3105), sin salida de caja.
+   2. Trabajador: sus kilos y sus jornales se registran como los de cualquier recolector, a la misma tarifa. En las
+      liquidaciones (por pase, semanal, por cosecha principal o mitaca y definitiva) sale como mano de obra familiar:
+      se registra con comprobante, entra al costo por kilo y no sale dinero de caja (se abona a su capital, 3105).
+   Cualquier otra persona de la familia puede marcarse también como mano de obra familiar.
+   Los datos nuevos viven en la ficha de la persona: propietario118 { director, trabajador, valorMes, desde } y familiar118. */
+const MEDIO_FAM118 = 'Mano de obra familiar';
+try { CTA_MEDIO[MEDIO_FAM118] = '3105'; } catch (e) {}
+
+/* ---------- Datos ---------- */
+function dueno118() { return trabajadores.find(t => t.propietario118 && (t.propietario118.director || t.propietario118.trabajador)) || null; }
+function esFam118(tid) { const t = trabajadores.find(x => x.id === tid); return !!(t && (t.familiar118 || (t.propietario118 && t.propietario118.trabajador))); }
+function tarifaComun118() { const c = new Map(); trabajadores.filter(t => !esFam118(t.id) && n0(t.tarifaPorKg) && (typeof activo !== 'function' || activo(t))).forEach(t => c.set(n0(t.tarifaPorKg), (c.get(n0(t.tarifaPorKg)) || 0) + 1));
+  const top = [...c.entries()].sort((a, b) => b[1] - a[1])[0]; return top ? top[0] : n0((cfgCosecha() || {}).tarifaKg || (cfgCosecha() || {}).tarifa); }
+function valorPersona118(tid, an) { const rs = registros.filter(r => r.trabajadorId === tid && esPagable(r) && (!an || String(r.fecha).slice(0, 4) === an)); const ls = (typeof laboresPersona109 === 'function' ? laboresPersona109(tid) : []).filter(l => !an || String(l.fecha).slice(0, 4) === an);
+  return { kg: rs.reduce((s, r) => s + n0(r.kg), 0), recol: rs.reduce((s, r) => s + pagoRegistro(r), 0), jornales: ls.filter(l => (l.unidad || 'jornal') === 'jornal').reduce((s, l) => s + n0(l.cantidad), 0) + rs.filter(r => modalidadDe(r) === 'jornal').length, otras: ls.reduce((s, l) => s + valorLabor109(l), 0), nLab: ls.length }; }
+/* Costo de recolección por kilo del año, con y sin la mano de obra familiar */
+function costoKgReal118(an) { const rs = registros.filter(r => String(r.fecha).slice(0, 4) === an); const kg = rs.reduce((s, r) => s + n0(r.kg), 0); if (!kg) return null;
+  const tot = rs.reduce((s, r) => s + costoRegistro(r), 0), fam = rs.filter(r => esFam118(r.trabajadorId)).reduce((s, r) => s + costoRegistro(r), 0); return { kg, real: tot / kg, sinFam: (tot - fam) / kg, fam }; }
+function mesesAdmin118(P) { if (!P || !P.director || !n0(P.valorMes)) return 0; const d = P.desde || hoyLocal().slice(0, 7), h = hoyLocal().slice(0, 7); const an = h.slice(0, 4); const ini = d > an + '-01' ? d : an + '-01'; if (ini > h) return 0;
+  return (Number(h.slice(0, 4)) - Number(ini.slice(0, 4))) * 12 + Number(h.slice(5, 7)) - Number(ini.slice(5, 7)) + 1; }
+
+/* ---------- Registro único con dos papeles ---------- */
+function registro118(tid) {
+  const t = tid ? trabajadores.find(x => x.id === tid) : dueno118(); const P = (t && t.propietario118) || { director: true, trabajador: true };
+  const f0 = (fincas || [])[0] || {}; const tc = tarifaComun118(); const jor = n0((cfgCosecha() || {}).valorJornal);
+  const otros = trabajadores.filter(x => !t || x.id !== t.id).filter(x => typeof activo !== 'function' || activo(x));
+  const emps = (empleados || []).filter(e => !trabajadores.some(x => x.empleadoId === e.id));
+  const elegir = t ? '' : `<label class="f" style="grid-column:1/-1">¿Ya está en la app?<select id="r118-q" onchange="elegir118(this.value)"><option value="">No, soy una persona nueva</option>${otros.length ? `<optgroup label="Recolectores y jornaleros">${otros.map(x => `<option value="t:${x.id}">${esc(x.nombre)}</option>`).join('')}</optgroup>` : ''}${emps.length ? `<optgroup label="Nómina">${emps.map(e => `<option value="e:${e.id}">${esc(e.nombre)}${e.cargo ? ' · ' + esc(e.cargo) : ''}</option>`).join('')}</optgroup>` : ''}</select><small class="r118-ayuda">Si ya aparece, elíjase para no quedar repetido.</small></label>`;
+  openModal(`<div class="r118">
+    <span class="r118-ant">Una sola persona, dos papeles</span><h3>${t ? 'Sus papeles en la finca' : 'Regístrese una sola vez'}</h3>
+    <p class="hint">Queda una ficha con su nombre y su código. Usted decide qué papeles tiene.</p>
+    <input type="hidden" id="r118-id" value="${t ? t.id : ''}"><input type="hidden" id="r118-emp" value="${t && t.empleadoId ? t.empleadoId : ''}">
+    <div class="fgrid c2">${elegir}
+      <label class="f" style="grid-column:1/-1">Nombre<input id="r118-n" value="${esc(t ? t.nombre : (f0.propietario || ''))}" placeholder="Nombre completo"></label>
+      <label class="f">Cédula<input id="r118-d" inputmode="numeric" value="${esc(t ? docPersona(t) : '')}"></label>
+      <label class="f">Teléfono<input id="r118-t" inputmode="tel" value="${esc(t && t.telefono || '')}"></label></div>
+    <div class="r118-papel">
+      <label class="r118-sw"><input type="checkbox" id="r118-dir" ${P.director ? 'checked' : ''} onchange="papeles118()"><span><b>Propietario y director</b><small>Su gestión y administración van como administración de la finca. No entra en liquidaciones.</small></span></label>
+      <div class="fgrid c2 r118-sub" id="r118-dirx"><label class="f">Valor mensual de su administración ($, opcional)<input id="r118-v" type="number" min="0" step="10000" value="${P.valorMes ? Math.round(P.valorMes) : ''}" placeholder="Sin valor" oninput="papeles118()"></label>
+        <label class="f">Desde<input id="r118-m" type="month" value="${P.desde || hoyLocal().slice(0, 7)}"></label>
+        <p class="r118-nota" id="r118-vn" style="grid-column:1/-1"></p></div></div>
+    <div class="r118-papel">
+      <label class="r118-sw"><input type="checkbox" id="r118-tra" ${P.trabajador ? 'checked' : ''} onchange="papeles118()"><span><b>Trabajador</b><small>Sus jornales de labores y sus kilos de recolección se registran como los de cualquier recolector, a la misma tarifa.</small></span></label>
+      <div class="fgrid c2 r118-sub" id="r118-trax"><label class="f">Tarifa por kilo ($)<input id="r118-k" type="number" min="0" step="10" value="${t && n0(t.tarifaPorKg) ? n0(t.tarifaPorKg) : (tc || '')}"><small class="r118-ayuda">${tc ? 'La de los recolectores: ' + fmt(tc) + '/kg' : 'La misma de los recolectores'}</small></label>
+        <label class="f">Jornal ($)<input value="${jor ? fmt(jor) : 'El de la finca'}" disabled><small class="r118-ayuda">El mismo de todos, en Ajustes de cosecha</small></label>
+        <p class="r118-nota" style="grid-column:1/-1">En la liquidación sale como <b>mano de obra familiar, sin pago en efectivo</b>: queda con comprobante y entra al costo, para que el costo por kilo sea real.</p></div></div>
+    <div id="r118-av"></div>
+    <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="guardar118()">${t ? 'Guardar cambios' : 'Registrarme'}</button></div></div>`, true);
+  papeles118();
+}
+function elegir118(v) {
+  const [k, id] = String(v || '').split(':'); const S = (i, x) => { const e = document.getElementById(i); if (e) e.value = x == null ? '' : x; };
+  S('r118-id', ''); S('r118-emp', '');
+  if (k === 't') { const t = trabajadores.find(x => x.id === id); if (t) { S('r118-id', t.id); S('r118-emp', t.empleadoId || ''); S('r118-n', t.nombre); S('r118-d', docPersona(t)); S('r118-t', t.telefono || ''); if (n0(t.tarifaPorKg)) S('r118-k', n0(t.tarifaPorKg)); } }
+  if (k === 'e') { const e = empleados.find(x => x.id === id); if (e) { S('r118-emp', e.id); S('r118-n', e.nombre); S('r118-d', e.cedula || e.documento || ''); S('r118-t', e.telefono || ''); } }
+  papeles118();
+}
+function papeles118() {
+  const g = i => document.getElementById(i); if (!g('r118-dir')) return;
+  g('r118-dirx').hidden = !g('r118-dir').checked; g('r118-trax').hidden = !g('r118-tra').checked;
+  const v = n0(g('r118-v').value); g('r118-vn').innerHTML = v ? `Cada mes suma <b>${fmt(v)}</b> al costo de producción como administración de la finca (${fmt(v * 12)} al año), repartido entre los lotes. No sale dinero de caja.` : 'Sin valor, su administración no suma al costo. Póngale uno si quiere ver el costo real de la finca con su trabajo de dirección.';
+  const eid = g('r118-emp').value; const e = eid && empleados.find(x => x.id === eid);
+  g('r118-av').innerHTML = e && n0(e.salario) ? `<div class="r118-aviso"><b>También figura en Nómina</b> como ${esc(e.cargo || 'empleado')} con salario de ${fmt(e.salario)} al mes. La app suma ese salario al costo y lo da por pagado de caja cada mes. Si su valor de administración lo reemplaza, retire ese registro en Nómina; aquí no lo cambio.</div>` : '';
+}
+async function guardar118() {
+  const g = i => (document.getElementById(i) || {}).value; const nombre = String(g('r118-n') || '').trim(); if (!nombre) { toast('Escriba su nombre.', 'err'); return; }
+  const dir = document.getElementById('r118-dir').checked, tra = document.getElementById('r118-tra').checked; if (!dir && !tra) { toast('Elija al menos un papel.', 'err'); return; }
+  const otro = dueno118(); const id = g('r118-id'); let t = id && trabajadores.find(x => x.id === id); const nuevo = !t;
+  if (otro && (!t || otro.id !== t.id)) { if (!confirm(otro.nombre + ' ya está registrado como propietario. ¿Pasar los papeles a ' + nombre + '?')) return; delete otro.propietario118; }
+  if (!t) { t = { id: uid('t'), nombre, tarifaPorKg: 0, creado: ahoraISO() }; trabajadores.push(t); }
+  t.nombre = nombre; const doc = String(g('r118-d') || '').trim(); if (doc) t.documento = doc; const tel = String(g('r118-t') || '').trim(); if (tel) t.telefono = tel;
+  if (g('r118-emp')) t.empleadoId = g('r118-emp');
+  if (tra && n0(g('r118-k'))) t.tarifaPorKg = n0(g('r118-k'));
+  t.propietario118 = { director: dir, trabajador: tra, valorMes: dir ? Math.round(n0(g('r118-v'))) : 0, desde: dir ? (g('r118-m') || hoyLocal().slice(0, 7)) : null, desdeRegistro: (t.propietario118 && t.propietario118.desdeRegistro) || hoyLocal() };
+  registrarCambio('trabajador', t.id, t.nombre, nuevo ? 'Creación' : 'Edición', 'Papeles: ' + [dir ? 'propietario y director' + (t.propietario118.valorMes ? ' (administración ' + fmt(t.propietario118.valorMes) + ' al mes)' : '') : '', tra ? 'trabajador, mano de obra familiar' : ''].filter(Boolean).join(' y '), { trabajadorId: t.id });
+  await guardarEstado(); closeModal(); renderTodo(); try { if (document.getElementById('perview-liquidaciones') && document.getElementById('perview-liquidaciones').classList.contains('active')) renderLiq109(); } catch (e) {}
+  toast(nuevo ? 'Quedó registrado con sus papeles' : 'Papeles actualizados', 'ok');
+}
+async function familiar118(tid, on) { const t = trabajadores.find(x => x.id === tid); if (!t || t.propietario118) return; if (on) t.familiar118 = true; else delete t.familiar118;
+  registrarCambio('trabajador', t.id, t.nombre, 'Edición', on ? 'Marcado como mano de obra familiar (sin pago en efectivo)' : 'Ya no es mano de obra familiar', { trabajadorId: t.id }); await guardarEstado(); renderTodo(); toast(on ? t.nombre + ': mano de obra familiar' : t.nombre + ': se le paga en efectivo', 'ok'); }
+
+/* ---------- Tarjeta «Usted en la finca» ---------- */
+function tarjetaDueno118() {
+  const t = dueno118(); const an = hoyLocal().slice(0, 4);
+  if (!t) return `<section class="d118 d118-vacio"><div><span class="r118-ant">Usted en la finca</span><h4>Regístrese una sola vez, con sus dos papeles</h4><p><b>Propietario y director:</b> su administración va como administración de la finca, sin liquidaciones. <b>Trabajador:</b> sus kilos y jornales a la misma tarifa, como mano de obra familiar sin pago en efectivo.</p></div><button class="btn primary" onclick="registro118()">Registrarme</button></section>`;
+  const P = t.propietario118; const V = valorPersona118(t.id, an); const C = costoKgReal118(an); const nm = mesesAdmin118(P);
+  const dir = P.director ? `<div class="d118-p"><span>Propietario y director</span><b>${n0(P.valorMes) ? fmt(P.valorMes) + ' <small>al mes</small>' : 'Sin valor mensual'}</b><small>${n0(P.valorMes) ? 'Administración de la finca en el costo: ' + fmt(P.valorMes * nm) + ' en ' + an + '. Sin liquidación ni salida de caja.' : 'Su administración no suma al costo. Puede ponerle un valor.'}</small></div>` : '';
+  const tra = P.trabajador ? `<div class="d118-p"><span>Trabajador · mano de obra familiar</span><b>${fmt(V.recol + V.otras)} <small>en ${an}</small></b><small>${num(redondear(V.kg, 1))} kg recogidos${V.jornales ? ' · ' + num(redondear(V.jornales, 1)) + ' jornales' : ''}. Entra al costo, sin pago en efectivo.</small></div>` : '';
+  const ck = C && C.fam > 0 ? `<p class="d118-ck">Costo de recolección por kilo en ${an}: <b>${fmt(C.real)}</b> con su trabajo. Sin contarlo parecería ${fmt(C.sinFam)}.</p>` : '';
+  return `<section class="d118"><div class="d118-h"><div><span class="r118-ant">Usted en la finca</span><h4>${esc(t.nombre)} <span class="mono lq109-cod">${esc(codPersona(t))}</span></h4></div><button class="btn ghost small" onclick="registro118('${t.id}')">Editar sus papeles</button></div><div class="d118-g">${dir}${tra}</div>${ck}</section>`;
+}
+
+/* ---------- Integración: Personal (tarjetas de cada persona) ---------- */
+(function () { const _r = renderTrabajadores; renderTrabajadores = function () { const r = _r.apply(this, arguments); try { deco118(); } catch (e) { try { dlog('✗ v118 personal: ' + e.message, 'err'); } catch (x) {} } return r; }; })();
+function deco118() {
+  const host = document.getElementById('lista-trabajadores'); if (!host) return;
+  const prev = document.getElementById('d118-host'); if (prev) prev.remove();
+  host.insertAdjacentHTML('beforebegin', `<div id="d118-host">${tarjetaDueno118()}</div>`);
+  const cards = host.querySelectorAll(':scope > .worker-card'); if (cards.length !== trabajadores.length) return;
+  cards.forEach((c, i) => { const t = trabajadores[i]; const fam = esFam118(t.id); c.classList.toggle('fam118', fam); c.dataset.tid = t.id;
+    const nm = c.querySelector('.name'); if (nm && !nm.querySelector('.tag118')) nm.insertAdjacentHTML('beforeend', ' ' + (t.propietario118 ? [t.propietario118.director ? 'Propietario y director' : '', t.propietario118.trabajador ? 'Mano de obra familiar' : ''] : fam ? ['Mano de obra familiar'] : []).filter(Boolean).map(x => `<span class="tag118">${x}</span>`).join(' '));
+    if (fam) { c.querySelectorAll('.worker-stats .l').forEach(l => { if (/^Neto a pagar$/.test(l.textContent.trim())) l.textContent = 'Neto a pagar · mano de obra familiar, sin efectivo'; if (/^Recolección por pagar/.test(l.textContent)) l.textContent = 'Recolección sin liquidar'; });
+      const b = [...c.querySelectorAll('.worker-actions button')].find(x => /Liquidar/.test(x.textContent)); if (b) b.textContent = 'Registrar sin pago en efectivo'; }
+    fixW27_118(c, fam);
+    const acc = c.querySelector('.worker-actions'); if (acc && !acc.querySelector('.b118')) acc.insertAdjacentHTML('beforeend', t.propietario118 ? `<button class="btn ghost small b118" onclick="registro118('${t.id}')">Sus papeles</button>` : `<button class="btn ghost small b118" onclick="familiar118('${t.id}', ${fam ? 'false' : 'true'})">${fam ? 'Pagarle en efectivo' : 'Es de la familia (sin efectivo)'}</button>`); });
+}
+
+/* En celular la fila compacta de cada persona muestra «Neto a pagar»: para la familia dice que es sin efectivo */
+function fixW27_118(c, fam) { if (!fam) return; c.querySelectorAll('.w27-res small').forEach(s => { if (/^Neto a pagar/.test(s.textContent)) s.textContent = 'Familiar, sin efectivo'; }); }
+(function () { if (typeof personas27 !== 'function') return; const _p = personas27; personas27 = function (root) { const r = _p.apply(this, arguments); try { (root || document).querySelectorAll('#lista-trabajadores .worker-card').forEach(c => { const t = trabajadores.find(x => x.id === c.dataset.tid); if (t) fixW27_118(c, esFam118(t.id)); }); } catch (e) {} return r; }; })();
+
+/* ---------- Integración: liquidaciones ---------- */
+(function () { const _l = liq109; liq109 = function (tid) { const x = _l.apply(this, arguments); if (x) x.fam118 = esFam118(tid); return x; }; })();
+(function () { const _l = liqPersona; liqPersona = function (tid) { const x = _l.apply(this, arguments); if (x) x.fam118 = esFam118(tid); return x; }; })();
+function aviso118(sel, btnTxt) { const s = document.getElementById(sel); if (!s) return; s.innerHTML = `<option>${MEDIO_FAM118}</option>`; s.value = MEDIO_FAM118; s.disabled = true;
+  const box = s.closest('.modal-box') || document.getElementById('modal-box'); if (!box) return; const f = s.closest('.fgrid'); if (f && !box.querySelector('.r118-aviso.liq')) f.insertAdjacentHTML('afterend', '<div class="r118-aviso liq"><b>Mano de obra familiar, sin pago en efectivo.</b> Queda registrada con comprobante y entra al costo por kilo, igual que la de cualquier recolector. No sale dinero de caja: se abona a su capital.</div>');
+  const b = [...box.querySelectorAll('.modal-actions .btn.primary')].pop(); if (b && btnTxt) b.textContent = btnTxt;
+  const tit = () => { const raiz = document.getElementById('modal-overlay') || box; const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (/^\s*Liquidar a /.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Liquidar a /, 'Registrar el trabajo de '); } }; tit(); setTimeout(tit, 60); setTimeout(tit, 300);
+  box.querySelectorAll('.lq109-n span, #lq-tot .l').forEach(e => { if (/Neto a pagar/i.test(e.textContent)) e.textContent = 'Valor de su trabajo (sin efectivo)'; }); }
+(function () { const _d = detalle109; detalle109 = function (tid) { const r = _d.apply(this, arguments); try { if (esFam118(tid)) aviso118('lq109-medio', 'Registrar sin pago en efectivo'); } catch (e) {} return r; }; })();
+(function () { const _t = tot109; tot109 = function (tid) { const r = _t.apply(this, arguments); try { if (esFam118(tid)) document.querySelectorAll('#lq109-tot .lq109-n span').forEach(e => e.textContent = 'Valor de su trabajo (sin efectivo)'); } catch (e) {} return r; }; })();
+(function () { const _a = abrirLiquidar22; abrirLiquidar22 = function (tid) { const r = _a.apply(this, arguments); try { if (esFam118(tid)) aviso118('lq-medio', 'Registrar sin pago en efectivo'); } catch (e) {} return r; }; })();
+
+/* Cifra «Mano de obra familiar» en la liquidación del corte y aviso si el propietario no se ha registrado */
+(function () { const _r = renderLiq109; renderLiq109 = function () { const r = _r.apply(this, arguments); try { extra109_118(); } catch (e) { try { dlog('✗ v118 liquidaciones: ' + e.message, 'err'); } catch (x) {} } return r; }; })();
+function extra109_118() {
+  const host = document.getElementById('perview-liquidaciones'); if (!host) return; const sec = host.querySelector('.lq109'); if (!sec) return;
+  if (!dueno118() && !sec.querySelector('.d118')) { const cab = sec.querySelector('.lq109-cab'); if (cab) cab.insertAdjacentHTML('afterend', tarjetaDueno118()); }
+  const D = LQ109.ref ? definicionCorte109(LQ109.corte, LQ109.ref) : null; if (!D || D.definitiva) return;
+  const L = personasCorte109(D).filter(esFam118).map(id => liq109(id, D)); if (!L.length) return;
+  const v = L.reduce((s, x) => s + x.recol + x.otras, 0); const kg = L.reduce((s, x) => s + x.kg, 0);
+  const neto = sec.querySelector('.lq109-cifras .lq109-neto'); if (neto) neto.insertAdjacentHTML('beforebegin', `<div class="fam118-c"><span>Mano de obra familiar</span><b>${fmtCorto(v)}</b><small>en el costo, sin efectivo</small></div>`);
+}
+
+/* Lo que la app da «por pagar» no incluye la mano de obra familiar */
+(function () { const _p = porPagarRecolectores; porPagarRecolectores = function () { if (!trabajadores.some(t => esFam118(t.id))) return _p.apply(this, arguments); const T = trabajadores; try { trabajadores = T.filter(t => !esFam118(t.id)); return _p.apply(this, arguments); } finally { trabajadores = T; } }; })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
