@@ -5436,6 +5436,260 @@ html[data-sol95="1"] .t115-est button.on{background:#1F3B2C;color:#F6EFE2}
 .t115-l{display:grid;gap:8px}.t115-r{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;padding:12px;border-radius:16px;border:1px solid var(--line,rgba(127,127,127,.2))}.t115-r.sel{border-color:#C99A45;box-shadow:0 0 0 1px #C99A45 inset}
 .t115-n b{display:block;font-weight:600}.t115-n span{display:block;font-size:13px;opacity:.75}.t115-r .t115-a{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px}
 
+/* ================= v117 · Sistema visual «Bitácora» =================
+   Un libro de campo de precisión: papel cálido y verde monte, oro solo para lo que se toca o destaca,
+   cifras finas. Escala de letra 12·14·16·20·25·31·39, rejilla de 4 px, tres radios (8·14·22), toque de 48 px.
+   Contraste AA comprobado en Día y Noche. Va encima de v114/v115 con mayor especificidad. */
+
+/* ---------- 1. Tokens ---------- */
+html.ux117:root:not(#_):not(#__) {
+  --u-t1:12px; --u-t2:14px; --u-t3:16px; --u-t4:20px; --u-t5:25px; --u-t6:31px; --u-t7:39px;
+  --u-r1:8px; --u-r2:14px; --u-r3:22px; --u-tap:48px;
+  --u-brand:#1D3A2C; --u-brand-2:#2C5541; --u-on-brand:#F3F0E8;
+  --o-r:14px; --o-r-s:8px;
+}
+html.ux117:root:not([data-sol95="1"]):not(#_):not(#__) {
+  --bg:#0C1210; --surface:#131B17; --surface-2:#1A241F; --surface-3:#202C26;
+  --border:#24302A; --border-strong:#33423A; --sep:#1F2A24; --hair:#24302A;
+  --text:#EDE9E0; --text-soft:#BCC3BC; --text-faint:#949C95;
+  --accent:#D6AA5C; --accent-hover:#E2BC78; --accent-ink:#1A1408; --accent-soft:rgba(214,170,92,.14);
+  --good:#62C690; --warn:#E6B35C; --danger:#F08672; --info:#8DB8E6;
+  --good-soft:rgba(98,198,144,.12); --warn-soft:rgba(230,179,92,.13); --danger-soft:rgba(240,134,114,.13); --info-soft:rgba(141,184,230,.12);
+  --o-card:#131B17; --o-card-sh:0 0 0 1px #24302A, 0 10px 24px -16px rgba(0,0,0,.7);
+  --u-gold:#D6AA5C; --u-gold-ink:#B8873A; --u-bar:#2A3832; --u-chart:#D6AA5C; --u-nav:#0F1814;
+}
+html.ux117:root[data-sol95="1"]:not(#_):not(#__) {
+  --bg:#F3F0E8; --surface:#FFFFFF; --surface-2:#ECE7DC; --surface-3:#E4DDCF;
+  --border:#DDD6C8; --border-strong:#C9C0AE; --sep:#E8E2D6; --hair:#DDD6C8;
+  --text:#141C17; --text-soft:#3F4A43; --text-faint:#5E665F;
+  --accent:#8A5F17; --accent-hover:#74500F; --accent-ink:#FFFFFF; --accent-soft:rgba(138,95,23,.10);
+  --good:#1B7346; --warn:#8F5B00; --danger:#B0382A; --info:#285E8E;
+  --good-soft:#E2F0E6; --warn-soft:#F6EBD4; --danger-soft:#F8E3DF; --info-soft:#E0EAF3;
+  --o-card:#FFFFFF; --o-card-sh:0 0 0 1px #DDD6C8, 0 1px 0 rgba(20,28,23,.04), 0 8px 20px -14px rgba(20,28,23,.22);
+  --u-gold:#C69A4B; --u-gold-ink:#8A5F17; --u-bar:#CFC6B4; --u-chart:#1D3A2C; --u-nav:#1D3A2C;
+}
+
+/* ---------- 2. Base y letra ---------- */
+html.ux117 body:not(#_):not(#__) { background:var(--bg) !important; font-size:var(--u-t3); }
+html.ux117 body:not(#_):not(#__) #page-title { font-family:var(--f-title) !important; font-weight:400 !important; letter-spacing:-.01em !important; color:var(--text) !important; text-shadow:none !important; }
+html.ux117 body:not(#_):not(#__) #page-sub { color:var(--text-faint) !important; text-shadow:none !important; }
+html.ux117 body:not(#_):not(#__) .content :is(h2) { font-size:var(--u-t4) !important; font-weight:600 !important; letter-spacing:-.01em !important; }
+html.ux117 body:not(#_):not(#__) .content :is(h3, .card .title, .card-title) { font-size:18px !important; font-weight:600 !important; letter-spacing:-.008em !important; font-family:var(--f-body) !important; }
+html.ux117 body:not(#_):not(#__) :is(.kpi-v, .k19-v, .t42-kpi > b, .p60-n, .m67-g article > b, .pz-v, .sc .n, .tb-big, .fx66-big) { font-weight:300 !important; letter-spacing:-.02em !important; }
+html.ux117 body:not(#_):not(#__) :is(.k19-l, .t42-kpi > span, .m67-g article > span, .dl span) { font-size:var(--u-t1) !important; font-weight:500 !important; color:var(--text-faint) !important; letter-spacing:.01em !important; }
+
+/* ---------- 3. Tarjetas, botones, campos, tablas: una sola familia ---------- */
+html.ux117 body:not(#_):not(#__) :is(.card, .kpi, .m67, .hoy57-acc) { background:var(--o-card) !important; border-radius:var(--u-r2) !important; box-shadow:var(--o-card-sh) !important; border:0 !important; }
+html.ux117 body:not(#_):not(#__) :is(.card, .m67)::before { display:none !important; }
+html.ux117 body:not(#_):not(#__) .btn { border-radius:999px !important; min-height:40px; font-weight:600 !important; font-size:var(--u-t2) !important; box-shadow:none !important; }
+html.ux117 body:not(#_):not(#__) .btn.small { min-height:36px; }
+html.ux117 body:not(#_):not(#__) .btn.primary { background:var(--u-brand) !important; color:var(--u-on-brand) !important; border:0 !important; }
+html.ux117:root:not([data-sol95="1"]) body:not(#_):not(#__) .btn.primary { background:var(--u-gold) !important; color:#1A1408 !important; border:0 !important; }
+html.ux117 body:not(#_):not(#__) .sidebar .btn.primary { background:var(--u-gold) !important; color:#1A1408 !important; }
+html.ux117 body:not(#_):not(#__) .btn.ghost { background:var(--surface-2) !important; border:0 !important; color:var(--text) !important; }
+html.ux117 body:not(#_):not(#__) .btn.ghost:hover { background:var(--surface-3) !important; }
+html.ux117 body:not(#_):not(#__) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea) { border-radius:10px !important; border:1px solid var(--border-strong) !important; background-color:var(--surface) !important; min-height:44px; }
+html.ux117 body:not(#_):not(#__) .dtable th { font:600 var(--u-t1)/1.2 var(--f-body) !important; letter-spacing:.04em !important; text-transform:none !important; color:var(--text-faint) !important; }
+html.ux117 body:not(#_):not(#__) .dtable td { border-color:var(--sep) !important; }
+html.ux117 body:not(#_):not(#__) .empty { font-family:var(--f-body) !important; font-style:normal !important; background:transparent !important; border:1px dashed var(--border-strong) !important; border-radius:var(--u-r2) !important; color:var(--text-faint) !important; font-size:var(--u-t2) !important; }
+html.ux117 body:not(#_):not(#__) :is(.pill, .badge, .chip) { border-radius:999px !important; }
+
+/* ---------- 4. Cabecera: sin portada, título y contenido de una vez ---------- */
+html.ux117 body:not(#_):not(#__) .topbar { --surface:inherit; --surface-2:inherit; --surface-3:inherit; --border:inherit; --border-strong:inherit; --text:inherit; --text-soft:inherit; --text-faint:inherit; --accent:inherit; --accent-soft:inherit; --good:inherit; --warn:inherit; --danger:inherit; --fill:inherit; --fill-2:inherit; --sep:inherit; }
+html.ux117 body:not(#_):not(#__) .subnav27[hidden] { display:none !important; }
+html.ux117 body:not(#_):not(#__) .topbar { background:var(--bg) !important; box-shadow:none !important; border:0 !important; border-radius:0 !important; overflow:visible !important; }
+html.ux117 body:not(#_):not(#__) .topbar::before, html.ux117 body:not(#_):not(#__) .topbar::after { display:none !important; }
+html.ux117 body:not(#_):not(#__) .o114-hero, html.ux117 body:not(#_):not(#__) .o114-hoja, html.ux117 body:not(#_):not(#__) .cinta60 { display:none !important; }
+html.ux117 body:not(#_):not(#__) #eyebrow27 { color:var(--accent) !important; }
+html.ux117 body:not(#_):not(#__) .topbar :is(#eyebrow27 svg, .ay98b, .vol100) { color:var(--text-faint) !important; stroke:var(--text-faint) !important; border-color:var(--border) !important; }
+html.ux117 body:not(#_):not(#__) .topbar .ay98b { background:var(--surface-2) !important; }
+html.ux117 body:not(#_):not(#__) .topbar .ay98b::before { color:var(--text-soft) !important; }
+html.ux117 body:not(#_):not(#__) .top-actions :is(.search-btn, .icon-btn) { background:var(--surface) !important; border:1px solid var(--border) !important; color:var(--text) !important; border-radius:12px !important; }
+html.ux117 body:not(#_):not(#__) .top-actions .search-btn :is(.lbl, kbd) { color:var(--text-faint) !important; }
+html.ux117 body:not(#_):not(#__) .top-actions :is(.search-btn, .icon-btn) svg { color:var(--text) !important; stroke:var(--text) !important; }
+html.ux117 body:not(#_):not(#__) .top-actions .sync { color:var(--text-soft) !important; background:var(--surface-2) !important; border:0 !important; border-radius:999px !important; }
+html.ux117 body:not(#_):not(#__) .top-actions .sl100::before, html.ux117 body:not(#_):not(#__) .top-actions .sl100::after { color:var(--text-faint) !important; }
+html.ux117 body:not(#_):not(#__) .top-actions .sl100[aria-pressed="true"]::before, html.ux117 body:not(#_):not(#__) .top-actions .sl100[aria-pressed="false"]::after { color:var(--text) !important; }
+html.ux117 body:not(#_):not(#__) .u117-menu svg { width:22px; height:22px; fill:none; stroke-width:1.8; stroke-linecap:round; }
+@media (max-width:760px) {
+  html.ux117 body:not(#_):not(#__) .topbar { padding:10px 16px 6px !important; margin:0 !important; position:sticky !important; top:0; z-index:30; background:color-mix(in srgb, var(--bg) 92%, transparent) !important; -webkit-backdrop-filter:blur(14px) !important; backdrop-filter:blur(14px) !important; }
+  html.ux117 body:not(#_):not(#__) #page-title { font-size:var(--u-t6) !important; line-height:1.05 !important; margin-top:2px !important; }
+  html.ux117 body:not(#_):not(#__) #page-sub { display:none !important; }
+  html.ux117 body:not(#_):not(#__) .topbar .top-actions { top:10px !important; right:16px !important; gap:6px !important; }
+  html.ux117 body:not(#_):not(#__) .topbar .top-actions :is(.search-btn, .icon-btn) { width:44px !important; height:44px !important; min-width:44px !important; min-height:44px !important; }
+  html.ux117 body:not(#_):not(#__) .topbar .top-actions :is(.sl100, #tema-btn) { display:none !important; }
+  html.ux117 body:not(#_):not(#__) .topbar .top-actions .sync { display:none !important; }
+  html.ux117 body:not(#_):not(#__) #eyebrow27 { max-width:calc(100% - 110px) !important; min-height:44px; }
+  /* En Hoy la banda de la finca hace de título */
+  html.ux117[data-vista="hoy"] body:not(#_):not(#__) .topbar { padding-bottom:0 !important; }
+  html.ux117[data-vista="hoy"] body:not(#_):not(#__) .topbar :is(#page-title, .subnav27) { display:none !important; }
+  html.ux117 body:not(#_):not(#__) .content { padding-top:8px !important; }
+}
+@media (min-width:761px) {
+  html.ux117 body:not(#_):not(#__) .topbar { margin:0 !important; padding:20px 32px 12px !important; border-bottom:1px solid var(--border) !important; }
+  html.ux117 body:not(#_):not(#__) #page-title { font-size:40px !important; line-height:1.05 !important; }
+}
+
+/* ---------- 5. Pestañas: control segmentado, todas visibles, sin deslizar ---------- */
+html.ux117 body:not(#_):not(#__) .subnav27 { background:var(--surface-2) !important; border:0 !important; box-shadow:none !important; padding:4px !important; border-radius:999px !important; }
+html.ux117 body:not(#_):not(#__) .subnav27 > button { color:var(--text-soft) !important; min-height:40px !important; font-size:var(--u-t2) !important; font-weight:500 !important; }
+html.ux117 body:not(#_):not(#__) .subnav27 > button.on { background:var(--surface) !important; color:var(--text) !important; font-weight:600 !important; box-shadow:0 1px 2px rgba(0,0,0,.14) !important; }
+html.ux117:root:not([data-sol95="1"]) body:not(#_):not(#__) .subnav27 > button.on { background:var(--border-strong) !important; color:var(--text) !important; }
+html.ux117 body:not(#_):not(#__) .subnav27 > button.on svg { color:var(--accent) !important; stroke:var(--accent) !important; }
+html.ux117 body:not(#_):not(#__) .content :is([role="tablist"], .tb-nav, .capas, .cs-tabs, .p27-tabs, .subnav, .seg) > button:is(.on, .active, [aria-selected="true"], [aria-pressed="true"]) { box-shadow:inset 0 -2px 0 var(--accent) !important; color:var(--text) !important; }
+@media (max-width:760px) {
+  html.ux117 body:not(#_):not(#__) .subnav27 { display:grid !important; grid-auto-flow:column; grid-auto-columns:1fr; width:100%; overflow:visible !important; -webkit-mask-image:none !important; mask-image:none !important; margin-top:10px !important; }
+  html.ux117 body:not(#_):not(#__) .subnav27 > button { padding:0 6px !important; justify-content:center; white-space:normal !important; line-height:1.15 !important; text-align:center; }
+  html.ux117 body:not(#_):not(#__) .subnav27 > button svg { display:none !important; }
+  html.ux117 body:not(#_):not(#__) .content :is(.tb-nav, .cs-tabs, .p27-tabs, .subnav):not(.subnav27) { display:grid !important; grid-template-columns:repeat(auto-fit, minmax(84px, 1fr)); gap:4px !important; padding:4px !important; background:var(--surface-2) !important; border:0 !important; border-radius:18px !important; overflow:visible !important; -webkit-mask-image:none !important; mask-image:none !important; }
+  html.ux117 body:not(#_):not(#__) .content :is(.tb-nav, .cs-tabs, .p27-tabs, .subnav):not(.subnav27) > button { min-height:40px !important; border-radius:14px !important; white-space:normal !important; line-height:1.15 !important; text-align:center; justify-content:center; padding:4px 6px !important; color:var(--text-soft) !important; font-size:13.5px !important; font-weight:500 !important; }
+  html.ux117 body:not(#_):not(#__) .content :is(.tb-nav, .cs-tabs, .p27-tabs, .subnav):not(.subnav27) > button:is(.on, .active, [aria-selected="true"], [aria-pressed="true"]) { background:var(--surface) !important; color:var(--text) !important; font-weight:600 !important; box-shadow:0 1px 2px rgba(0,0,0,.14) !important; }
+  html.ux117:root:not([data-sol95="1"]) body:not(#_):not(#__) .content :is(.tb-nav, .cs-tabs, .p27-tabs, .subnav):not(.subnav27) > button:is(.on, .active, [aria-selected="true"], [aria-pressed="true"]) { background:var(--border-strong) !important; }
+}
+
+/* ---------- 6. Barra inferior: Hoy · Cosecha · Registrar · Finca · Negocio ---------- */
+@media (max-width:900px) {
+  html.ux117 body:not(#_):not(#__) .tabbar { left:0 !important; right:0 !important; bottom:0 !important; border-radius:0 !important; border:0 !important; display:grid !important; grid-template-columns:repeat(5, 1fr); align-items:center;
+    background:var(--u-nav) !important; box-shadow:0 -10px 24px -16px rgba(0,0,0,.5) !important; padding:6px 6px calc(6px + env(safe-area-inset-bottom, 0px)) !important; height:auto !important; min-height:76px; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  html.ux117:root:not([data-sol95="1"]) body:not(#_):not(#__) .tabbar { border-top:1px solid var(--border) !important; }
+  html.ux117 body:not(#_):not(#__) .tabbar > button:not(.fab-tab) { display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:60px !important; height:auto !important; padding:0 !important; margin:0 !important; background:transparent !important; border:0 !important;
+    color:rgba(243,240,232,.66) !important; font:500 11.5px/1.1 var(--f-body) !important; letter-spacing:.01em; }
+  html.ux117 body:not(#_):not(#__) .tabbar > button:not(.fab-tab)::before { display:none !important; }
+  html.ux117 body:not(#_):not(#__) .tabbar .u117-pill { width:56px; height:30px; border-radius:999px; display:grid; place-items:center; transition:background-color .2s; }
+  html.ux117 body:not(#_):not(#__) .tabbar .u117-pill svg { width:24px !important; height:24px !important; fill:none !important; stroke:currentColor !important; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  html.ux117 body:not(#_):not(#__) .tabbar > button.active:not(.fab-tab) { color:#F3F0E8 !important; font-weight:600 !important; }
+  html.ux117 body:not(#_):not(#__) .tabbar > button.active .u117-pill { background:rgba(243,240,232,.13); }
+  html.ux117:root:not([data-sol95="1"]) body:not(#_):not(#__) .tabbar > button.active:not(.fab-tab) { color:var(--u-gold) !important; }
+  html.ux117:root:not([data-sol95="1"]) body:not(#_):not(#__) .tabbar > button.active .u117-pill { background:rgba(214,170,92,.16); }
+  html.ux117 body:not(#_):not(#__) .tabbar .fab-tab { justify-self:center; width:62px !important; height:62px !important; min-height:62px !important; border-radius:20px !important; margin:-22px auto 0 !important; flex:none !important;
+    background:var(--u-gold) !important; color:#1A1408 !important; border:4px solid var(--bg) !important; box-shadow:0 10px 22px -10px rgba(138,95,23,.8) !important; }
+  html.ux117 body:not(#_):not(#__) .tabbar .fab-tab svg { width:26px !important; height:26px !important; color:#1A1408 !important; stroke:#1A1408 !important; stroke-width:2.2; }
+  html.ux117 body:not(#_):not(#__) .content { padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+/* ---------- 7. Índice de Finca y Negocio ---------- */
+html.ux117 body:not(#_):not(#__) .u117-ind { position:fixed; inset:0; z-index:120; background:rgba(8,12,10,0); pointer-events:none; transition:background-color .2s; }
+html.ux117 body:not(#_):not(#__) .u117-ind.open { background:rgba(8,12,10,.48); pointer-events:auto; }
+html.ux117 body:not(#_):not(#__) .u117-sheet { position:absolute; left:0; right:0; bottom:0; max-height:86vh; overflow:auto; background:var(--surface); color:var(--text); border-radius:var(--u-r3) var(--u-r3) 0 0; padding:10px 16px calc(20px + env(safe-area-inset-bottom, 0px)); transform:translateY(100%); transition:transform .26s cubic-bezier(.2,.8,.2,1); box-shadow:0 -18px 40px -20px rgba(0,0,0,.5); }
+html.ux117 body:not(#_):not(#__) .u117-ind.open .u117-sheet { transform:none; }
+@media (prefers-reduced-motion:reduce) { html.ux117 body:not(#_):not(#__) .u117-sheet, html.ux117 body:not(#_):not(#__) .u117-ind { transition:none; } }
+@media (min-width:761px) { html.ux117 body:not(#_):not(#__) .u117-sheet { left:50%; right:auto; width:520px; bottom:24px; transform:translate(-50%, 110%); border-radius:var(--u-r3); } html.ux117 body:not(#_):not(#__) .u117-ind.open .u117-sheet { transform:translate(-50%, 0); } }
+html.ux117 body:not(#_):not(#__) .u117-grab { display:block; width:40px; height:4px; border-radius:2px; background:var(--border-strong); margin:0 auto 12px; }
+html.ux117 body:not(#_):not(#__) .u117-sheet header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+html.ux117 body:not(#_):not(#__) .u117-sheet h2 { font:400 var(--u-t6)/1.05 var(--f-title); letter-spacing:-.01em; margin:0; }
+html.ux117 body:not(#_):not(#__) .u117-x { width:44px; height:44px; border-radius:50%; border:0; background:var(--surface-2); color:var(--text); font-size:24px; line-height:1; cursor:pointer; }
+html.ux117 body:not(#_):not(#__) .u117-sheet section { margin-top:16px; }
+html.ux117 body:not(#_):not(#__) .u117-sheet h3 { font:600 var(--u-t1)/1.2 var(--f-body); letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); margin:0 0 6px 2px; }
+html.ux117 body:not(#_):not(#__) .u117-list { border:1px solid var(--border); border-radius:var(--u-r2); overflow:hidden; }
+html.ux117 body:not(#_):not(#__) .u117-row { display:flex; align-items:center; gap:12px; width:100%; min-height:56px; padding:8px 14px; background:transparent; border:0; color:var(--text); text-align:left; cursor:pointer; font:inherit; }
+html.ux117 body:not(#_):not(#__) .u117-row + .u117-row { border-top:1px solid var(--border); }
+html.ux117 body:not(#_):not(#__) .u117-row.on { background:var(--surface-2); }
+html.ux117 body:not(#_):not(#__) .u117-rt { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+html.ux117 body:not(#_):not(#__) .u117-rt b { font-size:var(--u-t3); font-weight:600; }
+html.ux117 body:not(#_):not(#__) .u117-rt small { font-size:13px; color:var(--text-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html.ux117 body:not(#_):not(#__) .u117-row svg, html.ux117 body:not(#_):not(#__) .u117-precio > svg { width:18px; height:18px; flex:none; fill:none; stroke:var(--text-faint); stroke-width:1.8; }
+html.ux117 body:not(#_):not(#__) .u117-precio { display:flex; align-items:center; gap:12px; width:100%; min-height:64px; margin-top:8px; padding:10px 14px; border-radius:var(--u-r2); border:0; cursor:pointer; background:var(--u-brand); color:var(--u-on-brand); text-align:left; font:inherit; }
+html.ux117 body:not(#_):not(#__) .u117-precio span { flex:1; display:flex; flex-direction:column; }
+html.ux117 body:not(#_):not(#__) .u117-precio small { font-size:var(--u-t1); opacity:.75; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+html.ux117 body:not(#_):not(#__) .u117-precio b { font-size:var(--u-t5); font-weight:300; letter-spacing:-.02em; }
+html.ux117 body:not(#_):not(#__) .u117-precio em { font-style:normal; font-size:13px; font-weight:600; color:#8FDBAE !important; } html.ux117 body:not(#_):not(#__) .u117-precio em.dn { color:#F6A898 !important; }
+html.ux117 body:not(#_):not(#__) .u117-precio > svg { stroke:rgba(243,240,232,.7); }
+
+/* ---------- 8. Hoy ---------- */
+html.ux117 body:not(#_):not(#__) .u117-hoy { display:grid; gap:24px; margin:0 0 24px; }
+html.ux117 body:not(#_):not(#__) .u117-band { position:relative; overflow:hidden; border-radius:var(--u-r3); background:var(--u-brand); color:var(--u-on-brand); padding:16px; box-shadow:0 14px 30px -18px rgba(13,30,22,.75); }
+html.ux117:not([data-sol95="1"]) body:not(#_):not(#__) .u117-band { background:linear-gradient(160deg, #1F3E2F, #16291F); box-shadow:0 0 0 1px rgba(214,170,92,.16), 0 14px 30px -18px rgba(0,0,0,.8); }
+html.ux117 body:not(#_):not(#__) .u117-band::after { content:''; position:absolute; left:0; right:0; top:0; height:1px; background:linear-gradient(90deg, transparent, #C69A4B, transparent); }
+html.ux117 body:not(#_):not(#__) .u117-cont { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+html.ux117 body:not(#_):not(#__) .u117-cont path { fill:none; stroke:rgba(214,170,92,.14); stroke-width:1; vector-effect:non-scaling-stroke; }
+html.ux117 body:not(#_):not(#__) .u117-bh { position:relative; }
+html.ux117 body:not(#_):not(#__) .u117-hi { margin:0; font:italic 400 var(--u-t5)/1.1 var(--f-title) !important; color:#D6AA5C !important; }
+html.ux117 body:not(#_):not(#__) .u117-hi span { font-style:normal; font-family:var(--f-body); font-size:var(--u-t2); color:rgba(243,240,232,.72); letter-spacing:0; }
+html.ux117 body:not(#_):not(#__) .u117-ctx { margin:4px 0 0; font-size:var(--u-t2) !important; color:rgba(243,240,232,.78) !important; line-height:1.4; max-width:none; }
+html.ux117 body:not(#_):not(#__) .u117-figs { position:relative; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin-top:20px; border-top:1px solid rgba(243,240,232,.14); padding-top:12px; }
+html.ux117 body:not(#_):not(#__) .u117-figs > button { display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:var(--u-tap); padding:0 0 0 12px; background:transparent; border:0; color:inherit; text-align:left; cursor:pointer; font:inherit; }
+html.ux117 body:not(#_):not(#__) .u117-figs > button:first-child { padding-left:0; }
+html.ux117 body:not(#_):not(#__) .u117-figs > button + button { border-left:1px solid rgba(243,240,232,.14); }
+html.ux117 body:not(#_):not(#__) .u117-figs span { font-size:11.5px !important; font-weight:600 !important; letter-spacing:.06em !important; text-transform:uppercase !important; color:rgba(243,240,232,.66) !important; }
+html.ux117 body:not(#_):not(#__) .u117-figs b { font-size:var(--u-t5) !important; font-weight:300 !important; color:#F3F0E8 !important; letter-spacing:-.02em; line-height:1.1; margin-top:2px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+html.ux117 body:not(#_):not(#__) .u117-figs b small { font-size:var(--u-t1); font-weight:500; opacity:.72; margin-left:2px; letter-spacing:0; }
+html.ux117 body:not(#_):not(#__) .u117-figs em { font-style:normal !important; font-size:var(--u-t1) !important; font-weight:600 !important; color:rgba(243,240,232,.7) !important; }
+html.ux117 body:not(#_):not(#__) .u117-figs em.up { color:#8FDBAE !important; } html.ux117 body:not(#_):not(#__) .u117-figs em.dn { color:#F6A898 !important; } html.ux117 body:not(#_):not(#__) .u117-figs em.wa { color:#E9C27C !important; }
+html.ux117 body:not(#_):not(#__) .u117-sh { display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 10px; }
+html.ux117 body:not(#_):not(#__) .u117-sh h2 { margin:0; font:600 var(--u-t4)/1.2 var(--f-body) !important; letter-spacing:-.01em; color:var(--text); }
+html.ux117 body:not(#_):not(#__) .u117-lk { min-height:var(--u-tap); margin:-14px -6px; padding:0 6px; background:none; border:0; color:var(--accent); font:500 var(--u-t2) var(--f-body); cursor:pointer; }
+html.ux117 body:not(#_):not(#__) .u117-card { background:var(--o-card); border-radius:var(--u-r2); box-shadow:var(--o-card-sh); overflow:hidden; }
+html.ux117 body:not(#_):not(#__) .u117-att { position:relative; display:flex; align-items:center; gap:12px; min-height:72px; padding:12px 14px; }
+html.ux117 body:not(#_):not(#__) .u117-att + .u117-att { border-top:1px solid var(--border); }
+html.ux117 body:not(#_):not(#__) .u117-att::before { content:''; position:absolute; left:0; top:14px; bottom:14px; width:3px; border-radius:0 3px 3px 0; }
+html.ux117 body:not(#_):not(#__) .u117-att.warn::before { background:var(--warn); } html.ux117 body:not(#_):not(#__) .u117-att.danger::before { background:var(--danger); }
+html.ux117 body:not(#_):not(#__) .u117-dot { width:36px; height:36px; border-radius:var(--u-r1); display:grid; place-items:center; flex:none; background:var(--surface-2); }
+html.ux117 body:not(#_):not(#__) .u117-dot svg { width:18px; height:18px; fill:none; stroke:var(--text-soft); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+html.ux117 body:not(#_):not(#__) .u117-att.warn .u117-dot { background:var(--warn-soft); } html.ux117 body:not(#_):not(#__) .u117-att.warn .u117-dot svg { stroke:var(--warn); }
+html.ux117 body:not(#_):not(#__) .u117-att.danger .u117-dot { background:var(--danger-soft); } html.ux117 body:not(#_):not(#__) .u117-att.danger .u117-dot svg { stroke:var(--danger); }
+html.ux117 body:not(#_):not(#__) .u117-tx { flex:1; min-width:0; line-height:1.3; }
+html.ux117 body:not(#_):not(#__) .u117-tx b { display:block; font-size:var(--u-t3); font-weight:600; color:var(--text); }
+html.ux117 body:not(#_):not(#__) .u117-tx span { display:block; font-size:var(--u-t2); color:var(--text-faint); margin-top:2px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+html.ux117 body:not(#_):not(#__) .u117-btn { position:relative; flex:none; min-height:40px; padding:0 14px; border-radius:999px; border:0; background:var(--surface-2); color:var(--text); font:600 var(--u-t2) var(--f-body); cursor:pointer; white-space:nowrap; }
+html.ux117 body:not(#_):not(#__) .u117-btn::after { content:''; position:absolute; inset:-4px; }
+html.ux117 body:not(#_):not(#__) .u117-btn.pri { background:var(--u-brand); color:var(--u-on-brand); }
+html.ux117:not([data-sol95="1"]) body:not(#_):not(#__) .u117-btn.pri { background:var(--u-gold); color:#1A1408; }
+html.ux117 body:not(#_):not(#__) .u117-ok { padding:16px; display:flex; flex-direction:column; gap:2px; } html.ux117 body:not(#_):not(#__) .u117-ok b { color:var(--good); } html.ux117 body:not(#_):not(#__) .u117-ok span { color:var(--text-faint); font-size:var(--u-t2); }
+html.ux117 body:not(#_):not(#__) .u117-ch { display:flex; align-items:baseline; justify-content:space-between; padding:14px 16px 0; }
+html.ux117 body:not(#_):not(#__) .u117-ch h3 { margin:0; font:600 var(--u-t3)/1.2 var(--f-body) !important; color:var(--text); }
+html.ux117 body:not(#_):not(#__) .u117-ch span { font-size:var(--u-t2); color:var(--text-faint); font-variant-numeric:tabular-nums; }
+html.ux117 body:not(#_):not(#__) .u117-chart { display:block; width:100%; height:auto; padding:6px 8px 8px; box-sizing:border-box; }
+html.ux117 body:not(#_):not(#__) .u117-chart text { font-family:var(--f-body); font-variant-numeric:tabular-nums; }
+html.ux117 body:not(#_):not(#__) .u117-gr { stroke:var(--sep); stroke-width:1; } html.ux117 body:not(#_):not(#__) .u117-ax { fill:var(--text-faint); font-size:11px; }
+html.ux117 body:not(#_):not(#__) .u117-b { fill:var(--u-bar); } html.ux117 body:not(#_):not(#__) .u117-b.u { fill:url(#u117g); }
+html.ux117 body:not(#_):not(#__) .u117-ref { stroke:var(--text-soft); stroke-width:1; stroke-dasharray:3 3; }
+html.ux117 body:not(#_):not(#__) .u117-rt, html.ux117 body:not(#_):not(#__) .u117-lb { paint-order:stroke; stroke:var(--o-card); stroke-width:4px; stroke-linejoin:round; }
+html.ux117 body:not(#_):not(#__) .u117-rt { fill:var(--text-soft); font-size:11px; font-weight:600; } html.ux117 body:not(#_):not(#__) .u117-lb { fill:var(--text); font-size:11.5px; font-weight:700; }
+html.ux117 body:not(#_):not(#__) .u117-vacio { padding:16px; margin:0; color:var(--text-faint); font-size:var(--u-t2); }
+/* lo que ya dicen la banda y la barra no se repite */
+@media (max-width:760px) {
+  html.ux117 body:not(#_):not(#__) #view-hoy :is(.h46-cab, .h46-kpis, .hoy57-acc) { display:none !important; }
+  html.ux117 body:not(#_):not(#__) #view-hoy #m67 { display:block !important; }
+}
+@media (min-width:761px) {
+  html.ux117 body:not(#_):not(#__) .u117-hoy { grid-template-columns:repeat(12, 1fr); gap:16px; }
+  html.ux117 body:not(#_):not(#__) .u117-band { grid-column:span 12; padding:20px 24px; }
+  html.ux117 body:not(#_):not(#__) .u117-band .u117-figs { max-width:780px; }
+  html.ux117 body:not(#_):not(#__) .u117-figs b { font-size:var(--u-t6) !important; }
+  html.ux117 body:not(#_):not(#__) .u117-hi { font-size:var(--u-t6) !important; }
+  html.ux117 body:not(#_):not(#__) .u117-att-s { grid-column:span 5; } html.ux117 body:not(#_):not(#__) .u117-cos { grid-column:span 7; }
+  html.ux117 body:not(#_):not(#__) .u117-hoy > .u117-blk:only-of-type, html.ux117 body:not(#_):not(#__) .u117-hoy > .u117-blk:not(.u117-att-s):not(.u117-cos) { grid-column:span 5; }
+  html.ux117 body:not(#_):not(#__) #view-hoy .h46-cab { display:none !important; }
+}
+
+/* ---------- 9. Registrar: lo frecuente arriba, sin repetir ---------- */
+html.ux117 body:not(#_):not(#__) .cr57:not(.u117-q):not(.buscando) .cr57-g .u117-dup { display:none !important; }
+html.ux117 body:not(#_):not(#__) .cr57:not(.u117-q):not(.buscando) .cr57-g.u117-vac { display:none !important; }
+html.ux117 body:not(#_):not(#__) .cr57-q { border-radius:999px !important; border:0 !important; background:var(--surface-2) !important; box-shadow:none !important; min-height:var(--u-tap); }
+html.ux117 body:not(#_):not(#__) .cr57-q input:not(#_):not([type=checkbox]) { border:0 !important; background:transparent !important; min-height:0 !important; box-shadow:none !important; outline:none !important; }
+html.ux117 body:not(#_):not(#__) .cr57-big { display:grid !important; grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:8px !important; }
+html.ux117 body:not(#_):not(#__) .cr57-big > button { border-radius:var(--u-r2) !important; min-height:104px; text-align:left !important; align-items:flex-start !important; background:var(--bg) !important; border:1px solid var(--border) !important; box-shadow:none !important; }
+html.ux117 body:not(#_):not(#__) .cr57-big > button:first-child { background:var(--u-brand) !important; border-color:var(--u-brand) !important; color:var(--u-on-brand) !important; }
+html.ux117 body:not(#_):not(#__) .cr57-big > button:first-child :is(b, small) { color:var(--u-on-brand) !important; }
+html.ux117 body:not(#_):not(#__) .cr57-big > button:first-child small { opacity:.75; }
+html.ux117 body:not(#_):not(#__) .cr57-big > button:first-child :is(i, svg) { color:#D6AA5C !important; stroke:#D6AA5C !important; background:transparent !important; box-shadow:none !important; }
+html.ux117 body:not(#_):not(#__) .cr57-big > button i { background:transparent !important; box-shadow:none !important; }
+html.ux117 body:not(#_):not(#__) .cr57-l > button { min-height:56px; }
+
+/* ---------- 10. Computador: menú lateral sobrio ---------- */
+@media (min-width:901px) {
+  html.ux117 body:not(#_):not(#__) .sidebar { background:var(--u-nav) !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; }
+  html.ux117:root:not([data-sol95="1"]) body:not(#_):not(#__) .sidebar { border-right:1px solid var(--border) !important; }
+  html.ux117 body:not(#_):not(#__) .sidebar .nav-item.active { background:rgba(243,240,232,.09) !important; box-shadow:inset 3px 0 0 var(--u-gold) !important; }
+  html.ux117 body:not(#_):not(#__) .sidebar .sec95 { color:rgba(214,170,92,.8) !important; font:600 11.5px/1.2 var(--f-body) !important; letter-spacing:.1em !important; text-transform:uppercase !important; }
+}
+
+/* subnavegación con 5 o más páginas: rejilla de 3, todas a la vista */
+@media (max-width:760px) {
+  html.ux117 body:not(#_):not(#__) .subnav27:has(> button:nth-child(5)) { grid-auto-flow:row !important; grid-template-columns:repeat(3, minmax(0, 1fr)) !important; border-radius:18px !important; }
+  html.ux117 body:not(#_):not(#__) .subnav27:has(> button:nth-child(5)) > button { border-radius:14px !important; }
+}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -37330,6 +37584,179 @@ function seccionObs115() { const O = observaciones115(); if (!O.length) return '
 (function () { if (typeof pintarWa32 !== 'function') return; const base = pintarWa32; pintarWa32 = function () { const r = base.apply(this, arguments); try { const sec = document.getElementById('view-hoy'); if (!sec) return r; const O = observaciones115(); let el = sec.querySelector('.r115-hoy');
       if (!O.length) { if (el) el.remove(); return r; } const [t, d] = O[0]; const html = `<div class="wa32-c r115-c"><span class="r115-i">!</span><div><b>${O.length === 1 ? esc(pn115(d.resumen.nombre)) + ' dejó una observación' : O.length + ' recolectores dejaron observaciones'}</b><span>«${esc(String(d.respuesta || '').slice(0, 70))}»</span></div><button class="btn primary small" onclick="${O.length === 1 ? `observacion115('${t}')` : 'centroWa115()'}">Revisar</button></div>`;
       if (!el) { el = document.createElement('div'); el.className = 'r115-hoy'; sec.insertAdjacentElement('afterbegin', el); } if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; } } catch (e) {} return r; }; })();
+
+/* ================= v117 · Experiencia «Bitácora» =================
+   Rediseño por método UX (diagnóstico del 22 dic): la app se ordena por lo que se hace, no por módulos.
+   1. Arquitectura: cuatro lugares (Hoy, Cosecha, Finca, Negocio) y un solo botón de Registrar; nombres coherentes.
+   2. Barra inferior con esos cuatro lugares; Finca y Negocio abren su índice. Menú y ajustes en la cabecera.
+   3. Sin portada a pantalla completa: cada pantalla abre con su título y su contenido.
+   4. Hoy: banda de la finca con tres cifras, «Necesita su atención» (de las prioridades de la app), cereza por día
+      con escala y promedio, y mercado.
+   5. Registrar sin opciones repetidas.
+   Solo cambia la presentación y la navegación: ningún dato, cálculo, Firebase ni rutina de precios cambia. */
+(function () { try { document.documentElement.classList.add('ux117'); } catch (e) {} })();
+
+/* ---------- 1. Arquitectura de la información ---------- */
+const SEC117 = { hoy: 'Hoy', cos: 'Cosecha', fin: 'Finca', neg: 'Negocio', emp: 'Administración' };
+const LUGARES117 = [
+  { k: 'hoy', t: 'Hoy', ic: 'hoy', areas: ['inicio'] },
+  { k: 'cos', t: 'Cosecha', ic: 'cosecha', areas: ['cosecha', 'personal'] },
+  { k: 'fin', t: 'Finca', ic: 'finca', areas: ['cultivo', 'labores', 'poscosecha', 'bodega', 'finca'] },
+  { k: 'neg', t: 'Negocio', ic: 'negocio', areas: ['comercial', 'finanzas', 'reportes'] },
+  { k: 'emp', t: 'Administración', ic: 'ajustes', areas: ['admin'] }];
+(function () {
+  try {
+    if (typeof AREAS27 === 'undefined') return;
+    Object.keys(SEC95).forEach(k => delete SEC95[k]); Object.assign(SEC95, SEC117);
+    const sec = {}; LUGARES117.forEach(L => L.areas.forEach(a => sec[a] = L.k));
+    const titulos = { inicio: 'Resumen del día', cultivo: 'Cultivo y lotes', labores: 'Labores y órdenes', poscosecha: 'Beneficio', bodega: 'Bodega y activos', finca: 'Predio y legal', comercial: 'Ventas', finanzas: 'Finanzas', reportes: 'Reportes', admin: 'Administración', cosecha: 'Cosecha', personal: 'Personal' };
+    const orden = LUGARES117.flatMap(L => L.areas);
+    const nuevo = orden.map(k => AREAS27.find(a => a.k === k)).filter(Boolean).map(a => Object.assign({}, a, { s: sec[a.k], t: titulos[a.k] || a.t }));
+    AREAS27.forEach(a => { if (!nuevo.find(n => n.k === a.k)) nuevo.push(Object.assign({}, a, { s: 'emp' })); });
+    AREAS27.splice(0, AREAS27.length, ...nuevo);
+    nombres117();
+  } catch (e) { try { dlog('✗ arquitectura 117: ' + e.message, 'err'); } catch (x) {} }
+})();
+function nombres117() { try {
+    const T = (v, t, c) => { if (VISTAS[v]) VISTAS[v].t = t; if (c) CORTO27[v] = c; };
+    T('comercial', 'Ventas de café', 'Ventas'); T('finanzas', 'Finanzas', 'Finanzas'); T('planeacion', 'Plan y órdenes', 'Plan y órdenes');
+    T('gestion', 'Finca y lotes', 'Finca y lotes'); 
+    T('taza', 'Pedidos y canales', 'Pedidos'); T('legal', 'Predio y cumplimiento', 'Predio'); T('operacion', 'Registro de labores', 'Labores');
+  } catch (e) {} }
+function lugar117(v) { v = v || (typeof vistaActual === 'string' ? vistaActual : 'hoy'); const a = (typeof AREAS27 !== 'undefined' ? AREAS27 : []).find(x => (x.v || []).includes(v)); return a ? a.s : 'hoy'; }
+
+/* ---------- íconos propios (trazo fino, misma familia) ---------- */
+const IC117 = {
+  hoy: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+  cosecha: '<circle cx="8.5" cy="15" r="4"/><circle cx="15.5" cy="15" r="4"/><path d="M12 11c0-3 1-5 4-7M12 11c-.5-2.5-2-4-4.5-4.5"/>',
+  finca: '<path d="M3 19c3-6 6-9 9-9s6 3 9 9M7 19c1.5-3 3-4.5 5-4.5s3.5 1.5 5 4.5M3 19h18"/>',
+  negocio: '<path d="M4 19h16M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/>',
+  ajustes: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+  mas: '<path d="M12 5v14M5 12h14"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  dinero: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  alerta: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.5"/>',
+  hoja: '<path d="M12 21v-8M12 13c0-4 3-7 8-7 0 5-3 8-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 6 7 5.5z"/>'
+};
+const ic117 = (k, c) => `<svg viewBox="0 0 24 24" aria-hidden="true"${c ? ` class="${c}"` : ''}>${IC117[k] || ''}</svg>`;
+
+/* ---------- 2. Barra inferior y cabecera ---------- */
+function tabbar117() {
+  const tb = document.querySelector('.tabbar'); if (!tb || tb.dataset.u117) return; tb.dataset.u117 = '1';
+  const fab = tb.querySelector('.fab-tab');
+  const b = (k, t, ic, on) => `<button type="button" data-l117="${k}" onclick="${on}"><span class="u117-pill">${ic117(ic)}</span><span class="u117-tl">${t}</span></button>`;
+  tb.innerHTML = b('hoy', 'Hoy', 'hoy', "ir('hoy')") + b('cos', 'Cosecha', 'cosecha', "ir('panel')") + '<i class="u117-fabslot"></i>' + b('fin', 'Finca', 'finca', "indice117('fin')") + b('neg', 'Negocio', 'negocio', "indice117('neg')");
+  if (fab) { fab.removeAttribute('data-nav'); tb.replaceChild(fab, tb.querySelector('.u117-fabslot')); fab.setAttribute('aria-label', 'Registrar'); }
+  marcar117();
+}
+function marcar117() { const L = lugar117(); document.querySelectorAll('.tabbar [data-l117]').forEach(x => { const on = x.dataset.l117 === L; x.classList.toggle('active', on); x.toggleAttribute('aria-current', on); }); document.documentElement.dataset.lugar117 = L; }
+function cabecera117() {
+  const ta = document.querySelector('.topbar .top-actions'); if (!ta || document.getElementById('u117-menu')) return;
+  const m = document.createElement('button'); m.type = 'button'; m.id = 'u117-menu'; m.className = 'icon-btn u117-menu'; m.setAttribute('aria-label', 'Menú, ajustes y Día o Noche'); m.title = 'Menú y ajustes'; m.innerHTML = ic117('menu');
+  m.onclick = () => { try { abrirMas(); } catch (e) {} }; ta.appendChild(m);
+}
+
+/* ---------- índice de Finca y Negocio (hoja inferior) ---------- */
+function indice117(k) {
+  const L = LUGARES117.find(x => x.k === k); if (!L) return;
+  const areas = (typeof AREAS27 !== 'undefined' ? AREAS27 : []).filter(a => a.s === k);
+  let o = document.getElementById('u117-ind'); if (!o) { o = document.createElement('div'); o.id = 'u117-ind'; o.className = 'u117-ind'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.onclick = e => { if (e.target === o) cerrar117(); }; document.body.appendChild(o); }
+  o.setAttribute('aria-label', L.t);
+  const fila = v => VISTAS[v] ? `<button type="button" class="u117-row${v === vistaActual ? ' on' : ''}" onclick="cerrar117();ir('${v}')"><span class="u117-rt"><b>${esc(CORTO27[v] || VISTAS[v].t)}</b><small>${esc(String(VISTAS[v].s || '').split(/[,.]/)[0])}</small></span>${ic117('chev')}</button>` : '';
+  o.innerHTML = `<div class="u117-sheet"><i class="u117-grab"></i><header><h2>${esc(L.t)}</h2><button type="button" class="u117-x" onclick="cerrar117()" aria-label="Cerrar">×</button></header>
+    ${k === 'neg' ? precioFila117() : ''}
+    ${(() => { const solos = areas.filter(a => (a.v || []).filter(v => VISTAS[v]).length === 1), grupos = areas.filter(a => (a.v || []).filter(v => VISTAS[v]).length > 1);
+      return (solos.length ? `<section><div class="u117-list">${solos.map(a => fila(a.v.find(v => VISTAS[v]))).join('')}</div></section>` : '') + grupos.map(a => `<section><h3>${esc(a.t)}</h3><div class="u117-list">${a.v.map(fila).join('')}</div></section>`).join(''); })()}</div>`;
+  document.documentElement.classList.add('u117-ind-on'); requestAnimationFrame(() => o.classList.add('open'));
+}
+function cerrar117() { const o = document.getElementById('u117-ind'); if (o) o.classList.remove('open'); document.documentElement.classList.remove('u117-ind-on'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.documentElement.classList.contains('u117-ind-on')) cerrar117(); });
+function precioFila117() { let M = {}; try { M = mercado67() || {}; } catch (e) {} if (!M.v) return '';
+  const H = (M.historial || []).map(h => n0(h.v)).filter(v => v > 0); const d = H.length > 1 ? H[H.length - 1] - H[H.length - 2] : 0;
+  return `<button type="button" class="u117-precio" onclick="cerrar117();ir('hoy');setTimeout(()=>{const m=document.getElementById('m67');m&&m.scrollIntoView({behavior:'smooth'})},120)"><span><small>Precio interno FNC · carga</small><b>$${num(Math.round(M.v))}</b></span>${d ? `<em class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '▲' : '▼'} $${num(Math.round(Math.abs(d)))}</em>` : ''}${ic117('chev')}</button>`; }
+
+/* ---------- 3. Sin portada a pantalla completa ---------- */
+(function () {
+  try {
+    if (typeof portada114 === 'function') portada114 = function () { document.documentElement.dataset.portada = ''; const h = document.getElementById('o114-hero'); if (h) h.innerHTML = ''; };
+    if (typeof heroHoy114 === 'function') heroHoy114 = function () { const h = document.getElementById('o114-hero'); if (h) h.innerHTML = ''; };
+    if (typeof hojaHoy114 === 'function') hojaHoy114 = function () { const s = document.getElementById('o114-hoja'); if (s) s.remove(); };
+  } catch (e) {}
+})();
+
+/* ---------- 4. Hoy: banda de la finca, atención, cosecha y mercado ---------- */
+const movil117 = () => window.matchMedia('(max-width:760px)').matches;
+function corto117(v) { v = n0(v); const a = Math.abs(v); if (a >= 1e6) return '$' + num(redondear(v / 1e6, a >= 1e7 ? 1 : 2)) + '<small>M</small>'; if (a >= 1e3) return '$' + num(Math.round(v / 1e3)) + '<small>mil</small>'; return '$' + num(Math.round(v)); }
+function kgDia117(n) { const m = new Map(); (registros || []).forEach(r => { const f = String(r.fecha || '').slice(0, 10); if (f) m.set(f, (m.get(f) || 0) + n0(r.kg)); }); return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-n); }
+function barras117(D, W, H) {
+  if (D.length < 2) return '<p class="u117-vacio">La gráfica aparece cuando haya cosecha registrada en más de un día.</p>';
+  const L = 34, R = 8, T = 20, B = 22, w = W - L - R, h = H - T - B, mx0 = Math.max(...D.map(d => d[1]), 1);
+  const paso = mx0 > 800 ? 500 : mx0 > 400 ? 250 : mx0 > 160 ? 100 : 50; const mx = Math.ceil(mx0 / paso) * paso; const y = v => T + h - v / mx * h, bw = w / D.length;
+  const prom = D.reduce((s, d) => s + d[1], 0) / D.length; let g = '';
+  for (let t = 0; t <= mx; t += paso) g += `<line class="u117-gr" x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}"/><text class="u117-ax" x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${num(t)}</text>`;
+  D.forEach((d, i) => { const ult = i === D.length - 1; g += `<rect class="u117-b${ult ? ' u' : ''}" x="${(L + i * bw + bw * .17).toFixed(1)}" y="${y(d[1]).toFixed(1)}" width="${(bw * .66).toFixed(1)}" height="${Math.max(0, h * d[1] / mx).toFixed(1)}" rx="2"><title>${esc(fechaCorta(d[0]))}: ${num(redondear(d[1], 1))} kg</title></rect>`;
+    if (ult) g += `<text class="u117-lb" x="${(L + i * bw + bw / 2).toFixed(1)}" y="${(y(d[1]) - 6).toFixed(1)}" text-anchor="middle">${num(Math.round(d[1]))}</text>`; });
+  [0, Math.floor((D.length - 1) / 2), D.length - 1].forEach(i => g += `<text class="u117-ax" x="${(L + i * bw + bw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(fechaCorta(D[i][0]))}</text>`);
+  g += `<line class="u117-ref" x1="${L}" x2="${W - R}" y1="${y(prom)}" y2="${y(prom)}"/><text class="u117-rt" x="${L + 4}" y="${y(prom) - 5}">promedio ${num(Math.round(prom))} kg</text>`;
+  return `<svg class="u117-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cereza por día, últimos ${D.length} días con cosecha"><defs><linearGradient id="u117g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--u-gold)"/><stop offset="1" stop-color="var(--u-gold-ink)"/></linearGradient></defs>${g}</svg>`;
+}
+function atencion117(C) {
+  const it = [];
+  if (n0(C.rec) > 0) it.push({ sev: 'warn', ic: 'dinero', t: 'Pagar a los recolectores', s: (C.nRec ? C.nRec + ' persona' + (C.nRec === 1 ? '' : 's') + ' · ' : '') + '$' + num(Math.round(C.rec)) + ' sin liquidar', b: 'Liquidar', pri: true, fn: () => { try { hacer57('pago'); } catch (e) { ir('panel'); } } });
+  const filas = [...document.querySelectorAll('#hoy-alertas .alert-row')];
+  filas.forEach(r => { if (it.length >= 3) return; const sv = r.querySelector('.sev'); const sev = sv && sv.classList.contains('danger') ? 'danger' : sv && sv.classList.contains('warn') ? 'warn' : 'info';
+    const tx = r.querySelector('.tx'); if (!tx) return; const bEl = tx.querySelector('b'); const tit = (bEl ? bEl.textContent : tx.textContent).replace(/\s+/g, ' ').trim(); let resto = tx.textContent.replace(/\s+/g, ' ').trim().slice(tit.length).replace(/^[\s,.·:]+/, '');
+    resto = resto.charAt(0).toUpperCase() + resto.slice(1); const btn = r.querySelector('button.btn'); const lbl = btn ? btn.textContent.trim() : 'Ver';
+    it.push({ sev, ic: sev === 'info' ? 'info' : 'alerta', t: tit, s: resto, b: lbl === 'Abrir' ? 'Ver' : lbl, fn: () => { if (btn) btn.click(); else r.click(); } }); });
+  return { it, total: filas.length + (n0(C.rec) > 0 ? 1 : 0) };
+}
+let acc117 = [];
+function hoy117() {
+  const v = document.getElementById('view-hoy'); if (!v || typeof datosCargados === 'undefined' || !datosCargados) return;
+  let C = {}, M = {}; try { C = cifrasHoy46() || {}; } catch (e) {} try { M = mercado67() || {}; } catch (e) {}
+  const D = kgDia117(14); const hoyF = hoyLocal(); const kHoy = D.length && D[D.length - 1][0] === hoyF ? D[D.length - 1][1] : 0; const kAyer = D.length > 1 && D[D.length - 1][0] === hoyF ? D[D.length - 2][1] : 0;
+  const nHoy = new Set((registros || []).filter(r => r.fecha === hoyF).map(r => r.trabajadorId)).size;
+  const H = (M.historial || []).map(h => n0(h.v)).filter(x => x > 0); const dP = H.length > 1 ? H[H.length - 1] - H[H.length - 2] : 0;
+  let fin = null; try { fin = fincasActivas()[0]; } catch (e) {} let ctx = ''; try { ctx = cosechaEnCurso46(); } catch (e) {}
+  const A = atencion117(C); acc117 = A.it.map(x => x.fn);
+  const pc = kAyer ? (kHoy / kAyer - 1) * 100 : null;
+  const cont = `<svg class="u117-cont" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<path d="M-10 ${40 + i * 22} C 80 ${10 + i * 22}, 160 ${80 + i * 20}, 250 ${44 + i * 22} S 380 ${20 + i * 24}, 420 ${60 + i * 20}"/>`).join('')}</svg>`;
+  let s = document.getElementById('u117-hoy'); if (!s) { s = document.createElement('div'); s.id = 'u117-hoy'; s.className = 'u117-hoy'; }
+  if (s.parentNode !== v || v.firstChild !== s) v.insertBefore(s, v.firstChild);
+  s.innerHTML = `<section class="u117-band">${cont}<div class="u117-bh"><p class="u117-hi">${esc(saludo())}${fin ? '<span> · ' + esc(fin.nombre) + '</span>' : ''}</p><p class="u117-ctx">${ctx}</p></div>
+      <div class="u117-figs">
+        <button type="button" onclick="ir('panel')"><span>Cereza hoy</span><b>${num(Math.round(kHoy))}<small>kg</small></b>${pc != null ? `<em class="${pc >= 0 ? 'up' : 'dn'}">${pc >= 0 ? '▲' : '▼'} ${num(Math.round(Math.abs(pc)))} % vs. ayer</em>` : `<em>${nHoy ? nHoy + ' recolectores' : 'sin pesadas hoy'}</em>`}</button>
+        <button type="button" onclick="try{hacer57('pago')}catch(e){ir('panel')}"><span>Por pagar</span><b>${corto117(C.rec)}</b><em class="wa">${n0(C.nRec) ? C.nRec + ' persona' + (C.nRec === 1 ? '' : 's') : 'al día'}</em></button>
+        <button type="button" onclick="indice117('neg')"><span>FNC carga</span><b>${M.v ? corto117(M.v) : '—'}</b>${dP ? `<em class="${dP >= 0 ? 'up' : 'dn'}">${dP >= 0 ? '▲' : '▼'} $${num(Math.round(Math.abs(dP)))}</em>` : `<em>${M.fecha ? esc(fechaCorta(String(M.fecha).slice(0, 10))) : ''}</em>`}</button>
+      </div></section>
+    ${A.it.length ? `<section class="u117-blk u117-att-s"><div class="u117-sh"><h2>Necesita su atención</h2>${A.total > A.it.length ? `<button type="button" class="u117-lk" onclick="const c=document.querySelector('#hoy-alertas');c&&c.closest('.card').scrollIntoView({behavior:'smooth'})">${A.total} en total</button>` : ''}</div>
+      <div class="u117-card">${A.it.map((x, i) => `<div class="u117-att ${x.sev}"><span class="u117-dot">${ic117(x.ic)}</span><div class="u117-tx"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div><button type="button" class="u117-btn${x.pri ? ' pri' : ''}" onclick="acc117[${i}]()">${esc(x.b)}</button></div>`).join('')}</div></section>`
+      : `<section class="u117-blk"><div class="u117-card u117-ok"><b>Todo al día</b><span>No hay pagos, órdenes atrasadas ni alertas de sanidad pendientes.</span></div></section>`}
+    <section class="u117-blk u117-cos"><div class="u117-sh"><h2>Cosecha</h2><button type="button" class="u117-lk" onclick="ir('panel')">Ir a Cosecha</button></div>
+      <div class="u117-card"><div class="u117-ch"><h3>Cereza por día</h3><span>esta semana ${num(Math.round(n0(C.kSem)))} kg</span></div>${movil117() ? barras117(D, 380, 168) : barras117(D, 660, 236)}</div></section>`;
+}
+(function () {
+  const _r = renderHoy; renderHoy = function () { const r = _r.apply(this, arguments); try { hoy117(); } catch (e) { try { dlog('✗ hoy 117: ' + e.message, 'err'); } catch (x) {} } return r; };
+})();
+
+/* ---------- 5. Registrar sin opciones repetidas ---------- */
+(function () {
+  if (typeof centroRegistro57 !== 'function') return;
+  const _c = centroRegistro57; centroRegistro57 = function () { const r = _c.apply(this, arguments);
+    try { const o = document.getElementById('cr57'); if (o) { const top = new Set([...o.querySelectorAll('.cr57-big [data-k]')].map(b => b.dataset.k)); o.querySelectorAll('.cr57-g [data-k]').forEach(b => b.classList.toggle('u117-dup', top.has(b.dataset.k))); o.querySelectorAll('.cr57-g').forEach(g => g.classList.toggle('u117-vac', ![...g.querySelectorAll('[data-k]')].some(b => !b.classList.contains('u117-dup')))); } } catch (e) {}
+    return r; };
+  try { if (window.abrirRegistrar === _c) { window.abrirRegistrar = centroRegistro57; abrirRegistrar = centroRegistro57; } } catch (e) {}
+  if (typeof filtrar57 === 'function') { const _f = filtrar57; filtrar57 = function (q) { const o = document.getElementById('cr57'); if (o) o.classList.toggle('u117-q', !!String(q || '').trim()); return _f.apply(this, arguments); }; }
+})();
+
+/* ---------- arranque ---------- */
+(function () {
+  const _sv = showView; showView = function () { const r = _sv.apply(this, arguments); try { marcar117(); cerrar117(); } catch (e) {} return r; };
+  const ini = () => { try { nombres117(); tabbar117(); cabecera117(); marcar117(); } catch (e) { try { dlog('✗ inicio 117: ' + e.message, 'err'); } catch (x) {} } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ini); else ini();
+})();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
