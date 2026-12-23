@@ -1,0 +1,15 @@
+/* ================= v120 · Formas de pago (sistema «Bitácora») ================= */
+.p120-seg { margin:6px 0 14px; }
+.p120-in { width:120px; text-align:right; }
+.p120-t td { vertical-align:middle; }
+.p120-tr { margin-top:6px; font-size:12.5px; background:none; border:0; padding:0; color:var(--accent); font-weight:600; cursor:pointer; text-decoration:underline; }
+.p120-lista { display:flex; flex-direction:column; gap:8px; margin:6px 0 12px; }
+.p120-f { display:grid; grid-template-columns:1fr auto auto; grid-template-areas:"b e x" "s s x"; gap:2px 12px; align-items:center; padding:10px 14px; border-radius:var(--u-r2, 14px); background:var(--surface-2); border:1px solid var(--border); }
+.p120-f b { grid-area:b; font-size:var(--u-t2, 14px); color:var(--text); } .p120-f span { grid-area:s; font-size:13px; color:var(--text-soft); }
+.p120-f em { grid-area:e; font-style:normal; font-weight:600; color:var(--accent); } .p120-f .btn { grid-area:x; }
+.p120-nueva { margin-top:12px; padding-top:12px; border-top:1px solid var(--sep); }
+.p120-nueva h4 { margin:0 0 6px; font-size:var(--u-t2, 14px); font-weight:600; color:var(--text-faint); letter-spacing:.04em; text-transform:uppercase; }
+.p120-btn { justify-content:flex-end; } .p120-btn .btn { min-height:var(--u-tap, 48px); }
+.p120-pp h5 span { color:var(--accent); }
+@media (max-width: 700px) { .p120-in { width:100%; } }
+.modal-box [hidden] { display:none !important; }
