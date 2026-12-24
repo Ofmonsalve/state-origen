@@ -30,6 +30,15 @@ Este repositorio guarda **el programa**, no los datos de la finca.
 - **Fuera de Claude** (GitHub Pages), la app usa una base de datos propia en **Firebase**: Firestore para los datos e inicio de sesión con Google. Cada cuenta guarda en `usuarios/{uid}/...` con la misma estructura de documentos que en Claude, y funciona sin señal en el campo: los cambios se sincronizan al volver la conexión.
 - Sin `firebase-config.js` configurado, o eligiendo "Usar sin conexión en este equipo", guarda en el navegador como antes. La primera vez que una cuenta se conecta con la nube vacía, sube los datos que ya había en ese navegador.
 
+### IA con foto (concepto técnico de cada planta y diagnóstico)
+
+- **Dentro de Claude** la app usa la IA de Claude.
+- **Fuera de Claude** usa Gemini por **Firebase AI Logic**, del mismo proyecto de Firebase (funciona en el plan Spark, sin costo, con un cupo diario). Se activa una sola vez: consola de Firebase › **AI Logic** › Comenzar › **Gemini Developer API**. Sin activarla, la app deja registrar el concepto a mano.
+
+### Código de trazabilidad de las plantas
+
+Cada planta se identifica con la sigla de la finca, el código del lote (el mismo de la cosecha, el beneficio y la venta), el surco y la posición: `TESO-L01-S03-P037`. Al cambiar el código de un lote, sus registros pasan solos al código nuevo y los códigos anteriores siguen abriendo la planta.
+
 ### Conectar Firebase (una sola vez)
 
 1. En [console.firebase.google.com](https://console.firebase.google.com) crea un proyecto (plan Spark, gratis).

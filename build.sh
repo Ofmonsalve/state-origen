@@ -3,6 +3,6 @@
 set -e
 cd "$(dirname "$0")/src"
 [ -d node_modules ] || npm ci
-python3 merge121.py
-cp state-origen-v121.html ../index.html
+python3 merge122.py
+cp state-origen-v122.html ../index.html
 echo "Listo: index.html"
