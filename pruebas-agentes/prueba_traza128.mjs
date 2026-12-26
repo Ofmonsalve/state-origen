@@ -24,6 +24,13 @@ ok(Math.abs(P.lotes[0].a - 4320.6) / 4320.6 < 0.02 && Math.abs(P.lotes[1].a - 32
 const ids = J(`lotes.filter(l => l.fincaId === '${fid}' && activo(l)).map(l => [l.id, l.nombre])`); ok(P.lotes.every(x => !x.lid || ids.some(i => i[0] === x.lid)), 'Cada parte queda con su lote de la app: ' + P.lotes.map(x => x.n + (x.lid ? '' : ' (nuevo)')).join(', '));
 ok(P.paso === 2 && /área trazada/i.test(ev("document.getElementById('t128-c').textContent")), 'Abre en el lindero con el área en vivo');
 const cmp = (ev("document.getElementById('t128-c').textContent").match(/([−-]\d+(,\d)?) % contra el título/) || [])[1]; ok(!!cmp && /^[−-](2,9|3)/.test(cmp), 'Compara con el título: ' + cmp + ' %');
+// Curvas de nivel
+const C = J('(() => { const I = infoCurvas128(); return { n: I.dentro.length, min: Math.min(...I.zs), max: Math.max(...I.zs), sint: I.T.sintetico, may: I.dentro.filter(o => o.mayor).map(o => o.z) }; })()');
+ok(!C.sint && C.n >= 21 && C.n <= 24 && C.min <= 1954 && C.max >= 1975, 'Curvas cada 1 m dentro del lindero: ' + C.n + ', de ' + C.min + ' a ' + C.max + ' m (el plano: 23, de 1.953 a 1.975)');
+ok(C.may.join(',') === '1955,1960,1965,1970,1975', 'Maestras cada 5 m: ' + C.may.join(', '));
+const rot = J("[...document.querySelectorAll('#t128-lz .t128-cl')].map(t => t.textContent)"); ok(['1.960', '1.970'].every(x => rot.includes(x)), 'Las maestras llevan su cota rotulada en el plano (' + [...new Set(rot)].join(', ') + ')');
+ev('toggleCurvas128()'); ok(!w.document.querySelector('#t128-lz .t128-cv') && /Curvas de nivel/.test(ev("document.querySelector('.t128-cbar').textContent")), 'El botón Curvas de nivel las apaga'); ev('toggleCurvas128()');
+ev('pasoCurvas128(2)'); const n2 = ev('infoCurvas128().dentro.length'); ok(n2 >= 10 && n2 <= 12, 'Intervalo de 2 m: ' + n2 + ' curvas'); ev('pasoCurvas128(1)');
 // Editar: agregar en un borde, quitar, deshacer
 const n0b = ev('T128.borde.length'); ev('hist128(); T128.borde.splice(3, 0, [T128.borde[3][0] + 1, T128.borde[3][1] + 1, null]); pintar128()'); ev('quitarV128(3)'); ok(ev('T128.borde.length') === n0b, 'Quitar una esquina'); ev('deshacer128()'); ok(ev('T128.borde.length') === n0b + 1, 'Deshacer devuelve la esquina'); ev('deshacer128()');
 // Borrador
@@ -60,6 +67,11 @@ ok(G.n === nLotes + 1 && G.nombres.includes('La Ceiba'), 'El lote nuevo nace al 
 ok(Math.abs(G.ha.reduce((a, b) => a + b, 0) * 10000 - G.area) < 3, 'Las hectáreas de los lotes suman la finca');
 ok(G.alt === '1970' && G.paso === 4, 'Queda la altitud de la finca (1.970 m) y pasa al terreno');
 const ter = ev("document.getElementById('t128-c').textContent"); ok(/Pendiente media/.test(ter) && /Baja hacia el/.test(ter), 'Terreno automático: altitud, pendiente y hacia dónde baja');
+ok(/Curvas de nivel y terreno/.test(ev("document.querySelector('.t128-h h3').textContent")) && /Se ve bien/.test(ev("document.getElementById('t128-acc').textContent")), 'El paso 4 es Curvas de nivel y terreno, con Se ve bien');
+ok(/Curvas dentro del lindero2[1-4] · 1\.95[34] a 1\.97[56] m/.test(ter.replace(/\s+/g, '')) || /Curvas dentro del lindero\s*2[1-4]/.test(ter), 'Muestra cuántas curvas hay y de qué cota a qué cota');
+ev('T128.verCotas = true; pintar128(); cota128(0, 1974.3)'); ok(ev(`fincas.find(x => x.id === '${fid}').forma.pts[0][2]`) === 1974.3, 'Corregir una cota la guarda en el lindero'); ev('cota128(0, 1973.3)');
+const cfF = J(`(() => { const cf = curvasFinca(terrenoFinca('${fid}')); return [cf.paso, cf.mayor, cf.curvas.length]; })()`); ok(cfF[0] === 1 && cfF[1] === 5 && cfF[2] > 20, 'El mapa de la finca usa las mismas curvas: cada 1 m, maestras cada 5 m');
+ok(ev('NB113.capas.contour') === true && /\|c11$/.test(J(`nb113Claves(fincas.find(x => x.id === '${fid}')).tex`)), 'La maqueta 3D trae las curvas prendidas');
 ev('irPaso128(5)'); ok(/Ver la maqueta 3D/.test(ev("document.getElementById('t128-acc').textContent")), 'Al final, la maqueta 3D con el lindero y los lotes');
 ok(ev(`leerBorrador128('${fid}')`) === null, 'Al guardar se borra el borrador');
 // Entradas

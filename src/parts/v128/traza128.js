@@ -98,6 +98,7 @@ function svg128(W, H, modo) { const f = fincas.find(x => x.id === T128.fid); con
   let h = `<svg class="t128-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Lindero de la finca">${fondo128(V, f)}`;
   if (modo === 'lotes' || modo === 'terreno') T128.lotes.forEach((o, i) => { h += `<path d="${camino128(V, o.poly)}" fill="${COL128[i % COL128.length]}" fill-opacity="${T128.selLote === i ? .95 : .72}" class="t128-lote" data-lote="${i}"/>`; const c = V.a(centroidePol(o.poly)); h += `<text x="${c[0]}" y="${c[1]}" class="t128-ln">${esc(o.nombre || 'Lote ' + (i + 1))}</text><text x="${c[0]}" y="${c[1] + 15}" class="t128-la">${num(redondear(areaPoligono(o.poly) / 10000, 3))} ha</text>`; });
   else if (B.length >= 3) h += `<path d="${camino128(V, B)}" class="t128-fill"/>`;
+  try { h += capaCurvas128(V); } catch (e) {}
   if (B.length) h += B.length >= 3 ? `<path d="${camino128(V, B)}" class="t128-borde"/>` : `<path d="M${B.map(q => V.a(q).join(' ')).join('L')}" class="t128-borde"/>`;
   if (modo === 'borde') { B.forEach((p, i) => { const q = V.a(p), r = V.a(B[(i + 1) % B.length]); if (B.length >= 3) h += `<circle cx="${(q[0] + r[0]) / 2}" cy="${(q[1] + r[1]) / 2}" r="${B.length > 14 && V.W < 520 ? 4.5 : 7}" class="t128-mid" data-mid="${i}"><title>Agregar una esquina aquí</title></circle>`; });
     B.forEach((p, i) => { const q = V.a(p); h += `<circle cx="${q[0]}" cy="${q[1]}" r="${(T128.sel === i ? 2 : 0) + (B.length > 14 && V.W < 520 ? 6.5 : 9)}" class="t128-v ${T128.sel === i ? 'sel' : ''} ${p[2] != null ? 'z' : ''}" data-v="${i}"/>`; }); }
@@ -110,10 +111,10 @@ function lupa128(W, p) { const V = T128.V; if (!V) return ''; const z = 3, r = 5
   return `<svg class="t128-lupa" viewBox="${c[0] - r / z} ${c[1] - r / z} ${2 * r / z} ${2 * r / z}" width="${2 * r}" height="${2 * r}" aria-hidden="true">${fondo128(V, fincas.find(x => x.id === T128.fid))}<path d="${camino128(V, B)}" class="t128-borde" style="stroke-width:.8"/><circle cx="${c[0]}" cy="${c[1]}" r="2.2" class="t128-v sel" style="stroke-width:.6"/><path d="M${c[0] - 8} ${c[1]}H${c[0] + 8}M${c[0]} ${c[1] - 8}V${c[1] + 8}" class="t128-cruz"/></svg>`; }
 
 /* ---------- Pantallas ---------- */
-const PASOS128 = ['Fincas', 'Cómo trazar', 'Lindero', 'Lotes', 'Terreno', 'Listo'];
+const PASOS128 = ['Fincas', 'Cómo trazar', 'Lindero', 'Lotes', 'Curvas y terreno', 'Listo'];
 function pantalla128() { const f = T128 && T128.fid ? fincas.find(x => x.id === T128.fid) : null;
   const barra = T128.paso ? `<ol class="t128-pasos">${PASOS128.slice(1).map((t, i) => `<li class="${i + 1 === T128.paso ? 'on' : i + 1 < T128.paso ? 'ok' : ''}">${t}</li>`).join('')}</ol>` : '';
-  openModal(`<div class="t128"><header class="t128-h"><span class="t128-ant">${f ? esc(f.nombre) : 'Finca'}</span><h3>${T128.paso ? ['', 'Cómo quiere trazar', 'El lindero', 'Los lotes', 'El terreno', 'Listo'][T128.paso] : 'Trazar la finca'}</h3>${barra}</header><div id="t128-c" class="t128-c"></div><div class="modal-actions t128-acc" id="t128-acc"></div></div>`, true);
+  openModal(`<div class="t128"><header class="t128-h"><span class="t128-ant">${f ? esc(f.nombre) : 'Finca'}</span><h3>${T128.paso ? ['', 'Cómo quiere trazar', 'El lindero', 'Los lotes', 'Curvas de nivel y terreno', 'Listo'][T128.paso] : 'Trazar la finca'}</h3>${barra}</header><div id="t128-c" class="t128-c"></div><div class="modal-actions t128-acc" id="t128-acc"></div></div>`, true);
   pintar128(); }
 function pintar128() { const c = document.getElementById('t128-c'), acc = document.getElementById('t128-acc'); if (!c || !T128) return;
   try { [p0_128, p1_128, p2_128, p3_128, p4_128, p5_128][T128.paso](c, acc); } catch (e) { c.innerHTML = '<div class="empty">No se pudo dibujar este paso: ' + esc(e.message) + '</div>'; dlog('✗ trazar 128: ' + e.message, 'err'); } }
@@ -144,7 +145,7 @@ function metodo128(k) { T128.metodo = k; guardarBorrador128(); if (k === 'dron')
 function p2_128(c, acc) { const W = Math.min(760, (c.clientWidth || 720)), H = Math.round(W * 0.68); const B = borde128(); const area = B.length >= 3 ? areaPoligono(B) : 0; const tit = n0(T128.titulo);
   const dif = tit && area ? (area - tit) / tit * 100 : null; const met = T128.metodo || 'dibujo';
   const herr = met === 'gps' || met === 'rtk' ? panelGps128(met) : met === 'plano' ? panelPlano128() : met === 'archivo' ? panelArchivo128() : `<p class="t128-ayuda">${B.length < 3 ? 'Toque el plano en cada esquina, en orden. Con tres o más se cierra solo.' : 'Arrastre una esquina para moverla (aparece una lupa). Toque un punto pequeño de un borde para agregar una esquina ahí.'}</p>`;
-  c.innerHTML = `<div class="t128-ed"><div class="t128-lienzo" id="t128-lz">${svg128(W, H, 'borde')}<div id="t128-lupa"></div></div>
+  c.innerHTML = `<div class="t128-ed"><div class="t128-lienzo" id="t128-lz">${svg128(W, H, 'borde')}<div id="t128-lupa"></div>${barraCurvas128()}</div>
     <aside class="t128-panel"><div class="t128-area"><span>Área trazada</span><b>${area ? num(Math.round(area)) + ' m²' : '—'}</b><small>${area ? num(redondear(area / 10000, 4)) + ' ha' : ''}${dif != null ? ` · ${dif >= 0 ? '+' : '−'}${redondear(Math.abs(dif), 1).toFixed(1).replace('.', ',')} % contra el título (${num(tit)} m²)` : ''}</small></div>
       ${T128.fuente ? `<p class="t128-src">${esc(T128.fuente)}</p>` : ''}
       <div class="t128-herr">${herr}</div>
@@ -212,7 +213,7 @@ function usarPol128(i) { const P = (T128.archivo || [])[i]; if (!P) return; cons
 /* ---------- Paso 3: lotes que siempre suman la finca ---------- */
 function p3_128(c, acc) { const W = Math.min(760, (c.clientWidth || 720)), H = Math.round(W * 0.68); const F = areaPoligono(borde128()); const S = T128.lotes.reduce((s, o) => s + areaPoligono(o.poly), 0);
   const ls = lotes.filter(l => activo(l) && l.fincaId === T128.fid); const usados = new Set(T128.lotes.map(o => o.lid).filter(Boolean)); const sinParte = ls.filter(l => !usados.has(l.id));
-  c.innerHTML = `<div class="t128-ed"><div class="t128-lienzo" id="t128-lz">${svg128(W, H, 'lotes')}</div>
+  c.innerHTML = `<div class="t128-ed"><div class="t128-lienzo" id="t128-lz">${svg128(W, H, 'lotes')}${barraCurvas128()}</div>
     <aside class="t128-panel"><div class="t128-area"><span>Los lotes suman</span><b>${num(Math.round(S))} m²</b><small>${Math.abs(S - F) < 1 ? 'igual a la finca' : 'la finca tiene ' + num(Math.round(F)) + ' m²'}</small></div>
       ${T128.corte ? `<p class="t128-ayuda">Arrastre los dos puntos dorados: la línea parte ${T128.selLote != null ? 'el lote elegido' : 'el lote que cruza'} de borde a borde.</p><div class="t128-bt"><button class="btn primary small" onclick="aplicarCorte128()">Partir aquí</button><button class="btn ghost small" onclick="T128.corte=null;pintar128()">Cancelar</button></div>`
         : `<div class="t128-bt"><button class="btn primary small" onclick="nuevoCorte128()">Partir con una línea</button><label class="t128-iguales">En <select id="t128-n">${[2, 3, 4, 5, 6].map(n => `<option>${n}</option>`).join('')}</select> partes iguales <button class="btn ghost small" onclick="iguales128()">Partir</button></label><button class="btn ghost small" onclick="unir128()">Volver a un solo lote</button><button class="btn ghost small" onclick="deshacer128()" ${T128.hist && T128.hist.length ? '' : 'disabled'}>Deshacer</button></div>`}
@@ -249,19 +250,22 @@ function guardar128() { const f = fincas.find(x => x.id === T128.fid); if (!f) r
   try { geoLimpiarCache(); } catch (e) {} guardarEstado(); borrarBorrador128(); T128.paso = 4; T128.guardado = true; pantalla128(); try { renderTodo(); } catch (e) {} toast('Trazado guardado: ' + f.nombre + ' y ' + T128.lotes.length + (T128.lotes.length === 1 ? ' lote' : ' lotes') + '.', 'ok'); }
 
 /* ---------- Paso 4: terreno ---------- */
-function p4_128(c, acc) { const f = fincas.find(x => x.id === T128.fid); let R = null; try { R = terreno123(f.id, borde128()); } catch (e) {} const W = Math.min(760, (c.clientWidth || 720)), H = Math.min(340, Math.round(W * 0.58));
-  const filas = T128.lotes.map(o => { let r = null; try { r = terreno123(f.id, o.poly); } catch (e) {} return { o, r }; });
+function p4_128(c, acc) { const f = fincas.find(x => x.id === T128.fid); let R = null; try { R = terreno123(f.id, borde128()); } catch (e) {} const W = Math.min(760, (c.clientWidth || 720)), H = Math.min(380, Math.round(W * 0.6));
+  const filas = T128.lotes.map(o => { let r = null; try { r = terreno123(f.id, o.poly); } catch (e) {} return { o, r }; }); const I = infoCurvas128(); const cfg = cfgT128();
   const fx = r => r ? `${num(Math.round(r.zmin))}–${num(Math.round(r.zmax))} m · ${num(Math.round(r.pend))} % · baja al ${esc(r.rumbo || '')}` : 'sin altitudes';
-  c.innerHTML = `<div class="t128-ter"><div class="t128-lienzo">${svg128(W, H, 'terreno')}</div>
-    <div class="t128-tk">${R ? [['Altitud', num(Math.round(R.zmin)) + '–' + num(Math.round(R.zmax)) + ' m'], ['Pendiente media', num(Math.round(R.pend)) + ' % · ' + num(Math.round(R.grados)) + '°'], ['Baja hacia el', esc(R.rumbo || '—') + ' (' + Math.round(R.az) + '°)'], ['Fuente', esc(R.fuente || '')]].map(([t, v]) => `<div><span>${t}</span><b>${v}</b></div>`).join('') : '<p class="t128-warn">Sin altitudes todavía: con el plano, el GPS o la maqueta 3D la app las toma solas.</p>'}</div>
+  const nC = I ? I.dentro.length : 0; const rango = I && nC ? `${num(Math.min(...I.zs))} a ${num(Math.max(...I.zs))} m` : '—';
+  c.innerHTML = `<div class="t128-ter"><div class="t128-lienzo" id="t128-lz">${svg128(W, H, 'terreno')}${barraCurvas128()}</div>
+    <div class="t128-tk">${[['Curvas dentro del lindero', cfg.on ? nC + ' · ' + rango : 'apagadas'], ['Intervalo', 'cada ' + String(cfg.paso).replace('.', ',') + ' m · maestras cada ' + mayor128(cfg.paso) + ' m'], ['Pendiente media', R ? num(Math.round(R.pend)) + ' % · ' + num(Math.round(R.grados)) + '°' : '—'], ['Baja hacia el', R ? esc(R.rumbo || '—') + ' (' + Math.round(R.az) + '°)' : '—']].map(([t, v]) => `<div><span>${t}</span><b>${v}</b></div>`).join('')}</div>
+    ${I && I.T.sintetico ? '<p class="t128-warn">Todavía no hay altitudes medidas: las curvas salen de un relieve estimado. Con el plano, el GPS o una cota en una esquina quedan reales.</p>' : R ? `<p class="t128-src">Relieve: ${esc(R.fuente || '')}</p>` : ''}
+    ${T128.verCotas ? cotas128() : ''}
     <div class="t128-lista">${filas.map(({ o, r }, i) => `<div class="t128-li"><i style="background:${COL128[i % COL128.length]}"></i><b>${esc(o.nombre)}</b><span>${fx(r)}</span></div>`).join('')}</div>
     <label class="f t128-alt">Altitud de la finca (m, dato suyo)<input type="number" min="0" step="1" value="${n0(f.altitud) || ''}" onchange="altitud128(this.value)"></label></div>`;
-  acc.innerHTML = `<button class="btn ghost" onclick="irPaso128(3)">Volver a los lotes</button><button class="btn primary" onclick="irPaso128(5)">Seguir</button>`; }
+  acc.innerHTML = `<button class="btn ghost" onclick="irPaso128(3)">Volver a los lotes</button><button class="btn ghost" onclick="T128.verCotas=!T128.verCotas;pintar128()">${T128.verCotas ? 'Cerrar las cotas' : 'Cambiar el intervalo o corregir una cota'}</button><button class="btn primary" onclick="irPaso128(5)">Se ve bien</button>`; }
 function altitud128(v) { const f = fincas.find(x => x.id === T128.fid); if (!f) return; const n = n0(v); f.altitud = n ? String(n) : ''; registrarCambio('finca', f.id, f.nombre, 'Edición', 'Altitud de la finca ' + (n ? num(n) + ' m' : 'sin dato')); guardarEstado(); toast('Altitud guardada.', 'ok'); }
 
 /* ---------- Paso 5: listo ---------- */
 function p5_128(c, acc) { const f = fincas.find(x => x.id === T128.fid); const A = areaPoligono(borde128());
-  c.innerHTML = `<div class="t128-fin"><div class="t128-lienzo">${svg128(Math.min(760, c.clientWidth || 720), 300, 'lotes')}</div><div class="t128-res"><b>${esc(f.nombre)}</b><span>${num(Math.round(A))} m² · ${T128.lotes.length} ${T128.lotes.length === 1 ? 'lote' : 'lotes'} · ${esc(T128.fuente || '')}</span>
+  c.innerHTML = `<div class="t128-fin"><div class="t128-lienzo">${svg128(Math.min(760, c.clientWidth || 720), 300, 'lotes')}${barraCurvas128()}</div><div class="t128-res"><b>${esc(f.nombre)}</b><span>${num(Math.round(A))} m² · ${T128.lotes.length} ${T128.lotes.length === 1 ? 'lote' : 'lotes'} · ${esc(T128.fuente || '')}</span>
     <p>La maqueta 3D sintética toma este lindero y estos lotes: relieve, cafetal a curva de nivel, sombrío y vía. Si cambia algo, vuelva a Trazar la finca y la maqueta se rehace.</p></div></div>`;
   acc.innerHTML = `<button class="btn ghost" onclick="T128=null;closeModal()">Cerrar</button><button class="btn primary" onclick="const id=T128.fid;T128=null;closeModal();abrir3D121(id)">Ver la maqueta 3D</button>`; }
 

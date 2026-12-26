@@ -441,13 +441,27 @@ export async function createFinca(el, D, opt = {}) {
     if (opt.onFrame) opt.onFrame();
     renderer.render(scene, camera);
   }
+  // curvas de nivel dentro del lindero: flotan ~3 m sobre el suelo, por encima del cafetal y del sombrío, con la cota de cada maestra
+  let curvG = null, curvData = null, curvVis = true;
+  const rotulo = t => { const c = document.createElement('canvas'); c.width = 160; c.height = 56; const x = c.getContext('2d'); x.font = '600 34px "JetBrains Mono", ui-monospace, monospace'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const w = x.measureText(t).width; x.fillStyle = 'rgba(27,38,33,.82)'; x.beginPath(); if (x.roundRect) x.roundRect(80 - w / 2 - 10, 6, w + 20, 44, 10); else x.rect(80 - w / 2 - 10, 6, w + 20, 44); x.fill(); x.fillStyle = '#F6EBCB'; x.fillText(t, 80, 29); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx; };
+  const buildCurvas = () => {
+    if (curvG) { scene.remove(curvG); curvG.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); curvG = null; }
+    if (!curvData || !curvData.length) return; curvG = new THREE.Group();
+    const mM = new THREE.LineBasicMaterial({ color: 0xfff4d6, transparent: true, opacity: .96, depthWrite: false }), mN = new THREE.LineBasicMaterial({ color: 0xf6ebcb, transparent: true, opacity: .62, depthWrite: false });
+    curvData.forEach(c => { const pos = []; c.pts.forEach(([x, y]) => { const [sx, sz] = toS(x, y); pos.push(sx, yOf(x, y) + (c.alto ?? 3) * EX, sz); });
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); const ln = new THREE.Line(g, c.mayor ? mM : mN); ln.renderOrder = 6; curvG.add(ln);
+      if (c.rotulo) { const [x, y] = c.rotulo.p, [sx, sz] = toS(x, y); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: rotulo(c.rotulo.t), transparent: true, depthWrite: false })); sp.scale.set(13, 4.55, 1); sp.position.set(sx, yOf(x, y) + ((c.alto ?? 3) + 2.6) * EX, sz); sp.renderOrder = 7; curvG.add(sp); } });
+    curvG.visible = curvVis; scene.add(curvG); };
   raf = requestAnimationFrame(frame);
   return {
     setHour, home, flyTo, select, setPlantas, colorPlantas,
     selPlanta(cod) { plantSel = cod; placeShrubs(); },
     _cam() { return { polar: controls.getPolarAngle() * 180 / Math.PI, dist: camera.position.distanceTo(controls.target), ty: controls.target.y, cy: camera.position.y, size: SIZE, ex: EX, zr: [D.zMin, D.zRef, D.zMax] }; },
     homeAt(x, y, dist, polar) { D.fx = x; D.fy = y; const [sx, sz] = toS(x, y); moveCam(new THREE.Vector3(sx, yOf(x, y), sz), dist, THREE.MathUtils.degToRad(polar || 55), controls.getAzimuthalAngle()); },
-    setExag(e) { EX = e; U.uEx.value = e; setHeights(); buildSkirt(); placeTrees(); placeTrunks(); placeShrubs(); placeBuild(); placeMist(); buildTags(); select(selId); },
+    setCurvas(list) { curvData = list; buildCurvas(); },
+    setCurvasVisible(on) { curvVis = !!on; if (curvG) curvG.visible = curvVis; },
+    setExag(e) { EX = e; U.uEx.value = e; setHeights(); buildSkirt(); buildCurvas(); placeTrees(); placeTrunks(); placeShrubs(); placeBuild(); placeMist(); buildTags(); select(selId); },
     setLayer(k, on) { if (k === 'contour') U.uContour.value = on ? 1 : 0; else Lyr[k] = on; },
     setTexture(cv) { const nt = new THREE.CanvasTexture(cv); nt.colorSpace = THREE.SRGBColorSpace; nt.anisotropy = tex.anisotropy; mat.map = nt; mat.needsUpdate = true; tex.dispose(); tex = nt; },
     spin(on) { controls.autoRotate = on; },

@@ -27,3 +27,10 @@
 .t128-ter{display:flex;flex-direction:column;gap:12px}.t128-tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.t128-tk>div{padding:10px 12px;border:1px solid var(--line,var(--border));border-radius:12px;display:flex;flex-direction:column}.t128-tk span{font-size:12px;color:var(--text-faint)}.t128-tk b{font-size:16px}.t128-alt{max-width:280px}
 .t128-fin{display:flex;flex-direction:column;gap:12px}.t128-res b{font-size:18px;display:block}.t128-res span{font-size:13px;color:var(--text-faint)}.t128-res p{line-height:1.5;margin:8px 0 0}
 .t128-entrar{margin:0 0 10px}
+.t128-cv-f path{fill:none;stroke:rgba(246,235,203,.22);stroke-width:.7}.t128-cv-f path.m{stroke:rgba(246,235,203,.38);stroke-width:1.1}
+.t128-cv path{fill:none;stroke:rgba(246,235,203,.62);stroke-width:.9;stroke-linejoin:round}.t128-cv path.m{stroke:#f6ebcb;stroke-width:1.7}
+.t128-cl{fill:#f6ebcb;font:600 10.5px "JetBrains Mono",ui-monospace,monospace;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#1b2621;stroke-width:3.2px;stroke-linejoin:round}
+.t128-cbar{position:absolute;left:10px;top:10px;display:flex;gap:6px;align-items:center}.t128-chip{display:inline-flex;gap:6px;align-items:center;padding:6px 11px;border-radius:999px;border:1px solid rgba(246,235,203,.35);background:rgba(27,38,33,.82);color:#f4ecd8;font:600 12.5px system-ui,sans-serif;cursor:pointer;min-height:32px}
+.t128-chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.t128-chip.on{background:#f6ebcb;color:#1b2621;border-color:transparent}
+.t128-cbar select{width:auto;min-height:32px;padding:4px 8px;border-radius:999px;background:rgba(27,38,33,.82);color:#f4ecd8;border:1px solid rgba(246,235,203,.35);font-size:12.5px}
+.t128-cotas{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--line,var(--border));border-radius:12px}.t128-cota{display:grid;grid-template-columns:90px 110px 20px auto;gap:8px;align-items:center;font-size:13px}.t128-cota.nueva{grid-template-columns:120px 110px auto}.t128-cota em{font-style:normal;color:var(--text-faint)}
