@@ -39562,7 +39562,7 @@ const CC125 = { BEN: 'Beneficio y secado', GEN: 'Generales de campo', ADM: 'Admi
 const COMP125 = { CI: 'Comprobante de ingreso', CE: 'Comprobante de egreso', NC: 'Nota contable', AP: 'Apertura', CC: 'Cierre de costos' };
 function cc125(cuenta, loteId) { const c = String(cuenta); if (!/^[4567]/.test(c)) return null; if (loteId && c[0] === '7') return 'L:' + loteId; if (c === '7320') return 'BEN';
   if (c.startsWith('52') || c.startsWith('41') || c[0] === '6') return 'COM'; if (c.startsWith('53') || c === '4210') return 'FIN'; if (c[0] === '5' || c[0] === '4') return loteId && c === '5315' ? 'L:' + loteId : 'ADM'; return 'GEN'; }
-function nomCC125(k) { return !k ? 'Sin centro' : k.startsWith('L:') ? 'Lote ' + nombreLote(k.slice(2)) : CC125[k] || k; }
+function nomCC125(k) { return !k ? 'Sin centro' : k.startsWith('L:') ? (n => /^lote\b/i.test(n) ? n : 'Lote ' + n)(nombreLote(k.slice(2))) : CC125[k] || k; }
 function tipoComp125(a) { if (a.cierre) return 'CC'; if (a.origen === 'Saldos iniciales') return 'AP'; const n = a.lineas.filter(l => l.cuenta === '1105' || l.cuenta === '1110').reduce((s, l) => s + l.debe - l.haber, 0);
   return n > 0.5 ? 'CI' : n < -0.5 ? 'CE' : 'NC'; }
 
