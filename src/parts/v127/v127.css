@@ -1,0 +1,6 @@
+/* v127 · Ajustes del primer pase */
+.p127-sig{margin:16px 0 4px;padding-top:14px;border-top:1px solid var(--line,var(--border))}.p127-sig h4{margin:0 0 4px}
+.p127-src{display:block;font-size:11.5px;color:var(--text-faint);margin-top:4px;line-height:1.35}
+.p127-tar{margin-top:6px;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,var(--border));background:transparent;color:inherit;cursor:pointer}
+.p127-cuadre{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line,var(--border))}.p127-l small{display:block;font-size:11px;color:var(--text-faint)}
+.p127-tab{margin-left:auto;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,var(--border));background:transparent;color:inherit;cursor:pointer}

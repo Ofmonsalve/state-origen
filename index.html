@@ -6113,6 +6113,13 @@ html body:not(#_):not(#__) .r124-fg { padding:8px 0; border-bottom:1px solid var
 .f126-vt{padding:16px 18px;border-radius:14px;background:color-mix(in srgb,var(--c1,#3f8a63) 12%,transparent);display:flex;flex-direction:column;gap:4px}.f126-vt span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint)}.f126-vt b{font-size:30px;font-variant-numeric:tabular-nums}.f126-vt small{color:var(--text-faint)}.f126-vt em{font-style:normal;font-size:13px;margin-top:6px;line-height:1.45}
 .f126-vc{display:flex;flex-direction:column}.f126-vc>div{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line,var(--border))}.f126-vc span small{display:block;font-size:11.5px;color:var(--text-faint)}.f126-vc b{font-variant-numeric:tabular-nums}.f126-vc b.neg,.f126-sens td.neg{color:var(--bad,#c0583e)}
 
+/* v127 · Ajustes del primer pase */
+.p127-sig{margin:16px 0 4px;padding-top:14px;border-top:1px solid var(--line,var(--border))}.p127-sig h4{margin:0 0 4px}
+.p127-src{display:block;font-size:11.5px;color:var(--text-faint);margin-top:4px;line-height:1.35}
+.p127-tar{margin-top:6px;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,var(--border));background:transparent;color:inherit;cursor:pointer}
+.p127-cuadre{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line,var(--border))}.p127-l small{display:block;font-size:11px;color:var(--text-faint)}
+.p127-tab{margin-left:auto;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,var(--border));background:transparent;color:inherit;cursor:pointer}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -14445,7 +14452,7 @@ function abrirParametrosCosecha() {
       <label class="f">Valor del jornal ($)<input id="pc-jor" type="number" min="0" step="1000" value="${c.valorJornal}"></label>
       <label class="f">Horas de un jornal<input id="pc-hj" type="number" min="1" max="12" step="0.5" value="${c.horasJornal}"></label>
       <label class="f">Alimentación por jornal ($)<input id="pc-ali" type="number" min="0" step="500" value="${c.alimentacion}"></label>
-      <label class="f">La alimentación<select id="pc-modo"><option value="especie" ${c.alimModo === 'especie' ? 'selected' : ''}>La da la finca (costo de la finca)</option><option value="dinero" ${c.alimModo === 'dinero' ? 'selected' : ''}>Se paga en dinero al trabajador</option></select></label>
+      <label class="f">La alimentación<select id="pc-modo"><option value="especie" ${c.alimModo === 'especie' ? 'selected' : ''}>La da la finca (costo de la finca)</option><option value="dinero" ${c.alimModo === 'dinero' ? 'selected' : ''}>Se paga en dinero al trabajador</option><option value="descuento" ${c.alimModo === 'descuento' ? 'selected' : ''}>La da la finca y se le descuenta</option></select></label>
       <label class="cs-check" style="align-self:end"><input id="pc-def" type="checkbox" ${c.alimRecoleccion ? 'checked' : ''}> La recolección incluye alimentación por defecto</label></div>
     <p class="hint" style="margin-top:10px">Alimentación proporcional: con ${num(c.horasJornal)} horas o más se reconoce completa; con menos, la parte proporcional (por ejemplo, 4 h = la mitad). El jornal se calcula igual. El jornal y la alimentación también se usan en el presupuesto de las órdenes de trabajo.</p>
     <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="guardarParametrosCosecha()">Guardar</button></div>`);
@@ -14804,7 +14811,7 @@ abrirParametrosCosecha = function () {
       <label class="f">Valor del jornal ($)<input id="pc-jor" type="number" min="0" step="1000" value="${c.valorJornal}"></label>
       <label class="f">Horas de un jornal<input id="pc-hj" type="number" min="1" max="12" step="0.5" value="${c.horasJornal}"></label>
       <label class="f">Alimentación por jornal ($)<input id="pc-ali" type="number" min="0" step="500" value="${c.alimentacion}"></label>
-      <label class="f">La alimentación<select id="pc-modo"><option value="especie" ${c.alimModo === 'especie' ? 'selected' : ''}>La da la finca</option><option value="dinero" ${c.alimModo === 'dinero' ? 'selected' : ''}>Se paga en dinero</option></select></label>
+      <label class="f">La alimentación<select id="pc-modo"><option value="especie" ${c.alimModo === 'especie' ? 'selected' : ''}>La da la finca</option><option value="dinero" ${c.alimModo === 'dinero' ? 'selected' : ''}>Se paga en dinero</option><option value="descuento" ${c.alimModo === 'descuento' ? 'selected' : ''}>La da la finca y se le descuenta</option></select></label>
       <label class="cs-check" style="align-self:end"><input id="pc-def" type="checkbox" ${c.alimRecoleccion ? 'checked' : ''}> Incluir alimentación por defecto</label></div>
     <div class="sec-label">Liquidación y calidad</div>
     <div class="fgrid c3"><label class="f">La semana de pago cierra el<select id="pc-cierre">${['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'].map((d, i) => `<option value="${i}" ${i === diaCierre22() ? 'selected' : ''}>${d}</option>`).join('')}</select></label>
@@ -19840,12 +19847,12 @@ function tel32(t) { let d = String(t || '').replace(/\D/g, ''); if (!d) return '
 const wa32 = (tel, txt) => 'https://wa.me/' + tel + '?text=' + encodeURIComponent(txt);
 const diaTxt32 = f => { const d = parseFecha(f); return DIAS_LARGOS[(d.getUTCDay() + 6) % 7].toLowerCase() + ' ' + d.getUTCDate() + ' de ' + MESES_L[d.getUTCMonth()].toLowerCase(); };
 function resumenDia32(tid, fecha) { const rs = registros.filter(r => r.trabajadorId === tid && r.fecha === fecha); const up = ultimoPagoDe(tid); const sin = registros.filter(r => r.trabajadorId === tid && (!up || r.fecha > up.periodoFin) && r.fecha <= fecha);
-  const ant = adelantosPendientesDe(tid).reduce((a, x) => a + n0(x.valor), 0); const bruto = sin.reduce((a, r) => a + costoRegistro(r), 0);
-  return { rs, kg: rs.reduce((a, r) => a + n0(r.kg), 0), horas: rs.reduce((a, r) => a + n0(r.horas), 0), valor: rs.reduce((a, r) => a + costoRegistro(r), 0), kgAc: sin.reduce((a, r) => a + n0(r.kg), 0), bruto, ant, neto: bruto - ant, dias: new Set(sin.map(r => r.fecha)).size }; }
-function msgDia32(tid, fecha) { const t = trabajadores.find(x => x.id === tid) || {}; const R = resumenDia32(tid, fecha); const f = fincasActivas()[0] || {}; const porLote = new Map(); R.rs.forEach(r => { const k = r.loteNombre || nombreLote(r.loteId); const o = porLote.get(k) || { kg: 0, h: 0, v: 0, pase: r.pasada }; o.kg += n0(r.kg); o.h += n0(r.horas); o.v += costoRegistro(r); porLote.set(k, o); });
+  const ant = adelantosPendientesDe(tid).reduce((a, x) => a + n0(x.valor), 0); const bruto = sin.reduce((a, r) => a + pagoRegistro(r), 0); const com = rs.filter(r => r.alimModo === 'descuento').reduce((a, r) => a + alimRegistro(r), 0);
+  return { rs, kg: rs.reduce((a, r) => a + n0(r.kg), 0), horas: rs.reduce((a, r) => a + n0(r.horas), 0), valor: rs.reduce((a, r) => a + pagoRegistro(r), 0), com, kgAc: sin.reduce((a, r) => a + n0(r.kg), 0), bruto, ant, neto: bruto - ant, dias: new Set(sin.map(r => r.fecha)).size }; }
+function msgDia32(tid, fecha) { const t = trabajadores.find(x => x.id === tid) || {}; const R = resumenDia32(tid, fecha); const f = fincasActivas()[0] || {}; const porLote = new Map(); R.rs.forEach(r => { const k = r.loteNombre || nombreLote(r.loteId); const o = porLote.get(k) || { kg: 0, h: 0, v: 0, pase: r.pasada }; o.kg += n0(r.kg); o.h += n0(r.horas); o.v += pagoRegistro(r) + (r.alimModo === 'descuento' ? alimRegistro(r) : 0); porLote.set(k, o); });
   const L = ['*' + (f.nombre || 'Finca') + ' · Reporte de recolección*', 'Hola ' + primerNombre32(t.nombre) + ', este es su reporte del ' + diaTxt32(fecha) + ':', ''];
   porLote.forEach((o, k) => L.push('• ' + k + ': ' + num(redondear(o.kg, 1)) + ' kg' + (o.h ? ' en ' + num(redondear(o.h, 1)) + ' h' : '') + (o.pase ? ' (pase ' + o.pase + ')' : '') + ' = ' + fmt(o.v)));
-  L.push('', '*Total del día: ' + num(redondear(R.kg, 1)) + ' kg · ' + fmt(R.valor) + '*'); if (R.horas) L.push('Rendimiento: ' + num(redondear(R.kg / R.horas, 1)) + ' kg por hora');
+  if (R.com) L.push('• Comida descontada: −' + fmt(R.com)); L.push('', '*Total del día: ' + num(redondear(R.kg, 1)) + ' kg · ' + fmt(R.valor) + '*'); if (R.horas) L.push('Rendimiento: ' + num(redondear(R.kg / R.horas, 1)) + ' kg por hora');
   L.push('', 'Acumulado sin liquidar (' + R.dias + (R.dias === 1 ? ' día' : ' días') + '): ' + num(redondear(R.kgAc, 1)) + ' kg · ' + fmt(R.bruto)); if (R.ant) L.push('Anticipos y préstamos pendientes: ' + fmt(R.ant)); L.push('*Neto a la fecha: ' + fmt(R.neto) + '*', '', 'Si encuentra alguna diferencia, responda este mensaje. Gracias por su trabajo.'); return L.join('\n'); }
 let waSt32 = { fecha: null };
 function reportesDia32(fecha) { const dias = [...new Set(registros.map(r => r.fecha))].sort().reverse(); fecha = fecha || waSt32.fecha || dias[0] || hoyLocal(); waSt32.fecha = fecha; const env = (X32().wa[fecha] || {}); const ids = [...new Set(registros.filter(r => r.fecha === fecha).map(r => r.trabajadorId))];
@@ -31302,9 +31309,9 @@ function pintarJ44() { const o = document.getElementById('j44'); if (!o || !J) r
         : `<label class="f">Lluvia del día (mm, opcional)<input type="text" inputmode="decimal" data-f="lluvia" value="${J.lluvia != null ? esc(String(J.lluvia).replace('.', ',')) : ''}" placeholder="Pluviómetro" oninput="J.lluvia=this.value===''?null:nkg44(this.value);guardarBorrador44()"><small class="j44-h">Se guarda también en Clima.</small></label>`}</div>
     ${e ? `<div class="j44-est"><span>Estándar ${esc(CICLO_TXT(J.tipo).toLowerCase())} · ${esc(J.cond.toLowerCase())}</span><b>mínimo ${num(e.min)}</b><b>óptimo ${num(e.opt)}</b><b>alto ${num(e.alto)}</b><span>kg/h</span></div>` : ''}`);
 
-  const s4 = sec44(4, 'Pago', 'Se propone la tarifa de la última jornada de esta cosecha.', `
+  const s4 = sec44(4, 'Pago', 'Se propone el valor del kilo del pase; si el pase no tiene, el de la última jornada.', `
     <div class="j44-g3"><div class="f"><span class="j44-l">Forma de pago</span>${seg44([['kilo', 'Por kilo'], ['jornal', 'Por jornal']], J.modalidad, "setJ44.bind(null,'modalidad')")}</div>
-      ${J.modalidad === 'kilo' ? `<label class="f">Valor del kilo de cereza<input type="number" min="0" step="10" data-f="tarifa" value="${J.tarifa || ''}" oninput="J.tarifa=Number(this.value)||0;J.tarifaTocada=true;guardarBorrador44();refrescarJ44()"></label>` : `<label class="f">Valor del jornal (${num(c.horasJornal)} h)<input type="number" min="0" step="1000" data-f="jornal" value="${J.valorJornal || ''}" oninput="J.valorJornal=Number(this.value)||0;guardarBorrador44();refrescarJ44()"></label>`}
+      ${J.modalidad === 'kilo' ? `<label class="f">Valor del kilo de cereza<input type="number" min="0" step="10" data-f="tarifa" value="${J.tarifa || ''}" oninput="J.tarifa=Number(this.value)||0;J.tarifaTocada=true;guardarBorrador44();refrescarJ44()"><small class="p127-src">${typeof fuenteJ127 === 'function' ? esc(fuenteJ127()) : ''}</small><button type="button" class="p127-tar" onclick="event.preventDefault();tarifasDesdeJ127()">Tarifas del pase</button></label>` : `<label class="f">Valor del jornal (${num(c.horasJornal)} h)<input type="number" min="0" step="1000" data-f="jornal" value="${J.valorJornal || ''}" oninput="J.valorJornal=Number(this.value)||0;guardarBorrador44();refrescarJ44()"></label>`}
       <label class="j44-chk"><input type="checkbox" ${J.alim ? 'checked' : ''} onchange="J.alim=this.checked;guardarBorrador44();refrescarJ44()"><span>Con alimentación<small>${fmt(c.alimentacion)} por jornal, proporcional · ${c.alimModo === 'dinero' ? 'se paga en dinero' : 'la da la finca'}</small></span></label></div>`);
 
   const mx = Math.max(1, ...J.personas.map(p => kgPersona44(p)));
@@ -31376,7 +31383,7 @@ async function guardarJ44() { const A = alertas44(); const bl = A.filter(x => x.
     const km = conH ? redondear(p.pesadas.filter(x => x.h < '12:00').reduce((s, x) => s + n0(x.kg), 0), 2) : null, kt = conH ? redondear(p.pesadas.filter(x => x.h >= '12:00').reduce((s, x) => s + n0(x.kg), 0), 2) : null;
     const reg = { id: uid('g'), fincaId, loteId: J.loteId, loteNombre: lt.nombre, bloqueId: '', bloqueNombre: '', variedadId: lt.variedadId || '', variedadNombre: nombreVariedad(lt.variedadId) || '', lote: lt.nombre, bloque: '', variedad: nombreVariedad(lt.variedadId) || '', finca: nombreFinca(fincaId) || '—',
       anio: Number(String(J.fecha).slice(0, 4)), tipo: J.tipo, pasada: Number(J.pasada), fecha: J.fecha, trabajadorId: t.id, recolector: t.nombre, empleadoId: t.empleadoId || null, horas: r.horas, kg: r.kg,
-      modalidad: r.modalidad, tarifa: r.modalidad === 'kilo' ? n0(r.tarifa) : 0, valorJornal: r.modalidad === 'jornal' ? n0(r.valorJornal || J.valorJornal) : null, alim: r.alim != null ? !!r.alim : !!J.alim, alimValor: (r.alim != null ? r.alim : J.alim) ? n0(r.alimValor || c.alimentacion) : 0, alimModo: r.alimModo || c.alimModo, tarifaManual: r.modalidad === 'kilo' && (p.tarifa != null || !!J.tarifaTocada), acuerdo120: r.acuerdo120 || null,
+      modalidad: r.modalidad, tarifa: r.modalidad === 'kilo' ? n0(r.tarifa) : 0, valorJornal: r.modalidad === 'jornal' ? n0(r.valorJornal || J.valorJornal) : null, alim: r.alim != null ? !!r.alim : !!J.alim, alimValor: (r.alim != null ? r.alim : J.alim) ? n0(r.alimValor || c.alimentacion) : 0, alimModo: r.alimModo || c.alimModo, tarifaManual: r.modalidad === 'kilo' && (p.tarifa != null || !!J.tarifaTocada), tarifaOrigen127: r.modalidad === 'kilo' ? (p.tarifa != null ? 'persona' : J.tarifaTocada ? 'dia' : 'auto') : null, acuerdo120: r.acuerdo120 || null,
       condicion: J.cond || 'Normal', verdes: J.verdes != null && isFinite(J.verdes) ? n0(J.verdes) : null, kgManana: conH && p.pesadas.length > 1 ? km : null, kgTarde: conH && p.pesadas.length > 1 ? kt : null, obs: (p.obs || '').trim(),
       jornadaId: jid, horaInicio: p.ent || J.hIni, horaFin: p.sal || J.hFin, horaFinJornada: J.hFin, pausaMin: n0(J.pausa), pesadas: p.pesadas.map(x => ({ h: x.h || '', kg: n0(x.kg) })), responsable: J.sup || '', cieloM: J.cieloM || '', cieloT: J.cieloT || '', carga: J.carga || '',
       flotes: J.flotes != null && isFinite(J.flotes) ? n0(J.flotes) : null, obsDia: (J.obs || '').trim(), creado: ahora };
@@ -39946,6 +39953,59 @@ function abrirSup126() { const c = cfg126(); const fld = (id, t, v, s, tipo) => 
     <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="guardarSup126()">Guardar</button></div>`); }
 function guardarSup126() { const o = {}; Object.keys(FIN126_DEF).forEach(k => { const e = document.getElementById('s126-' + k); if (!e) return; const v = e.value.trim(); o[k] = ['valorTierra', 'valorComercial'].includes(k) ? (v === '' ? '' : n0(v)) : k === 'forward' ? n0(v) : (v === '' ? FIN126_DEF[k] : n0(v)); });
   o.N = Math.max(100, Math.min(3000, Math.round(o.N))); o.meses = Math.max(6, Math.min(36, Math.round(o.meses))); contaConfig = Object.assign({}, contaConfig, { fin126: o }); guardarEstado(); closeModal(); vistaPanel126(); toast('Supuestos guardados', 'ok'); }
+
+/* ================= v127 · Ajustes del primer pase: valor del kilo entre días y pases, comida descontada, mensaje del día y liquidación =================
+   Salieron al recorrer la app con la guía del primer pase (26 dic):
+   1. El valor del kilo escrito en la planilla quedaba fijo aunque después se le pusiera valor al pase; Tarifas solo dejaba poner valor a pases que ya existían.
+   2. La planilla del día siguiente mostraba el valor del día anterior mientras cada fila pagaba el del pase.
+   3. El mensaje del día por WhatsApp sumaba la comida que da la finca y no restaba la descontada.
+   4. La comida descontada solo existía en el acuerdo de cada persona, no en Parámetros de pago (eso se arregla en merge127.py).
+   5. Tarifas quedaba lejos y la liquidación semanal se podía hacer en dos lugares.
+   6. La liquidación con comida descontada mostraba dos totales sin explicar la diferencia. */
+
+/* ---------- Valor del kilo de un pase que todavía no existe ---------- */
+function futuros127() { if (!planConfig.paseFuturo127) planConfig.paseFuturo127 = {}; return planConfig.paseFuturo127; }
+function codFuturo127(clave) { const [a, t, n] = clave.split('|'); try { return codCosecha(a, t) + '-P' + String(n).padStart(2, '0'); } catch (e) { return 'Pase ' + n; } }
+(function () { const _p = paseTarifa120; paseTarifa120 = function (r) { const p = _p.apply(this, arguments); if (p) return p; try { const k = clavePase(r); const v = n0(futuros127()[k]); if (v) return { tarifaKg120: v, codigo: codFuturo127(k), futuro: true }; } catch (e) {} return null; }; })();
+(function () { const _a = asegurarPases; asegurarPases = function () { const r = _a.apply(this, arguments); try { const F = futuros127(); Object.keys(F).forEach(k => { const p = pases.find(x => x.clave === k); if (p) { if (!n0(p.tarifaKg120)) p.tarifaKg120 = n0(F[k]); delete F[k]; } }); } catch (e) {} return r; }; })();
+function siguientesPases127() { try { asegurarPases(); } catch (e) {} const an = hoyLocal().slice(0, 4); return ['Principal', 'Secundaria'].map(t => { const ns = pases.filter(p => String(p.anio) === an && p.tipo === t).map(p => n0(p.numero)); const n = ns.length ? Math.max(...ns) + 1 : 1; return { clave: an + '|' + t + '|' + n, tipo: t, n }; }); }
+function tarifaFutura127(clave, v) { const n = n0(v); const F = futuros127(); if (n) F[clave] = n; else delete F[clave]; registrarCambio('parametros', 'pases', codFuturo127(clave), 'Edición', 'Valor del kilo del próximo pase ' + (n ? fmt(n) : 'sin valor propio')); guardarEstado(); toast(codFuturo127(clave) + ': ' + (n ? fmt(n) + '/kg desde que empiece' : 'sin valor propio'), 'ok'); }
+(function () { const _t = tarifas120; tarifas120 = function (tab) { const r = _t.apply(this, arguments); try { if ((tab || 'pase') !== 'pase') return r; const box = document.querySelector('#modal-box .p120'); if (!box || box.querySelector('.p127-sig')) return r;
+  const F = futuros127(); const filas = siguientesPases127().map(s => `<tr><td><b class="mono">${esc(codFuturo127(s.clave))}</b><br><small class="b119-sub">${s.tipo === 'Secundaria' ? 'Próximo pase de la mitaca' : 'Próximo pase de la cosecha principal'}</small></td><td class="num"><input class="p120-in" type="number" min="0" step="10" value="${n0(F[s.clave]) || ''}" placeholder="${num(n0(cfgCosecha().tarifaKg) || ultimaTarifa(s.tipo) || 0)}" onchange="tarifaFutura127('${s.clave}', this.value)"></td></tr>`).join('');
+  const html = `<div class="p127-sig"><h4>Antes de empezar un pase</h4><p class="hint">Ponga aquí el valor del kilo del pase que viene. La planilla lo propone desde el primer día y cada pesada lo toma.</p><div class="tscroll narrow"><table class="dtable p120-t"><tbody>${filas}</tbody></table></div></div>`;
+  const acc = box.querySelector('.modal-actions'); if (acc) acc.insertAdjacentHTML('beforebegin', html); } catch (e) { dlog('✗ tarifas 127: ' + e.message, 'err'); } return r; }; })();
+
+/* ---------- Al ponerle valor a un pase, ofrecer pasar las pesadas sin pagar que tienen otro valor escrito en la planilla ---------- */
+function pendientesDistintas127(p, v) { return regsDePase(p).filter(r => modalidadDe(r) === 'kilo' && !pagoDeRegistro(r) && r.tarifaManual && r.tarifaOrigen127 !== 'persona' && Math.abs(n0(r.tarifa) - v) > 0.5); }
+(function () { const _t = tarifaPase120; tarifaPase120 = function (id, v) { const r = _t.apply(this, arguments); try { const p = pases.find(x => x.id === id); const n = n0(v); if (!p || !n) return r; const L = pendientesDistintas127(p, n); if (!L.length) return r;
+  const valores = [...new Set(L.map(x => n0(x.tarifa)))].map(x => fmt(x)).join(', '); const kg = L.reduce((s, x) => s + n0(x.kg), 0); const dias = [...new Set(L.map(x => x.fecha))].sort();
+  openModal(`<div class="p120"><span class="r118-ant">Pase ${esc(p.codigo || p.numero)}</span><h3>¿Pasar las pesadas sin pagar a ${fmt(n)} el kilo?</h3><p class="hint">${L.length} pesada${L.length > 1 ? 's' : ''} de ${dias.map(d => fechaCorta(d)).join(', ')} (${num(Math.round(kg))} kg) tienen escrito en la planilla ${valores} el kilo. Si las pasa, se les paga ${fmt(n)}; si no, conservan lo escrito. Lo que se escribió para una persona en particular no cambia.</p>
+    <div class="modal-actions"><button class="btn ghost" onclick="tarifas120('pase')">Dejarlas como están</button><button class="btn primary" onclick="aplicarPase127('${p.id}', ${n})">Pasarlas a ${fmt(n)}</button></div></div>`, true); } catch (e) { dlog('✗ pase 127: ' + e.message, 'err'); } return r; }; })();
+function aplicarPase127(id, v) { const p = pases.find(x => x.id === id); if (!p) return; const L = pendientesDistintas127(p, v); L.forEach(r => { r.tarifaManual = false; r.tarifa = v; r.tarifaOrigen127 = 'pase'; });
+  registrarCambio('pase', p.id, p.codigo || 'Pase', 'Edición', L.length + ' pesada(s) sin pagar pasan a ' + fmt(v) + '/kg'); guardarEstado(); toast(L.length + ' pesada' + (L.length > 1 ? 's' : '') + ' a ' + fmt(v) + ' el kilo', 'ok'); tarifas120('pase'); }
+
+/* ---------- La planilla propone el valor del pase o la etapa del día, y dice de dónde sale ---------- */
+function valorDiaJ127() { if (!J) return null; try { return fuenteTarifa120({ fecha: J.fecha, tipo: J.tipo, pasada: J.pasada, loteId: J.loteId, modalidad: 'kilo', anio: Number(String(J.fecha).slice(0, 4)) }); } catch (e) { return null; } }
+function proponerJ127() { if (!J || J.tarifaTocada || J.modalidad !== 'kilo') return; const f = valorDiaJ127(); if (f && f.v) { J.tarifa = f.v; J.fuente127 = f.t; } else J.fuente127 = n0(J.tarifa) ? 'último valor usado' : ''; }
+function fuenteJ127() { if (!J) return ''; if (J.tarifaTocada) { const f = valorDiaJ127(); return 'Escrito hoy' + (f && f.v && Math.abs(f.v - n0(J.tarifa)) > 0.5 ? ' · el ' + f.t + ' vale ' + fmt(f.v) : ''); } return J.fuente127 ? 'Sale del ' + J.fuente127 : 'Sin valor del pase: póngalo en Tarifas'; }
+(function () { const _a = abrirJornada44; abrirJornada44 = function () { const r = _a.apply(this, arguments); try { proponerJ127(); pintarJ44(); } catch (e) {} return r; }; })();
+(function () { const _s = setJ44; setJ44 = function (k) { if (['tipo', 'fecha', 'pasada'].includes(k) && J) { const r = _s.apply(this, arguments); try { proponerJ127(); pintarJ44(); } catch (e) {} return r; } return _s.apply(this, arguments); }; })();
+(function () { const _e = elegirLote44; elegirLote44 = function () { const r = _e.apply(this, arguments); try { proponerJ127(); pintarJ44(); } catch (e) {} return r; }; })();
+function tarifasDesdeJ127() { guardarBorrador44(); tarifas120('pase'); }
+
+/* ---------- Liquidación: de los kilos por precio a la recolección ---------- */
+(function () { const _d = detalle109; detalle109 = function (tid) { const r = _d.apply(this, arguments); try { const D = definicionCorte109(LQ109.corte, LQ109.ref); const x = liq109(tid, D); const b = document.querySelector('#modal-box .p120-pp'); if (!b || b.querySelector('.p127-cuadre')) return r;
+  const kg = x.rp.filter(y => modalidadDe(y) === 'kilo'); const bruto = kg.reduce((s, y) => s + n0(y.kg) * tarifaDe(y), 0); const desc = x.rp.filter(y => y.alimModo === 'descuento').reduce((s, y) => s + alimRegistro(y), 0);
+  const din = x.rp.filter(y => alimEnDinero(y)).reduce((s, y) => s + alimRegistro(y), 0); const otros = x.recolPend - (bruto - desc + din);
+  if (Math.abs(x.recolPend - bruto) < 0.5) return r;
+  const l = (t, v, s) => `<div class="lq109-l p127-l"><span>${t}${s ? `<small>${s}</small>` : ''}</span><b>${v}</b></div>`;
+  b.insertAdjacentHTML('beforeend', `<div class="p127-cuadre">${desc ? l('Comida descontada', '−' + fmt(desc), 'la finca da la comida y la cobra') : ''}${din ? l('Comida pagada en dinero', '+' + fmt(din), '') : ''}${Math.abs(otros) > 0.5 ? l('Jornales y otros', fmt(otros), 'lo que no se paga por kilo') : ''}${l('<b>Recolección por pagar</b>', fmt(x.recolPend), '')}</div>`); } catch (e) { dlog('✗ cuadre 127: ' + e.message, 'err'); } return r; }; })();
+
+/* ---------- Un solo lugar para liquidar, y Tarifas a un toque desde Cosecha ---------- */
+(function () { const i = CS_TABS.findIndex(t => t[0] === 'liquidacion'); if (i >= 0) CS_TABS[i] = ['liquidacion', 'Liquidaciones'];
+  const _b = barraTabsCosecha; barraTabsCosecha = function () { const h = _b.apply(this, arguments); return h.replace(/csSt\.tab='liquidacion';renderCosecha\(\)[^"]*"/, 'irLiquidaciones127()"').replace(/<\/div>\s*$/, `<button type="button" class="p127-tab" onclick="tarifas120('pase')">Tarifas</button></div>`); };
+  const _r = renderCosecha; renderCosecha = function () { if (csSt.tab === 'liquidacion') csSt.tab = 'registros'; return _r.apply(this, arguments); }; })();
+function irLiquidaciones127() { try { ir('personal'); setTimeout(() => { try { LQ109.corte = 'semana'; LQ109.ref = null; showPer('liquidaciones'); } catch (e) {} }, 60); } catch (e) {} }
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
