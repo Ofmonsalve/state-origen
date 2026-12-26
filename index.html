@@ -6029,6 +6029,26 @@ html body:not(#_):not(#__) .t123-na { display:grid; grid-template-columns:1fr 1.
 html body:not(#_):not(#__) .t123-na .btn { min-height:44px; justify-content:center; }
 html body:not(#_):not(#__):not(#___) .f121-ter { margin:0; padding:10px 16px 0; font-size:12.5px; color:var(--f-tx2); border-top:1px solid var(--f-ln); }
 
+/* ================= v124 · Renovación óptima con riesgo ================= */
+html body:not(#_):not(#__) .r124-f { margin-bottom:14px; }
+html body:not(#_):not(#__) .r124-ctl { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px 10px; align-items:end; margin:0 0 14px; padding:12px; border-radius:14px; background:var(--surface-2); }
+html body:not(#_):not(#__) .r124-ctl .f { margin:0; } html body:not(#_):not(#__) .r124-ctl .f > span { display:block; font-size:12px; color:var(--text-2, #6b746d); margin-bottom:4px; }
+html body:not(#_):not(#__) .r124-bt { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px; }
+html body:not(#_):not(#__) .r124-g td.r124-c { width:30px; min-width:30px; text-align:center; font-weight:700; font-size:12px; background:color-mix(in srgb, var(--accent) calc(var(--i) * 70%), transparent); color:var(--text); border-left:1px solid var(--surface); }
+html body:not(#_):not(#__) .r124-g td.r124-c.vac { background:transparent; }
+html body:not(#_):not(#__) .r124-g td.ac-zoca, html body:not(#_):not(#__) .r124-ley i.ac-zoca { background:#c98a3b; color:#1b1409; }
+html body:not(#_):not(#__) .r124-g td.ac-pulmon, html body:not(#_):not(#__) .r124-ley i.ac-pulmon { background:#b5763f; color:#1b1409; }
+html body:not(#_):not(#__) .r124-g td.ac-esqueleto, html body:not(#_):not(#__) .r124-ley i.ac-esqueleto { background:#9c6a45; color:#fff; }
+html body:not(#_):not(#__) .r124-g td.ac-siembra, html body:not(#_):not(#__) .r124-ley i.ac-siembra { background:#d9a74a; color:#1b1409; }
+html body:not(#_):not(#__) .r124-ley { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:8px; font-size:12px; color:var(--text-2, #6b746d); }
+html body:not(#_):not(#__) .r124-ley i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-2px; }
+html body:not(#_):not(#__) .r124-ley i.r124-bar { background:linear-gradient(90deg, transparent, var(--accent)); width:28px; }
+html body:not(#_):not(#__) .r124-fr { margin-bottom:12px; }
+html body:not(#_):not(#__) .r124-win { margin:0 0 12px; }
+html body:not(#_):not(#__) .r124-cr { margin:0; min-width:180px; } html body:not(#_):not(#__) .r124-cr > span { display:block; font-size:12px; color:var(--text-2, #6b746d); }
+html body:not(#_):not(#__) .r124-pn { font:700 9px system-ui, sans-serif; fill:var(--surface); pointer-events:none; }
+html body:not(#_):not(#__) .r124-fg { padding:8px 0; border-bottom:1px solid var(--border); }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -39181,6 +39201,306 @@ function linderos123(f) {
 
 /* ---------- La hoja de campo en PDF también sirve para el muestreo de suelo ---------- */
 if (typeof exportarHojaMuestreoPDF === 'function') (function () { const _x = exportarHojaMuestreoPDF; exportarHojaMuestreoPDF = function (id) { const p = planTer123(id); if (p && !TIPOS_MUESTREO[p.tipo]) { TIPOS_MUESTREO[p.tipo] = { campos: ['Submuestra'], unidad: '', calc: a => n0(a), umbral: null, desc: TIPOS123[p.nombre123 || 'Suelo'].desc }; try { return _x.apply(this, arguments); } finally { delete TIPOS_MUESTREO[p.tipo]; } } return _x.apply(this, arguments); }; })();
+
+/* ================= v124 · Motor de planeación con riesgo y renovación óptima =================
+   Un solo motor de funciones puras (no toca la pantalla) que usan Diseño y Renovación:
+   · producción por fase (siembra, zoca, poda pulmón, esqueletamiento) y número de cosecha, con sitios perdidos que crecen con la edad;
+   · calibración bayesiana de cada lote con sus cosechas registradas (forma cerrada);
+   · Monte Carlo reproducible (xoshiro128**, semilla) de precio con reversión a la media, clima con año malo, jornal y éxito biológico,
+     con números aleatorios comunes: todas las alternativas se miden con las mismas trayectorias;
+   · indicadores: VPN con valor terminal, valor anual equivalente, TIR modificada, P10, P50, P90, probabilidad de pérdida y CVaR 5 %;
+   · política óptima de cada unidad por programación dinámica (iteración de valores): cuándo y cómo intervenir;
+   · plan de toda la finca por ramificación y acotamiento con límites de área fuera de producción, inversión y caja, neutral o con aversión al riesgo;
+   · puntos de indiferencia por bisección. Todo corre en el teléfono, sin servicios pagos. */
+function motor124() {
+  /* ---- números aleatorios ---- */
+  function sm(s) { return function () { s = (s + 0x9E3779B9) >>> 0; let z = s; z = Math.imul(z ^ (z >>> 16), 0x85EBCA6B) >>> 0; z = Math.imul(z ^ (z >>> 13), 0xC2B2AE35) >>> 0; return (z ^ (z >>> 16)) >>> 0; }; }
+  function rng(seed) { const g = sm(seed >>> 0); let a = g(), b = g(), c = g(), d = g(); if (!(a | b | c | d)) a = 1;
+    const rotl = (x, k) => (x << k) | (x >>> (32 - k));
+    return function () { const r = Math.imul(rotl(Math.imul(b, 5), 7), 9) >>> 0; const t = b << 9; c ^= a; d ^= b; b ^= c; a ^= d; c ^= t; d = rotl(d, 11); return r / 4294967296; }; }
+  function normal(r) { let u = 0; while (u <= 1e-12) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
+  function tri(r, a, m, b) { const u = r(), f = (m - a) / ((b - a) || 1); return u < f ? a + Math.sqrt(u * (b - a) * (m - a)) : b - Math.sqrt((1 - u) * (b - a) * (b - m)); }
+  function gamma(r, k) { if (k < 1) return gamma(r, k + 1) * Math.pow(r(), 1 / k); const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { let x, v; do { x = normal(r); v = 1 + c * x; } while (v <= 0); v = v * v * v; const u = r(); if (u < 1 - 0.0331 * x * x * x * x || Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v; } }
+  function beta(r, media, disp) { media = Math.min(0.999, Math.max(0.001, media)); const k = Math.max(2, disp || 40); const a = media * k, b = (1 - media) * k; const x = gamma(r, a), y = gamma(r, b); return x / (x + y); }
+  function hashS(s) { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+  /* ---- producción ---- */
+  const FASES = { siembra: [0, 0.45, 1, 0.9, 0.75, 0.6], zoca: [0, 0.7, 1, 0.85, 0.7, 0.55], pulmon: [0.85, 0.7], esqueleto: [0.8, 0.65] };
+  function indice(P, fase, k) { const T = (P.fases || FASES)[fase] || FASES.siembra; if (k < T.length) return T[k]; let v = T[T.length - 1]; for (let i = T.length; i <= k; i++) v *= P.declive; return Math.max(P.idxMin, v); }
+  const ACCIONES = ['mantener', 'zoca', 'pulmon', 'esqueleto', 'siembra'];
+  function permitida(P, s, a) {
+    if (a === 'mantener') return true; if (s.fase === 'vacio') return a === 'siembra';
+    if (a === 'siembra') return s.k >= 2 || s.perd >= P.perdMax;
+    if (a === 'zoca') return s.z < P.zocasMax && s.perd < P.perdMax && s.k >= 3;
+    if (a === 'pulmon' || a === 'esqueleto') return s.fase !== 'pulmon' && s.fase !== 'esqueleto' && s.perd < P.perdMax && s.k >= 3 && s.z < P.zocasMax + 1;
+    return false; }
+  /* Un año: aplica la acción al empezar el año, produce, cobra y envejece. d = sorteo del año (precio, clima, jornal, éxito). */
+  function anio(P, U, s, a, d) {
+    s = Object.assign({}, s); let inv = 0; const J = P.jornal * d.jf, H = U.ha;
+    if (a === 'zoca') { inv += H * P.zocaJornalesHa * J + s.plantas * P.zocaPlanta; s.fase = 'zoca'; s.k = 0; s.z++; s.perd = Math.min(0.9, s.perd + (1 - d.prend) * (1 - s.perd)); }
+    else if (a === 'pulmon') { inv += H * P.pulmonJornalesHa * J + s.plantas * P.pulmonPlanta; s.fase = 'pulmon'; s.k = 0; s.z++; }
+    else if (a === 'esqueleto') { inv += H * P.esqJornalesHa * J + s.plantas * P.esqPlanta; s.fase = 'esqueleto'; s.k = 0; s.z++; }
+    else if (a === 'siembra') { const D = U.diseno; const pl = Math.round(D.dens * H * D.areaUtil); inv += pl * D.costoPlanta * (1 + d.mort * 0.6) + pl * J / P.siembraPlantasJornal + H * (D.jornalesHa + (s.fase === 'vacio' ? 0 : P.arranqueJornalesHa)) * J + pl * P.levantePorPlanta * 0.5 + (s.fase === 'vacio' ? H * (U.adecuacionHa || 0) + (U.tierraCompra || 0) : 0);
+      s.fase = 'siembra'; s.k = -(D.retraso || 0); s.z = 0; s.perd = Math.min(0.5, d.mort * 0.3); s.plantas = pl; s.picoHa = D.picoHa; s.res = D.res; s.prima = D.prima || 0; s.sembrada = 1; }
+    if (s.fase === 'siembra' && s.k === 1) inv += s.plantas * P.levantePorPlanta * 0.5;
+    if (s.fase === 'vacio') { s.k++; return { s, kg: 0, ingreso: 0, costo: (U.arriendo && s.sembrada ? U.arriendo : 0), inv, neto: -inv, fuera: 0, idx: 0 }; }
+    const i = s.k < 0 ? 0 : indice(P, s.fase, s.k); const vivas = 1 - s.perd;
+    const kg = s.picoHa * H * i * vivas * d.theta * d.eps;
+    const ingreso = kg / 125 * d.precio * (1 + (s.prima || 0));
+    let costo = (P.sostenimientoHa * d.jf + P.adminHa) * H * (i > 0 ? 1 : 0.6) + s.plantas * vivas * P.insumosPorPlanta * d.cf * (i > 0 ? 1 : 0.5) + kg * P.factorCereza * P.tarifaKgCereza * d.jf + kg * P.beneficioKg;
+    if (!s.res) costo += P.controlRoyaHa * H; if (U.arriendo && (U.tierraCompra == null)) costo += U.arriendo;
+    s.k++; s.perd = Math.min(0.9, s.perd + P.perdAnual * (s.fase === 'siembra' && s.k <= 2 ? 0.3 : 1));
+    return { s, kg, ingreso, costo, inv, neto: ingreso - costo - inv, fuera: i === 0 ? H : 0, idx: i };
+  }
+
+  /* ---- sorteos del escenario ω (comunes a todas las alternativas) ---- */
+  function escenarios(P, N, H, seed) {
+    const out = []; for (let w = 0; w < N; w++) { const r = rng(hashS(seed + '|' + w)); let x = Math.log(P.precio0), jf = 1, cf = 1; const pr = [], ep = [], j = [], c = [];
+      for (let t = 0; t < H; t++) { pr.push(Math.exp(x)); x = x + P.kappa * (Math.log(P.precioLargo) - x) + P.sigmaPrecio * normal(r);
+        const malo = r() < P.pMalo ? (1 - P.perdMalo) : 1; ep.push(Math.exp(P.sigmaClima * normal(r) - P.sigmaClima * P.sigmaClima / 2) * malo / (1 - P.pMalo * P.perdMalo));
+        j.push(jf); jf *= 1 + tri(r, P.jornalMin, P.jornalMod, P.jornalMax); c.push(cf); cf *= 1 + tri(r, P.insumoMin, P.insumoMod, P.insumoMax); }
+      out.push({ pr, ep, j, c }); }
+    return out; }
+  function sorteoUnidad(P, U, w, seed) { const r = rng(hashS(seed + '|u|' + U.id + '|' + w)); const th = Math.exp(U.cal.m + U.cal.s * normal(r)); const prend = [], mort = []; for (let t = 0; t < 40; t++) { prend.push(beta(r, P.prendZoca, P.dispBio)); mort.push(beta(r, U.diseno ? U.diseno.mortal : 0.06, P.dispBio)); } return { th, prend, mort }; }
+
+  /* ---- política óptima por programación dinámica ---- */
+  function claveS(P, s) { const pb = Math.min(P.nPerd - 1, Math.round(s.perd / P.pasoPerd)); const k = Math.max(-2, Math.min(P.kMax, s.k)); return s.fase + '|' + k + '|' + Math.min(s.z, P.zocasMax + 1) + '|' + pb + '|' + (s.res ? 1 : 0) + '|' + (s.sembrada ? 1 : 0); }
+  function dp(P, U) {
+    const beta_ = 1 / (1 + P.tasa); const dm = { precio: P.precioLargo, eps: 1, jf: 1, cf: 1, theta: Math.exp(U.cal.m), prend: P.prendZoca, mort: U.diseno ? U.diseno.mortal : 0.06 };
+    // estados alcanzables desde el estado de hoy y desde la siembra
+    const estados = new Map(); const cola = [U.s0]; const succ = new Map();
+    while (cola.length) { const s = cola.pop(); const k = claveS(P, s); if (estados.has(k)) continue; estados.set(k, s); if (estados.size > 6000) break; const L = [];
+      ACCIONES.forEach(a => { if (a === 'siembra' && !U.diseno) return; if (!permitida(P, s, a)) return; const r = anio(P, U, s, a, dm); const s2 = r.s; const k2 = claveS(P, s2); s2.k = Math.max(-2, Math.min(P.kMax, s2.k)); L.push({ a, f: r.neto, k2 }); if (!estados.has(k2)) cola.push(s2); });
+      succ.set(k, L); }
+    const V = new Map(); estados.forEach((s, k) => V.set(k, 0));
+    for (let it = 0; it < 400; it++) { let dmax = 0; succ.forEach((L, k) => { let b = -Infinity; L.forEach(o => { const v = o.f + beta_ * (V.get(o.k2) || 0); if (v > b) b = v; }); if (!isFinite(b)) b = 0; dmax = Math.max(dmax, Math.abs(b - V.get(k))); V.set(k, b); }); if (dmax < 1) break; }
+    const pol = new Map(); succ.forEach((L, k) => { let b = null, bv = -Infinity; L.forEach(o => { const v = o.f + beta_ * (V.get(o.k2) || 0); if (v > bv + 1e-6) { bv = v; b = o.a; } }); pol.set(k, b || 'mantener'); });
+    return { V: s => V.get(claveS(P, s)) || 0, pol: s => pol.get(claveS(P, s)) || 'mantener', n: estados.size };
+  }
+
+  /* ---- planes candidatos de una unidad ---- */
+  function trayectoria(P, U, D, acciones) { const dm = { precio: P.precioLargo, eps: 1, jf: 1, cf: 1, theta: Math.exp(U.cal.m), prend: P.prendZoca, mort: U.diseno ? U.diseno.mortal : 0.06 }; let s = Object.assign({}, U.s0); const out = []; for (let t = 0; t < P.H; t++) { let a = acciones[t]; if (a == null) a = D.pol(s); if (!permitida(P, s, a) || (a === 'siembra' && !U.diseno)) a = 'mantener'; out.push(a); s = anio(P, U, s, a, dm).s; } return out; }
+  function candidatos(P, U, D) {
+    const vistos = new Set(), L = []; const add = (nombre, acc) => { const k = acc.join(','); if (vistos.has(k)) return; vistos.add(k); L.push({ nombre, acciones: acc }); };
+    add('Seguir la política óptima', trayectoria(P, U, D, []));
+    add('Mantener sin intervenir', Array(P.H).fill('mantener'));
+    const tipos = U.s0.fase === 'vacio' ? ['siembra'] : ['zoca', 'pulmon', 'esqueleto', 'siembra'];
+    tipos.forEach(tp => { for (let y = 0; y <= Math.min(6, P.H - 1); y++) { const pre = Array(y).fill('mantener').concat([tp]); const acc = trayectoria(P, U, D, pre); if (acc[y] === tp) add(tp + '@' + y, acc); } });
+    return L; }
+
+  /* ---- evaluación de un plan en todos los escenarios ---- */
+  function evaluar(P, U, D, plan, ESC, seed) {
+    const N = ESC.length, H = P.H; const b = 1 / (1 + P.tasa); const vpn = new Float64Array(N); const cargas = new Float32Array(N * H), neto = new Float32Array(N * H);
+    const fuera = new Float64Array(H), inv = new Float64Array(H), netoM = new Float64Array(H), cargasM = new Float64Array(H), ingM = new Float64Array(H), costoM = new Float64Array(H);
+    for (let w = 0; w < N; w++) { const E = ESC[w], X = sorteoUnidad(P, U, w, seed); let s = Object.assign({}, U.s0), v = 0;
+      for (let t = 0; t < H; t++) { const a = plan.acciones[t]; const r = anio(P, U, s, a, { precio: E.pr[t], eps: E.ep[t], jf: E.j[t], cf: E.c[t], theta: X.th, prend: X.prend[t], mort: X.mort[t] }); s = r.s;
+        v += r.neto * Math.pow(b, t + 0.5); cargas[w * H + t] = r.kg / 125; neto[w * H + t] = r.neto; if (w === 0) fuera[t] = r.fuera; inv[t] += r.inv / N; netoM[t] += r.neto / N; cargasM[t] += r.kg / 125 / N; ingM[t] += r.ingreso / N; costoM[t] += r.costo / N; }
+      const sc = Object.assign({}, s); sc.k = Math.max(-2, Math.min(P.kMax, sc.k)); v += Math.pow(b, H) * D.V(sc) + (U.tierraCompra && s.sembrada ? Math.pow(b, H) * U.tierraCompra : 0);
+      vpn[w] = v; }
+    return Object.assign({ U, plan, vpn, cargas, neto, fuera, inv, netoM, cargasM, ingM, costoM }, stats(vpn, P), { vae: P.tasa > 0 ? media(vpn) * P.tasa / (1 - Math.pow(1 + P.tasa, -H)) : media(vpn) / H, tirm: tirm(Array.from(netoM), P.tasa) });
+  }
+  function media(a) { let s = 0; for (let i = 0; i < a.length; i++) s += a[i]; return s / (a.length || 1); }
+  function cuantil(ord, q) { if (!ord.length) return 0; const i = (ord.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i); return ord[lo] + (ord[hi] - ord[lo]) * (i - lo); }
+  function stats(v, P) { const o = Float64Array.from(v).sort(); const n = o.length; const m = media(o); const kc = Math.max(1, Math.floor(n * 0.05)); let c = 0; for (let i = 0; i < kc; i++) c += o[i];
+    let neg = 0; for (let i = 0; i < n; i++) if (o[i] < 0) neg++; let sd = 0; for (let i = 0; i < n; i++) sd += (o[i] - m) * (o[i] - m); sd = Math.sqrt(sd / Math.max(1, n - 1));
+    return { media: m, p10: cuantil(o, 0.1), p50: cuantil(o, 0.5), p90: cuantil(o, 0.9), cvar: c / kc, pNeg: neg / n, sd, ee: sd / Math.sqrt(n) }; }
+  function tirm(fl, r) { const n = fl.length - 1; if (n < 1) return null; let pv = 0, fv = 0; fl.forEach((f, t) => { if (f < 0) pv += f / Math.pow(1 + r, t); else fv += f * Math.pow(1 + r, n - t); }); if (pv >= 0 || fv <= 0) return null; return Math.pow(fv / -pv, 1 / n) - 1; }
+  function vaeDe(vpn, r, n) { return r > 0 ? vpn * r / (1 - Math.pow(1 + r, -n)) : vpn / n; }
+  function infinita(vpnCiclo, r, n) { const f = Math.pow(1 + r, n); return vpnCiclo * f / (f - 1); }
+
+  /* ---- calibración bayesiana del lote ---- */
+  function calibrar(obs, tau, sigma) { const rs = obs.filter(o => o.y > 0 && o.yh > 0).map(o => Math.log(o.y / o.yh)); const n = rs.length; const s2 = 1 / (n / (sigma * sigma) + 1 / (tau * tau)); const m = s2 * rs.reduce((a, b) => a + b, 0) / (sigma * sigma); return { m, s: Math.sqrt(s2), n, theta: Math.exp(m), lo: Math.exp(m - 1.2816 * Math.sqrt(s2)), hi: Math.exp(m + 1.2816 * Math.sqrt(s2)) }; }
+
+  /* ---- plan de la finca: ramificación y acotamiento ---- */
+  function cvarSuma(sel, N) { const tot = new Float64Array(N); sel.forEach(e => { for (let w = 0; w < N; w++) tot[w] += e.vpn[w]; }); return stats(tot); }
+  function factible(P, sel) { const H = P.H; const fz = new Float64Array(H), iv = new Float64Array(H), nt = new Float64Array(H); sel.forEach(e => { for (let t = 0; t < H; t++) { fz[t] += e.fuera[t]; iv[t] += e.inv[t]; nt[t] += e.netoM[t]; } });
+    let caja = P.caja0, min = Infinity, ymin = 0; for (let t = 0; t < H; t++) { caja += nt[t]; if (caja < min) { min = caja; ymin = t; } }
+    const motivos = []; for (let t = 0; t < H; t++) { if (fz[t] > P.areaMaxFuera + 1e-6) { motivos.push('área'); break; } } for (let t = 0; t < H; t++) { if (P.invMax > 0 && iv[t] > P.invMax + 1) { motivos.push('inversión'); break; } } if (min < P.cajaMin - 1) motivos.push('caja');
+    return { ok: !motivos.length, motivos, fz, iv, nt, cajaMin: min, anioCajaMin: ymin }; }
+  function objetivo(sel, lambda, N) { if (!lambda) return sel.reduce((s, e) => s + e.media, 0); const S = cvarSuma(sel, N); return S.media - lambda * (S.media - S.cvar); }
+  function optimizar(P, grupos, lambda, N) {   // grupos: [[eval, eval...], ...] uno por unidad
+    const orden = grupos.map((g, i) => ({ i, g: g.slice().sort((a, b) => b.media - a.media) })); const maxRest = []; let acc = 0; for (let u = orden.length - 1; u >= 0; u--) { maxRest[u] = acc; acc += orden[u].g[0].media; }
+    let mejor = null, mejorV = -Infinity, nodos = 0; const sel = [];
+    const parcialOk = () => { const H = P.H; for (let t = 0; t < H; t++) { let fz = 0, iv = 0; sel.forEach(e => { fz += e.fuera[t]; iv += e.inv[t]; }); if (fz > P.areaMaxFuera + 1e-6) return false; if (P.invMax > 0 && iv > P.invMax + 1) return false; } return true; };
+    (function dfs(u, suma) { if (++nodos > 300000) return; if (u === orden.length) { const f = factible(P, sel); if (!f.ok) return; const v = objetivo(sel, lambda, N); if (v > mejorV) { mejorV = v; mejor = sel.slice(); } return; }
+      for (const e of orden[u].g) { if (suma + e.media + maxRest[u] <= mejorV + 1e-6) break; sel.push(e); if (parcialOk()) dfs(u + 1, suma + e.media); sel.pop(); } })(0, 0);
+    if (!mejor) return null; const res = new Array(grupos.length); orden.forEach((o, k) => { res[o.i] = mejor[k]; }); return { sel: res, valor: mejorV, nodos, completo: nodos <= 300000 }; }
+  function resumenPlan(P, sel, N) { const S = cvarSuma(sel, N); const f = factible(P, sel); const H = P.H; const car = []; for (let t = 0; t < H; t++) { const v = new Float64Array(N); sel.forEach(e => { for (let w = 0; w < N; w++) v[w] += e.cargas[w * H + t]; }); const o = v.sort(); car.push({ m: media(o), p10: cuantil(o, 0.1), p90: cuantil(o, 0.9) }); }
+    const pCaja = (() => { let bajo = 0; for (let w = 0; w < N; w++) { let c = P.caja0, ok = true; for (let t = 0; t < H; t++) { let n = 0; sel.forEach(e => { n += e.neto[w * H + t]; }); c += n; if (c < P.cajaMin) { ok = false; break; } } if (!ok) bajo++; } return bajo / N; })();
+    return Object.assign({}, S, { factible: f, cargas: car, inversion: f.iv.reduce((a, b) => a + b, 0), pCaja }); }
+
+  /* ---- determinista y punto de indiferencia ---- */
+  function vpnDet(P, U, D, plan, fp) { const b = 1 / (1 + P.tasa); let s = Object.assign({}, U.s0), v = 0; for (let t = 0; t < P.H; t++) { const r = anio(P, U, s, plan.acciones[t], { precio: P.precioLargo * fp, eps: 1, jf: 1, cf: 1, theta: Math.exp(U.cal.m), prend: P.prendZoca, mort: U.diseno ? U.diseno.mortal : 0.06 }); s = r.s; v += r.neto * Math.pow(b, t + 0.5); } const sc = Object.assign({}, s); sc.k = Math.max(-2, Math.min(P.kMax, sc.k)); return v + Math.pow(b, P.H) * D.V(sc) * fp; }
+  function indiferencia(P, U, D, a, b) { const g = f => vpnDet(P, U, D, a, f) - vpnDet(P, U, D, b, f); let lo = 0.3, hi = 3; const glo = g(lo), ghi = g(hi); if (glo * ghi > 0) return null; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (g(lo) * g(m) <= 0) hi = m; else lo = m; } return (lo + hi) / 2; }
+
+  return { rng, normal, beta, tri, hashS, FASES, indice, permitida, anio, escenarios, sorteoUnidad, dp, candidatos, trayectoria, evaluar, stats, media, tirm, vaeDe, infinita, calibrar, optimizar, factible, resumenPlan, vpnDet, indiferencia, cvarSuma };
+}
+const MOT124 = motor124();
+
+/* ================= v124 · Renovación óptima con riesgo (pantalla) y diseño con riesgo =================
+   Pestaña nueva en Escenarios: «Renovación óptima». Para cada lote, o franja de lote, calcula la política óptima y compara mantener, zoca común,
+   poda pulmón, esqueletamiento, renovación por siembra y, si hay área registrada, un lote nuevo; arma el plan de la finca con límites de área fuera
+   de producción, inversión y caja, y lo compara con el plan anterior de la app, con una regla fija y con el plan del propietario.
+   En «Siembra nueva» agrega la medición con riesgo de los mejores diseños: valor esperado, P10, CVaR y frontera de Pareto. */
+const REN124_DEF = { N: 400, semilla: 2027, H: 12, lambda: 1, maxFuera: 30, invMax: 0, cajaMin: '', caja0: 0, precioLargoPct: 80, kappa: 0.35, sigmaPrecio: 0.22, sigmaClima: 0.15, pMalo: 0.1, perdMalo: 0.35,
+  jornalMin: 0, jornalMod: 0.02, jornalMax: 0.05, insumoMin: -0.02, insumoMod: 0.02, insumoMax: 0.08, prendZoca: 0.95, zocasMax: 3, perdMax: 0.35, perdAnual: 0.015, tau: 0.25, sigmaCal: 0.3, reglaPct: 20, criterio: 'media' };
+function cfg124() { const c = climaConfig.ren124 = climaConfig.ren124 || {}; c.franjas = c.franjas || {}; c.nuevo = c.nuevo || {}; return c; }
+function sup124() { return Object.assign({}, REN124_DEF, cfg124()); }
+function params124() {
+  const S = supDiseno(), E = sup53(), R = sup124(); const precio0 = n0(S.precioCarga) || 1900000;
+  return { H: Math.max(6, Math.min(20, Math.round(R.H))), tasa: n0(S.tasa) / 100, precio0, precioLargo: precio0 * R.precioLargoPct / 100, kappa: R.kappa, sigmaPrecio: R.sigmaPrecio, sigmaClima: R.sigmaClima, pMalo: R.pMalo, perdMalo: R.perdMalo,
+    jornalMin: R.jornalMin, jornalMod: R.jornalMod, jornalMax: R.jornalMax, insumoMin: R.insumoMin, insumoMod: R.insumoMod, insumoMax: R.insumoMax, prendZoca: R.prendZoca, dispBio: 40,
+    jornal: costoJornalTotal() || 75000, sostenimientoHa: S.sostenimientoHa, adminHa: S.adminHa, insumosPorPlanta: S.insumosPorPlanta, factorCereza: S.factorCereza, tarifaKgCereza: S.tarifaKgCereza, beneficioKg: S.beneficioKg, controlRoyaHa: S.controlRoyaHa,
+    siembraPlantasJornal: S.siembraPlantasJornal, levantePorPlanta: S.levantePorPlanta, zocaJornalesHa: 18, zocaPlanta: 120, pulmonJornalesHa: 12, pulmonPlanta: 70, esqJornalesHa: 10, esqPlanta: 60, arranqueJornalesHa: 25,
+    zocasMax: Math.max(1, Math.round(R.zocasMax)), perdMax: R.perdMax, perdAnual: R.perdAnual, declive: 0.82, idxMin: 0.15, kMax: 9, nPerd: 8, pasoPerd: 0.05,
+    areaMaxFuera: 0, invMax: n0(R.invMax), cajaMin: R.cajaMin === '' || R.cajaMin == null || isNaN(Number(R.cajaMin)) ? -Infinity : Number(R.cajaMin), caja0: n0(R.caja0), lambda: n0(R.lambda), maxFueraPct: R.maxFuera };
+}
+function diseno124(st) {
+  let R = null; try { R = es53.mejorNuevo && es53.mejorNuevo.o ? evalSiembra53(es53.mejorNuevo.o, st.ha) : evalSiembra53({ v: st.res ? st.vari : 'Castillo', d: 1, t: 'curvas', m: 'colino' }, st.ha); } catch (e) { return null; }
+  const S = supDiseno(); const M = R.M; const costoPlanta = (R.o.m === 'colino' ? (n0(M.costo) || S.colino) : n0(M.costo) + n0(M.almacigo));
+  return { nombre: R.V.n + ' · ' + R.D.n + ' · ' + R.T.t + ' · ' + M.t, dens: R.dens / (R.T.area || 1), areaUtil: R.T.area, costoPlanta, mortal: n0(M.mortal) / 100, jornalesHa: n0(R.T.jornalesHa), picoHa: R.pico, res: !!R.V.res, prima: R.prima || 0, retraso: n0(M.meses) >= 6 ? 1 : 0, o: R.o };
+}
+function perdidos124(l) { try { const g = geomLote(l); if (!g || !g.total) return null; const f = marcasPlanta.filter(m => m.estado === 'Faltante' && String(m.cod || '').startsWith(g.cod + '-')).length; return f ? f / g.total : null; } catch (e) { return null; } }
+function historia124(l, st, P) {   // kg c.p.s. por año calendario cerrado contra lo esperado por la fase de ese año
+  const fac = n0(metas().metaFactor) || 5; const an = Number(hoyLocal().slice(0, 4)); const porA = {}; registros.filter(r => r.loteId === l.id && r.fecha).forEach(r => { const y = Number(String(r.fecha).slice(0, 4)); if (y < an) porA[y] = (porA[y] || 0) + n0(r.kg) / fac; });
+  const fase = st.enZoca ? 'zoca' : 'siembra'; const base = st.pico / (st.cal || 1); return Object.keys(porA).map(Number).sort().map(y => { const k = Math.floor(st.t0) - (an - y); return { y, obs: porA[y], yh: k >= 0 ? base * st.ha * MOT124.indice(P, fase, k) : 0 }; }).map(o => ({ anio: o.y, y: o.obs, yh: o.yh })); }
+function unidades124(P) {
+  const C = cfg124(), R = sup124(); const U = []; const faltan = [];
+  lotesActivos().forEach(l => { const st = estadoLote53(l); const D = diseno124(st); const hist = historia124(l, st, P); const cal = MOT124.calibrar(hist, R.tau, R.sigmaCal);
+    const sinFecha = !l.fechaSiembra && !labores.some(x => x.loteId === l.id && /zoca|soque/i.test(x.tipo || '')); const sinVar = !l.variedadId; if (sinFecha || sinVar) faltan.push({ l, sinFecha, sinVar });
+    const perdReg = perdidos124(l); const k = Math.floor(st.t0); const perd = perdReg != null ? perdReg : Math.min(0.3, 0.015 * k);
+    const fr = (C.franjas[l.id] && C.franjas[l.id].length ? C.franjas[l.id] : [{ pct: 100, nombre: '' }]); if (fr.some(f => f.estado)) faltan.splice(faltan.findIndex(x => x.l === l), faltan.some(x => x.l === l) ? 1 : 0);
+    fr.forEach((f, i) => { const q = n0(f.pct) / 100; if (q <= 0) return; U.push({ id: l.id + (fr.length > 1 ? '#' + i : ''), loteId: l.id, nombre: l.nombre + (fr.length > 1 ? ' · ' + (f.nombre || 'franja ' + (i + 1)) + ' (' + num(f.pct) + ' %)' : ''), ha: st.ha * q, st, hist, cal, perdReg, diseno: D, franja: f,
+      s0: (() => { const fase = f.estado || (st.enZoca ? 'zoca' : 'siembra'); const kk = f.edad !== '' && f.edad != null && isFinite(f.edad) ? Math.max(0, Math.round(f.edad)) : k; const zz = f.estado ? (fase === 'siembra' ? 0 : Math.max(1, n0(f.zocas) || st.nZocas || 1)) : st.nZocas;
+        const resF = f.variedad ? !/caturra|t[ií]pica|borb|geisha|bourbon/i.test(f.variedad) : st.res; const pf = perdReg != null ? perdReg : Math.min(0.3, 0.015 * (fase === 'siembra' ? kk : kk + 4 * zz));
+        return { fase, k: kk, z: zz, perd: pf, plantas: n0(f.plantas) > 0 ? Math.round(n0(f.plantas)) : Math.round(st.plantas * q), picoHa: st.pico / (st.cal || 1), res: resF, prima: 0 }; })() }); }); });
+  const N = C.nuevo || {}; if (n0(N.ha) > 0 && lotesActivos().length) { const st0 = estadoLote53(lotesActivos()[0]); const D = diseno124(Object.assign({}, st0, { ha: n0(N.ha), res: true, vari: 'Castillo' }));
+    if (D) U.push({ id: 'nuevo', loteId: null, nuevo: true, nombre: 'Lote nuevo (' + num(N.ha) + ' ha)', ha: n0(N.ha), cal: { m: 0, s: 0.25, n: 0, theta: 1 }, diseno: D, adecuacionHa: n0(N.adecuacionHa), arriendo: N.tenencia === 'arriendo' ? n0(N.arriendo) : 0, tierraCompra: N.tenencia === 'compra' ? n0(N.costoTierra) : null,
+      s0: { fase: 'vacio', k: 0, z: 0, perd: 0, plantas: 0, picoHa: 0, res: true, prima: 0 } }); }
+  return { U, faltan };
+}
+const C124 = { clave: null, R: null };
+function calcular124() {
+  const P = params124(), R = sup124(); const { U, faltan } = unidades124(P); if (!U.length) return { P, U, faltan, vacio: true };
+  const haTot = U.filter(u => !u.nuevo).reduce((s, u) => s + u.ha, 0); P.areaMaxFuera = Math.max(R.maxFuera / 100 * haTot, ...U.filter(u => !u.nuevo).map(u => u.ha));
+  const clave = JSON.stringify([Object.assign({}, P, { cajaMin: String(P.cajaMin) }), U.map(u => [u.id, u.ha, u.s0, u.cal.m, u.diseno && u.diseno.nombre, u.franja]), R.N, R.semilla, R.criterio]);
+  if (C124.clave === clave && C124.R) return C124.R;
+  const t0 = Date.now(); const N = Math.max(100, Math.min(5000, Math.round(R.N))); const ESC = MOT124.escenarios(P, N, P.H, R.semilla);
+  const porU = U.map(u => { const D = MOT124.dp(P, u); const cands = MOT124.candidatos(P, u, D); const evs = cands.map(c => MOT124.evaluar(P, u, D, c, ESC, R.semilla)); return { u, D, evs }; });
+  const grupos = porU.map(x => x.evs);
+  const opt = MOT124.optimizar(P, grupos, 0, N); const optR = P.lambda > 0 ? MOT124.optimizar(P, grupos, P.lambda, N) : opt;
+  // plan anterior de la app (v53), regla fija y plan del propietario, medidos con el mismo motor
+  const busca = (x, pred) => x.evs.find(pred) || x.evs.find(e => e.plan.nombre === 'Mantener sin intervenir');
+  let voraz = null; try { const PF = planFinca53(); voraz = porU.map(x => { const it = x.u.nuevo ? null : PF.items.find(i => i.st.l.id === x.u.loteId); const o = it && it.elegida; if (!o || o.op === 'mantener') return busca(x, e => e.plan.nombre === 'Mantener sin intervenir' || (x.u.nuevo && e.plan.acciones.every(a => a === 'mantener'))); const tp = o.op === 'soqueo' ? 'zoca' : 'siembra'; return busca(x, e => e.plan.nombre === tp + '@' + o.k); }); } catch (e) { voraz = null; }
+  const regla = (() => { const ord = porU.map((x, i) => ({ x, i })).filter(o => !o.x.u.nuevo).sort((a, b) => b.x.u.s0.k - a.x.u.s0.k); const cap = R.reglaPct / 100 * haTot; let y = 0, usado = 0; const sel = porU.map(x => busca(x, e => e.plan.acciones.every(a => a === 'mantener')));
+    ord.forEach(o => { if (usado + o.x.u.ha > cap + 1e-9 && usado > 0) { y++; usado = 0; } const e = o.x.evs.find(e2 => e2.plan.nombre === 'siembra@' + y); if (e) sel[o.i] = e; usado += o.x.u.ha; }); return sel; })();
+  const dueno = porU.some(x => x.u.franja && x.u.franja.accion && x.u.franja.accion !== 'mantener') ? porU.map(x => { const f = x.u.franja || {}; if (!f.accion || f.accion === 'mantener') return busca(x, e => e.plan.acciones.every(a => a === 'mantener')); return busca(x, e => e.plan.nombre === f.accion + '@' + (n0(f.anio) || 0)); }) : null;
+  const mantener = porU.map(x => busca(x, e => e.plan.acciones.every(a => a === 'mantener')));
+  const planes = [['Óptimo', opt && opt.sel, 'el de mayor valor esperado que cumple los límites'], ['Óptimo con riesgo', optR && optR.sel, 'cede algo de valor para proteger los años malos (λ = ' + num(P.lambda) + ')'], ['Plan anterior de la app', voraz, 'el voraz de la pestaña Renovación de la finca'], ['Regla fija', regla, 'renovar el ' + num(R.reglaPct) + ' % del área por año, los lotes más viejos primero'], ['Su plan', dueno, 'lo que marcó en cada franja'], ['Mantener todo', mantener, 'no intervenir']]
+    .filter(p => p[1]).map(([n, sel, d]) => ({ n, sel, d, R: MOT124.resumenPlan(P, sel, N) }));
+  const res = { P, U, faltan, porU, opt, optR, planes, N, ms: Date.now() - t0, haTot, ESC: null }; C124.clave = clave; C124.R = res; return res;
+}
+
+/* ---------- textos ---------- */
+const NOMACC124 = { mantener: 'Mantener', zoca: 'Zoca común', pulmon: 'Poda pulmón', esqueleto: 'Esqueletamiento', siembra: 'Renovar por siembra' };
+function primera124(e) { const i = e.plan.acciones.findIndex(a => a !== 'mantener'); return i < 0 ? { a: 'mantener', y: -1 } : { a: e.plan.acciones[i], y: i }; }
+function txtPlan124(e, nuevo) { const f = primera124(e); if (f.a === 'mantener') return nuevo ? 'No sembrar el lote nuevo' : 'Mantener sin intervenir'; const resto = e.plan.acciones.slice(f.y + 1).filter(a => a !== 'mantener').length; return (nuevo ? 'Sembrar el lote nuevo' : NOMACC124[f.a]) + ' en ' + anio53(f.y) + (resto ? ' y ' + resto + ' intervención' + (resto > 1 ? 'es' : '') + ' más' : ''); }
+function porque124(x, e, P) {
+  const u = x.u, s = u.s0, out = []; const f = primera124(e);
+  if (!u.nuevo) out.push((s.fase === 'zoca' ? 'Zoca' : 'Siembra') + ' de hace ' + num(s.k) + ' año' + (s.k === 1 ? '' : 's') + ', ' + num(s.z) + ' zoca' + (s.z === 1 ? '' : 's') + ' hechas, ' + num(Math.round(s.perd * 100)) + ' % de sitios perdidos' + (u.perdReg != null ? ' (registro de plantas)' : ' (estimado por edad)') + '.');
+  if (u.cal && u.cal.n) out.push('Rinde ' + num(redondear(u.cal.theta, 2)) + ' veces lo esperado por su edad (entre ' + num(redondear(u.cal.lo, 2)) + ' y ' + num(redondear(u.cal.hi, 2)) + ' con 80 % de confianza, ' + u.cal.n + ' año' + (u.cal.n > 1 ? 's' : '') + ' de cosecha).');
+  else if (!u.nuevo) out.push('Sin cosechas de años anteriores registradas: el modelo usa el rendimiento esperado por su edad.');
+  const tipos = {}; x.evs.forEach(o => { const k = primera124(o).a; if (!tipos[k] || o.media > tipos[k].media) tipos[k] = o; });
+  const otro = Object.entries(tipos).filter(([k]) => k !== f.a).sort((a, b) => b[1].media - a[1].media)[0];
+  if (otro) { const d = e.media - otro[1].media; out.push('Frente a la mejor alternativa (' + txtPlan124(otro[1], u.nuevo).toLowerCase() + ') vale ' + fmtCorto(Math.abs(d)) + (d >= 0 ? ' más' : ' menos') + ' en valor presente esperado.');
+    const fp = MOT124.indiferencia(P, u, x.D, e.plan, otro[1].plan); if (fp) out.push('Esa preferencia se invierte si el precio de largo plazo ' + (MOT124.vpnDet(P, u, x.D, e.plan, fp * 1.2) > MOT124.vpnDet(P, u, x.D, otro[1].plan, fp * 1.2) ? 'baja de ' : 'sube de ') + fmtCorto(P.precioLargo * fp) + ' por carga.'); }
+  if (f.a === 'siembra' && u.diseno) out.push('La siembra usa ' + u.diseno.nombre + (u.diseno.res ? '' : ' (variedad susceptible: incluye control de roya)') + '.');
+  if (f.a === 'zoca') out.push('La zoca cuesta cerca de la mitad que la siembra y da 4 a 5 cosechas; se hace al terminar la cosecha principal.');
+  if (f.a === 'pulmon' || f.a === 'esqueleto') out.push('Da producción alta pronto pero solo 2 cosechas; después toca zoca o siembra.');
+  return out; }
+function celdas124(e, P, u) {   // fase del cafetal en cada año del plan, con el sorteo medio
+  const dm = { precio: P.precioLargo, eps: 1, jf: 1, cf: 1, theta: Math.exp(u.cal.m), prend: P.prendZoca, mort: u.diseno ? u.diseno.mortal : 0.06 }; let s = Object.assign({}, u.s0); return e.plan.acciones.map(a => { const r = MOT124.anio(P, u, s, a, dm); s = r.s; return { a, idx: r.idx, vacio: s.fase === 'vacio' }; }); }
+
+/* ---------- pantalla ---------- */
+function vistaOptimo124() {
+  const t0 = Date.now(); const R = calcular124(); const S = R.P; const C = sup124();
+  if (R.vacio) return '<div class="a45-vacio">Registre los lotes con su fecha de siembra o de la última zoca para calcular la renovación óptima.</div>';
+  const labs = Array.from({ length: S.H }, (_, y) => anio53(y)); const best = R.planes.find(p => p.n === (C.criterio === 'riesgo' ? 'Óptimo con riesgo' : 'Óptimo')) || R.planes[0]; const man = R.planes.find(p => p.n === 'Mantener todo');
+  const falta = R.faltan.length ? `<div class="fl-sug alerta r124-f"><b>Faltan datos para que el modelo sea de su finca</b><span>${R.faltan.map(f => esc(f.l.nombre) + ': ' + [f.sinVar ? 'variedad' : '', f.sinFecha ? 'fecha de siembra o de la última zoca' : ''].filter(Boolean).join(' y ')).join(' · ')}. Mientras tanto usa una edad de 5 años y Castillo.</span></div>` : '';
+  const ctl = `<div class="r124-ctl">${[['N', 'Simulaciones', 100, 5000, 100], ['H', 'Años', 6, 20, 1], ['maxFuera', 'Área fuera máx. %', 5, 100, 5], ['lambda', 'Aversión al riesgo λ', 0, 3, 0.25]].map(([k, t, mn, mx, st]) => `<label class="f"><span>${t}</span><input type="number" min="${mn}" max="${mx}" step="${st}" value="${C[k]}" onchange="set124('${k}',+this.value)"></label>`).join('')}
+    <label class="f"><span>Inversión máx. por año</span><input type="number" step="100000" value="${C.invMax || ''}" placeholder="sin límite" onchange="set124('invMax',+this.value)"></label><label class="f"><span>Caja inicial</span><input type="number" step="100000" value="${C.caja0 || 0}" onchange="set124('caja0',+this.value)"></label><label class="f"><span>Caja mínima</span><input type="number" step="100000" value="${C.cajaMin === '' || C.cajaMin == null ? '' : C.cajaMin}" placeholder="sin límite" onchange="set124('cajaMin',this.value===''?'':+this.value)"></label>
+    <label class="f"><span>Elegir por</span><select onchange="set124('criterio',this.value)"><option value="media" ${C.criterio !== 'riesgo' ? 'selected' : ''}>Valor esperado</option><option value="riesgo" ${C.criterio === 'riesgo' ? 'selected' : ''}>Valor con riesgo</option></select></label>
+    <div class="r124-bt"><button class="btn ghost small" onclick="abrirFranjas124()">Franjas y su plan</button><button class="btn ghost small" onclick="abrirNuevo124()">Lote nuevo</button><button class="btn ghost small" onclick="abrirRiesgo124()">Supuestos de riesgo</button><button class="btn ghost small" onclick="set124('semilla',(Math.random()*1e6)|0)">Otra semilla</button></div></div>`;
+  if (!best || !best.sel) return falta + ctl + '<div class="a45-vacio">Con esos límites no hay un plan que los cumpla todos: suba el área fuera de producción, la inversión máxima o baje la caja mínima.</div>';
+  const B = best.R; const gan = B.media - man.R.media; const inter = best.sel.filter(e => primera124(e).a !== 'mantener');
+  const k = `<div class="t42-kpis">${kpi42('Unidades evaluadas', String(R.U.length), '', num(redondear(R.haTot, 3)) + ' ha' + (R.U.some(u => u.nuevo) ? ' + lote nuevo' : ''))}${kpi42('Valor esperado del plan', fmtCorto(B.media), '', 'VPN con valor terminal, tasa ' + num(S.tasa * 100) + ' %')}${kpi42('Frente a mantener todo', fmtCorto(gan), '', 'valor que agrega el plan', '', gan > 0 ? 'ok' : '')}${kpi42('Año malo (CVaR 5 %)', fmtCorto(B.cvar), '', 'promedio del 5 % de peores escenarios', '', B.cvar < 0 ? 'md' : 'ok')}
+    ${kpi42('Probabilidad de perder', num(Math.round(B.pNeg * 100)), '%', 'VPN menor que cero')}${kpi42('Caja bajo el mínimo', num(Math.round(B.pCaja * 100)), '%', 'de los escenarios, algún año', '', B.pCaja > 0.1 ? 'md' : 'ok')}${kpi42('Inversión del plan', fmtCorto(B.inversion), '', inter.length + ' intervención' + (inter.length === 1 ? '' : 'es'))}${kpi42('Simulación', num(R.N), 'escenarios', 'semilla ' + C.semilla + ' · ' + num(Date.now() - t0) + ' ms')}</div>`;
+  const gantt = `<div class="a45-tw"><table class="dtable a45-t r124-g"><thead><tr><th>Unidad</th><th>Plan</th>${labs.map(a => `<th class="num">${a.slice(2)}</th>`).join('')}<th class="num">Valor esperado</th><th class="num">P10</th></tr></thead><tbody>${best.sel.map((e, i) => { const u = R.porU[i].u; const cs = celdas124(e, S, u);
+    return `<tr><td><b>${esc(u.nombre)}</b><small class="a45-fl"><br>${num(redondear(u.ha, 3))} ha</small></td><td>${esc(txtPlan124(e, u.nuevo))}</td>${cs.map(c => `<td class="r124-c ${c.a !== 'mantener' ? 'ac-' + c.a : c.vacio ? 'vac' : ''}" style="--i:${c.idx.toFixed(2)}" title="${esc(NOMACC124[c.a] || '')} · índice ${num(redondear(c.idx, 2))}">${c.a !== 'mantener' ? { zoca: 'Z', pulmon: 'P', esqueleto: 'E', siembra: 'S' }[c.a] : ''}</td>`).join('')}<td class="num">${fmt(e.media)}</td><td class="num">${fmt(e.p10)}</td></tr>`; }).join('')}</tbody></table></div>
+    <div class="r124-ley"><span><i class="ac-zoca"></i>Zoca</span><span><i class="ac-pulmon"></i>Pulmón</span><span><i class="ac-esqueleto"></i>Esqueletamiento</span><span><i class="ac-siembra"></i>Siembra</span><span><i class="r124-bar"></i>Más oscuro, más producción</span></div>`;
+  const tabla = `<div class="a45-tw"><table class="dtable a45-t"><thead><tr><th>Plan</th><th class="num">Valor esperado</th><th class="num">CVaR 5 %</th><th class="num">Prob. de perder</th><th class="num">Cargas en ${S.H} años</th><th class="num">Caja mínima</th><th class="num">Inversión</th><th>Límites</th></tr></thead><tbody>${R.planes.map(p => `<tr class="${p === best ? 'e53-on' : ''}"><td><b>${esc(p.n)}</b><small class="a45-fl"><br>${esc(p.d)}</small></td><td class="num">${fmt(p.R.media)}</td><td class="num">${fmt(p.R.cvar)}</td><td class="num">${num(Math.round(p.R.pNeg * 100))} %</td><td class="num">${num(redondear(p.R.cargas.reduce((s, c) => s + c.m, 0), 1))}</td><td class="num">${fmt(p.R.factible.cajaMin)}</td><td class="num">${fmt(p.R.inversion)}</td><td>${p.R.factible.ok ? '<span class="pill bien">Cumple</span>' : '<span class="pill medio">Excede ' + esc(p.R.factible.motivos.join(', ')) + '</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+  const car = lineas53([{ n: best.n + ' (media)', v: B.cargas.map(c => c.m), c: 'var(--accent)', w: 2.6 }, { n: 'P10 y P90', v: B.cargas.map(c => c.p10), c: 'var(--accent)', dash: true, w: 1 }, { n: ' ', v: B.cargas.map(c => c.p90), c: 'var(--accent)', dash: true, w: 1 }, { n: 'Mantener todo', v: man.R.cargas.map(c => c.m), c: 'var(--text-faint)', dash: true }], labs, v => num(redondear(v, 1)));
+  let caja = S.caja0; const cajaPlan = B.factible.nt.map(v => (caja += v)); caja = S.caja0; const cajaMan = man.R.factible.nt.map(v => (caja += v));
+  const cj = lineas53([{ n: 'Caja acumulada del plan', v: cajaPlan, c: 'var(--cereza)', w: 2.4 }, { n: 'Mantener todo', v: cajaMan, c: 'var(--text-faint)', dash: true }], labs);
+  const det = best.sel.map((e, i) => { const x = R.porU[i]; const tipos = {}; x.evs.forEach(o => { const t = primera124(o).a; if (!tipos[t] || o.media > tipos[t].media) tipos[t] = o; }); const filas = Object.values(tipos).sort((a, b) => b.media - a.media);
+    return `<section class="e53-lote"><header><h5>${esc(x.u.nombre)}</h5><span class="e53-op ${primera124(e).a === 'mantener' ? 'mantener' : primera124(e).a === 'siembra' ? 'renovar' : 'soqueo'}">${esc(txtPlan124(e, x.u.nuevo))}</span></header><ul>${porque124(x, e, S).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <table class="dtable a45-t"><thead><tr><th>Mejor plan de cada camino</th><th class="num">Valor esperado</th><th class="num">VAE</th><th class="num">P10</th><th class="num">CVaR 5 %</th><th class="num">Prob. de perder</th></tr></thead><tbody>${filas.map(o => `<tr class="${o === e ? 'e53-on' : ''}"><td>${esc(txtPlan124(o, x.u.nuevo))}</td><td class="num">${fmt(o.media)}</td><td class="num">${fmt(o.vae)}</td><td class="num">${fmt(o.p10)}</td><td class="num">${fmt(o.cvar)}</td><td class="num">${num(Math.round(o.pNeg * 100))} %</td></tr>`).join('')}</tbody></table></section>`; }).join('');
+  return falta + ctl + k + `<section class="t42-p a45-p c47-lec"><header><div><h4>Plan óptimo de renovación</h4><span>qué hacer en cada lote o franja y en qué año · ${esc(best.n.toLowerCase())} · límite de ${num(C.maxFuera)} % del área fuera de producción por año</span></div></header>${gantt}</section>
+    <section class="t42-p a45-p"><header><div><h4>Cinco formas de hacerlo, medidas igual</h4><span>mismos ${num(R.N)} escenarios de precio, clima y costos para todos los planes</span></div></header>${tabla}</section>
+    <div class="a45-g2 a45-gf">${pan45('r124c', 'Cargas de la finca por año', 'media y banda del 80 % de los escenarios', car)}${pan45('r124j', 'Caja acumulada', 'desde la caja inicial, con los flujos esperados', cj)}</div>
+    <section class="t42-p a45-p"><header><div><h4>Zoca, renovación o lote nuevo: por qué gana cada uno</h4><span>mejor plan de cada camino por unidad, con su riesgo</span></div></header><div class="e53-lotes">${det}</div></section>
+    <p class="hint">Modelo: producción por fase y número de cosecha (siembra y zoca dan 4 a 5 cosechas; pulmón y esqueletamiento, 2), calibrada con las cosechas registradas de cada lote; precio con reversión a la media hacia ${fmtCorto(S.precioLargo)} por carga (${num(C.precioLargoPct)} % del precio de hoy), clima con un año malo cada ${num(Math.round(1 / (C.pMalo || 0.1)))} en promedio, y jornal e insumos que suben cada año. El valor al final del horizonte es lo que vale seguir con la mejor política desde el estado en que queda cada lote. Todos los supuestos se cambian en «Supuestos de riesgo» y «Supuestos del modelo».</p>`;
+}
+function set124(k, v) { const c = cfg124(); c[k] = v; guardarEstado(); renderDisenos(); }
+
+/* ---------- franjas, lote nuevo y supuestos ---------- */
+function abrirFranjas124() { const c = cfg124(); const ls = lotesActivos();
+  openModal(`<h3>Franjas de cada lote y su plan</h3><p class="hint">Divida un lote en franjas por porcentaje de plantas: cada franja con su estado de hoy (siembra, zoca o poda a media altura), los años desde la siembra o el corte y su variedad. Escriba su propio plan para compararlo con el óptimo. Cada franja se evalúa como una unidad.</p>
+    ${ls.map(l => { const fr = (c.franjas[l.id] && c.franjas[l.id].length ? c.franjas[l.id] : [{ pct: 100, nombre: '', accion: 'mantener', anio: 0 }]); return `<div class="r124-fr" data-l="${l.id}"><div class="sec-label">${esc(l.nombre)}</div>${[0, 1, 2].map(i => { const f = fr[i] || { pct: 0, nombre: '', accion: 'mantener', anio: 0 }; return `<div class="fgrid c4 r124-fg"><label class="f">Franja ${i + 1} (%)<input type="number" min="0" max="100" data-k="pct" value="${n0(f.pct)}"></label><label class="f">Nombre<input data-k="nombre" value="${esc(f.nombre || '')}" placeholder="Ej. surcos 1 a 7"></label><label class="f">Estado hoy<select data-k="estado"><option value="">Como el lote</option>${[['siembra', 'Siembra'], ['zoca', 'Zoca común'], ['pulmon', 'Poda pulmón (media altura)'], ['esqueleto', 'Esqueletamiento']].map(([k, t]) => `<option value="${k}" ${f.estado === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="f">Años desde la siembra o el corte<input type="number" min="0" max="40" data-k="edad" value="${f.edad != null && f.edad !== '' ? f.edad : ''}"></label><label class="f">Variedad<select data-k="variedad"><option value="">Como el lote</option>${sup53().variedades.map(v => `<option ${f.variedad === v.n ? 'selected' : ''}>${esc(v.n)}</option>`).join('')}</select></label><label class="f">Plantas<input type="number" min="0" data-k="plantas" value="${n0(f.plantas) || ''}" placeholder="opcional"></label><label class="f">Su plan<select data-k="accion">${Object.entries(NOMACC124).map(([k, t]) => `<option value="${k}" ${f.accion === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="f">Año<select data-k="anio">${[0, 1, 2, 3, 4, 5, 6].map(y => `<option value="${y}" ${n0(f.anio) === y ? 'selected' : ''}>${anio53(y)}</option>`).join('')}</select></label></div>`; }).join('')}</div>`; }).join('')}
+    <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="guardarFranjas124()">Guardar</button></div>`, true); }
+function guardarFranjas124() { const c = cfg124(); let mal = null; document.querySelectorAll('.r124-fr').forEach(b => { const L = [...b.querySelectorAll('.fgrid')].map(g => { const o = {}; g.querySelectorAll('[data-k]').forEach(e => { o[e.dataset.k] = ['pct', 'anio', 'plantas'].includes(e.dataset.k) ? n0(e.value) : e.dataset.k === 'edad' ? (e.value === '' ? '' : n0(e.value)) : e.value; }); return o; }).filter(o => o.pct > 0);
+  const tot = L.reduce((s, o) => s + o.pct, 0); if (L.length && Math.abs(tot - 100) > 0.5) mal = 'Las franjas de cada lote deben sumar 100 %.'; c.franjas[b.dataset.l] = L.length > 1 || (L[0] && (L[0].accion !== 'mantener' || L[0].estado || L[0].variedad || L[0].edad !== '')) ? L : []; });
+  if (mal) { alert(mal); return; } closeModal(); guardarEstado(); renderDisenos(); }
+function abrirNuevo124() { const n = cfg124().nuevo;
+  openModal(`<h3>Lote nuevo</h3><p class="hint">Un área donde hoy no hay café. Si la registra, el modelo la evalúa sola y como amortiguador: sembrarla antes de renovar los lotes viejos para que las cargas no caigan. Si no hay área, deje 0.</p>
+    <div class="fgrid c2"><label class="f">Área (ha)<input id="n124-ha" type="number" step="0.01" min="0" value="${n0(n.ha)}"></label><label class="f">Tenencia<select id="n124-t"><option value="propia" ${n.tenencia !== 'arriendo' && n.tenencia !== 'compra' ? 'selected' : ''}>Propia, sin café</option><option value="arriendo" ${n.tenencia === 'arriendo' ? 'selected' : ''}>Arrendada</option><option value="compra" ${n.tenencia === 'compra' ? 'selected' : ''}>Por comprar</option></select></label>
+      <label class="f">Adecuación por ha ($)<input id="n124-a" type="number" step="100000" value="${n0(n.adecuacionHa)}" placeholder="desmonte, enmiendas, caminos, agua"></label><label class="f">Arriendo por año ($)<input id="n124-r" type="number" step="100000" value="${n0(n.arriendo)}"></label><label class="f">Precio de la tierra ($)<input id="n124-c" type="number" step="1000000" value="${n0(n.costoTierra)}"></label></div>
+    <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="guardarNuevo124()">Guardar</button></div>`); }
+function guardarNuevo124() { const g = id => document.getElementById(id).value; cfg124().nuevo = { ha: n0(g('n124-ha')), tenencia: g('n124-t'), adecuacionHa: n0(g('n124-a')), arriendo: n0(g('n124-r')), costoTierra: n0(g('n124-c')) }; closeModal(); guardarEstado(); renderDisenos(); }
+const CAMPOS124 = [['precioLargoPct', 'Precio de largo plazo (% del precio de hoy)', 1], ['kappa', 'Velocidad de regreso del precio (por año)', 0.05], ['sigmaPrecio', 'Volatilidad anual del precio', 0.01], ['sigmaClima', 'Variación de la producción por clima', 0.01], ['pMalo', 'Probabilidad de año malo', 0.01], ['perdMalo', 'Pérdida en año malo', 0.05],
+  ['jornalMin', 'Alza anual del jornal: mínima', 0.005], ['jornalMod', 'Alza anual del jornal: más probable', 0.005], ['jornalMax', 'Alza anual del jornal: máxima', 0.005], ['prendZoca', 'Prendimiento de la zoca', 0.01], ['zocasMax', 'Zocas máximas por planta', 1], ['perdMax', 'Sitios perdidos que obligan a sembrar', 0.05], ['perdAnual', 'Sitios que se pierden por año', 0.005], ['reglaPct', 'Regla fija: % del área a renovar por año', 1], ['semilla', 'Semilla', 1]];
+function abrirRiesgo124() { const c = sup124(); openModal(`<h3>Supuestos de riesgo</h3><p class="hint">Valores iniciales razonables para café en Colombia; ajústelos a su finca. Con la serie del precio interno de la Federación se pueden calibrar el precio de largo plazo, la velocidad y la volatilidad.</p><div class="fgrid c2">${CAMPOS124.map(([k, t, st]) => `<label class="f">${t}<input id="r124-${k}" type="number" step="${st}" value="${c[k]}"></label>`).join('')}</div>
+  <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn ghost" onclick="Object.keys(REN124_DEF).forEach(k=>{if(!['franjas','nuevo'].includes(k))delete cfg124()[k]});closeModal();guardarEstado();renderDisenos()">Valores iniciales</button><button class="btn primary" onclick="guardarRiesgo124()">Guardar</button></div>`, true); }
+function guardarRiesgo124() { const c = cfg124(); CAMPOS124.forEach(([k]) => { const e = document.getElementById('r124-' + k); if (e && e.value !== '') c[k] = Number(e.value); }); closeModal(); guardarEstado(); renderDisenos(); }
+
+/* ---------- pestaña nueva en Escenarios ---------- */
+(function () { const _v = vistaEscenarios53; vistaEscenarios53 = function (root) {
+  if (es53.tab !== 'optimo') { const r = _v.apply(this, arguments); try { const bar = root.querySelector('.e53-tabs'); if (bar && !bar.querySelector('[data-t124]')) { const sup = bar.querySelector('.e53-sup'); const b = document.createElement('button'); b.setAttribute('role', 'tab'); b.dataset.t124 = '1'; b.textContent = 'Renovación óptima'; b.onclick = () => { es53.tab = 'optimo'; renderDisenos(); }; bar.insertBefore(b, sup); } } catch (e) {} return r; }
+  const tabs = [['diseno', 'Diseños de siembra'], ['renovacion', 'Renovación de la finca'], ['siembra', 'Siembra nueva: escenarios'], ['optimo', 'Renovación óptima']];
+  const bar = `<div class="cs-tabs e53-tabs" role="tablist">${tabs.map(([k, t]) => `<button role="tab" class="${es53.tab === k ? 'on' : ''}" ${k === 'optimo' ? 'data-t124="1"' : ''} onclick="es53.tab='${k}';renderDisenos()">${t}</button>`).join('')}<button type="button" class="btn ghost small e53-sup" onclick="abrirSupuestos53()">Supuestos del modelo</button></div>`;
+  try { root.innerHTML = bar + vistaOptimo124(); } catch (e) { root.innerHTML = bar + `<div class="a45-vacio">No se pudo calcular: ${esc(e.message)}</div>`; dlog('✗ renovación óptima: ' + e.message, 'err'); } }; })();
+
+/* ---------- Siembra nueva: los mejores diseños medidos con riesgo ---------- */
+function riesgoDisenos124(R, ha) {
+  const P = params124(), C = sup124(); P.areaMaxFuera = 1e9; const N = Math.max(100, Math.min(1500, Math.round(C.N / 2))); const ESC = MOT124.escenarios(P, N, P.H, C.semilla); const S = supDiseno();
+  return R.slice(0, 8).map((x, i) => { const M = x.M; const D = { nombre: x.V.n + ' · ' + x.D.n + ' · ' + x.T.t + ' · ' + M.t, dens: x.dens / (x.T.area || 1), areaUtil: x.T.area, costoPlanta: (x.o.m === 'colino' ? (n0(M.costo) || S.colino) : n0(M.costo) + n0(M.almacigo)), mortal: n0(M.mortal) / 100, jornalesHa: n0(x.T.jornalesHa), picoHa: x.pico, res: !!x.V.res, prima: x.prima || 0, retraso: n0(M.meses) >= 6 ? 1 : 0 };
+    const U = { id: 'dis' + i, nombre: D.nombre, ha, nuevo: true, cal: { m: 0, s: 0.2, n: 0 }, diseno: D, s0: { fase: 'vacio', k: 0, z: 0, perd: 0, plantas: 0, picoHa: 0, res: true, prima: 0 } };
+    const Dp = MOT124.dp(P, U); const acc = MOT124.trayectoria(P, U, Dp, ['siembra']); const e = MOT124.evaluar(P, U, Dp, { nombre: 'siembra@0', acciones: acc }, ESC, C.semilla); return { x, e, D }; });
+}
+function pareto124(L) { const W = 520, H = 260, pl = 70, pb = 34, pt = 14, pr = 14; const xs = L.map(o => o.e.cvar), ys = L.map(o => o.e.media); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const X = v => pl + (W - pl - pr) * (v - x0) / ((x1 - x0) || 1), Y = v => pt + (H - pt - pb) * (1 - (v - y0) / ((y1 - y0) || 1)); const nd = L.filter(a => !L.some(b => b !== a && b.e.media >= a.e.media && b.e.cvar >= a.e.cvar && (b.e.media > a.e.media || b.e.cvar > a.e.cvar)));
+  const fr = nd.slice().sort((a, b) => a.e.cvar - b.e.cvar); let s = `<line x1="${pl}" y1="${H - pb}" x2="${W - pr}" y2="${H - pb}" class="a45-mk"/><line x1="${pl}" y1="${pt}" x2="${pl}" y2="${H - pb}" class="a45-mk"/><text x="${(pl + W) / 2}" y="${H - 6}" text-anchor="middle" class="a45-tx">Año malo (CVaR 5 %) · más a la derecha, más seguro</text><text x="14" y="${(pt + H - pb) / 2}" transform="rotate(-90 14 ${(pt + H - pb) / 2})" text-anchor="middle" class="a45-tx">Valor esperado</text>`;
+  if (fr.length > 1) s += `<polyline points="${fr.map(o => X(o.e.cvar).toFixed(1) + ',' + Y(o.e.media).toFixed(1)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  s += L.map((o, i) => `<g><circle cx="${X(o.e.cvar).toFixed(1)}" cy="${Y(o.e.media).toFixed(1)}" r="${nd.includes(o) ? 7 : 5}" fill="${nd.includes(o) ? 'var(--accent)' : 'var(--text-faint)'}"><title>${esc(o.D.nombre)} · ${fmtCorto(o.e.media)} · CVaR ${fmtCorto(o.e.cvar)}</title></circle><text x="${X(o.e.cvar).toFixed(1)}" y="${(Y(o.e.media) + 3.5).toFixed(1)}" text-anchor="middle" class="r124-pn">${i + 1}</text></g>`).join('');
+  return svg45(W, H, s); }
+(function () { const _s = vistaSiembra53; vistaSiembra53 = function () { let h = _s.apply(this, arguments); try { const ha = n0(es53.ha) || 1; const R = combinaciones53(ha); if (!R.length) return h; const C = sup124(); const L = riesgoDisenos124(R, ha);
+  const crit = C.criterio === 'riesgo' ? (o => o.e.media - n0(C.lambda) * (o.e.media - o.e.cvar)) : C.criterio === 'p10' ? (o => o.e.p10) : (o => o.e.media); const ord = L.slice().sort((a, b) => crit(b) - crit(a)); const g = ord[0], s2 = ord[1]; const top = L.slice().sort((a, b) => b.e.media - a.e.media)[0];
+  const cede = g !== top ? ` Cede ${fmtCorto(top.e.media - g.e.media)} de valor esperado frente al n.º ${L.indexOf(top) + 1} a cambio de un año malo ${fmtCorto(g.e.cvar - top.e.cvar)} mejor.` : '';
+  h += `<section class="t42-p a45-p r124-d"><header><div><h4>Los mejores diseños medidos con riesgo</h4><span>${num(L.length)} diseños · siembra hoy y ciclo completo con la mejor política de zocas · ${num(Math.max(100, Math.min(1500, Math.round(C.N / 2))))} escenarios de precio, clima y costos</span></div><label class="f r124-cr"><span>Elegir por</span><select onchange="set124('criterio',this.value)"><option value="media" ${C.criterio !== 'riesgo' && C.criterio !== 'p10' ? 'selected' : ''}>Valor esperado</option><option value="p10" ${C.criterio === 'p10' ? 'selected' : ''}>Conservador (P10)</option><option value="riesgo" ${C.criterio === 'riesgo' ? 'selected' : ''}>Valor con riesgo (λ = ${num(n0(C.lambda))})</option></select></label></header>
+    <div class="fl-sug r124-win"><b>Mejor opción: n.º ${L.indexOf(g) + 1} · ${esc(g.D.nombre)}</b><span>Valor esperado ${fmtCorto(g.e.media)} (valor anual equivalente ${fmtCorto(g.e.vae)}), P10 ${fmtCorto(g.e.p10)}, año malo ${fmtCorto(g.e.cvar)} y ${num(Math.round(g.e.pNeg * 100))} % de probabilidad de perder.${s2 ? ' Supera al segundo (n.º ' + (L.indexOf(s2) + 1) + ') por ' + fmtCorto(crit(g) - crit(s2)) + ' con el criterio elegido.' : ''}${cede}</span></div>
+    <div class="a45-g2 a45-gf"><div>${pareto124(L)}<p class="hint" style="margin:6px 0 0">Los puntos llenos son la frontera: ninguno otro tiene a la vez más valor y un año malo mejor.</p></div>
+    <div class="a45-tw"><table class="dtable a45-t"><thead><tr><th>#</th><th>Diseño</th><th class="num">Valor esperado</th><th class="num">VAE</th><th class="num">P10</th><th class="num">CVaR 5 %</th><th class="num">Perder</th></tr></thead><tbody>${L.map((o, i) => `<tr class="${o === g ? 'e53-on' : ''}"><td>${i + 1}</td><td>${esc(o.D.nombre)}</td><td class="num">${fmtCorto(o.e.media)}</td><td class="num">${fmtCorto(o.e.vae)}</td><td class="num">${fmtCorto(o.e.p10)}</td><td class="num">${fmtCorto(o.e.cvar)}</td><td class="num">${num(Math.round(o.e.pNeg * 100))} %</td></tr>`).join('')}</tbody></table></div></div>
+    <p class="hint">A diferencia de la tabla de arriba, que compara a 10 años con un solo precio, aquí cada diseño se mide en su ciclo completo con zocas, con valor al final y con los mismos escenarios para todos; así un diseño de ciclo corto no gana o pierde por dónde cae el corte.</p></section>`; } catch (e) { dlog('✗ diseño con riesgo: ' + e.message, 'err'); } return h; }; })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
