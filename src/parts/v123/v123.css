@@ -1,0 +1,39 @@
+/* ================= v123 · Terreno del lote ================= */
+html body:not(#_):not(#__) .t123 .title .sub { font-weight:400; }
+html body:not(#_):not(#__) .t123-g { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+@media (max-width:560px) { html body:not(#_):not(#__) .t123-g { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+html body:not(#_):not(#__) .t123-g > div { background:var(--surface-2); border-radius:14px; padding:11px 12px; min-width:0; }
+html body:not(#_):not(#__) .t123-g span { display:block; font-size:12px; color:var(--text-2, #6b746d); }
+html body:not(#_):not(#__) .t123-g b { display:block; margin-top:3px; font-size:19px; font-weight:600; font-variant-numeric:tabular-nums; }
+html body:not(#_):not(#__) .t123-g small { display:block; margin-top:2px; font-size:12px; color:var(--text-2, #6b746d); line-height:1.3; }
+html body:not(#_):not(#__) .t123-n { margin:10px 0 0; }
+html body:not(#_):not(#__) .t123-ll { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border); }
+html body:not(#_):not(#__) .t123-ll > span { font-size:12px; color:var(--text-2, #6b746d); }
+html body:not(#_):not(#__) .t123-ll > b { font-size:13.5px; }
+html body:not(#_):not(#__) .t123-ll > small { flex-basis:100%; font-size:12px; color:var(--text-2, #6b746d); }
+html body:not(#_):not(#__) .t123-b { margin-bottom:14px; }
+html body:not(#_):not(#__) .t123-fz, html body:not(#_):not(#__) .t123-cs { margin-bottom:14px; }
+html body:not(#_):not(#__) .t123-dz { margin:6px 0 12px; }
+html body:not(#_):not(#__) .t123-fs { display:flex; align-items:center; gap:8px; margin-top:6px; font-size:12px; color:var(--text-2, #6b746d); }
+html body:not(#_):not(#__) .t123-lz { border-radius:14px; overflow:hidden; background:#1b2621; margin:10px 0; }
+html body:not(#_):not(#__) .t123-lz canvas { display:block; width:100%; height:300px; touch-action:none; }
+@media (max-width:760px) { html body:not(#_):not(#__) .t123-lz canvas { height:240px; } }
+html body:not(#_):not(#__) .t123-res { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:4px; }
+html body:not(#_):not(#__) .t123-res > div { background:var(--surface-2); border-radius:12px; padding:9px 11px; }
+html body:not(#_):not(#__) .t123-res span { display:block; font-size:12px; color:var(--text-2, #6b746d); }
+html body:not(#_):not(#__) .t123-res b { font-size:17px; font-variant-numeric:tabular-nums; }
+html body:not(#_):not(#__) .t123-res .lq109-alerta { grid-column:1 / -1; margin:0; }
+html body:not(#_):not(#__) .t123-tab { max-height:260px; overflow:auto; margin:6px 0 4px; }
+html body:not(#_):not(#__) .t123-tab table, html body:not(#_):not(#__) .t123-li table { width:100%; border-collapse:collapse; font-size:12.5px; }
+html body:not(#_):not(#__) .t123-tab th, html body:not(#_):not(#__) .t123-tab td, html body:not(#_):not(#__) .t123-li th, html body:not(#_):not(#__) .t123-li td { padding:6px 8px; border-bottom:1px solid var(--border); text-align:left; }
+html body:not(#_):not(#__) .t123-tab .n, html body:not(#_):not(#__) .t123-li .n { text-align:right; }
+html body:not(#_):not(#__) .t123-li { margin-top:14px; padding-top:12px; border-top:1px solid var(--border); }
+html body:not(#_):not(#__) .t123-nh { display:flex; justify-content:space-between; gap:10px; font-size:13px; color:var(--text-2, #6b746d); margin-bottom:8px; }
+html body:not(#_):not(#__) .t123-gu { display:flex; align-items:center; gap:14px; background:var(--surface-2); border-radius:16px; padding:12px 14px; }
+html body:not(#_):not(#__) .t123-gu i { font-style:normal; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:#d9a74a; color:#1b1409; font-size:30px; font-weight:700; transition:transform .3s; flex:none; }
+html body:not(#_):not(#__) .t123-gu b { display:block; font-size:26px; font-variant-numeric:tabular-nums; }
+html body:not(#_):not(#__) .t123-gu span, html body:not(#_):not(#__) .t123-gu small { display:block; font-size:12.5px; color:var(--text-2, #6b746d); }
+html body:not(#_):not(#__) .t123-c { margin:8px 0; font-size:12.5px; }
+html body:not(#_):not(#__) .t123-na { display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:8px; margin-top:10px; }
+html body:not(#_):not(#__) .t123-na .btn { min-height:44px; justify-content:center; }
+html body:not(#_):not(#__):not(#___) .f121-ter { margin:0; padding:10px 16px 0; font-size:12.5px; color:var(--f-tx2); border-top:1px solid var(--f-ln); }
