@@ -39232,14 +39232,14 @@ function motor124() {
     if (a === 'mantener') return true; if (s.fase === 'vacio') return a === 'siembra';
     if (a === 'siembra') return s.k >= 2 || s.perd >= P.perdMax;
     if (a === 'zoca') return s.z < P.zocasMax && s.perd < P.perdMax && s.k >= 3;
-    if (a === 'pulmon' || a === 'esqueleto') return s.fase !== 'pulmon' && s.fase !== 'esqueleto' && s.perd < P.perdMax && s.k >= 3 && s.z < P.zocasMax + 1;
+    if (a === 'pulmon' || a === 'esqueleto') return s.fase !== 'pulmon' && s.fase !== 'esqueleto' && s.perd < P.perdMax && s.k >= 4 && s.z < P.zocasMax;   // solo tras 3 cosechas o más; no sostiene la producción, así que cuenta como corte
     return false; }
   /* Un año: aplica la acción al empezar el año, produce, cobra y envejece. d = sorteo del año (precio, clima, jornal, éxito). */
   function anio(P, U, s, a, d) {
     s = Object.assign({}, s); let inv = 0; const J = P.jornal * d.jf, H = U.ha;
     if (a === 'zoca') { inv += H * P.zocaJornalesHa * J + s.plantas * P.zocaPlanta; s.fase = 'zoca'; s.k = 0; s.z++; s.perd = Math.min(0.9, s.perd + (1 - d.prend) * (1 - s.perd)); }
-    else if (a === 'pulmon') { inv += H * P.pulmonJornalesHa * J + s.plantas * P.pulmonPlanta; s.fase = 'pulmon'; s.k = 0; s.z++; }
-    else if (a === 'esqueleto') { inv += H * P.esqJornalesHa * J + s.plantas * P.esqPlanta; s.fase = 'esqueleto'; s.k = 0; s.z++; }
+    else if (a === 'pulmon') { inv += H * P.pulmonJornalesHa * J + s.plantas * P.pulmonPlanta; s.fase = 'pulmon'; s.k = 0; s.z++; s.perd = Math.min(0.9, s.perd + (P.vigorPulmon || 0.05)); }
+    else if (a === 'esqueleto') { inv += H * P.esqJornalesHa * J + s.plantas * P.esqPlanta; s.fase = 'esqueleto'; s.k = 0; s.z++; s.perd = Math.min(0.9, s.perd + (P.vigorEsq || 0.06)); }
     else if (a === 'siembra') { const D = U.diseno; const pl = Math.round(D.dens * H * D.areaUtil); inv += pl * D.costoPlanta * (1 + d.mort * 0.6) + pl * J / P.siembraPlantasJornal + H * (D.jornalesHa + (s.fase === 'vacio' ? 0 : P.arranqueJornalesHa)) * J + pl * P.levantePorPlanta * 0.5 + (s.fase === 'vacio' ? H * (U.adecuacionHa || 0) + (U.tierraCompra || 0) : 0);
       s.fase = 'siembra'; s.k = -(D.retraso || 0); s.z = 0; s.perd = Math.min(0.5, d.mort * 0.3); s.plantas = pl; s.picoHa = D.picoHa; s.res = D.res; s.prima = D.prima || 0; s.sembrada = 1; }
     if (s.fase === 'siembra' && s.k === 1) inv += s.plantas * P.levantePorPlanta * 0.5;
@@ -39404,7 +39404,7 @@ function calcular124() {
 /* ---------- textos ---------- */
 const NOMACC124 = { mantener: 'Mantener', zoca: 'Zoca común', pulmon: 'Poda pulmón', esqueleto: 'Esqueletamiento', siembra: 'Renovar por siembra' };
 function primera124(e) { const i = e.plan.acciones.findIndex(a => a !== 'mantener'); return i < 0 ? { a: 'mantener', y: -1 } : { a: e.plan.acciones[i], y: i }; }
-function txtPlan124(e, nuevo) { const f = primera124(e); if (f.a === 'mantener') return nuevo ? 'No sembrar el lote nuevo' : 'Mantener sin intervenir'; const resto = e.plan.acciones.slice(f.y + 1).filter(a => a !== 'mantener').length; return (nuevo ? 'Sembrar el lote nuevo' : NOMACC124[f.a]) + ' en ' + anio53(f.y) + (resto ? ' y ' + resto + ' intervención' + (resto > 1 ? 'es' : '') + ' más' : ''); }
+function txtPlan124(e, nuevo) { const f = primera124(e); if (f.a === 'mantener') return nuevo ? 'No sembrar el lote nuevo' : 'Mantener sin intervenir'; const resto = e.plan.acciones.slice(f.y + 1).filter(a => a !== 'mantener').length; return (nuevo ? 'Sembrar el lote nuevo' : NOMACC124[f.a]) + ' en ' + anio53(f.y) + (resto ? ' y ' + resto + (resto > 1 ? ' intervenciones' : ' intervención') + ' más' : ''); }
 function porque124(x, e, P) {
   const u = x.u, s = u.s0, out = []; const f = primera124(e);
   if (!u.nuevo) out.push((s.fase === 'zoca' ? 'Zoca' : 'Siembra') + ' de hace ' + num(s.k) + ' año' + (s.k === 1 ? '' : 's') + ', ' + num(s.z) + ' zoca' + (s.z === 1 ? '' : 's') + ' hechas, ' + num(Math.round(s.perd * 100)) + ' % de sitios perdidos' + (u.perdReg != null ? ' (registro de plantas)' : ' (estimado por edad)') + '.');

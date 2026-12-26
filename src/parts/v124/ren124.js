@@ -65,7 +65,7 @@ function calcular124() {
 /* ---------- textos ---------- */
 const NOMACC124 = { mantener: 'Mantener', zoca: 'Zoca común', pulmon: 'Poda pulmón', esqueleto: 'Esqueletamiento', siembra: 'Renovar por siembra' };
 function primera124(e) { const i = e.plan.acciones.findIndex(a => a !== 'mantener'); return i < 0 ? { a: 'mantener', y: -1 } : { a: e.plan.acciones[i], y: i }; }
-function txtPlan124(e, nuevo) { const f = primera124(e); if (f.a === 'mantener') return nuevo ? 'No sembrar el lote nuevo' : 'Mantener sin intervenir'; const resto = e.plan.acciones.slice(f.y + 1).filter(a => a !== 'mantener').length; return (nuevo ? 'Sembrar el lote nuevo' : NOMACC124[f.a]) + ' en ' + anio53(f.y) + (resto ? ' y ' + resto + ' intervención' + (resto > 1 ? 'es' : '') + ' más' : ''); }
+function txtPlan124(e, nuevo) { const f = primera124(e); if (f.a === 'mantener') return nuevo ? 'No sembrar el lote nuevo' : 'Mantener sin intervenir'; const resto = e.plan.acciones.slice(f.y + 1).filter(a => a !== 'mantener').length; return (nuevo ? 'Sembrar el lote nuevo' : NOMACC124[f.a]) + ' en ' + anio53(f.y) + (resto ? ' y ' + resto + (resto > 1 ? ' intervenciones' : ' intervención') + ' más' : ''); }
 function porque124(x, e, P) {
   const u = x.u, s = u.s0, out = []; const f = primera124(e);
   if (!u.nuevo) out.push((s.fase === 'zoca' ? 'Zoca' : 'Siembra') + ' de hace ' + num(s.k) + ' año' + (s.k === 1 ? '' : 's') + ', ' + num(s.z) + ' zoca' + (s.z === 1 ? '' : 's') + ' hechas, ' + num(Math.round(s.perd * 100)) + ' % de sitios perdidos' + (u.perdReg != null ? ' (registro de plantas)' : ' (estimado por edad)') + '.');

@@ -28,14 +28,14 @@ function motor124() {
     if (a === 'mantener') return true; if (s.fase === 'vacio') return a === 'siembra';
     if (a === 'siembra') return s.k >= 2 || s.perd >= P.perdMax;
     if (a === 'zoca') return s.z < P.zocasMax && s.perd < P.perdMax && s.k >= 3;
-    if (a === 'pulmon' || a === 'esqueleto') return s.fase !== 'pulmon' && s.fase !== 'esqueleto' && s.perd < P.perdMax && s.k >= 3 && s.z < P.zocasMax + 1;
+    if (a === 'pulmon' || a === 'esqueleto') return s.fase !== 'pulmon' && s.fase !== 'esqueleto' && s.perd < P.perdMax && s.k >= 4 && s.z < P.zocasMax;   // solo tras 3 cosechas o más; no sostiene la producción, así que cuenta como corte
     return false; }
   /* Un año: aplica la acción al empezar el año, produce, cobra y envejece. d = sorteo del año (precio, clima, jornal, éxito). */
   function anio(P, U, s, a, d) {
     s = Object.assign({}, s); let inv = 0; const J = P.jornal * d.jf, H = U.ha;
     if (a === 'zoca') { inv += H * P.zocaJornalesHa * J + s.plantas * P.zocaPlanta; s.fase = 'zoca'; s.k = 0; s.z++; s.perd = Math.min(0.9, s.perd + (1 - d.prend) * (1 - s.perd)); }
-    else if (a === 'pulmon') { inv += H * P.pulmonJornalesHa * J + s.plantas * P.pulmonPlanta; s.fase = 'pulmon'; s.k = 0; s.z++; }
-    else if (a === 'esqueleto') { inv += H * P.esqJornalesHa * J + s.plantas * P.esqPlanta; s.fase = 'esqueleto'; s.k = 0; s.z++; }
+    else if (a === 'pulmon') { inv += H * P.pulmonJornalesHa * J + s.plantas * P.pulmonPlanta; s.fase = 'pulmon'; s.k = 0; s.z++; s.perd = Math.min(0.9, s.perd + (P.vigorPulmon || 0.05)); }
+    else if (a === 'esqueleto') { inv += H * P.esqJornalesHa * J + s.plantas * P.esqPlanta; s.fase = 'esqueleto'; s.k = 0; s.z++; s.perd = Math.min(0.9, s.perd + (P.vigorEsq || 0.06)); }
     else if (a === 'siembra') { const D = U.diseno; const pl = Math.round(D.dens * H * D.areaUtil); inv += pl * D.costoPlanta * (1 + d.mort * 0.6) + pl * J / P.siembraPlantasJornal + H * (D.jornalesHa + (s.fase === 'vacio' ? 0 : P.arranqueJornalesHa)) * J + pl * P.levantePorPlanta * 0.5 + (s.fase === 'vacio' ? H * (U.adecuacionHa || 0) + (U.tierraCompra || 0) : 0);
       s.fase = 'siembra'; s.k = -(D.retraso || 0); s.z = 0; s.perd = Math.min(0.5, d.mort * 0.3); s.plantas = pl; s.picoHa = D.picoHa; s.res = D.res; s.prima = D.prima || 0; s.sembrada = 1; }
     if (s.fase === 'siembra' && s.k === 1) inv += s.plantas * P.levantePorPlanta * 0.5;
