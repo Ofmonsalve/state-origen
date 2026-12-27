@@ -1,0 +1,19 @@
+/* v139 · revisión de diseño */
+/* Pestañas largas en una sola fila deslizable en el celular; las cortas siguen segmentadas */
+@media (max-width:900px){
+  html.ux117 body:not(#_):not(#__):not(#___) .content :is(.tb-nav,.cs-tabs,.p27-tabs,.subnav):not(.subnav27):has(> button:nth-child(5)){display:flex !important;grid-template-columns:none !important;flex-wrap:nowrap !important;overflow-x:auto !important;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;width:auto !important;max-width:100% !important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 26px),transparent) !important;mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 26px),transparent) !important}
+  html.ux117 body:not(#_):not(#__):not(#___) .content :is(.tb-nav,.cs-tabs,.p27-tabs,.subnav):not(.subnav27):has(> button:nth-child(5))::-webkit-scrollbar{display:none}
+  html.ux117 body:not(#_):not(#__):not(#___) .content :is(.tb-nav,.cs-tabs,.p27-tabs,.subnav):not(.subnav27):has(> button:nth-child(5)) > button{flex:0 0 auto !important;white-space:nowrap !important;scroll-snap-align:center;min-height:38px !important;padding:0 14px !important}
+  html.ux117 body:not(#_):not(#__):not(#___) .content :is(.tb-nav,.cs-tabs,.p27-tabs,.subnav):not(.subnav27):has(> button:nth-child(5)) > button br{display:none}
+}
+/* En computador el menú lateral ya muestra las páginas de la sección */
+@media (min-width:1240px){ html body:not(#_):not(#__):not(#___) .subnav27, html.ux117 body:not(#_):not(#__):not(#___) .subnav27{display:none !important} }
+/* Hoy sin repeticiones */
+#view-hoy .alert-row.dup139{display:none !important}
+#view-hoy .h46-pri.vacia139{display:none !important}
+.h46-atr .atr139{all:unset;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;width:100%;cursor:pointer;font-size:12.5px;color:var(--text)}
+.h46-atr .atr139 b{color:var(--danger);font-size:14px}.h46-atr .atr139 em{font-style:normal;color:var(--text-faint);margin-left:auto}
+/* Finca y lotes: con una sola finca, sin columna Consolidado repetida */
+.pf82-g[style*="--n:2"]{grid-template-columns:minmax(0,560px) !important}
+.pf82-g[style*="--n:2"] > :first-child{display:none !important}
+.pf82-g[style*="--n:2"] ~ .p69-nota{display:none !important}
