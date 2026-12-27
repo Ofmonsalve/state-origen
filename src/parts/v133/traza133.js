@@ -5,6 +5,8 @@
    frente a las fechas de cosecha, el monitoreo sanitario por muestreo aleatorio, el suelo, el estado de las plantas del lote
    y una verificación de cada eslabón con su puntaje. Se descarga en PDF y en GeoJSON. */
 const RANGO133 = { cc: [4.3, 6.0], hum: [10, 12] };
+function catas133() { return [].concat(typeof cataciones !== 'undefined' && Array.isArray(cataciones) ? cataciones : [], typeof TZ !== 'undefined' && TZ && Array.isArray(TZ.cataciones) ? TZ.cataciones : []); }
+function pts133(c) { if (c.total != null && c.total !== '') return n0(c.total); try { return puntajeSCA(c); } catch (e) { return 0; } }
 function fT133(f) { return f ? fechaCorta(f) + ' ' + String(f).slice(0, 4) : '—'; }
 function objetivo133(t, id) { if (t === 'v') { const v = ventas.find(x => x.id === id); if (!v) return null; const o = origenVenta(v); const bens = o.partes.flatMap(p => p.beneficios.map(x => ({ b: x.b, kg: x.kg }))); const parts = o.partes.map(p => p.partida).filter(Boolean); return { t, v, parts, bens, exacto: o.exacto, codigo: codigoVenta(v), titulo: 'Venta a ' + terceroNombre(v.terceroId, v.comprador), kgObj: n0(v.kg) }; }
   if (t === 'p') { const p = partidas.find(x => x.id === id); if (!p) return null; const bens = (p.beneficioIds || []).map(i => beneficios.find(b => b.id === i)).filter(Boolean).map(b => ({ b, kg: n0(b.kgSalida) })); const v = ventas.find(x => (x.partidas || []).some(q => q.partidaId === p.id)); return { t, p, v, parts: [p], bens, exacto: true, codigo: p.codigo, titulo: (p.clase || 'Lote comercial') + ' ' + (p.tipo || ''), kgObj: kgPartida(p) }; }
@@ -20,7 +22,7 @@ function expediente133(t, id) {
   const pases = [...P.values()].sort((a, b) => a.ini.localeCompare(b.ini)); const recs = new Set(regs.map(r => r.trabajadorId || r.recolector).filter(Boolean)); const sinRec = regs.filter(r => !(r.trabajadorId || r.recolector)).length;
   const kgC = regs.reduce((s, r) => s + n0(r.kg), 0), kgEnt = bens.reduce((s, x) => s + n0(x.b.kgEntrada), 0), kgCps = bens.reduce((s, x) => s + n0(x.b.kgSalida), 0), kgUso = bens.reduce((s, x) => s + n0(x.kg), 0);
   const cc = kgCps ? (kgEnt || kgC) / kgCps : null; const dEnt = kgEnt && kgC ? (kgEnt - kgC) / kgC : null;
-  const cats = (typeof cataciones !== 'undefined' ? cataciones : []).filter(c => O.parts.some(p => c.partidaId === p.id)).sort((a, b) => n0(b.total) - n0(a.total));
+  const cats = catas133().filter(c => O.parts.some(p => c.partidaId === p.id)).map(c => Object.assign({}, c, { total: pts133(c) })).sort((a, b) => b.total - a.total);
   const hums = bens.map(x => x.b.humedad).concat(O.parts.map(p => p.humedad)).filter(h => h != null && h !== '').map(n0);
   const lbs = (typeof labores !== 'undefined' ? labores : []).filter(lb => lids.includes(lb.loteId) && lb.fecha && lb.fecha <= fin && lb.fecha >= sumarDias(ini, -120));
   const apl = lbs.map(lb => { const c = typeof carenciaDeLabor === 'function' ? carenciaDeLabor(lb) : null; const choca = c ? regs.filter(r => r.loteId === lb.loteId && r.fecha >= lb.fecha && r.fecha < c.fin) : []; return { lb, c, choca }; }).filter(x => x.c || /fumig|fungic|insectic|herbic|aplic/i.test(String(x.lb.tipo || x.lb.nombre || '')));
