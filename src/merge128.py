@@ -15,7 +15,7 @@ def rep(a, b, cnt=1):
     assert s.count(a) == cnt, (a[:90], s.count(a)); s = s.replace(a, b)
 i = s.rfind("\n</style>"); s = s[:i] + "\n" + P("v128.css") + s[i:]
 M = "/* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */"
-rep(M, P('traza128.js') + "\n" + P('curvas128.js') + "\n" + M)
+rep(M, P('traza128.js') + "\n" + P('curvas128.js') + "\n" + P('entorno128.js') + "\n" + M)
 rep("new URL('neblina3d/motor.js', document.baseURI)", "new URL('neblina3d/motor.js?v=128', document.baseURI)")
 open(os.path.join(B, 'state-origen-v128.html'), 'w', encoding='utf-8').write(s)
 print('v128 ok', len(s))

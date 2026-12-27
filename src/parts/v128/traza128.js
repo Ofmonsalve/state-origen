@@ -247,6 +247,7 @@ function guardar128() { const f = fincas.find(x => x.id === T128.fid); if (!f) r
   T128.lotes.forEach((o, i) => { let l = o.lid ? lotes.find(x => x.id === o.lid) : null; if (!l) { l = { id: uid('l'), fincaId: f.id, nombre: (o.nombre || 'Lote ' + (i + 1)).trim(), variedadId: '', hectareas: '', fechaSiembra: '', densidad: '', cedulaCatastral: '', altitud: '', nuevo128: true, creado: ahoraISO() }; lotes.push(l); registrarCambio('lote', l.id, l.nombre, 'Creación', 'Desde Trazar la finca'); o.lid = l.id; }
     const ha = String(redondear(areaPoligono(o.poly) / 10000, 4)); const prev = l.hectareas; l.forma = { pts: o.poly.map(p => [r2_128(p[0]), r2_128(p[1]), null]), fuente: 'Trazar la finca', actualizada: hoyLocal() }; l.hectareas = ha;
     registrarCambio('lote', l.id, l.nombre, 'Forma del lote', (prev || '—') + ' ha → ' + ha + ' ha'); });
+  if (T128.tesoro && esTesoro128(f)) { try { ponerEntorno128(f.id); } catch (e) {} }
   try { geoLimpiarCache(); } catch (e) {} guardarEstado(); borrarBorrador128(); T128.paso = 4; T128.guardado = true; pantalla128(); try { renderTodo(); } catch (e) {} toast('Trazado guardado: ' + f.nombre + ' y ' + T128.lotes.length + (T128.lotes.length === 1 ? ' lote' : ' lotes') + '.', 'ok'); }
 
 /* ---------- Paso 4: terreno ---------- */
@@ -264,9 +265,11 @@ function p4_128(c, acc) { const f = fincas.find(x => x.id === T128.fid); let R =
 function altitud128(v) { const f = fincas.find(x => x.id === T128.fid); if (!f) return; const n = n0(v); f.altitud = n ? String(n) : ''; registrarCambio('finca', f.id, f.nombre, 'Edición', 'Altitud de la finca ' + (n ? num(n) + ' m' : 'sin dato')); guardarEstado(); toast('Altitud guardada.', 'ok'); }
 
 /* ---------- Paso 5: listo ---------- */
-function p5_128(c, acc) { const f = fincas.find(x => x.id === T128.fid); const A = areaPoligono(borde128());
+function p5_128(c, acc) { const f = fincas.find(x => x.id === T128.fid); const A = areaPoligono(borde128()); const e = f.entorno128; const K = controlTesoro128(f);
+  const ent = e ? `<div class="t128-ent"><b>Entorno de Google Earth</b><span>${e.vias.length} vías, ${e.casas.length} casas, ${e.sombrio.filter(t => t.tipo === 'guamo').length} guamos y ${e.sombrio.filter(t => t.tipo === 'platano').length} plátanos de sombrío, y la cuchilla al norte. Posición aproximada, de ±10 a 20 m.</span>${K ? `<span>Punto de control de Google Earth: suelo ${num(redondear(K.ge, 1))} m; la maqueta da ${num(redondear(K.app, 1))} m (${K.d >= 0 ? '+' : '−'}${num(redondear(Math.abs(K.d), 1))} m).</span>` : ''}</div>`
+    : esTesoro128(f) ? `<div class="t128-ent"><b>Entorno de Google Earth</b><span>Vías, casas vecinas, sombrío del lote y la cuchilla al norte, tomados de sus 13 vistas.</span><button class="btn ghost small" onclick="if(ponerEntorno128(T128.fid))pintar128()">Agregar el entorno</button></div>` : '';
   c.innerHTML = `<div class="t128-fin"><div class="t128-lienzo">${svg128(Math.min(760, c.clientWidth || 720), 300, 'lotes')}${barraCurvas128()}</div><div class="t128-res"><b>${esc(f.nombre)}</b><span>${num(Math.round(A))} m² · ${T128.lotes.length} ${T128.lotes.length === 1 ? 'lote' : 'lotes'} · ${esc(T128.fuente || '')}</span>
-    <p>La maqueta 3D sintética toma este lindero y estos lotes: relieve, cafetal a curva de nivel, sombrío y vía. Si cambia algo, vuelva a Trazar la finca y la maqueta se rehace.</p></div></div>`;
+    <p>La maqueta 3D sintética toma este lindero y estos lotes: relieve, cafetal a curva de nivel, sombrío y vía. Si cambia algo, vuelva a Trazar la finca y la maqueta se rehace.</p>${ent}</div></div>`;
   acc.innerHTML = `<button class="btn ghost" onclick="T128=null;closeModal()">Cerrar</button><button class="btn primary" onclick="const id=T128.fid;T128=null;closeModal();abrir3D121(id)">Ver la maqueta 3D</button>`; }
 
 /* ---------- Entradas: lámina de Finca y mapa ---------- */

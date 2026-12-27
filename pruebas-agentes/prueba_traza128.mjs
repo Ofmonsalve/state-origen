@@ -66,13 +66,21 @@ ok(G.pts === 22 && G.ref && isFinite(G.ref.lat), 'Guardado: la finca queda con s
 ok(G.n === nLotes + 1 && G.nombres.includes('La Ceiba'), 'El lote nuevo nace al guardar, sin pasar por Maestros (' + G.nombres.join(', ') + ')');
 ok(Math.abs(G.ha.reduce((a, b) => a + b, 0) * 10000 - G.area) < 3, 'Las hectáreas de los lotes suman la finca');
 ok(G.alt === '1970' && G.paso === 4, 'Queda la altitud de la finca (1.970 m) y pasa al terreno');
+const EN = J(`(() => { const f = fincas.find(x => x.id === '${fid}'); const e = f.entorno128; const A = aApp128(f); const d = Math.max(...ENT128.lote.map((q, i) => { const p = A(q); return Math.hypot(p[0] - f.forma.pts[i][0], p[1] - f.forma.pts[i][1]); }));
+  const K = controlTesoro128(f); return { v: e.vias.length, c: e.casas.length, g: e.sombrio.filter(t => t.tipo === 'guamo').length, p: e.sombrio.filter(t => t.tipo === 'platano').length, d, K, dentro: e.sombrio.every(t => dentroPol(t.x, t.y, f.forma.pts)) }; })()`);
+ok(EN.v === 4 && EN.c === 7 && EN.g === 55 && EN.p === 60 && EN.dentro, 'Entorno de Google Earth: 4 vías, 7 casas, ' + EN.g + ' guamos y ' + EN.p + ' plátanos dentro del lote');
+ok(EN.d < 0.5, 'El entorno cae en el sitio del plano: los 22 puntos coinciden a ' + EN.d.toFixed(2) + ' m');
+ok(EN.K && Math.abs(EN.K.d) < 2, 'Punto de control de Google Earth: suelo 1.963,9 m, la app da ' + (EN.K ? EN.K.app.toFixed(1) : '—') + ' m');
+const CU = J(`(() => { const f = fincas.find(x => x.id === '${fid}'); const T = terrenoFinca(f.id), E = nb113Extension(distribucionFinca(f.id)); const cx = (E.x0 + E.x1) / 2, cy = (E.y0 + E.y1) / 2; const R = nb113Sintetico(f, T, E, cx, cy, nb113Ruido(5)); const o = f.entorno128.o;
+  return { lote: R.H(o[0], o[1]), cresta: R.H(o[0], o[1] + 190), mas: R.H(o[0], o[1] + 420), igual: Math.abs(R.H(f.forma.pts[0][0], f.forma.pts[0][1]) - T.z(f.forma.pts[0][0], f.forma.pts[0][1])) }; })()`);
+ok(CU.cresta > CU.lote + 40 && CU.mas < CU.cresta && CU.igual < 0.01, 'La cuchilla al norte: el lote a ' + Math.round(CU.lote) + ' m, la cresta a ' + Math.round(CU.cresta) + ' m y al otro lado baja a ' + Math.round(CU.mas) + ' m; dentro del lote manda el terreno medido');
 const ter = ev("document.getElementById('t128-c').textContent"); ok(/Pendiente media/.test(ter) && /Baja hacia el/.test(ter), 'Terreno automático: altitud, pendiente y hacia dónde baja');
 ok(/Curvas de nivel y terreno/.test(ev("document.querySelector('.t128-h h3').textContent")) && /Se ve bien/.test(ev("document.getElementById('t128-acc').textContent")), 'El paso 4 es Curvas de nivel y terreno, con Se ve bien');
 ok(/Curvas dentro del lindero2[1-4] · 1\.95[34] a 1\.97[56] m/.test(ter.replace(/\s+/g, '')) || /Curvas dentro del lindero\s*2[1-4]/.test(ter), 'Muestra cuántas curvas hay y de qué cota a qué cota');
 ev('T128.verCotas = true; pintar128(); cota128(0, 1974.3)'); ok(ev(`fincas.find(x => x.id === '${fid}').forma.pts[0][2]`) === 1974.3, 'Corregir una cota la guarda en el lindero'); ev('cota128(0, 1973.3)');
 const cfF = J(`(() => { const cf = curvasFinca(terrenoFinca('${fid}')); return [cf.paso, cf.mayor, cf.curvas.length]; })()`); ok(cfF[0] === 1 && cfF[1] === 5 && cfF[2] > 20, 'El mapa de la finca usa las mismas curvas: cada 1 m, maestras cada 5 m');
 ok(ev('NB113.capas.contour') === true && /\|c11$/.test(J(`nb113Claves(fincas.find(x => x.id === '${fid}')).tex`)), 'La maqueta 3D trae las curvas prendidas');
-ev('irPaso128(5)'); ok(/Ver la maqueta 3D/.test(ev("document.getElementById('t128-acc').textContent")), 'Al final, la maqueta 3D con el lindero y los lotes');
+ev('irPaso128(5)'); ok(/Entorno de Google Earth/.test(ev("document.getElementById('t128-c').textContent")) && /Punto de control/.test(ev("document.getElementById('t128-c').textContent")), 'Listo muestra el entorno y el punto de control'); ok(/Ver la maqueta 3D/.test(ev("document.getElementById('t128-acc').textContent")), 'Al final, la maqueta 3D con el lindero y los lotes');
 ok(ev(`leerBorrador128('${fid}')`) === null, 'Al guardar se borra el borrador');
 // Entradas
 ev('closeModal(); T128 = null'); ok(/Trazar la finca/.test(ev('laminaHTML121()') || ''), 'La lámina de Finca tiene el botón Trazar la finca');

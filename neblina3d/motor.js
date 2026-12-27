@@ -357,7 +357,7 @@ export async function createFinca(el, D, opt = {}) {
     grpB.clear();
     (D.puntos || []).forEach(p => {
       const g = new THREE.Group(), [x, z] = toS(p.x, p.y); g.position.set(x, yOf(p.x, p.y) - .3, z); g.rotation.y = p.rot || 0; const t = (p.tipo || '').toLowerCase();
-      if (/casa|vivienda/.test(t)) { box(g, 11, 3.2, 8, 0xf1ece2, 0, 0, 0); roofOn(g, 12.4, 9.4, 3.2, 0xa4472a); }
+      if (/casa|vivienda/.test(t)) { if (p.w) { box(g, p.w, 2.5, p.d, 0xe6dccb, 0, 0, 0); roofOn(g, p.w * 1.12, p.d * 1.18, 2.5, p.techo ? new THREE.Color(p.techo).getHex() : 0xa4472a); } else { box(g, 11, 3.2, 8, 0xf1ece2, 0, 0, 0); roofOn(g, 12.4, 9.4, 3.2, 0xa4472a); } }
       else if (/benefici/.test(t)) { box(g, 8, 2.8, 6, 0xe8e2d6, 0, 0, 0); roofOn(g, 9, 7, 2.8, 0x8f5a3c); }
       else if (/marquesina|secad|elba|paseras/.test(t)) { const dome = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 14, 20, 1, true, 0, Math.PI), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .55, roughness: .1, side: THREE.DoubleSide }));
         dome.rotation.z = Math.PI / 2; dome.rotation.x = Math.PI / 2; dome.position.y = .2; g.add(dome); box(g, 14, .3, 6.2, 0x8c7a5c, 0, 0, 0); }
@@ -448,10 +448,10 @@ export async function createFinca(el, D, opt = {}) {
   const buildCurvas = () => {
     if (curvG) { scene.remove(curvG); curvG.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); curvG = null; }
     if (!curvData || !curvData.length) return; curvG = new THREE.Group();
-    const mM = new THREE.LineBasicMaterial({ color: 0xfff4d6, transparent: true, opacity: .96, depthWrite: false }), mN = new THREE.LineBasicMaterial({ color: 0xf6ebcb, transparent: true, opacity: .62, depthWrite: false });
+    const mM = new THREE.LineBasicMaterial({ color: 0xfff4d6, transparent: true, opacity: .96, depthWrite: false, depthTest: false }), mN = new THREE.LineBasicMaterial({ color: 0xf6ebcb, transparent: true, opacity: .62, depthWrite: false, depthTest: false });
     curvData.forEach(c => { const pos = []; c.pts.forEach(([x, y]) => { const [sx, sz] = toS(x, y); pos.push(sx, yOf(x, y) + (c.alto ?? 3) * EX, sz); });
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); const ln = new THREE.Line(g, c.mayor ? mM : mN); ln.renderOrder = 6; curvG.add(ln);
-      if (c.rotulo) { const [x, y] = c.rotulo.p, [sx, sz] = toS(x, y); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: rotulo(c.rotulo.t), transparent: true, depthWrite: false })); sp.scale.set(13, 4.55, 1); sp.position.set(sx, yOf(x, y) + ((c.alto ?? 3) + 2.6) * EX, sz); sp.renderOrder = 7; curvG.add(sp); } });
+      if (c.rotulo) { const [x, y] = c.rotulo.p, [sx, sz] = toS(x, y); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: rotulo(c.rotulo.t), transparent: true, depthWrite: false, depthTest: false })); sp.scale.set(13, 4.55, 1); sp.position.set(sx, yOf(x, y) + ((c.alto ?? 3) + 2.6) * EX, sz); sp.renderOrder = 7; curvG.add(sp); } });
     curvG.visible = curvVis; scene.add(curvG); };
   raf = requestAnimationFrame(frame);
   return {
