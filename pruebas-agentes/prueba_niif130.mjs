@@ -1,0 +1,30 @@
+// Prueba de la v130 (NIIF y costeo por cosecha). Uso: node prueba_niif130.mjs ../src/state-origen-v130.html datos.json
+import fs from 'node:fs';
+import { JSDOM, VirtualConsole } from 'jsdom';
+const [appPath, demoPath] = process.argv.slice(2);
+let fallas = 0; const ok = (c, m) => { console.log((c ? 'PASA ' : 'FALLA') + ' ' + m); if (!c) fallas++; };
+const errores = [], vc = new VirtualConsole(); vc.on('jsdomError', e => errores.push(String(e && e.message || e)));
+const html = fs.readFileSync(appPath, 'utf8').replace(/<script src="https:\/\/[^"]+"><\/script>/g, '').replace(/<link[^>]+fonts[^>]+>/g, '');
+const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://local.prueba/', virtualConsole: vc,
+  beforeParse(w) { w.scrollTo = () => {}; w.alert = m => { w.__alert = m; }; w.confirm = () => true; w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} }); w.HTMLCanvasElement.prototype.getContext = () => null; w.URL.createObjectURL = () => 'blob:x'; } });
+const w = dom.window; const ev = c => w.eval(c); const J = c => JSON.parse(ev('JSON.stringify(' + c + ')')); const espera = ms => new Promise(r => setTimeout(r, ms));
+for (let i = 0; i < 300 && !ev('typeof datosCargados !== "undefined" && datosCargados'); i++) await espera(100);
+w.__demo = JSON.parse(fs.readFileSync(demoPath, 'utf8')); ev('aplicarEstado(window.__demo); window.__DEMO__ = false');
+const D = J(`(() => { const D = produccion130('2026'); return { n: D.ps.length, tipos: [...new Set(D.ps.map(x => x.tipo))], kgC: D.ps.reduce((s, x) => s + x.kgC, 0), regs: registros.filter(r => String(r.fecha).startsWith('2026')).reduce((s, r) => s + n0(r.kg), 0), cultivo: D.cultivo, asig: D.ps.reduce((s, x) => s + x.cultivo, 0), medidos: D.ps.filter(x => x.factorMedido).length, ej: D.ps.slice(0, 3).map(x => [x.codigo, Math.round(x.kgC), +x.factor.toFixed(2), Math.round(x.margen)]) }; })()`); console.log(JSON.stringify(D));
+ok(D.n > 0 && Math.abs(D.kgC - D.regs) < 0.5, 'Costeo por pase: ' + D.n + ' pases, los kilos cuadran con las pesadas (' + Math.round(D.kgC) + ' kg)');
+ok(Math.abs(D.asig - D.cultivo) < 1, 'El costo del cultivo del año (' + Math.round(D.cultivo) + ') se reparte completo entre los pases');
+ok(D.medidos > 0 && J('(() => { const D = produccion130("2026"); const ids = D.ps.flatMap(x => x.bens.map(b => b.id)); return new Set(ids).size === ids.length; })()'), 'Factor de rendimiento medido con el beneficio en ' + D.medidos + ' pases');
+ev("ir('finanzas'); finTab('ciclo130')"); let t = ev("document.getElementById('fin-cuerpo').textContent"); ok(/Pase por pase/.test(t) && /Proceso de beneficio/.test(t) && /Costo por carga/.test(t), 'Finanzas › Por cosecha y pase muestra el corte, los pases y el beneficio');
+const tot = ev("produccion130(c130.anio).ps.length"); ev("c130.ciclo = 'Principal'; vistaCiclo130()"); const nP = ev("produccion130(c130.anio).ps.filter(x => enCiclo130(x, 'Principal')).length"); ev("c130.ciclo = 'Secundaria'; vistaCiclo130()"); const nS = ev("produccion130(c130.anio).ps.filter(x => enCiclo130(x, 'Secundaria')).length");
+ok(nP + nS === tot, 'Cosecha principal (' + nP + ') más mitaca (' + nS + ') son todos los pases (' + tot + ')');
+ev("c130.ciclo = 'todos'; c130.pase = produccion130(c130.anio).ps[0].p.id; vistaCiclo130()"); ok(ev("document.querySelectorAll('.c130-t')[0].querySelectorAll('tbody tr').length") === 1, 'Un solo pase se puede ver aparte');
+const N = J(`(() => { const N = niif130('2026'); const a = N.b1; const act = a.ef + a.deud + a.inv + N.ajProd + a.ppe + a.bio + N.ajBio + a.otrosA; const pas = a.prov + a.cxp + a.imp + a.lab + a.est + a.otrosP + a.fin; return { act, pas, pat: act - pas, cap: a.cap, res: N.res, resPUC: N.resPUC, aj: N.aj, ajProd: N.ajProd, ajBio: N.ajBio, vrBio: N.vrBio, cuadre: N.flujo.cuadre, d: N.flujo.d }; })()`); console.log(JSON.stringify(N));
+ok(isFinite(N.act) && N.act > 0 && Math.abs(N.res - N.resPUC - N.aj) < 1, 'Estado de situación financiera y resultado NIIF = PUC + ajustes (' + Math.round(N.aj) + ')');
+ok(Math.abs(N.pat - (N.cap + N.resPUC + N.aj)) < Math.max(5, Math.abs(N.cap) * 0.002), 'Activo − pasivo = patrimonio con el resultado y los ajustes (diferencia ' + Math.round(N.pat - (N.cap + N.resPUC + N.aj)) + ')');
+ev("finTab('niif130')"); ['esf', 'eri', 'efe', 'ecp', 'notas', 'conc'].forEach(k => { ev(`n130.sec = '${k}'; vistaNiif130()`); });
+t = ev("document.getElementById('fin-cuerpo').textContent"); ok(/Conciliación PUC → NIIF/.test(t) && /Resultado según NIIF/.test(t), 'Los seis informes NIIF se arman sin errores');
+ev("n130.sec = 'notas'; vistaNiif130()"); t = ev("document.getElementById('fin-cuerpo').textContent"); ok(/Decreto 2420 de 2015/.test(t) && /sección 34/.test(t), 'Notas con el marco y la sección 34');
+ev("setPol130('biologicos', 'vr'); n130.sec = 'eri'; vistaNiif130()"); t = ev("document.getElementById('fin-cuerpo').textContent"); ok(/valor razonable de las plantaciones|Resultado del período/.test(t) && ev('pol130().biologicos') === 'vr', 'Cambiar la política de las plantaciones a valor razonable cambia el resultado integral');
+ev("setPol130('eri', 'naturaleza'); vistaNiif130()"); ok(/por naturaleza/.test(ev("document.getElementById('fin-cuerpo').textContent")), 'Gastos por naturaleza');
+const errs = errores.filter(e => !/Not implemented|navigation/.test(e)); ok(errs.length === 0, 'Sin errores de la página' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
+console.log(fallas ? fallas + ' FALLAS' : 'TODO PASA'); process.exit(fallas ? 1 : 0);
