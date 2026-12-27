@@ -1,0 +1,10 @@
+body.emb header,body.emb #veil,body.emb aside,body.emb #tog,body.emb #v-via{display:none!important}
+body.emb #rosa{right:12px;top:12px;width:50px;height:50px}
+body.emb nav{bottom:10px;width:auto;max-width:calc(100% - 20px);padding:5px 6px;gap:4px;border-radius:999px}
+body.emb nav button{min-height:34px;padding:0 11px;font-size:12px;border-radius:999px}
+body.emb nav label.r{min-height:34px;font-size:11.5px}body.emb nav input[type=range]{width:80px}
+body.emb #capas{bottom:62px}body.emb #escala{bottom:66px;left:14px}
+body.emb #load b{font-size:30px}
+body.emb .lb.t{font-size:22px}
+.lb.lt{font:700 12px/1.2 Lato,sans-serif;background:rgba(243,239,226,.92);color:#12261c;border-radius:999px;padding:4px 10px;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}.lb.lt small{display:block;font:600 10.5px Lato,sans-serif;color:#3c5a45}.lb.lt.on{background:#e6c983}
+@media(max-width:1100px){body.emb label.r:has(#relieve){display:none}}@media(max-width:760px){body.emb label.r:has(#hora){display:none}body.emb .lb.s{font-size:11px;padding:3px 6px}body.emb .lb.s small{display:none}}
