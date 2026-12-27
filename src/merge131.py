@@ -23,6 +23,6 @@ rep('<option value="aleatorio">Aleatorio</option><option value="zigzag">Zigzag (
 rep("La app sortea los puntos en zigzag dentro del lindero real", "La app sortea los puntos al azar dentro del lindero real")
 rep("muestra55(r, i)", "muestra55(r, i, x)", 5)
 M = "/* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */"
-rep(M, P('plantas131.js') + "\n" + M)
+rep(M, P('plantas131.js') + "\n" + P('inventario131.js') + "\n" + M)
 open(os.path.join(B, 'state-origen-v131.html'), 'w', encoding='utf-8').write(s)
 print('v131 ok', len(s))
