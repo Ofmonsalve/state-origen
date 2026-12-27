@@ -6477,6 +6477,77 @@ html.mq136-on,html.mq136-on body{overflow:hidden}
 /* Con el mapa normal, la maqueta real se aparta (antes quedaba encima de las capas de datos) */
 .mapa-wrap:not(.mq137-on) > .mq137{display:none !important}
 
+/* v141 · conciliación bancaria, costo real del crédito y presupuesto del plan */
+.c141-meses{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+.c141-meses::-webkit-scrollbar{display:none}
+.c141-mes{all:unset;box-sizing:border-box;flex:0 0 auto;display:flex;flex-direction:column;gap:2px;min-width:78px;padding:8px 10px;border-radius:12px;border:1px solid var(--border);cursor:pointer;position:relative}
+.c141-mes b{font-size:13px}.c141-mes small{font-size:11px;color:var(--text-soft)}
+.c141-mes::before{content:"";position:absolute;top:10px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--text-faint)}
+.c141-mes.ok::before{background:var(--ok,#6fbf8a)}.c141-mes.med::before{background:var(--warn,#e0b25a)}.c141-mes.mal::before{background:var(--danger)}.c141-mes.pend::before{background:transparent;border:1.5px solid var(--warn,#e0b25a)}.c141-mes.vac{opacity:.55}
+.c141-mes.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.c141-carga{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.c141-carga-tx{flex:1 1 380px}.c141-carga-tx h4{margin:0 0 6px;font-size:16px}.c141-carga-tx p{margin:0;color:var(--text-soft);font-size:13px;line-height:1.55}
+.c141-guard{margin-top:8px !important;color:var(--text) !important}
+.c141-carga-b{display:flex;gap:8px;flex-wrap:wrap}.c141-file{position:relative;overflow:hidden}.c141-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.c141-est{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:16px;border:1px solid var(--border);margin:0 0 14px;background:var(--surface-2,rgba(255,255,255,.03))}
+.c141-est > div:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1 1 260px}.c141-est b{font-size:15px}.c141-est small{color:var(--text-soft);font-size:12.5px}
+.c141-dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--warn,#e0b25a)}.c141-est.ok .c141-dot{background:var(--ok,#6fbf8a)}.c141-est.mal .c141-dot{background:var(--danger)}
+.c141-est.ok{border-color:color-mix(in srgb,var(--ok,#6fbf8a) 45%,var(--border))}.c141-est.mal{border-color:color-mix(in srgb,var(--danger) 45%,var(--border))}
+.c141-est-b{display:flex;gap:6px;flex-wrap:wrap}
+.c141-g{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:980px){.c141-g{grid-template-columns:1fr}}
+.c141-estado .c141-l{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--border);font-size:13.5px}
+.c141-l span{display:flex;flex-direction:column;gap:2px}.c141-l small{font-size:11.5px;color:var(--text-faint)}.c141-l b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.c141-l.tot{border-bottom:1px solid var(--border);font-weight:600}.c141-l.dif{border:0;padding-top:12px;font-size:15px}.c141-l.dif.ok b{color:var(--ok,#6fbf8a)}.c141-l.dif.mal b{color:var(--danger)}
+.c141-in{display:flex;align-items:center;gap:4px}.c141-in input{width:150px;text-align:right;font-variant-numeric:tabular-nums}
+.c141-listas{display:flex;flex-direction:column;gap:14px;min-width:0}
+.c141-p{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+.c141-p:last-child{border-bottom:0}.c141-p.ok{grid-template-columns:22px minmax(0,1fr) auto auto}
+.c141-pt{display:flex;flex-direction:column;gap:2px;min-width:0}.c141-pt b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c141-pt small{font-size:11.5px;color:var(--text-faint)}
+.c141-v{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;white-space:nowrap}.c141-v.neg{color:var(--danger)}.c141-v.pos{color:var(--ok,#6fbf8a)}
+.c141-pick{all:unset;box-sizing:border-box;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--text-faint);cursor:pointer}
+.c141-p.sel .c141-pick{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface,#14201a)}.c141-p.sel{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.c141-chk{color:var(--ok,#6fbf8a);font-weight:700;text-align:center}
+.c141-ok summary{cursor:pointer;list-style:none}.c141-ok summary::-webkit-details-marker{display:none}.c141-ok summary::after{content:"Ver";margin-left:auto;font-size:12px;color:var(--accent)}.c141-ok[open] summary::after{content:"Ocultar"}
+.c141-vacio{margin:4px 0;color:var(--text-soft);font-size:13px}
+@media (max-width:640px){.c141-p{grid-template-columns:22px minmax(0,1fr) auto}.c141-p > .btn{grid-column:2 / -1;justify-self:start}}
+/* Crédito: costo real */
+.cr141{margin-top:12px;padding:14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.cr141-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cr141-top > div{display:flex;flex-direction:column;gap:3px}.cr141-top small{font-size:11.5px;color:var(--text-soft)}.cr141-top b{font-size:20px;font-variant-numeric:tabular-nums}.cr141-top span{font-size:12px;color:var(--text-faint)}
+.cr141-top > div:first-child b{color:var(--accent)}
+.cr141-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:14px 0 8px;gap:2px}.cr141-bar i{display:block;min-width:3px}
+.cr141-ley{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--text-soft)}.cr141-ley b{color:var(--text);margin-right:5px;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.cr141-top{grid-template-columns:1fr 1fr}.cr141-top > div:first-child{grid-column:1 / -1}}
+.cr141-x{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.cr141-xh{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.cr141-xh b{font-size:14px}.cr141-xh small{color:var(--text-soft);font-size:12px}
+.cr141-ck{flex-direction:row !important;align-items:center;gap:8px;font-weight:500}.cr141-ck input{width:auto}
+.cr141-real{color:var(--accent);font-weight:600}
+.of141-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:980px){.of141-g{grid-template-columns:1fr}}
+.of141-c{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;border:1px solid var(--border);background:var(--surface-2,rgba(255,255,255,.03))}
+.of141-c.gana{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.of141-tag{position:absolute;top:-10px;left:14px;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink,#1b1a12);font-size:11.5px;font-weight:700}
+.of141-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.of141-mas summary{cursor:pointer;font-size:12.5px;color:var(--accent);margin:2px 0 6px}
+.of141-mas[open]{display:flex;flex-direction:column;gap:8px}
+.of141-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0;border-top:1px solid var(--border);margin-top:4px}
+.of141-r > div{display:flex;flex-direction:column;gap:2px}.of141-r small{font-size:11px;color:var(--text-soft)}.of141-r b{font-size:16px;font-variant-numeric:tabular-nums}.of141-r span{font-size:11px;color:var(--text-faint)}
+.of141-c.gana .of141-r > div:first-child b{color:var(--accent)}
+.of141-con{margin:12px 0 0;font-size:13.5px;line-height:1.55}
+.cv141-in{display:flex;gap:8px;flex-wrap:wrap}.cv141-in input{width:140px}.cv141-in select{width:auto}
+.cv141-r{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cv141-r span{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;border:1px solid var(--border);font-size:11.5px;color:var(--text-soft)}.cv141-r span b{font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}.cv141-r span.on{border-color:var(--accent)}
+/* Presupuesto del plan */
+.pr141-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 12px}
+.pr141-k > div{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:14px;border:1px solid var(--border)}.pr141-k small{font-size:11.5px;color:var(--text-soft)}.pr141-k b{font-size:19px;font-variant-numeric:tabular-nums}.pr141-k b.neg{color:var(--danger)}.pr141-k span{font-size:11.5px;color:var(--text-faint)}
+@media (max-width:760px){.pr141-k{grid-template-columns:1fr 1fr}}
+.pr141-m{display:inline-grid;grid-template-columns:repeat(12,7px);gap:2px}.pr141-m i{height:12px;border-radius:2px;background:var(--border)}.pr141-m i.on{background:var(--accent)}
+.pr141-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:14px}
+@media (max-width:860px){.pr141-g{grid-template-columns:1fr}}
+.pr141-g h4{margin:0 0 6px;font-size:14px}
+.pr141-l{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}.pr141-l span{display:flex;flex-direction:column;gap:2px}.pr141-l span:last-child{text-align:right}.pr141-l small{font-size:11.5px;color:var(--text-faint)}
+.pr141-alerta{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--danger) 45%,var(--border));background:color-mix(in srgb,var(--danger) 7%,transparent)}
+.pr141-alerta span{font-size:13px;color:var(--text-soft)}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -42049,6 +42120,255 @@ function repararTesoro140b() { const f = typeof fincaTesoro136 === 'function' ? 
   const _e = aplicarEstado; aplicarEstado = function () { const r = _e.apply(this, arguments); clearTimeout(window.__t140b); window.__t140b = setTimeout(() => { try { if (repararTesoro140b()) { try { renderTodo(); } catch (e) {} } } catch (e) {} }, 1100); return r; }; })();
 // Volver al trazado anterior también devuelve el área que tenía la finca
 (function () { const _v = volverTrazado137; volverTrazado137 = function () { const f = fincaTesoro136(); const a = f && f.plano137 && f.plano137.antes; const area = a && a.areaTotal; const r = _v.apply(this, arguments); try { if (f && area != null) { f.areaTotal = area; guardarEstado(); } } catch (e) {} return r; }; })();
+
+/* ================= v141 · Conciliación bancaria =================
+   El extracto del banco (CSV o TXT de la banca en línea, o pegado) se cruza con la cuenta 1110 de los libros.
+   Se unen solos los valores iguales con fechas cercanas; lo que queda se explica: cargos del banco sin registrar
+   (4×1000, comisiones, intereses), consignaciones en tránsito y pagos aún no cobrados. Cada mes queda guardado,
+   con su estado, y lo pendiente pasa al mes siguiente. */
+const st141 = { mes: null, ext: null, saldoExt: null, manual: [], sel: { b: null, l: null }, abierto: { ok: false } };
+function cfg141() { if (!contaConfig || typeof contaConfig !== 'object') contaConfig = {}; return contaConfig; }
+function hash141(t) { let h = 2166136261; t = String(t); for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+const MES_ABR141 = { ene: 1, feb: 2, mar: 3, abr: 4, may: 5, jun: 6, jul: 7, ago: 8, sep: 9, set: 9, oct: 10, nov: 11, dic: 12, jan: 1, apr: 4, aug: 8, dec: 12 };
+function fecha141(t, anioRef) { t = String(t || '').trim().toLowerCase(); let m;
+  if ((m = t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))) return iso141(+m[1], +m[2], +m[3]);
+  if ((m = t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/))) { let y = +m[3]; if (y < 100) y += 2000; return iso141(y, +m[2], +m[1]); }
+  if ((m = t.match(/^(20\d{2})(\d{2})(\d{2})$/))) return iso141(+m[1], +m[2], +m[3]);
+  if ((m = t.match(/^(\d{1,2})[\s\-\/.]*([a-zñ]{3})[a-zñ]*\.?[\s\-\/.]*(\d{2,4})?/)) && MES_ABR141[m[2]]) { let y = m[3] ? +m[3] : anioRef; if (y < 100) y += 2000; return iso141(y, MES_ABR141[m[2]], +m[1]); }
+  if ((m = t.match(/^(\d{1,2})[\/.\-](\d{1,2})$/)) && anioRef) return iso141(anioRef, +m[2], +m[1]);
+  return null; }
+function iso141(y, mo, d) { if (!(y > 1990 && y < 2100 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return null; return y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+function monto141(t) { let s = String(t == null ? '' : t).trim(); if (!s) return null; let neg = /^\(.*\)$/.test(s) || /^-|-$/.test(s.replace(/\s/g, '')) || /\b(db|d|debito|débito)$/i.test(s); s = s.replace(/[^\d.,]/g, ''); if (!/\d/.test(s)) return null;
+  const pc = s.lastIndexOf(','), pp = s.lastIndexOf('.'); let v;
+  if (pc >= 0 && pp >= 0) v = pc > pp ? Number(s.replace(/\./g, '').replace(',', '.')) : Number(s.replace(/,/g, ''));
+  else if (pc >= 0) { const dec = s.length - pc - 1; v = (dec === 3 && s.split(',').length >= 2) || s.split(',').length > 2 ? Number(s.replace(/,/g, '')) : Number(s.replace(',', '.')); }
+  else if (pp >= 0) { const dec = s.length - pp - 1; v = (dec === 3 || s.split('.').length > 2) ? Number(s.replace(/\./g, '')) : Number(s); }
+  else v = Number(s); if (!isFinite(v)) return null; return neg ? -v : v; }
+function celdas141(li, sep) { const out = []; let cur = '', q = false; for (let i = 0; i < li.length; i++) { const ch = li[i]; if (ch === '"') { if (q && li[i + 1] === '"') { cur += '"'; i++; } else q = !q; } else if (ch === sep && !q) { out.push(cur.trim()); cur = ''; } else cur += ch; } out.push(cur.trim()); return out; }
+function parsearExtracto141(txt, anioRef) {
+  const L = String(txt || '').replace(/\r/g, '').split('\n').filter(x => x.trim()); if (!L.length) return { lineas: [], saldo: null };
+  const muestra = L.slice(0, 15); const cuenta = c => muestra.reduce((s, li) => s + (li.split(c).length - 1), 0); const sep = ['\t', ';', '|', ','].sort((a, b) => cuenta(b) - cuenta(a))[0]; const filas = L.map(li => cuenta(sep) ? celdas141(li, sep) : li.trim().split(/\s{2,}/));
+  const nt = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let h = filas.findIndex(f => f.some(c => /fecha/.test(nt(c))) && f.some(c => /valor|debito|credito|cargo|abono|monto|importe|retiro|deposito/.test(nt(c)))); const col = {};
+  if (h >= 0) filas[h].forEach((c, i) => { const t = nt(c); if (col.fecha == null && /fecha/.test(t)) col.fecha = i; else if (col.desc == null && /descrip|concepto|detalle|transacc|movimiento|referencia|nombre/.test(t)) col.desc = i; else if (col.deb == null && /debito|cargo|retiro|egreso|salida/.test(t)) col.deb = i; else if (col.cre == null && /credito|abono|consigna|deposito|ingreso|entrada/.test(t)) col.cre = i; else if (col.saldo == null && /saldo/.test(t)) col.saldo = i; else if (col.val == null && /valor|monto|importe/.test(t)) col.val = i; });
+  const out = []; let saldo = null;
+  filas.forEach((f, i) => { if (i <= h) return; let fecha = null, desc = '', val = null, sal = null;
+    if (h >= 0 && col.fecha != null) { fecha = fecha141(f[col.fecha], anioRef); desc = col.desc != null ? f[col.desc] : f.filter((c, k) => k !== col.fecha && monto141(c) == null).join(' ');
+      if (col.deb != null || col.cre != null) { const d = monto141(f[col.deb]) || 0, c = monto141(f[col.cre]) || 0; val = Math.abs(c) - Math.abs(d); if (!d && !c) val = col.val != null ? monto141(f[col.val]) : null; } else if (col.val != null) val = monto141(f[col.val]);
+      if (col.saldo != null) sal = monto141(f[col.saldo]); }
+    else { const k = f.findIndex(c => fecha141(c, anioRef)); if (k < 0) return; fecha = fecha141(f[k], anioRef); const nums = f.map((c, j) => j === k ? null : (/\d/.test(c) && /^[\s$()\-+\d.,DBCRdbcr]+$/.test(c) ? monto141(c) : null)); const idx = nums.map((v, j) => v == null ? -1 : j).filter(j => j >= 0);
+      desc = f.filter((c, j) => j !== k && nums[j] == null).join(' '); if (!idx.length) return; val = nums[idx[0]]; if (idx.length >= 2) sal = nums[idx[idx.length - 1]]; }
+    if (!fecha || val == null || !isFinite(val) || Math.abs(val) < 0.005) return; out.push({ fecha, desc: String(desc || '').replace(/\s+/g, ' ').trim().slice(0, 70) || 'Movimiento del banco', valor: Math.round(val * 100) / 100 }); if (sal != null) saldo = { fecha, v: sal }; });
+  out.sort((a, b) => a.fecha.localeCompare(b.fecha)); return { lineas: out, saldo: saldo ? saldo.v : null };
+}
+function libroBanco141() { const out = []; const vistos = {}; libroDiario().asientos.forEach(a => { if (a.cierre) return; const v = a.lineas.filter(l => l.cuenta === '1110').reduce((s, l) => s + l.debe - l.haber, 0); if (Math.abs(v) < 0.5) return;
+  const base = hash141(a.fecha + '|' + a.origen + '|' + a.desc + '|' + Math.round(v) + '|' + (a.ref || '')); vistos[base] = (vistos[base] || 0) + 1; out.push({ id: base + (vistos[base] > 1 ? '-' + vistos[base] : ''), fecha: a.fecha, desc: a.desc, origen: a.origen, valor: Math.round(v), inicial: a.origen === 'Saldos iniciales' }); });
+  return out.sort((a, b) => a.fecha.localeCompare(b.fecha)); }
+function finMes141(mes) { return finDeMes(mes + '-01'); }
+function concGuardadas141() { return (cfg141().conc141 || []).slice().sort((a, b) => a.mes.localeCompare(b.mes)); }
+function concDe141(mes) { return concGuardadas141().find(c => c.mes === mes) || null; }
+function concPrev141(mes) { return concGuardadas141().filter(c => c.mes < mes).pop() || null; }
+function diasEntre141(a, b) { return Math.abs((parseFecha(a) - parseFecha(b)) / 864e5); }
+function cruzar141(mes, B, manual) { const desde = mes + '-01', hasta = finMes141(mes); const libro = libroBanco141(); const prev = concPrev141(mes); const pendPrev = new Set(prev ? prev.pend || [] : []);
+  const L = libro.filter(l => !l.inicial && ((l.fecha >= desde && l.fecha <= hasta) || pendPrev.has(l.id) || (!prev && l.fecha < desde && l.fecha >= sumarDias(desde, -10))));
+  const usadosB = new Set(), usadosL = new Set(), pares = [];
+  (manual || []).forEach(([bi, lid]) => { if (B[bi] && L.some(l => l.id === lid) && !usadosB.has(bi) && !usadosL.has(lid)) { usadosB.add(bi); usadosL.add(lid); pares.push({ bi, lid, modo: 'manual' }); } });
+  [[1, 6], [Math.max(1, 0), 12]].forEach(([tol, dias], paso) => { B.forEach((b, bi) => { if (usadosB.has(bi)) return; let best = null;
+    L.forEach(l => { if (usadosL.has(l.id) || Math.sign(l.valor) !== Math.sign(b.valor)) return; const dv = Math.abs(l.valor - b.valor); const tolV = paso ? Math.max(1, Math.abs(b.valor) * 0.003) : tol; if (dv > tolV) return; const dd = diasEntre141(l.fecha, b.fecha); if (dd > dias) return; const sc = dd + dv / 1000; if (!best || sc < best.sc) best = { l, sc }; });
+    if (best) { usadosB.add(bi); usadosL.add(best.l.id); pares.push({ bi, lid: best.l.id, modo: paso ? 'aprox' : 'auto' }); } }); });
+  // Un cargo del banco que suma varios pagos del mismo día en los libros (o al revés) se une como grupo
+  const libresL = L.filter(l => !usadosL.has(l.id));
+  B.forEach((b, bi) => { if (usadosB.has(bi)) return; const mismos = libresL.filter(l => !usadosL.has(l.id) && Math.sign(l.valor) === Math.sign(b.valor) && diasEntre141(l.fecha, b.fecha) <= 3); if (mismos.length < 2 || mismos.length > 6) return;
+    const n = mismos.length; for (let m = 3; m < (1 << n); m++) { if ((m & (m - 1)) === 0) continue; const sel = mismos.filter((_, k) => m & (1 << k)); const s = sel.reduce((a, l) => a + l.valor, 0); if (Math.abs(s - b.valor) <= 1) { usadosB.add(bi); sel.forEach(l => { usadosL.add(l.id); pares.push({ bi, lid: l.id, modo: 'grupo' }); }); break; } } });
+  const soloB = B.map((b, bi) => Object.assign({ bi }, b)).filter(b => !usadosB.has(b.bi)); const soloL = L.filter(l => !usadosL.has(l.id) && (l.fecha >= desde || pendPrev.has(l.id)));  // lo del mes anterior solo cuenta si el banco lo trae en este extracto
+  const saldoLibros = libro.filter(l => l.fecha <= hasta).reduce((s, l) => s + l.valor, 0);
+  return { desde, hasta, L, pares, soloB, soloL, saldoLibros, libro }; }
+function tipoCargo141(b) { const d = String(b.desc || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (/4\s*x\s*(1000|mil)|gmf|gravamen|grav\.?\s*mov/.test(d)) return { k: 'gmf', t: '4×1000', tipo: 'egreso', cuenta: '5305' };
+  if (/comisi|cuota de manejo|cuota manejo|iva |iva$|portes|chequera|tarjeta debito|costo transac|cobro serv/.test(d)) return { k: 'comision', t: 'Comisión del banco', tipo: 'egreso', cuenta: '5305' };
+  if (/interes|rendimient|abono intereses/.test(d)) return b.valor > 0 ? { k: 'rend', t: 'Rendimientos', tipo: 'ingreso', cuenta: '4210' } : { k: 'int', t: 'Intereses cobrados', tipo: 'egreso', cuenta: '5305' };
+  if (/retencion|retefuente|rete fuente/.test(d) && b.valor < 0) return { k: 'rete', t: 'Retención en la fuente', tipo: 'egreso', cuenta: '5305' };
+  return null; }
+function registrarBanco141(bi) { const b = st141.ext && st141.ext.lineas[bi]; if (!b) return; const t = tipoCargo141(b);
+  if (!t) { window._mvDraft = { tipo: b.valor < 0 ? 'egreso' : 'ingreso', fecha: b.fecha, medio: 'Banco', valor: Math.abs(b.valor), concepto: b.desc, cuenta: b.valor < 0 ? '7395' : '4295', lineas: [{ cuenta: '', debe: 0, haber: 0 }, { cuenta: '', debe: 0, haber: 0 }] }; pintarMovimiento(); return; }
+  movimientos.push({ id: uid('mv'), tipo: t.tipo, fecha: b.fecha, medio: 'Banco', cuenta: t.cuenta, valor: Math.abs(b.valor), concepto: t.t + ' · ' + b.desc, origen141: 'conciliación', creado: ahoraISO() });
+  try { registrarCambio && registrarCambio('movimiento', '', t.t, 'Creación', 'Desde la conciliación bancaria · ' + fmt(Math.abs(b.valor))); } catch (e) {} guardarEstado(); toast(t.t + ' de ' + fmt(Math.abs(b.valor)) + ' registrado en los libros', 'ok'); vistaConc141(); }
+function registrarTodos141() { if (!st141.ext) return; const R = cruzar141(st141.mes, st141.ext.lineas, st141.manual); let n = 0, tot = 0;
+  R.soloB.forEach(b => { const t = tipoCargo141(b); if (!t) return; movimientos.push({ id: uid('mv'), tipo: t.tipo, fecha: b.fecha, medio: 'Banco', cuenta: t.cuenta, valor: Math.abs(b.valor), concepto: t.t + ' · ' + b.desc, origen141: 'conciliación', creado: ahoraISO() }); n++; tot += Math.abs(b.valor); });
+  if (n) { guardarEstado(); toast(n + ' cargos del banco registrados · ' + fmt(tot), 'ok'); } vistaConc141(); }
+function leerExtracto141(file) { if (!file) return; const rd = new FileReader(); rd.onload = () => { cargarExtracto141(String(rd.result || '')); }; rd.readAsText(file, /\.txt$/i.test(file.name) ? 'utf-8' : 'utf-8'); }
+function cargarExtracto141(txt) { const an = Number(finSt.anio) || Number(hoyLocal().slice(0, 4)); const r = parsearExtracto141(txt, an); if (!r.lineas.length) { toast('No encontré movimientos con fecha y valor en ese extracto.', 'err'); return; }
+  const meses = {}; r.lineas.forEach(l => { const m = l.fecha.slice(0, 7); meses[m] = (meses[m] || 0) + 1; }); const mes = Object.keys(meses).sort((a, b) => meses[b] - meses[a])[0];
+  st141.mes = mes; st141.ext = { lineas: r.lineas.filter(l => l.fecha.slice(0, 7) === mes), otros: r.lineas.length - meses[mes] }; st141.saldoExt = r.saldo; st141.manual = []; st141.sel = { b: null, l: null }; vistaConc141(); }
+function pegarExtracto141() { openModal(`<h3>Pegar el extracto</h3><p class="hint">Copie las filas del extracto desde la banca en línea o desde Excel (fecha, descripción y valor, o débito y crédito) y péguelas aquí.</p><textarea id="c141-pega" rows="12" style="width:100%;font-family:var(--mono,monospace);font-size:12px" placeholder="02/10/2026  PAGO PROVEEDOR AGROINSUMOS   -1.250.000   38.250.000"></textarea><div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="const t=document.getElementById('c141-pega').value;closeModal();cargarExtracto141(t)">Conciliar</button></div>`); }
+function elegir141(tipo, v) { st141.sel[tipo] = st141.sel[tipo] === v ? null : v; if (st141.sel.b != null && st141.sel.l != null) { st141.manual.push([st141.sel.b, st141.sel.l]); st141.sel = { b: null, l: null }; toast('Partidas unidas', 'ok'); } vistaConc141(); }
+function soltar141(bi) { st141.manual = st141.manual.filter(p => p[0] !== bi); vistaConc141(); }
+function guardarConc141() { if (!st141.ext) return; const R = cruzar141(st141.mes, st141.ext.lineas, st141.manual); const se = n0(st141.saldoExt); const calc = se - R.soloB.reduce((s, b) => s + b.valor, 0) + R.soloL.reduce((s, l) => s + l.valor, 0); const dif = Math.round(R.saldoLibros - calc);
+  const c = cfg141(); c.conc141 = (c.conc141 || []).filter(x => x.mes !== st141.mes); c.conc141.push({ mes: st141.mes, saldoExt: se, saldoLibros: Math.round(R.saldoLibros), dif, pend: R.soloL.map(l => l.id), soloB: R.soloB.map(b => [b.fecha, b.desc, b.valor]), unidas: R.pares.length, lineas: st141.ext.lineas.length, manual: st141.manual, fecha: hoyLocal(), estado: Math.abs(dif) <= 1 && !R.soloB.length ? 'Conciliado' : Math.abs(dif) <= 1 ? 'Cuadra con partidas por registrar' : 'Con diferencia' });
+  c.conc141 = c.conc141.sort((a, b) => a.mes.localeCompare(b.mes)).slice(-36); guardarEstado(); try { registrarCambio && registrarCambio('conciliacion', st141.mes, 'Banco ' + st141.mes, 'Conciliación', (Math.abs(dif) <= 1 ? 'cuadra' : 'diferencia ' + fmt(dif))); } catch (e) {} toast('Conciliación de ' + mesNombre141(st141.mes) + ' guardada', 'ok'); vistaConc141(); }
+function mesNombre141(m) { return MESES_L[Number(m.slice(5, 7)) - 1] + ' ' + m.slice(0, 4); }
+function csvConc141() { if (!st141.ext) return; const R = cruzar141(st141.mes, st141.ext.lineas, st141.manual); const filas = [['Partida', 'Fecha', 'Descripción', 'Valor']];
+  R.pares.forEach(p => { const b = st141.ext.lineas[p.bi]; filas.push(['Coincide', b.fecha, b.desc, b.valor]); }); R.soloB.forEach(b => filas.push(['En el banco, falta en los libros', b.fecha, b.desc, b.valor])); R.soloL.forEach(l => filas.push(['En los libros, falta en el banco', l.fecha, l.desc, l.valor]));
+  const t = filas.map(f => f.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(';')).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + t], { type: 'text/csv' })); a.download = 'conciliacion-banco-' + st141.mes + '.csv'; a.click(); }
+function vistaConc141() { const host = document.getElementById('fin-cuerpo'); if (!host || finSt.tab !== 'conc141') return; const hoy = hoyLocal(); const libro = libroBanco141();
+  if (!st141.mes) { const ultimo = libro.filter(l => !l.inicial && l.fecha <= hoy).pop(); st141.mes = (ultimo ? ultimo.fecha : hoy).slice(0, 7); }
+  const G = concGuardadas141(); const meses = []; for (let k = 11; k >= 0; k--) { const d = new Date(Date.UTC(Number(hoy.slice(0, 4)), Number(hoy.slice(5, 7)) - 1 - k, 1)); meses.push(d.toISOString().slice(0, 7)); }
+  const conMov = new Set(libro.filter(l => !l.inicial).map(l => l.fecha.slice(0, 7)));
+  const chips = meses.map(m => { const g = G.find(x => x.mes === m); const cls = g ? (g.estado === 'Conciliado' ? 'ok' : g.estado.startsWith('Cuadra') ? 'med' : 'mal') : conMov.has(m) ? 'pend' : 'vac'; return `<button type="button" class="c141-mes ${cls} ${m === st141.mes ? 'on' : ''}" onclick="st141.mes='${m}';st141.ext=null;st141.manual=[];vistaConc141()"><b>${MESES[Number(m.slice(5, 7)) - 1]}</b><small>${g ? (g.estado === 'Conciliado' ? 'conciliado' : g.estado.startsWith('Cuadra') ? 'por registrar' : 'diferencia') : conMov.has(m) ? 'sin conciliar' : 'sin movimiento'}</small></button>`; }).join('');
+  const guard = concDe141(st141.mes); const sinConc = meses.filter(m => m < hoy.slice(0, 7) && conMov.has(m) && !G.some(g => g.mes === m)).length;
+  let cuerpo = '';
+  if (!st141.ext) { const R0 = cruzar141(st141.mes, [], []); cuerpo = `<div class="card c141-carga"><div class="c141-carga-tx"><h4>Traiga el extracto de ${mesNombre141(st141.mes)}</h4><p>Descárguelo de la banca en línea en CSV o TXT (Bancolombia, Banco Agrario, Davivienda, BBVA, Banco de Bogotá, cooperativas) o copie las filas y péguelas. La app lo cruza con los ${R0.L.length} movimientos del banco que hay en los libros de ese mes.</p>
+      ${guard ? `<p class="c141-guard">Guardada el ${fechaCorta(guard.fecha)}: ${guard.unidas} partidas unidas, ${guard.pend.length} en tránsito${guard.soloB.length ? ', ' + guard.soloB.length + ' del banco sin registrar' : ''}${Math.abs(guard.dif) > 1 ? ', diferencia de ' + fmt(guard.dif) : ''}. Vuelva a traer el extracto para revisarla.</p>` : ''}</div>
+      <div class="c141-carga-b"><label class="btn primary c141-file">Subir extracto<input type="file" accept=".csv,.txt,.tsv,text/csv,text/plain" onchange="leerExtracto141(this.files[0])"></label><button class="btn ghost" onclick="pegarExtracto141()">Pegar filas</button></div></div>
+      <div class="card"><div class="title">Movimientos del banco en los libros <span class="sub">${mesNombre141(st141.mes)} · saldo al cierre ${fmt(R0.saldoLibros)}</span></div>${tabla141(R0.L.map(l => ({ f: l.fecha, d: l.desc, o: l.origen, v: l.valor })), 'Sin movimientos del banco ese mes.')}</div>`; }
+  else { const B = st141.ext.lineas; const R = cruzar141(st141.mes, B, st141.manual); const se = st141.saldoExt;
+    const sB = R.soloB.reduce((s, b) => s + b.valor, 0), tr = R.soloL.filter(l => l.valor > 0).reduce((s, l) => s + l.valor, 0), pe = R.soloL.filter(l => l.valor < 0).reduce((s, l) => s + l.valor, 0); const calc = n0(se) - sB + tr + pe; const dif = se == null ? null : Math.round(R.saldoLibros - calc); const regist = R.soloB.filter(b => tipoCargo141(b));
+    const est = dif == null ? ['med', 'Escriba el saldo final del extracto'] : Math.abs(dif) <= 1 ? (R.soloB.length ? ['med', 'Cuadra, con ' + R.soloB.length + ' partida' + (R.soloB.length === 1 ? '' : 's') + ' del banco por registrar'] : ['ok', 'El banco y los libros cuadran']) : ['mal', 'Hay una diferencia de ' + fmt(dif)];
+    cuerpo = `<div class="c141-est ${est[0]}"><span class="c141-dot"></span><div><b>${est[1]}</b><small>${mesNombre141(st141.mes)} · ${B.length} movimientos del extracto${st141.ext.otros ? ' (' + st141.ext.otros + ' de otros meses no se tomaron)' : ''} · ${R.pares.length} unidos</small></div><div class="c141-est-b"><button class="btn ghost small" onclick="csvConc141()">Descargar</button><button class="btn ghost small" onclick="st141.ext=null;st141.manual=[];vistaConc141()">Otro extracto</button><button class="btn primary small" onclick="guardarConc141()">Guardar conciliación</button></div></div>
+      <div class="c141-g"><div class="card c141-estado"><div class="title">Conciliación al ${fechaCorta(R.hasta)} ${R.hasta.slice(0, 4)}</div>
+        <div class="c141-l"><span>Saldo según el extracto</span><label class="c141-in">$<input type="text" inputmode="numeric" value="${se == null ? '' : num(se)}" placeholder="saldo final" onchange="st141.saldoExt=monto141(this.value);vistaConc141()"></label></div>
+        <div class="c141-l"><span>Más consignaciones en tránsito<small>en los libros, aún no en el banco</small></span><b>${fmt(tr)}</b></div>
+        <div class="c141-l"><span>Menos pagos sin cobrar<small>cheques y transferencias en los libros, aún no en el banco</small></span><b>${fmt(Math.abs(pe))}</b></div>
+        <div class="c141-l"><span>${sB <= 0 ? 'Más los cargos del banco sin registrar' : 'Menos los abonos del banco sin registrar'}<small>${sB <= 0 ? '4×1000, comisiones e intereses que aún no están en los libros' : 'rendimientos y consignaciones que aún no están en los libros'}</small></span><b>${fmt(Math.abs(sB))}</b></div>
+        <div class="c141-l tot"><span>Saldo conciliado</span><b>${se == null ? '—' : fmt(calc)}</b></div>
+        <div class="c141-l"><span>Saldo según los libros (1110)</span><b>${fmt(R.saldoLibros)}</b></div>
+        <div class="c141-l dif ${dif != null && Math.abs(dif) > 1 ? 'mal' : 'ok'}"><span>Diferencia</span><b>${dif == null ? '—' : fmt(dif)}</b></div>
+        ${dif != null && Math.abs(dif) > 1 ? `<p class="hint" style="margin:8px 0 0">${pista141(dif, R)}</p>` : ''}</div>
+      <div class="c141-listas">
+        <div class="card"><div class="title">En el banco, no en los libros <span class="sub">${R.soloB.length} · ${fmt(sB)}</span>${regist.length ? `<button class="btn primary small" style="margin-left:auto" onclick="registrarTodos141()">Registrar ${regist.length} cargo${regist.length === 1 ? '' : 's'} del banco</button>` : ''}</div>
+          ${R.soloB.length ? R.soloB.map(b => { const t = tipoCargo141(b); return `<div class="c141-p ${st141.sel.b === b.bi ? 'sel' : ''}"><button type="button" class="c141-pick" onclick="elegir141('b',${b.bi})" aria-label="Elegir para unir"></button><div class="c141-pt"><b>${esc(b.desc)}</b><small>${fechaCorta(b.fecha)}${t ? ' · ' + t.t : ''}</small></div><span class="c141-v ${b.valor < 0 ? 'neg' : 'pos'}">${fmt(b.valor)}</span><button class="btn ghost small" onclick="registrarBanco141(${b.bi})">${t ? 'Registrar' : 'Registrar…'}</button></div>`; }).join('') : '<p class="c141-vacio">Todo lo del extracto está en los libros.</p>'}</div>
+        <div class="card"><div class="title">En los libros, no en el banco <span class="sub">${R.soloL.length} · ${fmt(tr + pe)}</span></div>
+          ${R.soloL.length ? R.soloL.map(l => `<div class="c141-p ${st141.sel.l === l.id ? 'sel' : ''}"><button type="button" class="c141-pick" onclick="elegir141('l','${l.id}')" aria-label="Elegir para unir"></button><div class="c141-pt"><b>${esc(l.desc)}</b><small>${fechaCorta(l.fecha)} · ${esc(l.origen)}${l.fecha < R.desde ? ' · viene del mes anterior' : ''}</small></div><span class="c141-v ${l.valor < 0 ? 'neg' : 'pos'}">${fmt(l.valor)}</span></div>`).join('') : '<p class="c141-vacio">Todo lo de los libros salió en el extracto.</p>'}
+          ${R.soloB.length && R.soloL.length ? '<p class="hint" style="margin:10px 0 0">Si una partida del banco es la misma de los libros con otro valor o fecha, toque el círculo de cada una para unirlas.</p>' : ''}</div>
+        <details class="card c141-ok"><summary class="title">Coinciden <span class="sub">${R.pares.length} partidas</span></summary>${R.pares.map(p => { const b = B[p.bi], l = R.L.find(x => x.id === p.lid) || {}; return `<div class="c141-p ok"><span class="c141-chk">✓</span><div class="c141-pt"><b>${esc(b.desc)}</b><small>Banco ${fechaCorta(b.fecha)} · libros ${fechaCorta(l.fecha)} · ${esc(l.desc || '')}${p.modo === 'grupo' ? ' · varias partidas' : p.modo === 'aprox' ? ' · valor casi igual' : ''}</small></div><span class="c141-v">${fmt(b.valor)}</span>${p.modo === 'manual' ? `<button class="link" onclick="soltar141(${p.bi})">separar</button>` : ''}</div>`; }).join('')}</details>
+      </div></div>`; }
+  host.innerHTML = `<div class="k19-grid">${kpi19('Saldo en libros', fmtCorto(libro.filter(l => l.fecha <= hoy).reduce((s, l) => s + l.valor, 0)), 'cuenta 1110 hoy', '', 'i-cuentas')}${kpi19('Meses conciliados', G.filter(g => g.estado !== 'Con diferencia').length + ' de ' + meses.filter(m => conMov.has(m) && m < hoy.slice(0, 7)).length, 'últimos 12 meses', '', 'i-calendario')}${kpi19('Sin conciliar', sinConc, sinConc ? 'meses cerrados con movimientos del banco' : 'al día', sinConc ? 'medio' : 'bien', 'i-reporte')}${kpi19('En tránsito', guard ? guard.pend.length : '—', guard ? 'partidas del último cruce de ' + MESES[Number(st141.mes.slice(5, 7)) - 1] : 'aún sin conciliar', '', 'i-finanzas')}</div>
+    <div class="card c141-h"><div class="title">Conciliación bancaria <span class="sub">extracto del banco contra la cuenta 1110 de los libros</span></div><div class="c141-meses" role="tablist" aria-label="Mes">${chips}</div></div>${cuerpo}`;
+}
+function tabla141(F, vacio) { return F.length ? `<div class="tscroll"><table class="dtable"><thead><tr><th>Fecha</th><th>Descripción</th><th>Origen</th><th class="num">Valor</th></tr></thead><tbody>${F.map(x => `<tr><td>${fechaCorta(x.f)}</td><td>${esc(x.d)}</td><td>${esc(x.o || '')}</td><td class="num ${x.v < 0 ? 'neg' : 'pos'}">${fmt(x.v)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="c141-vacio">${vacio}</p>`; }
+function pista141(dif, R) { const a = Math.abs(dif); const hay = R.libro.find(l => Math.abs(Math.abs(l.valor) - a) <= 1 && l.fecha.slice(0, 7) === R.hasta.slice(0, 7)); if (hay) return `La diferencia es igual a «${esc(hay.desc)}» del ${fechaCorta(hay.fecha)}: puede estar registrado dos veces o con la cuenta equivocada.`;
+  if (a % 9 === 0 && a >= 9) return 'La diferencia es divisible por 9: suele ser un valor con dos cifras invertidas (por ejemplo 54.000 escrito 45.000).';
+  const doble = R.libro.find(l => Math.abs(Math.abs(l.valor) * 2 - a) <= 1 && l.fecha.slice(0, 7) === R.hasta.slice(0, 7)); if (doble) return `La diferencia es el doble de «${esc(doble.desc)}»: puede estar registrado como entrada en vez de salida, o al revés.`;
+  return 'Revise el saldo inicial del banco en Configuración y que el extracto traiga el mes completo.'; }
+
+/* ================= v141 · Costo real de un crédito =================
+   La tasa del papel no es lo que se paga. Aquí entran los costos del desembolso (estudio, avalúo, comisión), la comisión
+   del FNG o del FAG con su IVA, los seguros de vida y de daños, el 4×1000 del desembolso y el ICR que devuelve Finagro.
+   Con todos los flujos mes a mes se calcula la tasa interna de retorno: la tasa efectiva anual que de verdad se paga.
+   Un comparador pone hasta tres ofertas lado a lado y un conversor pasa tasas nominales a efectivas. */
+const TIPOS_TASA141 = [['EA', 'Efectiva anual (E.A.)'], ['NMV', 'Nominal mes vencido (N.M.V.)'], ['NTV', 'Nominal trimestre vencido (N.T.V.)'], ['NTA', 'Nominal trimestre anticipado (N.T.A.)'], ['NSV', 'Nominal semestre vencido (N.S.V.)'], ['MV', 'Mensual (% mes)']];
+function aEA141(t, tipo) { const r = n0(t) / 100; switch (tipo) { case 'NMV': return (Math.pow(1 + r / 12, 12) - 1) * 100; case 'NTV': return (Math.pow(1 + r / 4, 4) - 1) * 100; case 'NTA': { const ia = r / 4; return (Math.pow(1 / (1 - ia), 4) - 1) * 100; } case 'NSV': return (Math.pow(1 + r / 2, 2) - 1) * 100; case 'MV': return (Math.pow(1 + r, 12) - 1) * 100; default: return r * 100; } }
+function deEA141(ea, tipo) { const e = n0(ea) / 100; switch (tipo) { case 'NMV': return (Math.pow(1 + e, 1 / 12) - 1) * 12 * 100; case 'NTV': return (Math.pow(1 + e, 1 / 4) - 1) * 4 * 100; case 'NTA': { const iv = Math.pow(1 + e, 1 / 4) - 1; return iv / (1 + iv) * 4 * 100; } case 'NSV': return (Math.pow(1 + e, 1 / 2) - 1) * 2 * 100; case 'MV': return (Math.pow(1 + e, 1 / 12) - 1) * 100; default: return e * 100; } }
+function tirMensual141(F) { const vpn = r => F.reduce((s, f, k) => s + f / Math.pow(1 + r, k), 0); let lo = -0.0099, hi = 0.2; let flo = vpn(lo), fhi = vpn(hi); if (flo * fhi > 0) return null; for (let it = 0; it < 200; it++) { const mid = (lo + hi) / 2, fm = vpn(mid); if (Math.abs(fm) < 1e-4) return mid; if (flo * fm < 0) { hi = mid; fhi = fm; } else { lo = mid; flo = fm; } } return (lo + hi) / 2; }
+function costoReal141(c) { const T = tablaCredito(c); const m = Math.max(1, n0(c.periodicidad) || 1); const N = T.n * m; const F = Array(N + 1).fill(0); const monto = n0(c.monto);
+  const ini = n0(c.costos), gmf = c.gmf141 ? monto * 0.004 : 0; F[0] += monto - ini - gmf;
+  const saldoMes = k => { let s = monto; T.filas.forEach(r => { if (r.n * m <= k) s = r.saldoFin; }); return s; };
+  T.filas.forEach(r => { F[r.n * m] -= r.cuota; });
+  let seg = 0, fng = 0; const iva = c.fngIva141 === false ? 1 : 1.19;
+  for (let k = 1; k <= N; k++) { const s = saldoMes(k - 1); const v = s * n0(c.segPct141) / 100 + n0(c.segFijo141); F[k] -= v; seg += v; }
+  if (n0(c.fngPct141)) { if (c.fngModo141 === 'unico') { const v = monto * n0(c.fngPct141) / 100 * iva; F[0] -= v; fng += v; } else for (let k = 0; k < N; k += 12) { const v = saldoMes(k) * n0(c.fngPct141) / 100 * iva; F[k] -= v; fng += v; } }
+  let icr = 0; if (n0(c.icrPct141)) { const k = Math.min(N, Math.max(1, Math.round(n0(c.icrMes141) || 12))); icr = monto * n0(c.icrPct141) / 100; F[k] += icr; }
+  const r = tirMensual141(F); const ea = r == null ? null : (Math.pow(1 + r, 12) - 1) * 100;
+  const pagado = T.filas.reduce((s, f) => s + f.cuota, 0) + seg + fng + ini + gmf; const costo = pagado - monto - icr;
+  return { T, F, ea, pactada: n0(c.tasaEA), seg, fng, ini, gmf, icr, pagado, costo, intereses: T.totalInteres, por100: monto ? costo / monto * 100 : 0, cuotaTotal: (c.sistema === 'abono' ? (T.filas[T.g] || {}).cuota : T.cuotaFija) + (monto * n0(c.segPct141) / 100 + n0(c.segFijo141)) * m }; }
+function cajaCosto141(c, corto) { const R = costoReal141(c); if (!n0(c.monto) || !n0(c.plazoMeses)) return ''; const dif = R.ea == null ? null : R.ea - R.pactada;
+  return `<div class="cr141"><div class="cr141-top"><div><small>Tasa que de verdad paga</small><b>${R.ea == null ? '—' : num(redondear(R.ea, 2)) + ' % E.A.'}</b><span>${dif == null ? '' : dif > 0.05 ? '+' + num(redondear(dif, 2)) + ' puntos sobre la pactada de ' + num(redondear(R.pactada, 2)) + ' %' : 'igual a la pactada'}</span></div>
+    <div><small>Costo total del crédito</small><b>${fmt(R.costo)}</b><span>${num(redondear(R.por100, 1))} por cada 100 prestados</span></div><div><small>Cuota con seguros</small><b>${fmt(R.cuotaTotal)}</b><span>${c.sistema === 'abono' ? 'primera cuota a capital' : 'cada ' + (n0(c.periodicidad) > 1 ? n0(c.periodicidad) + ' meses' : 'mes')}</span></div></div>
+    ${corto ? '' : `<div class="cr141-bar">${[['Intereses', R.intereses, 'var(--c1)'], ['Seguros', R.seg, 'var(--c2)'], ['FNG o FAG', R.fng, 'var(--c4,#8fb3a0)'], ['Costos del desembolso', R.ini + R.gmf, 'var(--c5,#d9925b)']].filter(x => x[1] > 0.5).map(([t, v, col]) => `<i style="flex:${v};background:${col}" title="${t}: ${fmt(v)}"></i>`).join('')}</div>
+    <div class="cr141-ley">${[['Intereses', R.intereses], ['Seguros', R.seg], ['FNG o FAG', R.fng], ['Costos del desembolso', R.ini + R.gmf], ['ICR que devuelve Finagro', -R.icr]].filter(x => Math.abs(x[1]) > 0.5).map(([t, v]) => `<span><b>${fmt(v)}</b>${t}</span>`).join('')}</div>`}</div>`; }
+// Campos nuevos en el formulario del crédito
+(function () { const _a = abrirCredito24; abrirCredito24 = function (id, pre) { const r = _a.apply(this, arguments); try { const c = (id ? creditos.find(x => x.id === id) : null) || pre || {}; const box = document.getElementById('modal-box'); const grid = box && box.querySelector('.fgrid.c3'); if (!grid || box.querySelector('#cr141-x')) return r;
+  const t = document.getElementById('cr-t'); if (t) { const lab = t.closest('label'); lab.childNodes[0].textContent = 'Tasa'; t.value = c.tasaIn141 != null ? c.tasaIn141 : (c.tasaEA || ''); lab.insertAdjacentHTML('afterend', `<label class="f">Tipo de tasa<select id="cr141-tt" onchange="prevCredito24()">${TIPOS_TASA141.map(([k, n]) => `<option value="${k}" ${(c.tipoTasa141 || 'EA') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`); }
+  const ct = document.getElementById('cr-ct'); if (ct) { ct.closest('label').childNodes[0].textContent = 'Costos al desembolso ($)'; ct.placeholder = 'estudio, avalúo, comisión'; }
+  grid.insertAdjacentHTML('afterend', `<div class="cr141-x" id="cr141-x"><div class="cr141-xh"><b>Lo que cobran además de la tasa</b><small>Lo dice el plan de pagos o la carta de aprobación del banco</small></div><div class="fgrid c4">
+    <label class="f">Comisión FNG o FAG (% anual)<input id="cr141-fng" type="number" step="0.01" value="${c.fngPct141 || ''}" placeholder="Ej. 1,5" oninput="prevCredito24()"></label>
+    <label class="f">Se cobra<select id="cr141-fngm" onchange="prevCredito24()"><option value="anual" ${c.fngModo141 !== 'unico' ? 'selected' : ''}>Cada año sobre el saldo</option><option value="unico" ${c.fngModo141 === 'unico' ? 'selected' : ''}>Una vez sobre el monto</option></select></label>
+    <label class="f">Seguro de vida (% mensual del saldo)<input id="cr141-seg" type="number" step="0.001" value="${c.segPct141 || ''}" placeholder="Ej. 0,08" oninput="prevCredito24()"></label>
+    <label class="f">Otros seguros ($ al mes)<input id="cr141-segf" type="number" value="${c.segFijo141 || ''}" placeholder="daños, cosecha" oninput="prevCredito24()"></label>
+    <label class="f">ICR de Finagro (% del monto)<input id="cr141-icr" type="number" step="0.1" value="${c.icrPct141 || ''}" placeholder="Ej. 20" oninput="prevCredito24()"></label>
+    <label class="f">El ICR llega en el mes<input id="cr141-icrm" type="number" value="${c.icrMes141 || 12}" oninput="prevCredito24()"></label>
+    <label class="f cr141-ck"><input id="cr141-gmf" type="checkbox" ${c.gmf141 ? 'checked' : ''} onchange="prevCredito24()"> Le cobran 4×1000 al desembolso</label>
+    <label class="f cr141-ck"><input id="cr141-iva" type="checkbox" ${c.fngIva141 === false ? '' : 'checked'} onchange="prevCredito24()"> La comisión FNG lleva IVA</label></div></div><div id="cr141-prev"></div>`);
+  if (pre) { const set = (k, v) => { const e = document.getElementById(k); if (e && v != null && v !== '') e.value = v; }; set('cr-e', pre.entidad); set('cr-m', pre.monto); set('cr-p', pre.plazoMeses); set('cr-g', pre.graciaMeses); set('cr-ct', pre.costos); set('cr-per', pre.periodicidad); set('cr-s', pre.sistema); set('cr-l', pre.linea); }
+  prevCredito24(); } catch (e) { dlog && dlog('✗ crédito 141: ' + e.message, 'err'); } return r; }; })();
+(function () { const _l = leerCredito24; leerCredito24 = function () { const d = _l.apply(this, arguments); const g = k => document.getElementById(k); if (!g('cr141-tt')) return d; const tt = g('cr141-tt').value; d.tasaIn141 = d.tasaEA; d.tipoTasa141 = tt; d.tasaEA = redondear(aEA141(d.tasaEA, tt), 4);
+  d.fngPct141 = n0(g('cr141-fng').value); d.fngModo141 = g('cr141-fngm').value; d.segPct141 = n0(g('cr141-seg').value); d.segFijo141 = n0(g('cr141-segf').value); d.icrPct141 = n0(g('cr141-icr').value); d.icrMes141 = n0(g('cr141-icrm').value) || 12; d.gmf141 = g('cr141-gmf').checked; d.fngIva141 = g('cr141-iva').checked; return d; }; })();
+(function () { const _p = prevCredito24; prevCredito24 = function () { const r = _p.apply(this, arguments); try { const h = document.getElementById('cr141-prev'); if (!h) return r; const c = leerCredito24(); const tt = document.getElementById('cr141-tt').value;
+  h.innerHTML = (tt !== 'EA' && n0(c.tasaIn141) ? `<p class="hint" style="margin:8px 0 0">${num(c.tasaIn141)} % ${tt.replace('NMV', 'N.M.V.').replace('NTV', 'N.T.V.').replace('NTA', 'N.T.A.').replace('NSV', 'N.S.V.').replace('MV', 'mensual')} equivale a <b>${num(redondear(c.tasaEA, 2))} % efectivo anual</b>.</p>` : '') + cajaCosto141(c); } catch (e) {} return r; }; })();
+// Costo real en el detalle de cada crédito
+(function () { const _v = verCredito24; verCredito24 = function (id) { const r = _v.apply(this, arguments); try { const c = creditos.find(x => x.id === id); const h = document.querySelector('#modal-box > p.hint'); if (c && h && !document.querySelector('#modal-box .cr141')) h.insertAdjacentHTML('afterend', cajaCosto141(c)); } catch (e) {} return r; }; })();
+// Comparador de ofertas
+function ofertas141() { const c = cfg141(); if (!Array.isArray(c.ofertas141) || !c.ofertas141.length) c.ofertas141 = [
+  { entidad: 'Banco Agrario · Finagro', monto: 30000000, tasaIn141: 13.5, tipoTasa141: 'EA', plazoMeses: 60, periodicidad: 6, graciaMeses: 12, sistema: 'abono', costos: 180000, fngPct141: 1.5, fngModo141: 'anual', segPct141: 0.08, icrPct141: 0 },
+  { entidad: 'Banco comercial · libre inversión', monto: 30000000, tasaIn141: 1.65, tipoTasa141: 'MV', plazoMeses: 60, periodicidad: 1, graciaMeses: 0, sistema: 'cuota', costos: 0, fngPct141: 0, segPct141: 0.12 },
+  { entidad: 'Cooperativa', monto: 30000000, tasaIn141: 16.8, tipoTasa141: 'NMV', plazoMeses: 48, periodicidad: 1, graciaMeses: 0, sistema: 'cuota', costos: 300000, fngPct141: 0, segPct141: 0.06, segFijo141: 0 }]; return c.ofertas141; }
+function oferta141(o) { return Object.assign({ fecha: hoyLocal() }, o, { tasaEA: aEA141(o.tasaIn141, o.tipoTasa141) }); }
+function setOf141(i, k, v) { const L = ofertas141(); const num0 = ['monto', 'tasaIn141', 'plazoMeses', 'periodicidad', 'graciaMeses', 'costos', 'fngPct141', 'segPct141', 'segFijo141', 'icrPct141', 'icrMes141']; L[i][k] = num0.includes(k) ? n0(String(v).replace(',', '.')) : v; guardarEstado(); pintarOfertas141(); }
+function pintarOfertas141() { const h = document.getElementById('of141'); if (!h) return; const L = ofertas141(); const R = L.map(o => costoReal141(oferta141(o))); const best = R.reduce((b, r, i) => r.ea != null && (b < 0 || r.ea < R[b].ea) ? i : b, -1);
+  const campo = (i, k, t, tipo, ex) => `<label class="f">${t}${tipo === 'sel' ? `<select onchange="setOf141(${i},'${k}',this.value)">${ex.map(([v, n]) => `<option value="${v}" ${String(L[i][k] == null ? '' : L[i][k]) === String(v) ? 'selected' : ''}>${n}</option>`).join('')}</select>` : `<input ${tipo === 'n' ? 'type="text" inputmode="decimal"' : ''} value="${L[i][k] == null ? '' : esc(String(L[i][k]))}" onchange="setOf141(${i},'${k}',this.value)">`}</label>`;
+  h.innerHTML = `<div class="of141-g">${L.map((o, i) => { const r = R[i]; return `<div class="of141-c ${i === best ? 'gana' : ''}">${i === best ? '<span class="of141-tag">La más barata de verdad</span>' : ''}
+    ${campo(i, 'entidad', 'Entidad u oferta', 't')}<div class="of141-2">${campo(i, 'monto', 'Monto', 'n')}${campo(i, 'plazoMeses', 'Plazo (meses)', 'n')}</div><div class="of141-2">${campo(i, 'tasaIn141', 'Tasa (%)', 'n')}${campo(i, 'tipoTasa141', 'Tipo', 'sel', TIPOS_TASA141.map(([k, n]) => [k, n.replace(/ \(.*\)/, '')]))}</div>
+    <div class="of141-2">${campo(i, 'periodicidad', 'Cuotas', 'sel', [[1, 'Mensuales'], [3, 'Trimestrales'], [6, 'Semestrales'], [12, 'Anuales']])}${campo(i, 'graciaMeses', 'Gracia (meses)', 'n')}</div>
+    <details class="of141-mas"><summary>Costos, seguros, FNG e ICR</summary><div class="of141-2">${campo(i, 'costos', 'Costos al desembolso', 'n')}${campo(i, 'fngPct141', 'FNG o FAG % anual', 'n')}</div><div class="of141-2">${campo(i, 'segPct141', 'Seguro % mes', 'n')}${campo(i, 'icrPct141', 'ICR % del monto', 'n')}</div>${campo(i, 'sistema', 'Sistema', 'sel', [['cuota', 'Cuota fija'], ['abono', 'Abono constante a capital']])}</details>
+    <div class="of141-r"><div><small>Tasa real</small><b>${r.ea == null ? '—' : num(redondear(r.ea, 2)) + ' %'}</b><span>E.A. · pactada ${num(redondear(r.pactada, 2))} %</span></div><div><small>Costo total</small><b>${fmtCorto(r.costo)}</b><span>${num(redondear(r.por100, 1))} por cada 100</span></div><div><small>Primera cuota</small><b>${fmtCorto(r.cuotaTotal)}</b><span>con seguros</span></div></div>
+    <button class="btn ghost small" onclick="abrirCredito24(null, oferta141(ofertas141()[${i}]))">Registrar este crédito</button></div>`; }).join('')}</div>
+    ${best >= 0 ? `<p class="of141-con">${conclusion141(L, R, best)}</p>` : ''}`; }
+function conclusion141(L, R, b) { const otros = R.map((r, i) => i).filter(i => i !== b && R[i].ea != null); if (!otros.length) return ''; const peor = otros.reduce((p, i) => R[i].costo > R[p].costo ? i : p, otros[0]);
+  const barata = R.map((r, i) => i).filter(i => R[i].pactada != null).reduce((p, i) => R[i].pactada < R[p].pactada ? i : p, 0);
+  return `<b>${esc(L[b].entidad)}</b> sale en ${num(redondear(R[b].ea, 2))} % efectivo anual con todo incluido; frente a ${esc(L[peor].entidad)} se ahorra ${fmt(R[peor].costo - R[b].costo)} en el plazo.` + (barata !== b ? ` La de tasa más baja en el papel, ${esc(L[barata].entidad)}, no es la más barata: los seguros y comisiones la suben a ${num(redondear(R[barata].ea, 2))} %.` : ''); }
+function convertir141() { const v = n0(String(document.getElementById('cv141-v').value).replace(',', '.')); const t = document.getElementById('cv141-t').value; const ea = aEA141(v, t); document.getElementById('cv141-r').innerHTML = v ? TIPOS_TASA141.map(([k, n]) => `<span class="${k === t ? 'on' : ''}"><b>${num(redondear(deEA141(ea, k), 3))} %</b>${n.replace(/ \(.*\)/, '')}</span>`).join('') : ''; }
+(function () { const base = renderFinanzas; renderFinanzas = function () { const r = base.apply(this, arguments); try { if (finSt.tab !== 'creditos') return r; const host = document.getElementById('fin-cuerpo'); if (!host || host.querySelector('#of141')) return r;
+  const card = host.querySelector('.card'); const filas = card ? card.querySelectorAll('tbody tr') : []; creditos.forEach((c, i) => { const R = costoReal141(c); const tr = filas[i]; if (tr && R.ea != null) { const td = tr.children[4]; if (td) td.innerHTML += `<br><small class="cr141-real" title="Con seguros, comisiones y FNG">real ${num(redondear(R.ea, 2))} %</small>`; } });
+  host.insertAdjacentHTML('beforeend', `<div class="card of141-card"><div class="title">Comparar ofertas de crédito <span class="sub">la tasa que de verdad paga, con seguros, comisiones, FNG e ICR</span></div><div id="of141"></div></div>
+    <div class="card cv141"><div class="title">Conversor de tasas <span class="sub">para leer lo que ofrece el banco</span></div><div class="cv141-in"><input id="cv141-v" type="text" inputmode="decimal" placeholder="Ej. 1,5" oninput="convertir141()"><select id="cv141-t" onchange="convertir141()">${TIPOS_TASA141.map(([k, n]) => `<option value="${k}" ${k === 'MV' ? 'selected' : ''}>${n}</option>`).join('')}</select></div><div class="cv141-r" id="cv141-r"></div></div>`); pintarOfertas141(); } catch (e) { dlog && dlog('✗ créditos 141: ' + e.message, 'err'); } return r; }; })();
+
+/* ================= v141 · Presupuesto armado desde el plan agronómico, y la caja del año =================
+   Cada actividad del plan (lote, mes, jornales por hectárea e insumos por hectárea) se valoriza y se suma por labor y por mes.
+   Sale la lista de compras de insumos con el mes en que se necesita cada uno, el costo por lote y por hectárea, y la caja
+   del año: saldo de hoy más lo que entra menos lo que sale (presupuesto y cuotas de crédito). Si en algún mes la caja no
+   alcanza, la app lo dice y deja comparar créditos por ese valor. */
+function planAnio141(an) { const A = planesAgro.filter(a => Number(a.anio) === Number(an) && activo(lotes.find(l => l.id === a.loteId) || {})); const meses = Array(12).fill(0).map(() => ({ mo: 0, ins: 0, jor: 0 }));
+  const porTipo = {}, porLote = {}, compras = {};
+  A.forEach(a => { const c = costoActividad(a); const mi = Math.max(0, Math.min(11, n0(a.mes) - 1)); meses[mi].mo += c.mo; meses[mi].ins += c.ins; meses[mi].jor += c.jornales;
+    const t = porTipo[a.tipo] = porTipo[a.tipo] || { tipo: a.tipo, n: 0, mo: 0, ins: 0, jor: 0, meses: Array(12).fill(0) }; t.n++; t.mo += c.mo; t.ins += c.ins; t.jor += c.jornales; t.meses[mi] += c.total;
+    const l = porLote[a.loteId] = porLote[a.loteId] || { id: a.loteId, mo: 0, ins: 0, ha: c.ha }; l.mo += c.mo; l.ins += c.ins;
+    (a.insumos || []).forEach(i => { const k = String(i.nombre || 'Insumo').trim(); const q = n0(i.cantHa) * c.ha; const p = compras[k] = compras[k] || { nombre: k, unidad: i.unidad || '', cant: 0, costo: 0, meses: new Set(), primero: 13 }; p.cant += q; p.costo += q * n0(i.costoUnit); p.meses.add(mi + 1); p.primero = Math.min(p.primero, mi + 1); }); });
+  return { A, meses, porTipo: Object.values(porTipo).sort((a, b) => (b.mo + b.ins) - (a.mo + a.ins)), porLote: Object.values(porLote), compras: Object.values(compras).sort((a, b) => a.primero - b.primero || b.costo - a.costo), total: meses.reduce((s, m) => s + m.mo + m.ins, 0) }; }
+function cuotasMes141(an) { const out = Array(12).fill(0); creditos.forEach(c => { try { tablaCredito(c).filas.forEach(r => { if (r.pago || r.fecha.slice(0, 4) !== String(an)) return; out[Number(r.fecha.slice(5, 7)) - 1] += r.cuota; }); } catch (e) {} }); return out; }
+function cajaAnio141(an) { const P = presupuestos[an] || {}; const hoy = hoyLocal(); const mesHoy = String(an) === hoy.slice(0, 4) ? Number(hoy.slice(5, 7)) : String(an) < hoy.slice(0, 4) ? 13 : 1;
+  const L = libroDiario().asientos; const saldoA = f => L.reduce((s, a) => a.cierre || a.fecha > f ? s : s + a.lineas.filter(l => l.cuenta === '1105' || l.cuenta === '1110').reduce((x, l) => x + l.debe - l.haber, 0), 0);
+  const cuotas = cuotasMes141(an); const ent = Array(12).fill(0), sal = Array(12).fill(0); GRUPOS_PRES.forEach(g => (P[g[0]] || []).forEach((v, i) => { if (g[2] === 'I') ent[i] += n0(v); else sal[i] += n0(v); }));
+  let s = saldoA(mesHoy <= 12 ? (mesHoy === 1 ? (an + '-01-01') : hoy) : (an + '-12-31')); const saldos = Array(12).fill(null); const ini = s; let min = null;
+  for (let i = Math.max(0, mesHoy - 1); i < 12; i++) { const resto = i === mesHoy - 1 ? Math.max(0, 1 - Number(hoy.slice(8, 10)) / 30) : 1; ent[i] *= resto; sal[i] *= resto; s += ent[i] - sal[i] - cuotas[i]; saldos[i] = s; if (!min || s < min.v) min = { i, v: s }; }
+  return { ini, saldos, ent, sal, cuotas, min, mesHoy, hayP: Object.keys(P).length > 0 }; }
+function pintarPres141() { const host = document.getElementById('fin-cuerpo'); if (!host || finSt.tab !== 'presupuesto' || host.querySelector('#pr141')) return; const an = finSt.anio; const X = planAnio141(an); const C = cajaAnio141(an); const P = presupuestos[an] || {};
+  const lab = (P.labores || []).reduce((s, v) => s + n0(v), 0); const dif = lab - X.total;
+  const chart = X.total ? gCombo({ ancho: 1100, cats: MESES, series: [{ nombre: 'Mano de obra', vals: X.meses.map(m => m.mo), color: 'var(--c3)', apilar: true }, { nombre: 'Insumos', vals: X.meses.map(m => m.ins), color: 'var(--c1)', apilar: true }], fmt: v => fmtCorto(v), fmtTip: v => fmt(v), alto: 210, titulo: 'Plan agronómico por mes' }) : '';
+  const cajaG = C.hayP ? gCombo({ ancho: 1100, cats: MESES, series: [{ nombre: 'Entra', vals: C.ent.map((v, i) => C.saldos[i] == null ? null : v), color: 'var(--c3)' }, { nombre: 'Sale', vals: C.sal.map((v, i) => C.saldos[i] == null ? null : -(v + C.cuotas[i])), color: 'var(--c2)' }, { nombre: 'Caja al cierre', tipo: 'linea', vals: C.saldos, color: 'var(--c1)' }], fmt: v => fmtCorto(v), fmtTip: v => fmt(v), alto: 220, titulo: 'Caja del año' }) : '';
+  const falta = C.min && C.min.v < 0 ? Math.ceil(-C.min.v * 1.15 / 1e6) * 1e6 : 0;
+  host.insertAdjacentHTML('beforeend', `<div id="pr141">
+    <div class="card"><div class="title">Presupuesto armado desde el plan agronómico <span class="sub">${X.A.length} actividades de ${an} en ${X.porLote.length} lote${X.porLote.length === 1 ? '' : 's'}</span>${X.total ? `<button class="btn ghost small" style="margin-left:auto" onclick="llevarPlan141()">Usar estas cifras en Labores e insumos</button>` : ''}</div>
+      ${X.total ? `<div class="pr141-k"><div><small>Total del plan</small><b>${fmtCorto(X.total)}</b><span>${num(Math.round(X.meses.reduce((s, m) => s + m.jor, 0)))} jornales</span></div><div><small>Mano de obra</small><b>${fmtCorto(X.meses.reduce((s, m) => s + m.mo, 0))}</b><span>${num(Math.round(X.total ? X.meses.reduce((s, m) => s + m.mo, 0) / X.total * 100 : 0))} % del plan</span></div><div><small>Insumos</small><b>${fmtCorto(X.meses.reduce((s, m) => s + m.ins, 0))}</b><span>${X.compras.length} productos</span></div><div><small>En el presupuesto</small><b>${fmtCorto(lab)}</b><span>${Math.abs(dif) < 1000 ? 'igual al plan' : (dif > 0 ? fmtCorto(dif) + ' más que el plan' : fmtCorto(-dif) + ' menos que el plan')}</span></div></div>
+      ${chart}
+      <div class="tscroll"><table class="dtable fin pr141-t"><thead><tr><th>Labor</th><th class="num">Veces</th><th class="num">Jornales</th><th class="num">Mano de obra</th><th class="num">Insumos</th><th class="num">Total</th><th>Meses</th></tr></thead><tbody>
+        ${X.porTipo.map(t => `<tr><td>${esc(t.tipo)}</td><td class="num">${t.n}</td><td class="num">${num(redondear(t.jor, 1))}</td><td class="num">${fmt(t.mo)}</td><td class="num">${fmt(t.ins)}</td><td class="num"><b>${fmt(t.mo + t.ins)}</b></td><td><span class="pr141-m">${t.meses.map((v, i) => `<i class="${v ? 'on' : ''}" title="${MESES[i]}: ${fmt(v)}"></i>`).join('')}</span></td></tr>`).join('')}
+        <tr class="tot"><td>Total</td><td class="num">${X.A.length}</td><td class="num">${num(redondear(X.meses.reduce((s, m) => s + m.jor, 0), 1))}</td><td class="num">${fmt(X.meses.reduce((s, m) => s + m.mo, 0))}</td><td class="num">${fmt(X.meses.reduce((s, m) => s + m.ins, 0))}</td><td class="num">${fmt(X.total)}</td><td></td></tr></tbody></table></div>
+      <div class="pr141-g"><div><h4>Costo por lote</h4>${X.porLote.map(o => { const l = lotes.find(x => x.id === o.id) || {}; const ha = n0(l.hectareas) || o.ha; return `<div class="pr141-l"><span><b>${esc(l.nombre || 'Lote')}</b><small>${num(ha)} ha</small></span><span><b>${fmt(o.mo + o.ins)}</b><small>${ha ? fmtCorto((o.mo + o.ins) / ha) + ' por ha' : ''}</small></span></div>`; }).join('')}</div>
+        <div><h4>Lista de compras de insumos</h4>${X.compras.length ? X.compras.map(p => `<div class="pr141-l"><span><b>${esc(p.nombre)}</b><small>${num(Math.round(p.cant))} ${esc(p.unidad)} · se usa en ${[...p.meses].sort((a, b) => a - b).map(m => MESES[m - 1]).join(', ')}</small></span><span><b>${fmt(p.costo)}</b><small>comprar antes de ${MESES_L[p.primero - 1].toLowerCase()}</small></span></div>`).join('') : '<p class="c141-vacio">El plan no trae insumos.</p>'}</div></div>` : `<div class="empty">El plan agronómico de ${an} no tiene actividades. Ármelo en Finca › Plan agronómico y aquí sale el presupuesto de labores e insumos.</div>`}</div>
+    <div class="card"><div class="title">Caja del año con este presupuesto <span class="sub">saldo de caja y bancos de hoy, más lo que entra, menos lo que sale y las cuotas de crédito</span></div>
+      ${C.hayP ? `${cajaG}<div class="pr141-k"><div><small>Caja y bancos hoy</small><b>${fmtCorto(C.ini)}</b><span>cuentas 1105 y 1110</span></div><div><small>Punto más bajo</small><b class="${C.min && C.min.v < 0 ? 'neg' : ''}">${C.min ? fmtCorto(C.min.v) : '—'}</b><span>${C.min ? 'al cierre de ' + MESES_L[C.min.i].toLowerCase() : ''}</span></div><div><small>Cuotas de crédito</small><b>${fmtCorto(C.cuotas.reduce((s, v) => s + v, 0))}</b><span>pendientes en ${an}</span></div><div><small>Cierre del año</small><b class="${C.saldos[11] < 0 ? 'neg' : ''}">${C.saldos[11] == null ? '—' : fmtCorto(C.saldos[11])}</b><span>diciembre</span></div></div>
+        ${C.ini < 0 ? `<div class="pr141-alerta"><b>Según los libros, la caja y los bancos ya están en ${fmt(C.ini)} hoy.</b><span>Casi siempre falta registrar ingresos o el saldo inicial del banco. Revíselo en Configuración, o concilie el banco con el extracto.</span><button class="btn ghost small" onclick="finTab('conc141')">Conciliar el banco</button></div>` : ''}${falta && C.ini >= 0 ? `<div class="pr141-alerta"><b>En ${MESES_L[C.min.i].toLowerCase()} la caja no alcanza: quedaría en ${fmt(C.min.v)}.</b><span>Con un crédito de unos ${fmtCorto(falta)}, o adelantando ventas, se cubre ese mes con un margen del 15 %.</span><button class="btn primary small" onclick="financiar141(${falta})">Comparar créditos por ${fmtCorto(falta)}</button></div>` : C.min ? `<p class="hint" style="margin:8px 0 0">La caja alcanza todo el año: el punto más bajo es ${fmt(C.min.v)} en ${MESES_L[C.min.i].toLowerCase()}.</p>` : ''}` : '<div class="empty">Genere el presupuesto del año (arriba) para ver la caja mes a mes.</div>'}</div></div>`); }
+function llevarPlan141() { const an = finSt.anio; const X = planAnio141(an); if (!presupuestos[an]) presupuestos[an] = {}; const P = presupuestos[an]; GRUPOS_PRES.forEach(g => { if (!P[g[0]]) P[g[0]] = Array(12).fill(0); }); P.labores = X.meses.map(m => Math.round(m.mo + m.ins)); guardarEstado(); renderFinanzas(); toast('Labores e insumos del presupuesto ' + an + ' quedaron iguales al plan agronómico', 'ok'); }
+function financiar141(v) { const L = ofertas141(); L.forEach(o => o.monto = v); guardarEstado(); finSt.tab = 'creditos'; renderFinanzas(); setTimeout(() => { const e = document.getElementById('of141'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+(function () { const base = renderFinanzas; renderFinanzas = function () { const r = base.apply(this, arguments); try { pintarPres141(); } catch (e) { dlog && dlog('✗ presupuesto 141: ' + e.message, 'err'); } return r; }; })();
+// Pestaña Conciliación en Finanzas
+(function () { const base = renderFinanzas; renderFinanzas = function () { const t = finSt.tab, mio = t === 'conc141'; if (mio) finSt.tab = 'movimientos'; base.apply(this, arguments); if (mio) finSt.tab = t;
+  try { const nav = document.getElementById('fin-tabs'); if (nav && !nav.querySelector('[data-f141]')) { const b = document.createElement('button'); b.type = 'button'; b.dataset.f141 = 'conc141'; b.textContent = 'Conciliación bancaria'; b.setAttribute('role', 'tab'); b.onclick = () => finTab('conc141'); const ref = [...nav.querySelectorAll('button')].find(x => /Movimientos/.test(x.textContent)); if (ref && ref.nextSibling) nav.insertBefore(b, ref.nextSibling); else nav.appendChild(b); }
+    if (mio && nav) { nav.querySelectorAll('button').forEach(x => { const on = x.dataset.f141 === t; x.classList.toggle('active', on); x.classList.toggle('on', on); x.setAttribute('aria-selected', on); }); vistaConc141(); } } catch (e) { dlog && dlog('✗ conciliación 141: ' + e.message, 'err'); } }; })();
+// Aviso: meses cerrados con movimientos del banco que aún no se concilian
+(function () { if (typeof auditoria24 !== 'function') return; const _a = auditoria24; auditoria24 = function () { const r = _a.apply(this, arguments); try { const hoy = hoyLocal(); const mesAnt = sumarDias(hoy.slice(0, 7) + '-01', -1).slice(0, 7);
+  const conMov = new Set(libroBanco141().filter(l => !l.inicial && l.fecha.slice(0, 7) <= mesAnt && l.fecha.slice(0, 7) >= sumarDias(hoy, -95).slice(0, 7)).map(l => l.fecha.slice(0, 7))); const G = new Set(concGuardadas141().map(g => g.mes)); const faltan = [...conMov].filter(m => !G.has(m)).sort();
+  if (faltan.length && Number(hoy.slice(8, 10)) >= 5) { r.items.push({ sev: 'medio', area: 'Finanzas', msg: 'El banco de ' + faltan.map(m => MESES_L[Number(m.slice(5, 7)) - 1].toLowerCase()).join(' y ') + ' no se ha conciliado con el extracto.', fn: `finSt.tab='conc141';st141.mes='${faltan[faltan.length - 1]}';st141.ext=null;ir('finanzas')`, n: faltan.length }); const peso = { mal: 3, medio: 1.5, info: 0.4 }; r.items.sort((a, b) => peso[b.sev] - peso[a.sev]); r.indice = Math.max(0, r.indice - 4); } } catch (e) {} return r; }; })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {

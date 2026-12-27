@@ -1,0 +1,70 @@
+/* v141 · conciliación bancaria, costo real del crédito y presupuesto del plan */
+.c141-meses{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+.c141-meses::-webkit-scrollbar{display:none}
+.c141-mes{all:unset;box-sizing:border-box;flex:0 0 auto;display:flex;flex-direction:column;gap:2px;min-width:78px;padding:8px 10px;border-radius:12px;border:1px solid var(--border);cursor:pointer;position:relative}
+.c141-mes b{font-size:13px}.c141-mes small{font-size:11px;color:var(--text-soft)}
+.c141-mes::before{content:"";position:absolute;top:10px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--text-faint)}
+.c141-mes.ok::before{background:var(--ok,#6fbf8a)}.c141-mes.med::before{background:var(--warn,#e0b25a)}.c141-mes.mal::before{background:var(--danger)}.c141-mes.pend::before{background:transparent;border:1.5px solid var(--warn,#e0b25a)}.c141-mes.vac{opacity:.55}
+.c141-mes.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.c141-carga{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.c141-carga-tx{flex:1 1 380px}.c141-carga-tx h4{margin:0 0 6px;font-size:16px}.c141-carga-tx p{margin:0;color:var(--text-soft);font-size:13px;line-height:1.55}
+.c141-guard{margin-top:8px !important;color:var(--text) !important}
+.c141-carga-b{display:flex;gap:8px;flex-wrap:wrap}.c141-file{position:relative;overflow:hidden}.c141-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.c141-est{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:16px;border:1px solid var(--border);margin:0 0 14px;background:var(--surface-2,rgba(255,255,255,.03))}
+.c141-est > div:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1 1 260px}.c141-est b{font-size:15px}.c141-est small{color:var(--text-soft);font-size:12.5px}
+.c141-dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--warn,#e0b25a)}.c141-est.ok .c141-dot{background:var(--ok,#6fbf8a)}.c141-est.mal .c141-dot{background:var(--danger)}
+.c141-est.ok{border-color:color-mix(in srgb,var(--ok,#6fbf8a) 45%,var(--border))}.c141-est.mal{border-color:color-mix(in srgb,var(--danger) 45%,var(--border))}
+.c141-est-b{display:flex;gap:6px;flex-wrap:wrap}
+.c141-g{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:980px){.c141-g{grid-template-columns:1fr}}
+.c141-estado .c141-l{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--border);font-size:13.5px}
+.c141-l span{display:flex;flex-direction:column;gap:2px}.c141-l small{font-size:11.5px;color:var(--text-faint)}.c141-l b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.c141-l.tot{border-bottom:1px solid var(--border);font-weight:600}.c141-l.dif{border:0;padding-top:12px;font-size:15px}.c141-l.dif.ok b{color:var(--ok,#6fbf8a)}.c141-l.dif.mal b{color:var(--danger)}
+.c141-in{display:flex;align-items:center;gap:4px}.c141-in input{width:150px;text-align:right;font-variant-numeric:tabular-nums}
+.c141-listas{display:flex;flex-direction:column;gap:14px;min-width:0}
+.c141-p{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+.c141-p:last-child{border-bottom:0}.c141-p.ok{grid-template-columns:22px minmax(0,1fr) auto auto}
+.c141-pt{display:flex;flex-direction:column;gap:2px;min-width:0}.c141-pt b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c141-pt small{font-size:11.5px;color:var(--text-faint)}
+.c141-v{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;white-space:nowrap}.c141-v.neg{color:var(--danger)}.c141-v.pos{color:var(--ok,#6fbf8a)}
+.c141-pick{all:unset;box-sizing:border-box;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--text-faint);cursor:pointer}
+.c141-p.sel .c141-pick{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface,#14201a)}.c141-p.sel{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.c141-chk{color:var(--ok,#6fbf8a);font-weight:700;text-align:center}
+.c141-ok summary{cursor:pointer;list-style:none}.c141-ok summary::-webkit-details-marker{display:none}.c141-ok summary::after{content:"Ver";margin-left:auto;font-size:12px;color:var(--accent)}.c141-ok[open] summary::after{content:"Ocultar"}
+.c141-vacio{margin:4px 0;color:var(--text-soft);font-size:13px}
+@media (max-width:640px){.c141-p{grid-template-columns:22px minmax(0,1fr) auto}.c141-p > .btn{grid-column:2 / -1;justify-self:start}}
+/* Crédito: costo real */
+.cr141{margin-top:12px;padding:14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.cr141-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cr141-top > div{display:flex;flex-direction:column;gap:3px}.cr141-top small{font-size:11.5px;color:var(--text-soft)}.cr141-top b{font-size:20px;font-variant-numeric:tabular-nums}.cr141-top span{font-size:12px;color:var(--text-faint)}
+.cr141-top > div:first-child b{color:var(--accent)}
+.cr141-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:14px 0 8px;gap:2px}.cr141-bar i{display:block;min-width:3px}
+.cr141-ley{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--text-soft)}.cr141-ley b{color:var(--text);margin-right:5px;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.cr141-top{grid-template-columns:1fr 1fr}.cr141-top > div:first-child{grid-column:1 / -1}}
+.cr141-x{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.cr141-xh{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.cr141-xh b{font-size:14px}.cr141-xh small{color:var(--text-soft);font-size:12px}
+.cr141-ck{flex-direction:row !important;align-items:center;gap:8px;font-weight:500}.cr141-ck input{width:auto}
+.cr141-real{color:var(--accent);font-weight:600}
+.of141-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:980px){.of141-g{grid-template-columns:1fr}}
+.of141-c{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;border:1px solid var(--border);background:var(--surface-2,rgba(255,255,255,.03))}
+.of141-c.gana{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.of141-tag{position:absolute;top:-10px;left:14px;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink,#1b1a12);font-size:11.5px;font-weight:700}
+.of141-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.of141-mas summary{cursor:pointer;font-size:12.5px;color:var(--accent);margin:2px 0 6px}
+.of141-mas[open]{display:flex;flex-direction:column;gap:8px}
+.of141-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0;border-top:1px solid var(--border);margin-top:4px}
+.of141-r > div{display:flex;flex-direction:column;gap:2px}.of141-r small{font-size:11px;color:var(--text-soft)}.of141-r b{font-size:16px;font-variant-numeric:tabular-nums}.of141-r span{font-size:11px;color:var(--text-faint)}
+.of141-c.gana .of141-r > div:first-child b{color:var(--accent)}
+.of141-con{margin:12px 0 0;font-size:13.5px;line-height:1.55}
+.cv141-in{display:flex;gap:8px;flex-wrap:wrap}.cv141-in input{width:140px}.cv141-in select{width:auto}
+.cv141-r{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cv141-r span{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;border:1px solid var(--border);font-size:11.5px;color:var(--text-soft)}.cv141-r span b{font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}.cv141-r span.on{border-color:var(--accent)}
+/* Presupuesto del plan */
+.pr141-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 12px}
+.pr141-k > div{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:14px;border:1px solid var(--border)}.pr141-k small{font-size:11.5px;color:var(--text-soft)}.pr141-k b{font-size:19px;font-variant-numeric:tabular-nums}.pr141-k b.neg{color:var(--danger)}.pr141-k span{font-size:11.5px;color:var(--text-faint)}
+@media (max-width:760px){.pr141-k{grid-template-columns:1fr 1fr}}
+.pr141-m{display:inline-grid;grid-template-columns:repeat(12,7px);gap:2px}.pr141-m i{height:12px;border-radius:2px;background:var(--border)}.pr141-m i.on{background:var(--accent)}
+.pr141-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:14px}
+@media (max-width:860px){.pr141-g{grid-template-columns:1fr}}
+.pr141-g h4{margin:0 0 6px;font-size:14px}
+.pr141-l{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}.pr141-l span{display:flex;flex-direction:column;gap:2px}.pr141-l span:last-child{text-align:right}.pr141-l small{font-size:11.5px;color:var(--text-faint)}
+.pr141-alerta{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--danger) 45%,var(--border));background:color-mix(in srgb,var(--danger) 7%,transparent)}
+.pr141-alerta span{font-size:13px;color:var(--text-soft)}
