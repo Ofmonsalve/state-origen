@@ -41,7 +41,7 @@ ev(`mapaSt.planId = 'pmB'; renderPlantaSel();`); ok(/Registrar el muestreo de es
 ev(`mapaSt.planId = null; closeModal(); abrirRegistroMuestreo('${c3}')`); ok(/Sortear puntos de muestreo/.test(ev(`document.getElementById('modal-box').textContent`)), 'Un muestreo sobre una planta no sorteada lleva al sorteo al azar');
 // Inventario por finca
 ev(`closeModal(); abrirInventario131(lotes.find(l => l.id === '${L.id}').fincaId)`); t = ev(`document.getElementById('modal-box').textContent`);
-ok(/Inventario de plantas/.test(t) && /Nueva revisión/.test(t) && /Hacer inventario/.test(t) && /Plantas vivas/.test(t), 'Inventario de la finca: lote inventariado y lote pendiente');
+ok(/Inventario de plantas/.test(t) && /Nueva revisión/.test(t) && /Hacer inventario/.test(t) && /plantas vivas/i.test(t) && /Faltantes y problemas por surco/.test(t), 'Inventario de la finca: lote inventariado y lote pendiente');
 // Recorrido de medición: plantas sorteadas al azar, no una de cada N fija
 ev(`closeModal(); nuevoRecorrido55('${L.id}'); document.getElementById('r55-m').value = 'med:Broca'; modo55(); document.getElementById('r55-n').value = '5'; crearRecorrido55();`);
 const M = J(`(() => { const r = recorridos[recorridos.length - 1]; let sel = 0, tot = 0, sist = 0; r.surcos.forEach(x => { for (let i = 0; i < x.n; i++) { tot++; if (muestra55(r, i, x)) { sel++; if (i % 5 === 0) sist++; } } }); return { azar: r.azar131, sel, tot, sist, modo: r.modo }; })()`);
