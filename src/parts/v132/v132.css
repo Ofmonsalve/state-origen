@@ -1,0 +1,10 @@
+/* v132 · ficha técnica de la orden de trabajo */
+.f132-st{font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--text-soft);margin:0 0 8px}
+.f132-mat{margin-bottom:14px}.f132-mat td small{display:block;font-size:11.5px;color:var(--text-faint)}.f132-mat td.num{text-align:right;white-space:nowrap}
+.f132-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f132-l{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}.f132-l li{padding:10px 12px;border-radius:12px;background:var(--surface-2);display:flex;flex-direction:column;gap:3px}
+.f132-l b{font-size:13.5px}.f132-l span{font-size:12.5px;color:var(--text-soft);line-height:1.45}.f132-l small{font-size:11.5px;color:var(--text-faint);line-height:1.4;padding-left:10px;border-left:2px solid var(--s3,#b8935a)}
+.f132-ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.f132-ck li{position:relative;padding-left:26px;font-size:13px;line-height:1.45}.f132-ck li::before{content:"";position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:4px;border:1.5px solid var(--accent)}
+.f132-er{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45}.f132-er li::marker{color:var(--danger)}
+.f132-x i{background:color-mix(in srgb,var(--danger) 18%,transparent)!important;color:var(--danger)!important}
+@media (max-width:640px){.f132-g{grid-template-columns:1fr}}
