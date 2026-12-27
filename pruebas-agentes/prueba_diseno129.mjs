@@ -1,0 +1,31 @@
+// Prueba de la v129 (diseño según el terreno). Uso: node prueba_diseno129.mjs ../src/state-origen-v129.html datos.json
+import fs from 'node:fs';
+import { JSDOM, VirtualConsole } from 'jsdom';
+const [appPath, demoPath] = process.argv.slice(2);
+let fallas = 0; const ok = (c, m) => { console.log((c ? 'PASA ' : 'FALLA') + ' ' + m); if (!c) fallas++; };
+const errores = [], vc = new VirtualConsole(); vc.on('jsdomError', e => errores.push(String(e && e.message || e)));
+const html = fs.readFileSync(appPath, 'utf8').replace(/<script src="https:\/\/[^"]+"><\/script>/g, '').replace(/<link[^>]+fonts[^>]+>/g, '');
+const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://local.prueba/', virtualConsole: vc,
+  beforeParse(w) { w.scrollTo = () => {}; w.alert = m => { w.__alert = m; }; w.confirm = () => true; w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} }); w.HTMLCanvasElement.prototype.getContext = () => null; w.URL.createObjectURL = () => 'blob:x'; } });
+const w = dom.window; const ev = c => w.eval(c); const J = c => JSON.parse(ev('JSON.stringify(' + c + ')')); const espera = ms => new Promise(r => setTimeout(r, ms));
+for (let i = 0; i < 300 && !ev('typeof datosCargados !== "undefined" && datosCargados'); i++) await espera(100);
+w.__demo = JSON.parse(fs.readFileSync(demoPath, 'utf8')); ev('aplicarEstado(window.__demo); window.__DEMO__ = false');
+const fid = ev("(fincas.find(f => /tesoro/i.test(f.nombre)) || fincas[0]).id");
+ev(`(() => { const f = fincas.find(x => x.id === '${fid}'); delete f.forma; lotes.filter(l => l.fincaId === f.id).forEach(l => delete l.forma); borrarBorrador128(); iniciar128(f, true); guardar128(); T128 = null; closeModal(); })()`);
+const t0 = Date.now(); const Z = J(`(() => { const f = fincas.find(x => x.id === '${fid}'); const Z = zona129(f.id, f.forma.pts.map(p => [n0(p[0]), n0(p[1])])); const M = modelos129(Z); return { ha: Z.ha, z: Z.z, pend: Z.pend, clase: Z.clase, traz: Z.traz, n: M.length, top: M.slice(0, 5).map(m => [m.nombre, Math.round(m.vpn), m.alta]), mejorTrad: (M.find(m => !m.alta) || {}).nombre }; })()`);
+const tm = Date.now() - t0; console.log(JSON.stringify(Z));
+ok(Z.n >= 60 && Z.traz.join() === 'curvas', 'Modelos medidos en el terreno de El Tesoro: ' + Z.n + ' (' + Math.round(Z.pend) + ' % de pendiente: solo curvas de nivel), en ' + tm + ' ms');
+ok(Z.z > 1955 && Z.z < 1975, 'Altitud media de la finca: ' + Math.round(Z.z) + ' m');
+const D = J(`distribuciones129(fincas.find(x => x.id === '${fid}')).map(o => ({ k: o.k, vpn: Math.round(o.vpn), z: o.zonas.map(z => [z.nombre, +z.ha.toFixed(3), Math.round(z.z), z.mejor && z.mejor.V.n]), suma: o.zonas.reduce((s, z) => s + z.ha, 0) }))`); console.log(JSON.stringify(D));
+ok(D.length >= 4 && D.every(o => Math.abs(o.suma - Z.ha) < 0.002), 'Distribuciones: ' + D.map(o => o.k).join(', ') + '; todas suman la finca');
+ok(D.some(o => o.k === 'franjas3' && o.z[0][2] > o.z[2][2]), 'Las franjas siguen la curva de nivel: la alta está más arriba que la baja');
+const N = J(`(() => { const f = fincas.find(x => x.id === '${fid}'); const Z = zona129(f.id, f.forma.pts.map(p => [n0(p[0]), n0(p[1])])); const N = negocio129(Z); return { filas: N.filas.map(x => [x.m.V.n, x.tipo, Math.round(x.m.vpn), Math.round(x.vpnMitad)]), eq: N.eq }; })()`); console.log(JSON.stringify(N));
+ok(N.filas.length >= 8 && N.filas.some(f => f[1] === 'alta') && N.filas.some(f => f[1] === 'tradicional'), 'Variedades como negocio: ' + N.filas.length + ' variedades, de alta calidad y tradicionales');
+ok(N.filas.filter(f => f[1] === 'alta').every(f => f[3] < f[2]), 'Si la prima cae a la mitad, el valor de las de alta calidad baja');
+ev(`st129.fid = '${fid}'; abrirDiseno129('${fid}')`); const txt = ev("document.getElementById('ds-root').textContent");
+ok(/Diseño según el terreno/.test(txt) && /Trazado/.test(txt) && /Modelos/.test(txt) && /Valor presente neto/.test(txt), 'La pestaña Según el terreno muestra el terreno, las recomendaciones y los modelos');
+ev("st129.tab = 'lotes'; renderDisenos()"); ok(/La más rentable/.test(ev("document.getElementById('ds-root').textContent")), 'Distribución de lotes con la más rentable marcada');
+ev("st129.tab = 'variedades'; renderDisenos()"); ok(/empata cuando su prima|rinde más como negocio/.test(ev("document.getElementById('ds-root').textContent")), 'Variedades como negocio con su conclusión');
+ev("st129.tab = 'lotes'; renderDisenos(); llevarDist129('franjas2')"); ok(ev('T128 && T128.paso') === 3 && ev('T128.lotes.length') === 2, 'Llevar una división a Trazar la finca abre el paso de lotes con las franjas, sin guardar');
+ev('closeModal(); T128 = null'); const errs = errores.filter(e => !/Not implemented|navigation/.test(e)); ok(errs.length === 0, 'Sin errores de la página' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
+console.log(fallas ? fallas + ' FALLAS' : 'TODO PASA'); process.exit(fallas ? 1 : 0);
