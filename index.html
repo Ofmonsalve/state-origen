@@ -6189,6 +6189,49 @@ html body:not(#_):not(#__) .r124-fg { padding:8px 0; border-bottom:1px solid var
 .n130-doc h4{font-family:var(--font-serif,Georgia,serif);font-size:20px;font-weight:500;margin:0 0 10px}.n130-nota{padding:10px 0;border-bottom:1px solid var(--line,var(--border))}.n130-nota b{font-size:14px}.n130-nota p{margin:4px 0 0;line-height:1.55;font-size:13.5px}
 .n130-pie{font-size:12px;color:var(--text-faint);line-height:1.5;margin:0}
 
+/* v131 · Plantas reales, inventario e historial; muestreo aleatorio */
+.e131{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid currentColor;line-height:1.5}
+.e131.ok,.p131-e.ok{color:var(--good)}.e131.pr,.p131-e.pr{color:var(--warn)}.e131.fa,.p131-e.fa{color:var(--danger)}.e131.re,.p131-e.re{color:var(--info)}.e131.zo,.p131-e.zo{color:var(--s3,#b8935a)}.e131.sr,.p131-e.sr{color:var(--text-faint)}
+.a131{color:var(--accent);font-weight:600;font-size:12px}
+.p131{display:flex;flex-direction:column;gap:8px;margin:4px 0 6px}
+.p131-e{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;border:1px solid currentColor;background:color-mix(in srgb,currentColor 7%,transparent)}
+.p131-e b{font-size:14.5px}.p131-e span{font-size:12px;color:var(--text-soft)}
+.p131-n{margin:0;font-size:12.5px;color:var(--text-soft);line-height:1.45}
+.p131-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.p131-k>div{padding:8px 6px;border-radius:10px;background:var(--surface-2);text-align:center;display:flex;flex-direction:column}
+.p131-k b{font-size:16px;font-variant-numeric:tabular-nums}.p131-k span{font-size:11px;color:var(--text-faint)}
+.p131-b{display:flex;gap:6px;flex-wrap:wrap}.p131-b .btn{flex:1}
+.t131{list-style:none;margin:0;padding:0 0 0 4px;display:flex;flex-direction:column}
+.t131 li{display:grid;grid-template-columns:22px 1fr;gap:8px;position:relative;padding-bottom:12px}
+.t131 li:not(:last-child)::before{content:"";position:absolute;left:10px;top:20px;bottom:0;width:1px;background:var(--border)}
+.t131 i{font-style:normal;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-soft)}
+.t131 li.mu i{color:var(--accent);border-color:var(--accent)}.t131 li.su i{color:var(--s3,#b8935a);border-color:var(--s3,#b8935a)}.t131 li.rv i{color:var(--good);border-color:var(--good)}.t131 li.dg i{color:var(--info);border-color:var(--info)}
+.t131 span{font-size:11.5px;color:var(--text-faint);display:block}.t131 li>div>b{font-size:13.5px;display:block;margin-top:1px}.t131 p b{font-size:13px}.t131 p{margin:2px 0 0;font-size:12.5px;color:var(--text-soft);line-height:1.45}
+.h131{display:flex;flex-direction:column;gap:14px}.h131 header{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}.h131 h3{margin:2px 0;font-size:22px;letter-spacing:.02em}.h131 header small{color:var(--text-faint)}
+.h131 header .p131-e{min-width:170px}
+.h131-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.h131-s>div{padding:10px 12px;border-radius:14px;border:1px solid var(--border);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;column-gap:8px}
+.h131-s span{font-size:12px;color:var(--text-faint)}.h131-s b{font-size:18px;grid-column:1}.h131-s small{font-size:11px;color:var(--text-faint);grid-column:1}.sp131{grid-column:2;grid-row:1/4;width:110px;height:40px;align-self:center}
+.sp131 polyline{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.sp131 circle{fill:var(--accent)}
+.h131-f{flex-wrap:wrap}
+#h131-t{max-height:min(46vh,460px);overflow:auto;padding-right:4px}
+.i131{display:flex;flex-direction:column;gap:14px}
+#modal-box.wide:has(.i131),#modal-box.wide:has(.h131){width:min(1040px,96vw)}
+.i131-ley{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text-soft);align-items:center}.i131-ley span{display:inline-flex;align-items:center;gap:6px}
+.i131-ley u,.i131-b u{display:inline-block;text-decoration:none}.i131-ley u{width:10px;height:10px;border-radius:50%}
+.i131-ley.m{margin:8px 0 2px}.i131-ley .link{margin-left:auto}
+.i131-ley u.ok,.i131-b u.ok{background:var(--good)}.i131-ley u.pr,.i131-b u.pr{background:var(--warn)}.i131-ley u.fa,.i131-b u.fa{background:var(--danger)}.i131-ley u.re,.i131-b u.re{background:var(--info)}.i131-ley u.zo,.i131-b u.zo{background:var(--s3,#b8935a)}.i131-ley u.sr,.i131-b u.sr{background:var(--border-strong)}
+.i131-b{display:flex;height:9px;border-radius:999px;overflow:hidden;min-width:180px;gap:1px;background:var(--surface-2)}.i131-b u{height:100%}
+.i131-t td small{display:block}
+.i131-mini{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}.i131-mini>div{display:flex;flex-direction:column}.i131-mini span{font-size:11.5px;color:var(--text-faint)}.i131-mini b{font-size:18px;font-variant-numeric:tabular-nums}.i131-mini small{font-size:11.5px;color:var(--text-soft)}
+@media (max-width:640px){
+ .i131 .c130-kpi,.h131 .c130-kpi{grid-template-columns:1fr 1fr;gap:8px}.i131 .c130-kpi>div,.h131 .c130-kpi>div{padding:10px 12px}.i131 .c130-kpi b,.h131 .c130-kpi b{font-size:17px}.i131 .c130-kpi small{font-size:11.5px;color:var(--text-faint)}
+ .i131 .c130-kpi>div:first-child{grid-column:1/-1}
+ .h131-s{grid-template-columns:1fr 1fr;gap:8px}.h131-s>div{grid-template-columns:1fr;padding:10px}.sp131{grid-column:1;grid-row:auto;width:100%;height:28px;margin-top:4px}
+ .i131-t thead{display:none}.i131-t,.i131-t tbody{display:block}.i131-t tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--border)}
+ .i131-t td{border:0!important;padding:0!important;text-align:left!important}.i131-t td:nth-child(2){grid-column:1/-1}.i131-t td:nth-child(3)::before{content:"Vivas ";font-weight:400;color:var(--text-faint);font-size:12px}.i131-t td:nth-child(4)::before{content:"Plantas/ha ";color:var(--text-faint);font-size:12px}
+ .i131-t td:nth-child(5)::before{content:"Inventario inicial";display:block;color:var(--text-faint);font-size:11.5px}.i131-t td:nth-child(6)::before{content:"Última revisión";display:block;color:var(--text-faint);font-size:11.5px}.i131-t td:last-child{grid-column:1/-1}.i131-t td:last-child .btn{width:100%}
+ .h131 header .p131-e{min-width:0;width:100%}
+}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -9122,7 +9165,7 @@ function abrirPlanMuestreo() {
   const l = loteMapa(); const g = l && geomLote(l); if (!g) { abrirDisenoLote(); return; }
   openModal(`
     <h3>Plan de muestreo · ${esc(l.nombre)}</h3>
-    <p class="hint">La app elige plantas repartidas en todo el lote en un recorrido en zigzag, evitando los bordes, y las numera en el mapa en el orden de recorrido. Llévelo impreso o abra el lote en el celular.</p>
+    <p class="hint">La app sortea al azar las plantas, repartidas en todo el lote y lejos de los bordes, y las numera en el mapa en el orden de recorrido. El sorteo queda guardado con su semilla. Llévelo impreso o abra el lote en el celular.</p>
     <div class="fgrid c2">
       <label class="f">Tipo de muestreo<select id="pm-tipo" onchange="document.getElementById('pm-desc').textContent=TIPOS_MUESTREO[this.value].desc">${Object.keys(TIPOS_MUESTREO).map(t=>`<option>${t}</option>`).join('')}</select></label>
       <label class="f">Número de plantas<input id="pm-n" type="number" min="5" max="200" value="${Math.min(30, g.total)}"></label>
@@ -9137,7 +9180,7 @@ function crearPlanMuestreo() {
   const tipo = document.getElementById('pm-tipo').value, n = Math.round(n0(document.getElementById('pm-n').value));
   const fecha = document.getElementById('pm-fecha').value || hoyLocal(), resp = document.getElementById('pm-resp').value.trim();
   if (n < 1) { alert('Indique cuántas plantas muestrear.'); return; }
-  const plan = { id:uid('pm'), loteId:l.id, tipo, fecha, responsable:resp, codigos:puntosMuestreo(g, n, Math.floor(Math.random()*1e9)), creado:hoyLocal() };
+  const plan = { id:uid('pm'), loteId:l.id, tipo, fecha, responsable:resp, codigos:puntosMuestreo(g, n, (sem131 = Math.floor(Math.random()*1e9))), semilla:sem131, azar:1, creado:hoyLocal() };
   planesMuestreo = planesMuestreo.filter(p => p.loteId !== l.id || p.id === plan.id).concat(plan).slice(-30);
   mapaSt.planId = plan.id; mapaSt.capa = TIPOS_MUESTREO[tipo] ? tipo : mapaSt.capa;
   closeModal(); guardarEstado(); renderMapa();
@@ -10867,7 +10910,7 @@ function dibujarFinca(ctx, W, H, fincaId, pal, vista, opts) {
     const o = dist.polys.get(l.id); const g = geomLote(l); const act = activo(l);
     ctx.save(); trazarPoligono(ctx, o.poly, V); ctx.fillStyle = pal.bosque; ctx.globalAlpha = act ? 0.55 : 0.25; ctx.fill(); ctx.restore();
     const sup = sups[n]; if (def && sup && !sup.sinDatos) dibujarCalor(ctx, sup, V, pal, def, dom, pal.real ? 0.6 : 0.92);
-    if (g && (!def || !sup || sup.sinDatos) && g.ds * V.k > 2.2 && act) { ctx.save(); ctx.strokeStyle = pal.planta; ctx.globalAlpha = 0.35; ctx.lineWidth = 0.8; g.surcos.forEach(s => { trazarLinea(ctx, s.linea, V); ctx.stroke(); }); ctx.restore(); }
+    if (g && (!def || !sup || sup.sinDatos) && g.ds * V.k > 2.2 && act) { ctx.save(); ctx.strokeStyle = pal.planta; ctx.globalAlpha = 0.35; ctx.lineWidth = 0.8; g.surcos.forEach(s => { trazarLinea(ctx, s.linea, V); ctx.stroke(); }); ctx.restore(); try { plantasFinca131(ctx, l, g, V, pal, opts); } catch (e) {} }
     ctx.save(); trazarPoligono(ctx, o.poly, V); ctx.lineWidth = opts.resaltar === l.id ? 3 : 1.6; ctx.strokeStyle = opts.resaltar === l.id ? pal.acento : pal.texto; ctx.globalAlpha = act ? 0.85 : 0.4; if (o.esquematico) ctx.setLineDash([6, 4]); if (!act) ctx.setLineDash([2, 3]); ctx.stroke(); ctx.restore();
     const c = centroidePol(o.poly); const s = V.aPantalla(c[0], c[1]); if ((f.puntos || []).some(q => { const t = V.aPantalla(n0(q.x), n0(q.y)); return Math.hypot(t[0] - s[0], t[1] - s[1]) < 60; })) s[1] += 30;
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.font = '700 12.5px "Figtree", sans-serif'; ctx.lineWidth = 3.5; ctx.strokeStyle = pal.bg; ctx.fillStyle = pal.texto;
@@ -32331,7 +32374,7 @@ let RC = null; /* { id, pincel, probs:[], s (índice de surco), obs } */
 function rec55(id) { return recorridos.find(r => r.id === id); }
 function surcosDiseno55(l) { const g = l && geomLote(l); if (!g || !g.plantas) return null; const m = new Map(); g.plantas.forEach(p => m.set(p.i, Math.max(m.get(p.i) || 0, p.j))); return { cod: g.cod, surcos: [...m.entries()].sort((a, b) => a[0] - b[0]).map(([s, n]) => ({ s, n })) }; }
 function codSurco55(r, s, p) { return r.cod + '-S' + String(s).padStart(2, '0') + (p ? '-P' + String(p).padStart(3, '0') : ''); }
-function stats55(r, sur) { const L = sur ? [sur] : r.surcos; const o = { tot: 0, hechas: 0, S: 0, P: 0, A: 0, M: 0, R: 0, Z: 0, Y: 0, N: 0, probs: {}, med: 0, vals: [] }; L.forEach(x => { for (let i = 0; i < x.n; i++) { if (r.modo === 'medicion' && !muestra55(r, i)) continue; o.tot++; const e = x.e[i]; if (e && e !== '·') { o.hechas++; o[e]++; } } Object.values(x.v || {}).forEach(v => { if (v && v.c != null) { o.med++; o.vals.push(v.c); } }); Object.values(x.pr || {}).forEach(v => String(v).split('|').filter(Boolean).forEach(p => { o.probs[p] = (o.probs[p] || 0) + 1; })); }); o.vivas = o.S + o.P + o.R + o.Z + o.Y + o.N; o.falla = o.hechas ? (o.A + o.M) / o.hechas * 100 : 0; return o; }
+function stats55(r, sur) { const L = sur ? [sur] : r.surcos; const o = { tot: 0, hechas: 0, S: 0, P: 0, A: 0, M: 0, R: 0, Z: 0, Y: 0, N: 0, probs: {}, med: 0, vals: [] }; L.forEach(x => { for (let i = 0; i < x.n; i++) { if (r.modo === 'medicion' && !muestra55(r, i, x)) continue; o.tot++; const e = x.e[i]; if (e && e !== '·') { o.hechas++; o[e]++; } } Object.values(x.v || {}).forEach(v => { if (v && v.c != null) { o.med++; o.vals.push(v.c); } }); Object.values(x.pr || {}).forEach(v => String(v).split('|').filter(Boolean).forEach(p => { o.probs[p] = (o.probs[p] || 0) + 1; })); }); o.vivas = o.S + o.P + o.R + o.Z + o.Y + o.N; o.falla = o.hechas ? (o.A + o.M) / o.hechas * 100 : 0; return o; }
 
 /* ---------- Iniciar o continuar ---------- */
 function nuevoRecorrido55(loteId) { const enCurso = recorridos.filter(r => r.estado === 'en curso'); const L = lotesActivos();
@@ -32389,16 +32432,16 @@ cpCenso = function (host, acc) { _cpCenso55(host, acc); try { acc.insertAdjacent
     host.insertAdjacentHTML('afterbegin', `<div class="card r55-card"><div class="title">Recorridos surco a surco <span class="sub">levantamiento inicial y verificaciones planta a planta</span></div>${L.length ? `<div class="tscroll"><table class="dtable"><thead><tr><th>Fecha</th><th>Lote</th><th>Tipo</th><th class="num">Surcos</th><th class="num">Plantas</th><th class="num">Vivas</th><th class="num">Faltantes</th><th class="num">Con problema</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(r => { const s = stats55(r); return `<tr><td>${fechaCorta(r.fecha)} ${r.fecha.slice(0, 4)}</td><td><b>${esc(nombreLote(r.loteId))}</b></td><td>${esc(r.tipo)}</td><td class="num">${r.surcos.length}</td><td class="num">${num(s.hechas)}${s.hechas < s.tot ? ' <small class="a45-fl">de ' + num(s.tot) + '</small>' : ''}</td><td class="num">${num(s.vivas)}</td><td class="num ${s.A + s.M ? 'neg' : ''}">${num(s.A + s.M)}${s.hechas ? ' <small class="a45-fl">' + num(redondear(s.falla, 1)) + ' %</small>' : ''}</td><td class="num">${num(s.P)}</td><td>${r.estado === 'en curso' ? '<span class="t42-st md">En curso</span>' : '<span class="t42-st ok">Terminado</span>'}</td><td class="actions">${r.estado === 'en curso' ? `<button class="btn primary small" onclick="abrirRecorrido55('${r.id}')">Continuar</button>` : ''}<button class="btn ghost small" onclick="verRecorrido55('${r.id}')">Ver</button></td></tr>`; }).join('')}</tbody></table></div>` : `<div class="empty">Aún no hay recorridos. Haga el levantamiento inicial del lote surco por surco: cada planta queda con su código, su estado y sus problemas.<button class="btn primary small v43-cta" onclick="nuevoRecorrido55()">Empezar recorrido</button></div>`}</div>`); } catch (e) { dlog('✗ recorridos 55: ' + e.message, 'err'); } };
 
 /* ---------- Modo medición: el mismo recorrido para muestreos, floración y conteo de frutos ---------- */
-function muestra55(r, i) { return (r.cada || 1) <= 1 || i % r.cada === 0; }
-function celdaMed55(r, x, i) { const t = TIPOS_MUESTREO[r.variable]; if (!muestra55(r, i)) return `<button type="button" class="r55-p skip" disabled><b>${i + 1}</b></button>`; const v = (x.v || {})[i]; const sel = RC.sel === i;
+function muestra55(r, i, x) { return (r.cada || 1) <= 1 || i % r.cada === 0; }
+function celdaMed55(r, x, i) { const t = TIPOS_MUESTREO[r.variable]; if (!muestra55(r, i, x)) return `<button type="button" class="r55-p skip" disabled><b>${i + 1}</b></button>`; const v = (x.v || {})[i]; const sel = RC.sel === i;
   const u = TIPOS_MUESTREO[r.variable].umbral; const um = u ? u() : null; const cls = v && v.c != null ? (um != null && v.c > um ? 'eP' : 'eS') : 'eX';
   return `<button type="button" class="r55-p ${cls} ${sel ? 'sel' : ''}" onclick="selMed55(${i})" title="${esc(codSurco55(r, x.s, i + 1))}"><b>${i + 1}</b><span>${v && v.c != null ? num(redondear(v.c, 1)) + (t.unidad === '%' ? ' %' : '') : 'medir'}</span>${x.ob && x.ob[i] ? '<i>●</i>' : ''}</button>`; }
 function panelMed55(r) { const t = TIPOS_MUESTREO[r.variable]; const x = r.surcos[RC.s]; const i = RC.sel; const v = i != null && x.v ? x.v[i] : null; const u = t.umbral ? t.umbral() : null;
-  if (i == null) return `<span class="j44-l" style="margin:0 0 6px">Muestreo de ${esc(r.variable)}${(r.cada || 1) > 1 ? ' · 1 de cada ' + r.cada + ' plantas' : ''}${u != null ? ' · umbral ' + num(u) + (t.unidad === '%' ? ' %' : '') : ''}</span><p class="r55-ayuda">${esc(t.desc)} Toque una planta resaltada para anotar sus datos; al guardar pasa sola a la siguiente.</p>`;
+  if (i == null) return `<span class="j44-l" style="margin:0 0 6px">Muestreo de ${esc(r.variable)}${(r.cada || 1) > 1 ? ' · ' + (r.azar131 ? 'plantas al azar, en promedio 1 de cada ' : '1 de cada ') + r.cada + ' plantas' : ''}${u != null ? ' · umbral ' + num(u) + (t.unidad === '%' ? ' %' : '') : ''}</span><p class="r55-ayuda">${esc(t.desc)} Toque una planta resaltada para anotar sus datos; al guardar pasa sola a la siguiente.</p>`;
   return `<span class="j44-l" style="margin:0 0 6px">${esc(codSurco55(r, x.s, i + 1))} · ${esc(r.variable)}</span><div class="r55-mf">${t.campos.map((c, k) => `<label class="f">${esc(c)}<input id="r55-v${k}" type="text" inputmode="decimal" value="${v && v.a != null ? (k ? (v.b == null ? '' : v.b) : v.a) : ''}" onkeydown="if(event.key==='Enter'){event.preventDefault();${k + 1 < t.campos.length ? `document.getElementById('r55-v${k + 1}').focus()` : 'guardarMed55()'}}"></label>`).join('')}${t.opciones ? `<label class="f">${esc(t.opciones.etiqueta)}<select id="r55-op">${t.opciones.valores.map(o => `<option ${v && v.op === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>` : ''}
     <div class="r55-mb"><button type="button" class="btn primary small" onclick="guardarMed55()">Guardar y seguir</button><button type="button" class="btn ghost small" onclick="borrarMed55()">Borrar</button><button type="button" class="btn ghost small" onclick="marcarAus55()">Planta ausente</button></div></div>`; }
 function selMed55(i) { RC.sel = i; const p = document.getElementById('r55-med'); const r = rec55(RC.id); if (p) p.innerHTML = panelMed55(r); pintar55(true); setTimeout(() => { const e = document.getElementById('r55-v0'); if (e) { e.focus(); e.select && e.select(); } }, 20); }
-function sigMed55() { const r = rec55(RC.id); let s0 = RC.s, i0 = RC.sel; for (let s = s0; s < r.surcos.length; s++) { const x = r.surcos[s]; for (let i = (s === s0 ? i0 + 1 : 0); i < x.n; i++) if (muestra55(r, i) && !(x.v && x.v[i] && x.v[i].c != null) && x.e[i] !== 'A') { if (s !== RC.s) { RC.s = s; RC.sel = i; pintar55(); } else selMed55(i); if (s !== s0) setTimeout(() => selMed55(i), 30); return; } } RC.sel = null; pintar55(); toast('No quedan plantas por medir en el recorrido.'); }
+function sigMed55() { const r = rec55(RC.id); let s0 = RC.s, i0 = RC.sel; for (let s = s0; s < r.surcos.length; s++) { const x = r.surcos[s]; for (let i = (s === s0 ? i0 + 1 : 0); i < x.n; i++) if (muestra55(r, i, x) && !(x.v && x.v[i] && x.v[i].c != null) && x.e[i] !== 'A') { if (s !== RC.s) { RC.s = s; RC.sel = i; pintar55(); } else selMed55(i); if (s !== s0) setTimeout(() => selMed55(i), 30); return; } } RC.sel = null; pintar55(); toast('No quedan plantas por medir en el recorrido.'); }
 function guardarMed55() { const r = rec55(RC.id); const t = TIPOS_MUESTREO[r.variable]; const x = r.surcos[RC.s]; const i = RC.sel; if (i == null) return; const a = nkg44((document.getElementById('r55-v0') || {}).value), b = t.campos.length > 1 ? nkg44((document.getElementById('r55-v1') || {}).value) : null;
   if (!isFinite(a)) { toast('Escriba ' + t.campos[0].toLowerCase() + '.', 'err'); return; } if (t.campos.length > 1 && !isFinite(b)) { toast('Escriba ' + t.campos[1].toLowerCase() + '.', 'err'); return; } if (t.unidad === '%' && t.campos.length === 2 && b > a) { toast('Los afectados no pueden superar a los evaluados.', 'err'); return; }
   x.v = x.v || {}; x.v[i] = { a, b: t.campos.length > 1 ? b : null, c: redondear(t.calc(a, b), 3), op: t.opciones ? (document.getElementById('r55-op') || {}).value : undefined }; x.e = x.e.slice(0, i) + 'S' + x.e.slice(i + 1); guardarLuego55(); sigMed55(); }
@@ -32426,7 +32469,7 @@ function kpis55(r, st) { const pc = (a, b) => b ? num(redondear(a / b * 100, 1))
     return kpi42('Plantas medidas', num(st.med), '', 'de ' + num(st.tot) + ' a evaluar') + kpi42('Promedio', prom == null ? '—' : num(redondear(prom, 1)), prom == null ? '' : uu, esc(r.variable), '', u != null && prom != null ? (prom > u ? 'bj' : prom > u * 0.7 ? 'md' : 'ok') : '') + kpi42('Máximo', st.vals.length ? num(redondear(Math.max(...st.vals), 1)) : '—', st.vals.length ? uu : '', 'la planta más alta') + (u != null ? kpi42('Sobre el umbral', num(sobre), '', 'umbral ' + num(u) + (uu === '%' ? ' %' : ''), '', sobre ? 'bj' : 'ok') : kpi42('Por medir', num(st.tot - st.med), '', 'plantas pendientes')) + kpi42('Avance', num(Math.round(st.tot ? st.med / st.tot * 100 : 0)), '%', (r.cada || 1) > 1 ? '1 de cada ' + r.cada + ' plantas' : 'todas las plantas'); }
   if (r.modo === 'control') { const c = st.Y + st.N; return kpi42('Aplicadas', num(st.Y), '', esc(r.producto || 'producto')) + kpi42('Sin aplicar', num(st.N), '', 'quedaron por cubrir', '', c ? (st.N ? 'md' : 'ok') : '') + kpi42('Cobertura', c ? num(Math.round(st.Y / c * 100)) : '—', c ? '%' : '', esc(r.dosis || 'dosis sin anotar'), '', !c ? '' : st.Y / c >= 0.95 ? 'ok' : st.Y / c >= 0.85 ? 'md' : 'bj') + kpi42('Ausentes', num(st.A), '', 'sitios sin planta') + kpi42('Avance', num(Math.round(st.tot ? st.hechas / st.tot * 100 : 0)), '%', num(st.hechas) + ' de ' + num(st.tot)); }
   return kpi42('Recorridas', num(st.hechas), '', 'de ' + num(st.tot) + ' sitios') + kpi42('Vivas', num(st.vivas), '', pc(st.vivas, st.hechas) + ' de lo recorrido') + kpi42('Faltantes', num(st.A + st.M), '', st.hechas ? num(redondear(st.falla, 1)) + ' % de falla' + (st.M ? ' · ' + st.M + ' muertas' : '') : 'sin datos aún', '', !st.hechas ? '' : st.falla > 5 ? 'bj' : st.falla > 2 ? 'md' : 'ok') + kpi42('Con problema', num(st.P), '', pc(st.P, st.hechas) + ' de lo recorrido', '', !st.hechas ? '' : st.P / st.hechas > 0.1 ? 'bj' : st.P / st.hechas > 0.03 ? 'md' : 'ok') + kpi42('Resembradas', num(st.R), '', 'en este recorrido'); }
-function clsPlanta55(r, x, i) { if (r.modo === 'medicion') { if (!muestra55(r, i)) return 'k'; if (x.e[i] === 'A') return 'eA'; const v = (x.v || {})[i]; if (!v || v.c == null) return 'eX'; const u = TIPOS_MUESTREO[r.variable].umbral; const um = u ? u() : null; return um != null && v.c > um ? 'eP' : 'eS'; } const e = x.e[i] || '·'; return 'e' + (e === '·' ? 'X' : e); }
+function clsPlanta55(r, x, i) { if (r.modo === 'medicion') { if (!muestra55(r, i, x)) return 'k'; if (x.e[i] === 'A') return 'eA'; const v = (x.v || {})[i]; if (!v || v.c == null) return 'eX'; const u = TIPOS_MUESTREO[r.variable].umbral; const um = u ? u() : null; return um != null && v.c > um ? 'eP' : 'eS'; } const e = x.e[i] || '·'; return 'e' + (e === '·' ? 'X' : e); }
 function mapa55(r) { const mx = Math.max(1, ...r.surcos.map(x => x.n)); const n = r.surcos.length; const h = n > 60 ? 4 : n > 35 ? 6 : 9;
   return `<div class="r55-map" style="--h:${h}px">${r.surcos.map((x, k) => { const runs = []; for (let i = 0; i < x.n; i++) { const c = clsPlanta55(r, x, i); const l = runs[runs.length - 1]; if (l && l[0] === c) l[1]++; else runs.push([c, 1]); }
     return `<button type="button" class="${k === RC.s ? 'on' : ''} ${(k + 1) % 5 === 0 || k === 0 ? 'm' : ''}" onclick="irSurco55(${k})" title="${esc(codSurco55(r, x.s))} · ${x.n} plantas"><span>${x.s}</span><i style="width:${Math.max(2, x.n / mx * 100).toFixed(1)}%">${runs.map(([c, q]) => `<u class="${c}" style="flex:${q}"></u>`).join('')}</i></button>`; }).join('')}</div>`; }
@@ -33338,7 +33381,7 @@ function ladoMuestreo73() { const t = v73('rm-tipo'); const T = TIPOS_MUESTREO[t
   const mx = Math.max(u || 0, ...cs.map(c => c.prom), 1);
   lado66('Contexto del muestreo', `<div class="fx66-big"><span>Último ${esc(t.toLowerCase())}</span><b>${ult ? num(redondear(ult.prom, 1)) + (T.unidad ? ' ' + T.unidad : '') : '—'}</b><small>${ult ? fechaCorta(ult.fecha) + ' · hace ' + dias + ' días · ' + ult.n + ' plantas' : 'sin muestreos de este tipo en ' + esc(lt ? lt.nombre : 'el lote')}</small></div>
     ${cs.length > 1 ? `<div class="mu73">${cs.slice().reverse().map(c => `<div title="${fechaCorta(c.fecha)} · ${num(redondear(c.prom, 2))}"><u style="height:${(c.prom / mx * 100).toFixed(0)}%" class="${u != null && c.prom > u ? 'so' : ''}"></u><small>${fechaCorta(c.fecha).split(' ')[0]}</small></div>`).join('')}${u != null ? `<i style="bottom:${(u / mx * 100).toFixed(0)}%"></i>` : ''}</div>` : ''}
-    ${u != null ? fil66('Umbral de acción', num(u) + (T.unidad ? ' ' + T.unidad : '')) : ''}${fil66('Plantas recomendadas', num(nRec) + `<small>para ${num(redondear(ha, 2))} ha, en zigzag por todo el lote</small>`)}
+    ${u != null ? fil66('Umbral de acción', num(u) + (T.unidad ? ' ' + T.unidad : '')) : ''}${fil66('Plantas recomendadas', num(nRec) + `<small>para ${num(redondear(ha, 2))} ha, sorteadas al azar en todo el lote</small>`)}
     ${dias != null && dias > 45 ? `<p class="fx66-n wa73">El último ${esc(t.toLowerCase())} tiene ${dias} días. Para broca y roya se recomienda cada 30 días.</p>` : ''}`); }
 function ladoConteo73() { const lid = v73('co-l'); const c = { loteId: lid, fecha: v73('co-f'), arboles: n0(v73('co-a')), ramas: n0(v73('co-r')), frutos: n0(v73('co-fr')), perdidas: n0(v73('co-p')) }; if (!lid) return; const e = estimarConteo(c); const fac = n0(cfgMapa().factorPergamino) || 5;
   const fp = floraciones.filter(x => x.loteId === lid && x.principal && x.fecha <= (c.fecha || hoyLocal())).sort((a, b) => b.fecha.localeCompare(a.fecha))[0]; const dd = fp && c.fecha ? diasEntre70(fp.fecha, c.fecha) : null;
@@ -34129,7 +34172,7 @@ const REQ85 = [
     cal: ['Colinos derechos y firmes.', 'Raíz sin doblar ("cola de cerdo").', 'Cada planta registrada en la maqueta.'] },
   { g: 'muestreo', re: /muestreo|monitoreo|conteo/i, n: 'Muestreo', obj: 'Medir el estado del lote con un muestreo representativo para decidir con datos.',
     herr: [R85('Celular con la app', ['celular']), R85('Lupa', ['lupa']), R85('Bolsas y marcador', ['bolsa'])], epp: [R85('Botas', ['bota'])], maq: [], formato: 'muestreo',
-    pasos: () => ['Abra el plan de muestreo del lote en la app.', 'Recorra en zigzag y muestree las plantas indicadas.', 'Registre cada planta en la app en el momento.', 'Tome fotos de lo que encuentre fuera de lo normal.'],
+    pasos: () => ['Abra el plan de muestreo del lote en la app.', 'Vaya a las plantas que salieron en el sorteo al azar, en el orden numerado, y muestree solo esas.', 'Registre cada planta en la app en el momento.', 'Tome fotos de lo que encuentre fuera de lo normal.'],
     cal: ['Se muestrearon todas las plantas del plan.', 'Datos registrados en la app el mismo día.'] },
   { g: 'otro', re: /./, n: 'Labor', obj: 'Ejecutar la labor según la especificación del jefe de campo, con calidad y seguridad.',
     herr: [R85('Herramientas de mano según la labor', ['herramienta'])], epp: [R85('Botas', ['bota']), R85('Guantes', ['guante'])], maq: [], formato: 'avance',
@@ -39192,7 +39235,7 @@ function abrirSorteo123(loteId, tipo) {
     <div class="fgrid c3">
       <label class="f">Lote<select id="s123-l" onchange="cambiarS123('loteId',this.value)">${ls.map(x => `<option value="${x.id}" ${x.id === l.id ? 'selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select></label>
       <label class="f">Para qué<select id="s123-t" onchange="cambiarS123('tipo',this.value)">${Object.keys(TIPOS123).map(k => `<option ${k === t0 ? 'selected' : ''}>${k}</option>`).join('')}</select></label>
-      <label class="f">Patrón<select id="s123-p" onchange="cambiarS123('patron',this.value)"><option value="aleatorio">Aleatorio</option><option value="zigzag">Zigzag (recorrido en W)</option></select></label>
+      <label class="f">Patrón<select id="s123-p" onchange="cambiarS123('patron',this.value)"><option value="aleatorio">Aleatorio, con semilla guardada</option></select></label>
       <label class="f">Número de puntos<input id="s123-n" type="number" min="1" max="200" onchange="cambiarS123('n',+this.value)"></label>
       <label class="f">Estratos<select id="s123-e" onchange="cambiarS123('estratos',this.value==='1')"><option value="1">Parte alta y baja</option><option value="0">Todo el lote junto</option></select></label>
       <label class="f">Separación mínima (m)<input id="s123-s" type="number" min="0" step="0.5" onchange="cambiarS123('sep',+this.value)"></label>
@@ -39284,7 +39327,7 @@ function anotarNav123() { const N = S123.nav; const p = N && planTer123(N.id); i
 /* ---------- Ficha del lote, Finca, Suelo y clima ---------- */
 (function () { const _f = flResumen; flResumen = function (l) { const r = _f.apply(this, arguments); try { const c = document.getElementById('fl-cuerpo'); if (c && !c.querySelector('.t123')) c.insertAdjacentHTML('afterbegin', tarjetaTerreno123(l)); } catch (e) { dlog('✗ terreno del lote: ' + e.message, 'err'); } return r; }; })();
 if (typeof laminaHTML121 === 'function') (function () { const _l = laminaHTML121; laminaHTML121 = function () { let h = _l.apply(this, arguments); try { const f = fincaLamina121(); const t = f && terrenoFinca123(f); if (t && h) h = h.replace('<footer class="f121-pie">', `<p class="f121-ter">Pendiente ${num(Math.round(t.pend))} % (${num(redondear(t.grados, 1))}°) · cae hacia el ${esc(t.rumbo)} · ${num(Math.round(t.zmin))} a ${num(Math.round(t.zmax))} msnm</p><footer class="f121-pie">`); } catch (e) {} return h; }; })();
-(function () { const _s = renderSuelo; renderSuelo = function () { const r = _s.apply(this, arguments); try { const h = document.getElementById('sc-cuerpo'); const ls = lotesDeFinca(scSt.fincaId).filter(l => activo(l) && polyLoteReal123(l)); if (h && ls.length) h.insertAdjacentHTML('afterbegin', `<div class="fl-sug t123-b"><b>Puntos de muestreo de suelo</b><span>La app sortea los puntos en zigzag dentro del lindero real, separando la parte alta y la baja, y los guarda con su ubicación para cada análisis.</span><div class="mp-btns" style="margin-top:8px">${ls.map(l => `<button class="btn ghost small" onclick="abrirSorteo123('${l.id}','Suelo')">${esc(l.nombre)}</button>`).join('')}</div></div>`); } catch (e) {} return r; }; })();
+(function () { const _s = renderSuelo; renderSuelo = function () { const r = _s.apply(this, arguments); try { const h = document.getElementById('sc-cuerpo'); const ls = lotesDeFinca(scSt.fincaId).filter(l => activo(l) && polyLoteReal123(l)); if (h && ls.length) h.insertAdjacentHTML('afterbegin', `<div class="fl-sug t123-b"><b>Puntos de muestreo de suelo</b><span>La app sortea los puntos al azar dentro del lindero real, separando la parte alta y la baja, y los guarda con su ubicación para cada análisis.</span><div class="mp-btns" style="margin-top:8px">${ls.map(l => `<button class="btn ghost small" onclick="abrirSorteo123('${l.id}','Suelo')">${esc(l.nombre)}</button>`).join('')}</div></div>`); } catch (e) {} return r; }; })();
 (function () { const _c = renderClima; renderClima = function () { const r = _c.apply(this, arguments); try { const h = document.getElementById('sc-cuerpo'); const f = fincas.find(x => x.id === scSt.fincaId); if (h && f) { const t = terrenoFinca123(f); const z = t ? t.zmed : n0(f.altitud); if (z) { const c = polyFinca123(f) ? centroidePol(polyFinca123(f)) : [0, 0]; const ll = llDe123(f, c[0], c[1]) || (f.geoRef ? [f.geoRef.lat, f.geoRef.lon] : null);
   h.insertAdjacentHTML('afterbegin', `<div class="card t123"><div class="title">Clima esperado por la altitud <span class="sub">${esc(f.nombre)}</span></div><div class="t123-g"><div><span>Altitud media</span><b>${num(Math.round(z))} m</b><small>${t ? esc(t.fuente) : 'dato de la finca'}</small></div><div><span>Temperatura media</span><b>${num(redondear(tempAlt123(z), 1))} °C</b><small>estimada: baja ${num(TER123.gradiente)} °C cada 100 m</small></div><div><span>De flor a cosecha</span><b>${diasFlor123(z) ? num(diasFlor123(z)) + ' días' : '—'}</b><small>unos 10 días más cada 100 m sobre 1.400 m</small></div></div>
     <div class="t123-ll"><span>Coordenadas de la finca</span><b class="mono">${fmtLL123(ll)}</b>${ll ? `<button class="btn ghost small" onclick="copiar123('${fmtLL123(ll)}')">Copiar</button>` : ''}<small>Listas para traer lluvia y temperatura gratis (IDEAM, NASA POWER u Open-Meteo) y compararlas con su pluviómetro.</small></div></div>`); } } } catch (e) {} return r; }; })();
@@ -40719,6 +40762,167 @@ function conc130(N) { const r = [['Resultado según los libros de la app (PUC)',
 (function () { const base = renderFinanzas; renderFinanzas = function () { const t = finSt.tab, mio = t === 'niif130' || t === 'ciclo130'; if (mio) finSt.tab = 'libros'; base.apply(this, arguments); if (mio) finSt.tab = t;
   try { const nav = document.getElementById('fin-tabs'); if (nav) { [['ciclo130', 'Por cosecha y pase'], ['niif130', 'Estados NIIF']].forEach(([k, txt]) => { if (!nav.querySelector(`[data-f130="${k}"]`)) { const b = document.createElement('button'); b.type = 'button'; b.dataset.f130 = k; b.textContent = txt; b.setAttribute('role', 'tab'); b.onclick = () => finTab(k); nav.appendChild(b); } });
       if (mio) { nav.querySelectorAll('button').forEach(x => { const on = x.dataset.f130 === t; x.classList.toggle('active', on); x.classList.toggle('on', on); x.setAttribute('aria-selected', on); }); (t === 'niif130' ? vistaNiif130 : vistaCiclo130)(); } } } catch (e) { dlog('✗ finanzas 130: ' + e.message, 'err'); } }; })();
+
+/* ================= v131 · Plantas reales: inventario, revisiones e historial de cada planta; muestreo siempre aleatorio =================
+   Cada planta tiene un estado vivo que sale de lo que se vio en campo: el inventario inicial (levantamiento) y cada revisión
+   surco a surco la actualizan, planta por planta. El mapa de la finca y el del lote pintan los surcos y cada planta con ese
+   estado (sana, con problema, ausente, resembrada, zoca o sin revisar). Al tocar una planta se ve su línea de tiempo: revisiones,
+   muestreos, sorteos en los que salió, submuestras de suelo tomadas en su gotera, novedades y diagnósticos.
+   Los muestreos se hacen siempre al azar: las plantas y los puntos de suelo se sortean con semilla guardada; ya no hay zigzag
+   ni "una de cada N" fija. Un muestreo solo se registra sobre plantas que salieron en un sorteo. */
+
+const EST131 = { S: { t: 'Sana', k: 'ok' }, P: { t: 'Con problema', k: 'pr' }, A: { t: 'Ausente', k: 'fa' }, M: { t: 'Muerta', k: 'fa' }, R: { t: 'Resembrada', k: 're' }, Z: { t: 'Zoca o poda', k: 'zo' }, Y: { t: 'Aplicada', k: 'ok' }, N: { t: 'No aplicada', k: 'pr' }, '': { t: 'Sin revisar', k: 'sr' } };
+const MARCA131 = { 'Faltante': 'A', 'Resiembra': 'R', 'Observación': 'P', 'Zoca': 'Z', 'Tratada': 'S' };
+let sem131 = 0;
+
+/* ---- Estado vivo de cada planta de un lote ---- */
+function recsLote131(loteId) { return (typeof recorridos !== 'undefined' ? recorridos : []).filter(r => r.loteId === loteId && r.estado === 'cerrado').slice().sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)) || String(a.cerrado || '').localeCompare(String(b.cerrado || ''))); }
+function idx131(loteId) {
+  const m = new Map();
+  recsLote131(loteId).forEach(r => { if (r.modo && r.modo !== 'estado') return; (r.surcos || []).forEach(x => { for (let i = 0; i < x.n; i++) { const e = x.e && x.e[i]; if (!e || e === '·') continue; const cod = codSurco55(r, x.s, i + 1); const a = m.get(cod);
+    m.set(cod, { e, fecha: r.fecha, rid: r.id, tipo: r.tipo, pr: x.pr && x.pr[i] ? String(x.pr[i]).split('|').filter(Boolean) : [], ob: (x.ob && x.ob[i]) || '', n: (a ? a.n : 0) + 1, primera: a ? a.primera : r.fecha }); } }); });
+  marcasPlanta.forEach(mk => { if (mk.loteId !== loteId) return; const a = m.get(mk.codigo); if (a && String(a.fecha) >= String(mk.fecha)) return; const e = MARCA131[mk.estado]; if (!e) return; m.set(mk.codigo, Object.assign({}, a || { n: 0, primera: mk.fecha, pr: [], ob: '' }, { e, fecha: mk.fecha, tipo: 'Marca en el mapa', ob: mk.obs || (a ? a.ob : '') })); });
+  return m;
+}
+function estadoPlanta131(cod) { const l = typeof loteDeCodigo32 === 'function' ? loteDeCodigo32(cod) : null; if (!l) return null; return idx131(l.id).get(cod) || null; }
+function resumenLote131(l) {
+  const g = (() => { try { return geomLote(l); } catch (e) { return null; } })(); const ix = idx131(l.id); const tot = g ? g.total : 0; const c = { S: 0, P: 0, A: 0, M: 0, R: 0, Z: 0 };
+  let rev = 0; ix.forEach((v, cod) => { if (g && g.idx && !g.idx.has(cod)) return; rev++; if (c[v.e] != null) c[v.e]++; }); const rs = recsLote131(l.id).filter(r => !r.modo || r.modo === 'estado'); const ult = rs[rs.length - 1] || null;
+  const ini = rs.find(r => r.tipo === 'Levantamiento inicial') || null; const vivas = tot ? tot - c.A - c.M : rev - c.A - c.M;
+  return { l, g, tot, rev, c, vivas, ult, ini, dias: ult ? Math.round((new Date(hoyLocal()) - new Date(ult.fecha)) / 864e5) : null, cob: tot ? rev / tot : 0, dens: g && g.ha ? vivas / g.ha : null, enCurso: (typeof recorridos !== 'undefined' ? recorridos : []).find(r => r.loteId === l.id && r.estado === 'en curso') || null };
+}
+
+/* ---- Historial completo de una planta ---- */
+function historial131(cod) {
+  cod = String(cod || '').trim().toUpperCase(); const l = typeof loteDeCodigo32 === 'function' ? loteDeCodigo32(cod) : null; const ev = [];
+  if (l && l.fechaSiembra) ev.push({ f: l.fechaSiembra, k: 'si', t: 'Siembra del lote', d: esc(l.nombre) });
+  (typeof recorridos !== 'undefined' ? recorridos : []).filter(r => l && r.loteId === l.id && r.estado === 'cerrado').forEach(r => { const pc = parseCodigo(cod); if (!pc) return; const x = (r.surcos || []).find(s => s.s === pc.i); if (!x) return; const i = pc.j - 1; if (i >= x.n) return; const e = x.e && x.e[i];
+    if (r.modo === 'medicion') return; // sus valores ya están en los muestreos
+    if (!e || e === '·') return; const pr = x.pr && x.pr[i] ? String(x.pr[i]).split('|').filter(Boolean) : [];
+    ev.push({ f: r.fecha, k: 'rv', e, t: r.modo === 'control' ? 'Control de aplicación' + (r.producto ? ' · ' + esc(r.producto) : '') : esc(r.tipo || 'Revisión'), d: `<span class="e131 ${EST131[e] ? EST131[e].k : 'sr'}">${esc((EST131[e] || EST131['']).t)}</span>${pr.length ? ' · ' + esc(pr.join(', ')) : ''}${x.ob && x.ob[i] ? ' · ' + esc(x.ob[i]) : ''}`, quien: r.responsable || '' }); });
+  const planes = (typeof planesMuestreo !== 'undefined' ? planesMuestreo : []);
+  muestreos.filter(m => m.codigo === cod).forEach(m => { const T = TIPOS_MUESTREO[m.tipo] || {}; const p = planes.find(x => x.id === m.campanaId); const rc = (typeof recorridos !== 'undefined' ? recorridos : []).find(x => x.id === m.campanaId);
+    const azar = !!(p || (rc && rc.azar131)); ev.push({ f: m.fecha, k: 'mu', t: 'Muestreo de ' + esc(String(m.tipo).toLowerCase()), d: `<b class="mono">${num(redondear(m.valor, 1))}${T.unidad === '%' ? ' %' : T.unidad ? ' ' + esc(T.unidad) : ''}</b>${m.opcion && m.opcion !== 'Ninguna' ? ' · ' + esc(m.opcion) : ''}${m.a != null && T.campos ? ' · ' + esc(T.campos[0]) + ' ' + num(m.a) + (m.b != null && T.campos[1] ? ', ' + esc(T.campos[1]) + ' ' + num(m.b) : '') : ''}${azar ? ' · <span class="a131">sorteada al azar</span>' : ''}`, quien: m.responsable || '', tipo: m.tipo, v: n0(m.valor) }); });
+  const conMu = new Set(muestreos.filter(m => m.codigo === cod).map(m => m.campanaId)); planes.forEach(p => { if (conMu.has(p.id)) return; const enP = (p.codigos || []).includes(cod) || (p.puntos || []).some(q => q.cod === cod); if (!enP) return; const suelo = /suelo/i.test(p.tipo || '');
+    let d = 'Salió en el sorteo' + (p.semilla ? ' · semilla ' + esc(String(p.semilla)) : '') + (p.responsable ? ' · ' + esc(p.responsable) : '');
+    if (suelo) { const q = (p.puntos || []).find(q => q.cod === cod); const an = (typeof suelos !== 'undefined' ? suelos : []).filter(a => a.loteId === p.loteId && String(a.fecha || '') >= String(p.fecha || '')).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)))[0];
+      d = `Submuestra de suelo de 0 a 20 cm en su gotera${q ? ' · punto ' + q.n + (q.estrato ? ', ' + esc(q.estrato.toLowerCase()) : '') : ''}${an ? ` · análisis del ${fechaCorta(an.fecha)}${an.pH != null ? ': pH ' + num(an.pH) : ''}${an.mo != null ? ', MO ' + num(an.mo) + ' %' : ''}` : ' · análisis pendiente'}`; }
+    ev.push({ f: p.fecha, k: suelo ? 'su' : 'so', t: suelo ? 'Muestreo de suelo aleatorio' : 'Sorteo de ' + esc(String(p.tipo || 'muestreo').toLowerCase()), d }); });
+  (typeof novedadesPlanta !== 'undefined' ? novedadesPlanta : []).filter(n => n.codigo === cod && !n.recorrido).forEach(n => ev.push({ f: n.fecha, k: 'nv', t: 'Novedad', d: esc([n.estado, n.obs].filter(Boolean).join(' · ') || 'Sin detalle') }));
+  try { (X32().diag || []).filter(x => x.codigo === cod).forEach(x => ev.push({ f: x.fecha, k: 'dg', t: 'Diagnóstico con IA', d: esc(x.resumen || x.titulo || x.dx || 'Ver diagnóstico') })); } catch (e) {}
+  marcasPlanta.filter(m => m.codigo === cod && !m.recorrido).forEach(m => ev.push({ f: m.fecha, k: 'mk', t: 'Marca en el mapa', d: esc(m.estado + (m.obs ? ' · ' + m.obs : '')) }));
+  return ev.sort((a, b) => String(b.f).localeCompare(String(a.f)));
+}
+const ICO131 = { si: '◦', rv: '◉', mu: '◆', so: '◇', su: '▣', nv: '•', dg: '✦', mk: '▲' };
+function lineaTiempo131(ev, max) { const L = max ? ev.slice(0, max) : ev; return L.length ? `<ol class="t131">${L.map(x => `<li class="${x.k}"><i aria-hidden="true">${ICO131[x.k] || '•'}</i><div><span>${fechaCorta(x.f)}${x.quien ? ' · ' + esc(x.quien) : ''}</span><b>${x.t}</b><p>${x.d}</p></div></li>`).join('')}</ol>` : '<p class="hint" style="margin:0">Esta planta aún no tiene revisiones ni muestreos. El inventario inicial del lote le da su primer registro.</p>'; }
+
+/* ---- Tarjeta de la planta en el mapa ---- */
+const _renderPlantaSel131 = renderPlantaSel;
+renderPlantaSel = function () {
+  _renderPlantaSel131.apply(this, arguments); const host = document.getElementById('mp-planta'); if (!host) return;
+  if (mapaSt.modo !== 'lote') { try { const ls = lotesDeFinca(mapaSt.fincaId).filter(l => activo(l)); if (!ls.length) return; const R = ls.map(resumenLote131); const tot = R.reduce((s, r) => s + r.tot, 0), rev = R.reduce((s, r) => s + r.rev, 0), viv = R.reduce((s, r) => s + r.vivas, 0);
+    host.insertAdjacentHTML('beforeend', `<div class="i131-mini"><div><span>Plantas en la finca</span><b>${num(viv)}</b><small>${tot ? num(Math.round(rev / tot * 100)) + ' % inventariadas' : 'sin diseño'}</small></div><button class="btn ghost small" onclick="abrirInventario131('${mapaSt.fincaId}')">Inventario de plantas</button></div>`); } catch (e) {} return; }
+  const cod = mapaSt.sel; if (!cod) return; const l = loteMapa(); const st = l ? idx131(l.id).get(cod) : null; const ev = historial131(cod);
+  host.querySelectorAll(':scope > .kv').forEach(e => e.remove());
+  const h = host.querySelector('.planta-code + .hint'); const nM = ev.filter(x => x.k === 'mu').length, nR = ev.filter(x => x.k === 'rv').length;
+  const bloque = `<div class="p131"><div class="p131-e ${st ? EST131[st.e].k : 'sr'}"><b>${esc(st ? EST131[st.e].t : 'Sin revisar')}</b><span>${st ? (esc(st.tipo || '') + ' · ' + fechaCorta(st.fecha)) : 'Aún no entra en un inventario'}</span></div>
+    ${st && (st.pr.length || st.ob) ? `<p class="p131-n">${esc([st.pr.join(', '), st.ob].filter(Boolean).join(' · '))}</p>` : ''}
+    <div class="p131-k"><div><b>${num(nR)}</b><span>${nR === 1 ? 'revisión' : 'revisiones'}</span></div><div><b>${num(nM)}</b><span>${nM === 1 ? 'muestreo' : 'muestreos'}</span></div><div><b>${num(ev.filter(x => x.k === 'su').length)}</b><span>suelo</span></div></div>
+    <div class="sec-label" style="margin-top:12px;">Historial</div>${lineaTiempo131(ev, 4)}
+    <div class="p131-b"><button class="btn ghost small" onclick="abrirHistorial131('${cod}')">Historial completo</button><button class="btn ghost small" onclick="fichaPlanta32('${cod}')">Ficha y QR</button></div></div>`;
+  if (h) h.insertAdjacentHTML('afterend', bloque); else host.insertAdjacentHTML('afterbegin', bloque);
+  const btn = [...host.querySelectorAll('button')].find(b => /Registrar muestreo/.test(b.textContent)); if (btn) { const p = planActivo(); const enPlan = p && p.loteId === (l && l.id) && ((p.codigos || []).includes(cod));
+    if (enPlan) btn.textContent = 'Registrar el muestreo de esta planta'; else { btn.textContent = 'Sortear un muestreo del lote'; btn.setAttribute('onclick', `abrirSorteo123('${l ? l.id : ''}')`); btn.insertAdjacentHTML('beforebegin', '<p class="hint" style="margin:10px 0 0">Los muestreos se hacen sobre plantas sorteadas al azar. Esta planta no salió en el sorteo activo.</p>'); } }
+};
+
+/* ---- Historial completo (modal) ---- */
+function spark131(vals) { if (vals.length < 2) return ''; const mx = Math.max(...vals), mn = Math.min(...vals), W = 140, H = 34; const pts = vals.map((v, i) => [i / (vals.length - 1) * W, H - 3 - (mx === mn ? 0.5 : (v - mn) / (mx - mn)) * (H - 6)]);
+  return `<svg viewBox="0 0 ${W} ${H}" class="sp131" aria-hidden="true"><polyline points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}"/><circle cx="${pts[pts.length - 1][0].toFixed(1)}" cy="${pts[pts.length - 1][1].toFixed(1)}" r="2.6"/></svg>`; }
+function abrirHistorial131(cod) {
+  cod = String(cod || '').trim().toUpperCase(); const l = loteDeCodigo32(cod); if (!l) { toast('No existe la planta ' + cod, 'err'); return; } const g = geomLote(l), pc = parseCodigo(cod); const st = idx131(l.id).get(cod); const ev = historial131(cod);
+  const porTipo = {}; ev.filter(x => x.k === 'mu').slice().reverse().forEach(x => { (porTipo[x.tipo] = porTipo[x.tipo] || []).push(x.v); });
+  let vid = null; try { vid = variedadDePlanta(l, g, pc); } catch (e) {} const edad = l.fechaSiembra ? (new Date(hoyLocal()) - new Date(l.fechaSiembra)) / 864e5 / 365.25 : null; const z = g && g.terreno ? (() => { const p = g.idx.get(cod); return p ? g.terreno.z(p.x, p.y) : null; })() : null;
+  const filtros = [['', 'Todo'], ['rv', 'Revisiones'], ['mu', 'Muestreos'], ['su', 'Suelo'], ['so', 'Sorteos'], ['nv', 'Novedades']].filter(([k]) => !k || ev.some(x => x.k === k));
+  openModal(`<div class="h131"><header><div><span class="n130-k">Historia de la planta</span><h3 class="mono">${esc(cod)}</h3><small>${esc(l.nombre)} · surco ${pc.i} · planta ${pc.j}${z != null ? ' · ' + num(Math.round(z)) + ' msnm' : ''}</small></div>
+      <div class="p131-e ${st ? EST131[st.e].k : 'sr'}"><b>${esc(st ? EST131[st.e].t : 'Sin revisar')}</b><span>${st ? fechaCorta(st.fecha) + ' · ' + num(st.n) + (st.n === 1 ? ' revisión' : ' revisiones') : 'sin inventario'}</span></div></header>
+    <div class="c130-kpi h131-k"><div><span>Variedad</span><b>${esc(vid ? nombreVariedad(vid) : '—')}</b></div><div><span>Edad</span><b>${edad != null ? num(redondear(edad, 1)) + ' años' : '—'}</b></div><div><span>En inventario desde</span><b>${st ? fechaCorta(st.primera) : '—'}</b></div><div><span>Muestreos al azar</span><b>${num(ev.filter(x => x.k === 'mu').length)}</b></div></div>
+    ${Object.keys(porTipo).length ? `<div class="h131-s">${Object.entries(porTipo).map(([t, v]) => `<div><span>${esc(t)}</span><b class="mono">${num(redondear(v[v.length - 1], 1))}${(TIPOS_MUESTREO[t] || {}).unidad === '%' ? ' %' : ''}</b>${spark131(v)}<small>${v.length} ${v.length === 1 ? 'medición' : 'mediciones'}</small></div>`).join('')}</div>` : ''}
+    <div class="cs-tabs h131-f" role="tablist">${filtros.map(([k, t], i) => `<button role="tab" class="${i ? '' : 'on'}" onclick="filtro131(this,'${k}')">${t}</button>`).join('')}</div>
+    <div id="h131-t">${lineaTiempo131(ev)}</div>
+    <div class="modal-actions"><button class="btn ghost" onclick="fichaPlanta32('${cod}')">Ficha y QR</button><button class="btn primary" onclick="closeModal()">Listo</button></div></div>`, true);
+}
+function filtro131(b, k) { b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('#h131-t .t131 li').forEach(li => { li.hidden = !!k && !li.classList.contains(k); }); }
+
+/* ---- Inventario de plantas por finca y lote ---- */
+function abrirInventario131(fincaId) {
+  const fid = fincaId || (mapaSt && mapaSt.fincaId) || (fincas[0] || {}).id; const f = fincas.find(x => x.id === fid) || {}; const ls = lotesDeFinca(fid).filter(l => activo(l)); const R = ls.map(resumenLote131);
+  const T = { tot: 0, rev: 0, viv: 0, S: 0, P: 0, A: 0, R: 0, Z: 0 }; R.forEach(r => { T.tot += r.tot; T.rev += r.rev; T.viv += r.vivas; T.S += r.c.S; T.P += r.c.P; T.A += r.c.A + r.c.M; T.R += r.c.R; T.Z += r.c.Z; });
+  const barra = r => { const t = r.tot || r.rev || 1; const seg = [['ok', r.c.S], ['pr', r.c.P], ['fa', r.c.A + r.c.M], ['re', r.c.R], ['zo', r.c.Z], ['sr', Math.max(0, r.tot - r.rev)]]; return `<div class="i131-b">${seg.filter(s => s[1] > 0).map(([k, n]) => `<u class="${k}" style="flex:${n}" title="${(EST131[{ ok: 'S', pr: 'P', fa: 'A', re: 'R', zo: 'Z', sr: '' }[k]] || {}).t}: ${num(n)}"></u>`).join('')}</div>`; };
+  openModal(`<div class="i131"><header class="n130-h"><div><span class="n130-k">Inventario de plantas</span><h3>${esc(f.nombre || 'Finca')}</h3><small>Cada planta con su estado del último recorrido. El inventario inicial se hace una vez por lote; las revisiones lo mantienen al día.</small></div></header>
+    <div class="c130-kpi"><div><span>Plantas vivas</span><b>${num(T.viv)}</b><small>${T.tot ? 'de ' + num(T.tot) + ' sitios del diseño' : ''}</small></div><div><span>Inventariadas</span><b>${T.tot ? num(Math.round(T.rev / T.tot * 100)) + ' %' : num(T.rev)}</b><small>${num(T.rev)} plantas vistas en campo</small></div><div><span>Con problema</span><b>${num(T.P)}</b></div><div><span>Ausentes o muertas</span><b>${num(T.A)}</b><small>${T.tot ? num(redondear(T.A / T.tot * 100, 1)) + ' % de fallas' : ''}</small></div><div><span>Resembradas</span><b>${num(T.R)}</b></div></div>
+    <div class="i131-ley">${[['ok', 'Sana'], ['pr', 'Con problema'], ['fa', 'Ausente o muerta'], ['re', 'Resembrada'], ['zo', 'Zoca o poda'], ['sr', 'Sin revisar']].map(([k, t]) => `<span><u class="${k}"></u>${t}</span>`).join('')}</div>
+    <div class="c130-tw"><table class="c130-t i131-t"><thead><tr><th>Lote</th><th>Estado de las plantas</th><th class="num">Vivas</th><th class="num">Plantas/ha</th><th>Inventario inicial</th><th>Última revisión</th><th></th></tr></thead><tbody>
+    ${R.map(r => `<tr><td><b>${esc(r.l.nombre)}</b><small>${r.g ? num(redondear(r.g.ha, 2)) + ' ha · ' + num(r.g.nS) + ' surcos' : 'sin diseño de siembra'}</small></td><td>${barra(r)}<small>${num(r.rev)} de ${num(r.tot)} revisadas · ${num(r.c.P)} con problema · ${num(r.c.A + r.c.M)} faltan</small></td><td class="num"><b>${num(r.vivas)}</b></td><td class="num">${r.dens != null ? num(Math.round(r.dens)) : '—'}</td>
+      <td>${r.ini ? fechaCorta(r.ini.fecha) + (r.ini.responsable ? '<small>' + esc(r.ini.responsable) + '</small>' : '') : '<span class="e131 pr">Pendiente</span>'}</td><td>${r.ult ? fechaCorta(r.ult.fecha) + '<small>' + esc(r.ult.tipo) + ' · hace ' + num(r.dias) + ' días</small>' : '—'}</td>
+      <td>${r.enCurso ? `<button class="btn ghost small" onclick="closeModal();abrirRecorrido55('${r.enCurso.id}')">Seguir recorrido</button>` : `<button class="btn ${r.ini ? 'ghost' : 'primary'} small" onclick="closeModal();inventarioLote131('${r.l.id}','${r.ini ? 'Verificación periódica' : 'Levantamiento inicial'}')">${r.ini ? 'Nueva revisión' : 'Hacer inventario'}</button>`}</td></tr>`).join('')}</tbody></table></div>
+    <p class="c130-n">El recorrido va surco por surco, planta por planta, con el código de cada una. Al terminarlo, cada planta queda con su estado y su historial, y el mapa se actualiza. Las plantas que no se marquen conservan su estado anterior.</p>
+    <div class="modal-actions"><button class="btn ghost" onclick="closeModal();mapaCapa131()">Ver en el mapa</button><button class="btn primary" onclick="closeModal()">Listo</button></div></div>`, true);
+}
+function mapaCapa131() { try { ir('mapa'); } catch (e) {} mapaCapa('plantas'); }
+function inventarioLote131(loteId, tipo) { nuevoRecorrido55(loteId); setTimeout(() => { const t = document.getElementById('r55-t'); if (t) t.value = tipo; const m = document.getElementById('r55-m'); if (m) { m.value = 'estado'; try { modo55(); } catch (e) {} } }, 0); }
+
+/* ---- Mapa: capa "Plantas" y plantas reales en la vista de la finca ---- */
+if (!CAPAS.some(c => c[0] === 'plantas')) CAPAS.splice(1, 0, ['plantas', 'Plantas']);
+const _defCapa131 = defCapa; defCapa = function (capa) { if (capa === 'plantas') return null; return _defCapa131.apply(this, arguments); };
+function colorEst131(pal, e) { const k = (EST131[e] || EST131['']).k; return { ok: pal.good || pal.planta, pr: pal.warn, fa: pal.danger, re: pal.info, zo: pal.s3 || pal.suave, sr: pal.suave }[k]; }
+function plantasFinca131(ctx, l, g, V, pal, opts) {
+  if (!g || !g.plantas) return; if (g.ds * V.k < 1.6) return; const r = Math.max(0.75, Math.min(g.ds, g.dp) * V.k * 0.3); const capa = opts && opts.capa; const ix = capa === 'plantas' ? idx131(l.id) : null; const fm = new Set(); if (!ix) marcasPlanta.forEach(m => { if (m.loteId === l.id && m.estado === 'Faltante') fm.add(m.codigo); });
+  ctx.save(); for (const p of g.plantas) { const s = V.aPantalla(p.x, p.y); const st = ix ? ix.get(p.cod) : null; const e = st ? st.e : (fm.has(p.cod) ? 'A' : null);
+    if (e === 'A' || e === 'M') { ctx.globalAlpha = 0.9; ctx.strokeStyle = pal.danger; ctx.lineWidth = 1; const q = Math.max(1.2, r); ctx.beginPath(); ctx.moveTo(s[0] - q, s[1] - q); ctx.lineTo(s[0] + q, s[1] + q); ctx.moveTo(s[0] + q, s[1] - q); ctx.lineTo(s[0] - q, s[1] + q); ctx.stroke(); continue; }
+    ctx.globalAlpha = ix ? (st ? 0.95 : 0.35) : 0.7; ctx.fillStyle = ix ? colorEst131(pal, st ? st.e : '') : pal.planta; if (r < 1.1) ctx.fillRect(s[0] - r, s[1] - r, r * 2, r * 2); else { ctx.beginPath(); ctx.arc(s[0], s[1], r, 0, Math.PI * 2); ctx.fill(); } }
+  ctx.restore();
+}
+const _dibujarLote131 = dibujarLote;
+dibujarLote = function (ctx, W, H, l, g, pal, vista, opts) {
+  opts = opts || {}; if (opts.capa !== 'plantas') return _dibujarLote131.apply(this, arguments);
+  const R = _dibujarLote131.call(this, ctx, W, H, l, g, pal, vista, Object.assign({}, opts, { capa: 'estructura' })); if (!R || !g || !g.plantas) return R;
+  const ix = idx131(l.id); const k = R.k; const r = Math.max(1, Math.min(g.ds, g.dp) * k * 0.3);
+  ctx.save(); trazarPoligono(ctx, g.poly, { aPantalla: R.aPantalla }); ctx.clip();
+  for (const p of g.plantas) { const s = R.aPantalla(p.x, p.y); if (s[0] < -10 || s[1] < -10 || s[0] > W + 10 || s[1] > H + 10) continue; const st = ix.get(p.cod); const e = st ? st.e : '';
+    if (e === 'A' || e === 'M') { ctx.globalAlpha = 1; ctx.fillStyle = pal.lote; ctx.beginPath(); ctx.arc(s[0], s[1], r + 0.6, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = pal.danger; ctx.lineWidth = 1.4; const q = Math.max(r, 2.2); ctx.beginPath(); ctx.moveTo(s[0] - q, s[1] - q); ctx.lineTo(s[0] + q, s[1] + q); ctx.moveTo(s[0] + q, s[1] - q); ctx.lineTo(s[0] - q, s[1] + q); ctx.stroke(); continue; }
+    ctx.globalAlpha = st ? 1 : 0.4; ctx.fillStyle = colorEst131(pal, e); ctx.beginPath(); ctx.arc(s[0], s[1], st ? r : r * 0.8, 0, Math.PI * 2); ctx.fill();
+    if (e === 'R' && r >= 2) { ctx.globalAlpha = 1; ctx.strokeStyle = pal.info; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(s[0], s[1], r + 2.2, 0, Math.PI * 2); ctx.stroke(); } }
+  ctx.restore();
+  [[opts.hover, 1.5, 0.6], [opts.sel, 2.5, 1]].forEach(([cod, lw, a]) => { const p = cod && g.idx.get(cod); if (!p) return; const s = R.aPantalla(p.x, p.y); ctx.save(); ctx.globalAlpha = a; ctx.lineWidth = lw; ctx.strokeStyle = pal.texto; ctx.beginPath(); ctx.arc(s[0], s[1], Math.max(7, r * 2.6), 0, Math.PI * 2); ctx.stroke(); ctx.restore(); });
+  return R;
+};
+function leyendaPlantas131() { return `<div class="i131-ley m">${[['ok', 'Sana'], ['pr', 'Con problema'], ['fa', 'Ausente o muerta'], ['re', 'Resembrada'], ['zo', 'Zoca'], ['sr', 'Sin revisar']].map(([k, t]) => `<span><u class="${k}"></u>${t}</span>`).join('')}<button class="link" onclick="abrirInventario131()">Inventario</button></div>`; }
+const _renderMapa131 = renderMapa;
+renderMapa = function () { const r = _renderMapa131.apply(this, arguments); try { const c = document.getElementById('mp-capas'); const old = document.getElementById('i131-ley'); if (mapaSt.capa === 'plantas') { if (c && !old) c.insertAdjacentHTML('afterend', `<div id="i131-ley">${leyendaPlantas131()}</div>`); } else if (old) old.remove(); } catch (e) {} return r; };
+
+/* ---- Muestreo siempre aleatorio ---- */
+TIPOS123['Suelo'].patron = 'aleatorio';
+const _sortear131 = sortear123; sortear123 = function (l, o) { return _sortear131.call(this, l, Object.assign({}, o, { patron: 'aleatorio' })); };
+function muestra55(r, i, x) {   // nuevos recorridos de medición: plantas sorteadas al azar con la semilla del recorrido
+  if (r.azar131) { if ((r.cada || 1) <= 1) return true; const s = x ? x.s : 0; let h = (r.azar131 ^ Math.imul(s + 1, 0x9E3779B1) ^ Math.imul(i + 1, 0x85EBCA6B)) >>> 0; h = Math.imul(h ^ (h >>> 16), 0x7FEB352D) >>> 0; h = Math.imul(h ^ (h >>> 15), 0x846CA68B) >>> 0; h = (h ^ (h >>> 16)) >>> 0; return h / 4294967296 < 1 / r.cada; }
+  return (r.cada || 1) <= 1 || i % r.cada === 0;
+}
+const _crearRec131 = crearRecorrido55; crearRecorrido55 = function () { const n0r = recorridos.length; _crearRec131.apply(this, arguments); const r = recorridos[recorridos.length - 1]; if (recorridos.length > n0r && r && r.modo === 'medicion') { r.azar131 = ((Math.random() * 4294967295) >>> 0) || 1; guardarEstado(); try { abrirRecorrido55(r.id); } catch (e) {} } };
+const _modo131 = modo55; modo55 = function () { _modo131.apply(this, arguments); const h = document.getElementById('r55-mh'); const m = (document.getElementById('r55-m') || {}).value || ''; if (h && m.startsWith('med:')) h.textContent += ' Las plantas a medir se sortean al azar; en promedio, una de cada N.'; };
+const _abrirRegMu131 = abrirRegistroMuestreo;
+abrirRegistroMuestreo = function (codigo) { const l = loteMapa(); const p = planActivo(); const ok = p && l && p.loteId === l.id && (!codigo || (p.codigos || []).includes(codigo)); if (ok) return _abrirRegMu131.apply(this, arguments);
+  toast(codigo ? 'Esta planta no salió en el sorteo. Los muestreos se hacen sobre plantas sorteadas al azar.' : 'Primero se sortean las plantas del muestreo, al azar.', 'info'); try { abrirSorteo123(l ? l.id : '', TIPOS_MUESTREO[mapaSt.capa] ? Object.keys(TIPOS123).find(k => TIPOS123[k].app === mapaSt.capa) : undefined); } catch (e) {} };
+
+/* ---- Maqueta 3D: las plantas ausentes o muertas no se dibujan, y la capa Plantas colorea cada árbol con su estado ---- */
+function firma131() { const rs = (typeof recorridos !== 'undefined' ? recorridos : []).filter(r => r.estado === 'cerrado'); return rs.length + '|' + rs.reduce((m, r) => String(r.cerrado || '') > m ? String(r.cerrado || '') : m, '') + '|' + marcasPlanta.length; }
+const COL3D131 = { ok: '#4FAE6A', pr: '#E3A13B', fa: '#D9553F', re: '#5AA7D6', zo: '#C29A5E', sr: '#5E6B60' };
+(function () { const _k = nb113Claves; nb113Claves = function (f) { const k = _k.apply(this, arguments); try { k.geo = String(hashTxt(k.geo + '|p131' + firma131())); } catch (e) {} return k; }; })();
+(function () { const _p = nb113Plantas; nb113Plantas = function (dist) { const out = _p.apply(this, arguments); try { const ix = new Map(); return out.filter(p => { if (!ix.has(p.lid)) ix.set(p.lid, idx131(p.lid)); const st = ix.get(p.lid).get(p.cod); return !(st && (st.e === 'A' || st.e === 'M')); }); } catch (e) { return out; } }; })();
+(function () { const _c = nb113ColorPlantas; nb113ColorPlantas = function () { if (mapaSt.capa !== 'plantas') return _c.apply(this, arguments);
+  const gl = NB113.gl, D = NB113.datos; if (!gl || !D || !D.plantas) return; const k = ['p131', mapaSt.modo, mapaSt.loteId, mapaSt.sel, firma131()].join('|'); if (k === NB113.claveCol) return; NB113.claveCol = k;
+  const ix = new Map(); D.dist.lotes.forEach(l => ix.set(l.id, idx131(l.id)));
+  gl.colorPlantas(p => { if (p.cod === mapaSt.sel) return '#E0442A'; const st = (ix.get(p.lid) || new Map()).get(p.cod); return COL3D131[st ? (EST131[st.e] || EST131['']).k : 'sr']; });
+  gl.selPlanta(mapaSt.sel || null); }; })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {

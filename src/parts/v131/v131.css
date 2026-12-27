@@ -1,0 +1,42 @@
+/* v131 · Plantas reales, inventario e historial; muestreo aleatorio */
+.e131{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid currentColor;line-height:1.5}
+.e131.ok,.p131-e.ok{color:var(--good)}.e131.pr,.p131-e.pr{color:var(--warn)}.e131.fa,.p131-e.fa{color:var(--danger)}.e131.re,.p131-e.re{color:var(--info)}.e131.zo,.p131-e.zo{color:var(--s3,#b8935a)}.e131.sr,.p131-e.sr{color:var(--text-faint)}
+.a131{color:var(--accent);font-weight:600;font-size:12px}
+.p131{display:flex;flex-direction:column;gap:8px;margin:4px 0 6px}
+.p131-e{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;border:1px solid currentColor;background:color-mix(in srgb,currentColor 7%,transparent)}
+.p131-e b{font-size:14.5px}.p131-e span{font-size:12px;color:var(--text-soft)}
+.p131-n{margin:0;font-size:12.5px;color:var(--text-soft);line-height:1.45}
+.p131-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.p131-k>div{padding:8px 6px;border-radius:10px;background:var(--surface-2);text-align:center;display:flex;flex-direction:column}
+.p131-k b{font-size:16px;font-variant-numeric:tabular-nums}.p131-k span{font-size:11px;color:var(--text-faint)}
+.p131-b{display:flex;gap:6px;flex-wrap:wrap}.p131-b .btn{flex:1}
+.t131{list-style:none;margin:0;padding:0 0 0 4px;display:flex;flex-direction:column}
+.t131 li{display:grid;grid-template-columns:22px 1fr;gap:8px;position:relative;padding-bottom:12px}
+.t131 li:not(:last-child)::before{content:"";position:absolute;left:10px;top:20px;bottom:0;width:1px;background:var(--border)}
+.t131 i{font-style:normal;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-soft)}
+.t131 li.mu i{color:var(--accent);border-color:var(--accent)}.t131 li.su i{color:var(--s3,#b8935a);border-color:var(--s3,#b8935a)}.t131 li.rv i{color:var(--good);border-color:var(--good)}.t131 li.dg i{color:var(--info);border-color:var(--info)}
+.t131 span{font-size:11.5px;color:var(--text-faint);display:block}.t131 li>div>b{font-size:13.5px;display:block;margin-top:1px}.t131 p b{font-size:13px}.t131 p{margin:2px 0 0;font-size:12.5px;color:var(--text-soft);line-height:1.45}
+.h131{display:flex;flex-direction:column;gap:14px}.h131 header{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}.h131 h3{margin:2px 0;font-size:22px;letter-spacing:.02em}.h131 header small{color:var(--text-faint)}
+.h131 header .p131-e{min-width:170px}
+.h131-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.h131-s>div{padding:10px 12px;border-radius:14px;border:1px solid var(--border);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;column-gap:8px}
+.h131-s span{font-size:12px;color:var(--text-faint)}.h131-s b{font-size:18px;grid-column:1}.h131-s small{font-size:11px;color:var(--text-faint);grid-column:1}.sp131{grid-column:2;grid-row:1/4;width:110px;height:40px;align-self:center}
+.sp131 polyline{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.sp131 circle{fill:var(--accent)}
+.h131-f{flex-wrap:wrap}
+#h131-t{max-height:min(46vh,460px);overflow:auto;padding-right:4px}
+.i131{display:flex;flex-direction:column;gap:14px}
+#modal-box.wide:has(.i131),#modal-box.wide:has(.h131){width:min(1040px,96vw)}
+.i131-ley{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text-soft);align-items:center}.i131-ley span{display:inline-flex;align-items:center;gap:6px}
+.i131-ley u,.i131-b u{display:inline-block;text-decoration:none}.i131-ley u{width:10px;height:10px;border-radius:50%}
+.i131-ley.m{margin:8px 0 2px}.i131-ley .link{margin-left:auto}
+.i131-ley u.ok,.i131-b u.ok{background:var(--good)}.i131-ley u.pr,.i131-b u.pr{background:var(--warn)}.i131-ley u.fa,.i131-b u.fa{background:var(--danger)}.i131-ley u.re,.i131-b u.re{background:var(--info)}.i131-ley u.zo,.i131-b u.zo{background:var(--s3,#b8935a)}.i131-ley u.sr,.i131-b u.sr{background:var(--border-strong)}
+.i131-b{display:flex;height:9px;border-radius:999px;overflow:hidden;min-width:180px;gap:1px;background:var(--surface-2)}.i131-b u{height:100%}
+.i131-t td small{display:block}
+.i131-mini{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}.i131-mini>div{display:flex;flex-direction:column}.i131-mini span{font-size:11.5px;color:var(--text-faint)}.i131-mini b{font-size:18px;font-variant-numeric:tabular-nums}.i131-mini small{font-size:11.5px;color:var(--text-soft)}
+@media (max-width:640px){
+ .i131 .c130-kpi,.h131 .c130-kpi{grid-template-columns:1fr 1fr;gap:8px}.i131 .c130-kpi>div,.h131 .c130-kpi>div{padding:10px 12px}.i131 .c130-kpi b,.h131 .c130-kpi b{font-size:17px}.i131 .c130-kpi small{font-size:11.5px;color:var(--text-faint)}
+ .i131 .c130-kpi>div:first-child{grid-column:1/-1}
+ .h131-s{grid-template-columns:1fr 1fr;gap:8px}.h131-s>div{grid-template-columns:1fr;padding:10px}.sp131{grid-column:1;grid-row:auto;width:100%;height:28px;margin-top:4px}
+ .i131-t thead{display:none}.i131-t,.i131-t tbody{display:block}.i131-t tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--border)}
+ .i131-t td{border:0!important;padding:0!important;text-align:left!important}.i131-t td:nth-child(2){grid-column:1/-1}.i131-t td:nth-child(3)::before{content:"Vivas ";font-weight:400;color:var(--text-faint);font-size:12px}.i131-t td:nth-child(4)::before{content:"Plantas/ha ";color:var(--text-faint);font-size:12px}
+ .i131-t td:nth-child(5)::before{content:"Inventario inicial";display:block;color:var(--text-faint);font-size:11.5px}.i131-t td:nth-child(6)::before{content:"Última revisión";display:block;color:var(--text-faint);font-size:11.5px}.i131-t td:last-child{grid-column:1/-1}.i131-t td:last-child .btn{width:100%}
+ .h131 header .p131-e{min-width:0;width:100%}
+}
