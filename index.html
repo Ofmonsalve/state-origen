@@ -6637,6 +6637,108 @@ html.mq136-on,html.mq136-on body{overflow:hidden}
 @media (max-width:640px){.pl142-fil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.pl142-fil::-webkit-scrollbar{display:none}.pl142-fil button{flex:0 0 auto}}
 @media (max-width:700px){.fi142 table.dtable{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}}
 
+/* v143 · orden de trabajo por pasos */
+#modal-box.ot143-box{max-width:1180px !important;width:min(1180px,97vw) !important;padding:0 !important;overflow:hidden}
+.ot143{display:flex;flex-direction:column;height:min(86vh,900px)}
+#modal-box.ot143-box{max-height:94vh !important}
+.ot143-h{display:flex;justify-content:space-between;gap:12px;padding:18px 24px 12px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent 60%)}
+.ot143-num{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.ot143-h h2{margin:4px 0 2px;font-size:26px !important;line-height:1.15}.ot143-h p{margin:0;font-size:13px;color:var(--text-soft)}
+.ot143-s{display:flex;gap:4px;padding:0 20px 12px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border)}.ot143-s::-webkit-scrollbar{display:none}
+.ot143-s button{all:unset;box-sizing:border-box;flex:1 0 auto;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text-faint);position:relative}
+.ot143-s button i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;border:1.5px solid var(--border);flex:0 0 auto}
+.ot143-s button.ok{color:var(--text-soft)}.ot143-s button.ok i{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:transparent;color:var(--accent)}
+.ot143-s button.on{color:var(--text);background:var(--surface-2,rgba(255,255,255,.04))}.ot143-s button.on i{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#1b1a12)}
+.ot143-s button em{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--danger)}
+.ot143-b{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:0}
+.ot143-c{overflow:auto;padding:20px 24px 26px;display:flex;flex-direction:column;gap:12px}
+.ot143-l{overflow:auto;border-left:1px solid var(--border);padding:18px;display:flex;flex-direction:column;gap:14px;background:var(--surface-2,rgba(255,255,255,.025))}
+.ot143-ti h3{margin:0 0 4px;font-size:20px !important}.ot143-ti p{margin:0;color:var(--text-soft);font-size:13.5px;line-height:1.5;max-width:64ch}
+.ot143-f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;border-top:1px solid var(--border)}
+.ot143-ft{display:none;flex-direction:column}.ot143-ft b{font-size:17px;font-variant-numeric:tabular-nums}.ot143-ft span{font-size:11.5px;color:var(--text-soft)}.ot143-ft em{font-style:normal;color:var(--danger)}
+.ot143-fb{display:flex;gap:8px;margin-left:auto}
+/* resumen */
+.ot143-lt{display:flex;flex-direction:column;gap:2px}.ot143-lt small,.ot143-lb small{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);font-weight:700}
+.ot143-lt b{font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}.ot143-lt span{font-size:12px;color:var(--text-soft)}
+.ot143-bar{display:flex;height:8px;border-radius:5px;overflow:hidden;gap:2px}.ot143-bar i{display:block;min-width:4px}
+.ot143-lk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--text-soft)}.ot143-lk li{display:flex;align-items:center;gap:8px}.ot143-lk li i{width:9px;height:9px;border-radius:3px}.ot143-lk b{margin-left:auto;color:var(--text);font-variant-numeric:tabular-nums}
+.ot143-lg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ot143-lg div{padding:10px;border-radius:12px;border:1px solid var(--border);display:flex;flex-direction:column}.ot143-lg small{font-size:11px;color:var(--text-faint)}.ot143-lg b{font-size:18px;font-variant-numeric:tabular-nums}
+.ot143-av{display:flex;align-items:center;flex-wrap:wrap;gap:4px}.ot143-av .av32{margin-right:-6px;box-shadow:0 0 0 2px var(--surface-1,#101814)}.ot143-av span{margin-left:12px;font-size:12px;color:var(--text-soft)}
+.ot143-lb{display:flex;flex-direction:column;gap:4px}.ot143-lb div{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--border)}.ot143-lb .ok b{color:var(--ok,#6fbf8a)}.ot143-lb div:not(.ok) b{color:var(--danger)}
+.ot143-al{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.ot143-al li{font-size:12.5px;line-height:1.4;padding:8px 10px 8px 12px;border-radius:10px;border-left:3px solid var(--warn,#e0b25a);background:color-mix(in srgb,var(--warn,#e0b25a) 8%,transparent)}.ot143-al li.mal{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 8%,transparent)}
+.ot143-al.big li{font-size:13.5px}.ot143-okk{margin:0;font-size:13px;color:var(--ok,#6fbf8a);font-weight:600}
+/* 1 labor */
+.ot143-plan{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--border))}.ot143-plan small{width:100%;font-size:11.5px;color:var(--accent);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.ot143-plan button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;padding:8px 12px;border-radius:12px;border:1px solid var(--border)}.ot143-plan button span{font-size:11.5px;color:var(--text-soft)}.ot143-plan button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.ot143-bus{display:flex;flex-direction:column;gap:8px}.ot143-bus .pl142-fil{margin:0}
+.ot143-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ot143-pl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;border:1px solid var(--border);background:var(--surface-2,rgba(255,255,255,.03));transition:border-color .15s,transform .15s}
+.ot143-pl:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--border))}.ot143-pl.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.ot143-pl header{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}.ot143-pl header em{font-style:normal;color:var(--text-faint);font-family:var(--mono,monospace);letter-spacing:0}
+.ot143-pl > b{font-size:14.5px;line-height:1.3}.ot143-pl > small{font-size:12px;color:var(--text-soft)}
+.ot143-plk{display:flex;gap:12px;margin-top:6px;padding-top:8px;border-top:1px solid var(--border)}.ot143-plk span{display:flex;flex-direction:column;font-size:10.5px;color:var(--text-faint)}.ot143-plk b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+.ot143-pl > i{font-style:normal;font-size:11.5px;margin-top:4px}.ot143-pl > i.ok{color:var(--ok,#6fbf8a)}.ot143-pl > i.mal{color:var(--danger)}
+.ot143-pl.man{cursor:default;border-style:dashed}.ot143-pl.man select{margin-top:8px}
+/* 2 lote */
+.ot143-lotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.ot143-lotes button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:16px;border:1px solid var(--border)}
+.ot143-lotes button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.ot143-lotes button > b{font-size:15px}.ot143-lotes button > small{font-size:11.5px;color:var(--text-faint)}.ot143-lotes button div{display:flex;gap:12px;margin:6px 0 2px;font-size:12px;color:var(--text-soft)}.ot143-lotes button div b{color:var(--text);font-variant-numeric:tabular-nums}.ot143-lotes button i{font-style:normal;font-size:11.5px;color:var(--text-faint)}
+.ot143-g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ot143-area{display:flex;gap:8px;align-items:center}.ot143-area input{max-width:120px;font-size:18px !important;font-variant-numeric:tabular-nums}.ot143-area span{font-size:12.5px;color:var(--text-soft)}
+.ot143-c input[type=range]{width:100%;accent-color:var(--accent);margin-top:10px}
+.ot143-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ot143-seg button{all:unset;box-sizing:border-box;text-align:center;cursor:pointer;padding:9px;border-radius:12px;border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--text-soft)}
+.ot143-seg button.on{color:var(--text);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}.ot143-seg button.on.alta{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,transparent)}
+.ot143-nota{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--c1,#6aa) 10%,transparent);font-size:12.5px}.ot143-nota b{width:100%;font-size:13px}.ot143-nota span{padding:4px 10px;border-radius:999px;border:1px solid var(--border)}
+/* 3 cuadrilla */
+.ot143-k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ot143-k3 > div{padding:12px;border-radius:14px;border:1px solid var(--border);display:flex;flex-direction:column;gap:6px}.ot143-k3 small{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.06em;font-weight:700}.ot143-k3 > div > b{font-size:22px;font-variant-numeric:tabular-nums}.ot143-k3 > div > span{font-size:12px;color:var(--text-soft)}
+.ot143-num{display:flex;align-items:center;gap:6px}.ot143-num button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:10px;border:1px solid var(--border);display:grid;place-items:center;font-size:18px}.ot143-num input{text-align:center;font-size:18px !important;font-variant-numeric:tabular-nums;max-width:80px}
+.ot143-roles{display:flex;flex-wrap:wrap;gap:6px}.ot143-roles span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--surface-2,rgba(255,255,255,.04))}
+.ot143-per{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.ot143-per button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--border);position:relative}
+.ot143-per button span{display:flex;flex-direction:column;min-width:0}.ot143-per button span b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ot143-per button small{font-size:11.5px;color:var(--text-faint)}
+.ot143-per button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}.ot143-per button em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink,#1b1a12)}.ot143-per button > i{margin-left:auto;font-style:normal;color:var(--accent);font-weight:700}
+/* 4 insumos */
+.ot143-in{padding:14px;border-radius:16px;border:1px solid var(--border);display:flex;flex-direction:column;gap:10px}.ot143-in.ok{border-left:3px solid var(--ok,#6fbf8a)}.ot143-in.parcial,.ot143-in.falta{border-left:3px solid var(--danger)}.ot143-in.sin{border-left:3px solid var(--warn,#e0b25a)}
+.ot143-inh{display:flex;justify-content:space-between;gap:8px}.ot143-inh > div{display:flex;flex-direction:column}.ot143-inh b{font-size:15px}.ot143-inh small{font-size:11.5px;color:var(--text-faint)}.ot143-inh .rm{all:unset;cursor:pointer;color:var(--text-faint)}
+.ot143-inr{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.ot143-inr label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--text-faint)}.ot143-inr label span{display:flex;align-items:center;gap:6px;color:var(--text-soft)}.ot143-inr input{font-variant-numeric:tabular-nums}
+.ot143-inv{display:flex;flex-direction:column;text-align:right}.ot143-inv small{font-size:11px;color:var(--text-faint)}.ot143-inv b{font-size:16px;font-variant-numeric:tabular-nums}
+.ot143-st{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--text-soft)}.ot143-sb{height:6px;border-radius:4px;background:color-mix(in srgb,var(--danger) 30%,transparent);overflow:hidden}.ot143-sb i{display:block;height:100%;background:var(--ok,#6fbf8a)}
+.ot143-bod{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:14px;border:1px solid var(--border);max-height:320px;overflow:auto}
+.ot143-bod button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;font-size:13px}.ot143-bod button:hover{background:var(--surface-2,rgba(255,255,255,.05))}.ot143-bod button span:first-child{display:flex;flex-direction:column}.ot143-bod small{font-size:11px;color:var(--text-faint)}
+/* 5 equipos */
+.ot143-cks{display:flex;flex-direction:column;gap:6px}
+.ot143-ck{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--border)}
+.ot143-ck > i{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border);display:grid;place-items:center;font-style:normal;font-size:12px;flex:0 0 auto;margin-top:1px}.ot143-ck.on{border-color:color-mix(in srgb,var(--accent) 60%,var(--border))}.ot143-ck.on > i{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#1b1a12)}
+.ot143-ck span{display:flex;flex-direction:column;gap:2px}.ot143-ck b{font-size:13px;font-weight:600}.ot143-ck small{font-size:11.5px;color:var(--text-faint)}.ot143-ck small.ok{color:var(--ok,#6fbf8a)}.ot143-ck small.mal{color:var(--danger)}
+.ot143-add{display:flex;gap:6px;margin-top:6px}
+/* 6-7 */
+.ot143-cal{display:flex;flex-direction:column;gap:6px}.ot143-cal div{display:flex;flex-direction:column;padding:10px 12px;border-radius:12px;border:1px solid var(--border)}.ot143-cal span{font-size:12px;color:var(--text-soft)}
+.ot143-rv{padding:14px 16px;border-radius:16px;border:1px solid var(--border);display:flex;flex-direction:column;gap:8px}.ot143-rv header{display:flex;justify-content:space-between;align-items:center}.ot143-rv h4{margin:0;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-soft)}.ot143-rv p{margin:0;font-size:13.5px;line-height:1.5}
+.ot143-rk{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.ot143-rk div{display:flex;flex-direction:column}.ot143-rk small{font-size:11px;color:var(--text-faint)}.ot143-rk b{font-size:14px}
+.ot143-pl-ok{color:var(--ok,#6fbf8a);font-size:12.5px}
+.ot143-dbod{display:flex;flex-direction:column;gap:2px}.ot143-dbod div{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:8px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--border)}.ot143-dbod .ok b{color:var(--ok,#6fbf8a)}.ot143-dbod div:not(.ok) b{color:var(--danger)}
+@media (max-width:900px){
+  #modal-box.ot143-box{width:100vw !important;max-width:100vw !important;border-radius:20px 20px 0 0 !important}
+  .ot143{height:92vh}.ot143-b{grid-template-columns:1fr}.ot143-l{display:none}.ot143-ft{display:flex}
+  .ot143-h{padding:14px 16px 8px}.ot143-h h2{font-size:21px !important}.ot143-s{padding:0 10px 10px}.ot143-s button{flex:0 0 auto;padding:6px 8px}.ot143-s button:not(.on) span{display:none}
+  .ot143-c{padding:14px 16px 20px}.ot143-f{padding:10px 14px}.ot143-fb .btn{padding-left:14px;padding-right:14px}
+  .ot143-g2{grid-template-columns:1fr}.ot143-k3{grid-template-columns:1fr 1fr}.ot143-k3 > div:last-child{grid-column:1 / -1}
+  .ot143-gal,.ot143-lotes,.ot143-per{grid-template-columns:1fr}.ot143-inr{grid-template-columns:1fr 1fr}.ot143-inv{grid-column:1 / -1;text-align:left;flex-direction:row;justify-content:space-between;align-items:baseline}
+  .ot143-fb{gap:6px}.ot143-fb .btn.primary{max-width:62vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.ot143-tipos{display:flex;flex-direction:column;gap:10px}.ot143-tipos > div{display:flex;flex-direction:column;gap:6px}.ot143-tipos small{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);font-weight:700}
+.ot143-tipos > div > div{display:flex;flex-wrap:wrap;gap:6px}.ot143-tipos button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--text-soft);transition:border-color .15s}
+.ot143-tipos button:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--border));color:var(--text)}.ot143-tipos button.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink,#1b1a12)}
+.ot143-slot{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}.ot143-prod{margin-top:8px;max-width:100%}
+.ot143-inh > div{min-width:0;flex:1}
+@media (max-width:900px){.ot143-tipos button{padding:8px 12px;font-size:12.5px}}
+
+@media (max-width:900px){.ot143-sn{display:none}.ot143-ft span{white-space:nowrap}.ot143-ft b{font-size:16px}}
+
+@media (max-width:640px){.o85-s{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap !important;padding-bottom:4px}.o85-s::-webkit-scrollbar{display:none}.o85-s li{flex:0 0 auto !important;min-width:74px}.o85-s li span{white-space:nowrap;font-size:11px}}
+@media (max-width:640px){html body .o85-s li:not(.on) > span{display:none !important}html body .o85-s li.on > span{white-space:nowrap !important;font-size:12px}}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -7326,7 +7428,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '94.0';
+const APP_VERSION = '143';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -42659,6 +42761,207 @@ function BIB142() { const P = (o) => Object.assign({ meses: [], vecesAnio: '', e
       pasos: pasos([['Revisar el pase anterior y el porcentaje de maduración.'], ['Recoger grano a grano el fruto maduro.', 'Menos del 2,5 % de verdes'], ['Pesar lo recogido por persona al final de la jornada.', 'Pesadas en la planilla del pase'], ['Llevar el café al beneficio el mismo día.']]),
       eppL: ['Botas de caucho', 'Sombrero o gorra'], calidad: [{ criterio: 'Frutos verdes', meta: 'Menos del 2,5 %', como: 'Muestra de 100 frutos' }], registros: ['Lista de asistencia de la cuadrilla'] })
   ]; }
+
+/* ================= v143 · La orden de trabajo, de punta a punta =================
+   Crear una orden deja de ser un formulario largo de campos sueltos: es un recorrido por pasos que arma la orden
+   desde la ficha técnica de la plantilla. Labor (galería de plantillas y lo pendiente del plan agronómico), lote y
+   fecha (tarjetas de lote con plantas y última vez), cuadrilla (personas de Personal con su rol, jornales y días
+   calculados solos), insumos de la bodega (existencia, comprometido y faltante en vivo), equipos y protección para
+   marcar (comprobados contra la bodega y los activos), procedimiento con punto de control y revisión final con
+   presupuesto, alertas y lo que falta. A la derecha (en el celular, abajo) el resumen vivo de la orden.
+   El detalle de la orden usa los pasos, la calidad, la protección y la carencia de la plantilla. */
+const PASOS143 = [['labor', 'Labor'], ['lote', 'Lote y fecha'], ['cuadrilla', 'Cuadrilla'], ['insumos', 'Insumos'], ['equipos', 'Equipos y protección'], ['pasos', 'Procedimiento'], ['revisar', 'Revisar']];
+let ot143 = { paso: 'labor', q: '', g: '', bod: false };
+const pl143 = () => otDraft && otDraft.plantillaId ? (normPl142(plantillas.find(x => x.id === otDraft.plantillaId)) || null) : null;
+const lote143 = () => lotes.find(l => l.id === (otDraft || {}).loteId) || null;
+const fr143 = () => { const l = lote143(); return l && n0(l.hectareas) ? n0(otDraft.area) / n0(l.hectareas) : 1; };
+const split143 = s => String(s || '').split(/[,;\n]+/).map(x => x.trim()).filter(Boolean).map(x => x.charAt(0).toUpperCase() + x.slice(1));
+function unicos143(arr) { const out = []; const k = t => sinTildes32(t).toLowerCase().split(/[\s(,]+/).find(w => w.length > 3) || sinTildes32(t).toLowerCase(); arr.filter(Boolean).forEach(t => { t = t.charAt(0).toUpperCase() + t.slice(1); if (!out.some(o => k(o) === k(t))) out.push(t); }); return out; }
+function plantasOT143() { const l = lote143(); return Math.round(plantasL142(l) * Math.min(1, fr143())); }
+function planes143() { const d = otDraft; const m = String(d.fechaProgramada || hoyLocal()); const k = Number(m.slice(0, 4)) * 12 + Number(m.slice(5, 7));
+  return planesAgro.filter(a => (!d.loteId || a.loteId === d.loteId) && !a.otId && Math.abs(a.anio * 12 + a.mes - k) <= 1 && (typeof grupoDe !== 'function' || grupoDe(a.tipo) !== 'cosecha')); }
+function ultimaVez143(tipo, loteId) { const f = ordenes.filter(o => o.tipo === tipo && o.loteId === loteId && o.estado === 'Cerrada').map(o => (o.real && o.real.fecha) || o.fechaProgramada).concat(labores.filter(l => l.tipo === tipo && l.loteId === loteId).map(l => l.fecha)).sort().pop(); return f || null; }
+
+/* Plantilla aplicada: además de lo de la v142 trae pasos con control, equipos, protección y la cuadrilla sugerida */
+(function () { const _a = aplicarPlantillaADraft; aplicarPlantillaADraft = function (pid) { const r = _a.apply(this, arguments); try { const p = pl143(); if (!p) return r;
+  let R = null; try { R = req85({ tipo: p.tipo, insumos: p.insumos || [] }); } catch (e) {}
+  otDraft.pasos143 = (p.pasos || []).map(x => ({ t: x.t, control: x.control || '' })); otDraft.equipos143 = unicos143((p.equipos || []).map(e => e.nombre).concat(split143(p.herramientas)).concat(R ? R.herr.map(h => h.t).concat(R.maq.map(h => h.t)) : [])); otDraft.epp143 = unicos143((p.eppL || []).concat(R ? R.epp.map(h => h.t) : []));
+  otDraft.calidad143 = (p.calidad || []).map(c => ({ criterio: c.criterio, meta: c.meta || '', como: c.como || '' })); otDraft.registros143 = (p.registros || []).slice(); otDraft.clima143 = (p.clima || []).slice();
+  otDraft.carencia = Math.max(0, ...(p.insumos || []).map(i => n0(i.carencia))) || null; otDraft.reentrada = Math.max(0, ...(p.insumos || []).map(i => n0(i.reentrada))) || null;
+  const pers = (p.cuadrilla || []).reduce((s, x) => s + n0(x.personas), 0); if (pers && !(otDraft.asignados || []).length) otDraft.trabajadores = pers;
+  (otDraft.insumos || []).forEach(i => { const it = (i.itemId && INV().items.find(x => x.id === i.itemId)) || itemDe80(i.nombre); if (it) { i.itemId = it.id; const E = existencias80()[it.id]; if (E && E.cp > 0) i.costoUnit = Math.round(E.cp); } });
+  sincronizarTextos143(); } catch (e) {} return r; }; })();
+function sincronizarTextos143() { const d = otDraft; if (d.pasos143) d.especificacion = d.pasos143.filter(x => x.t).map((x, k) => (k + 1) + '. ' + x.t + (x.control ? ' (control: ' + x.control + ')' : '')).join('\n'); if (d.equipos143) d.herramientas = d.equipos143.join(', '); if (d.epp143) d.epp = d.epp143.join(', '); }
+function fuente143() { return pl143() || (ot143.ref && otDraft && ot143.ref.tipo === otDraft.tipo ? ot143.ref : null); }
+function recalc143() { const d = otDraft; const p = fuente143(); const l = lote143(); if (!p || !l) return; const fr = fr143(); if (!d.jornalesManual) d.jornales = redondear(jornalesLote142(p, l) * fr, 1);
+  d.insumos.forEach(i => { if (i.manual) return; const pi = (p.insumos || []).find(x => x.nombre === i.nombre || x.nombre === i.slot); if (pi) i.cantidad = redondear(cantLote142(pi, p, l) * fr, 2); }); }
+
+/* ---------- El recorrido ---------- */
+pintarModalOT = function () { if (!otDraft) return; const d = otDraft; d.asignados = d.asignados || []; d.insumos = d.insumos || [];
+  if (!d.pasos143) d.pasos143 = split143(String(d.especificacion || '').replace(/\n/g, ';')).map(t => ({ t: t.replace(/^\d+\.\s*/, ''), control: '' })).filter(x => x.t);
+  if (!d.equipos143) d.equipos143 = split143(d.herramientas); if (!d.epp143) d.epp143 = split143(d.epp);
+  if (d.id) ot143.paso = ot143.paso === 'labor' ? 'revisar' : ot143.paso; if (!d.id && window._plan85 === undefined) window._plan85 = null;
+  openModal('<div class="ot143" id="ot143"></div>', true); const b = document.getElementById('modal-box'); b.classList.add('ot143-box'); pintar143(); };
+const LIMPIAR143 = ['pasos143', 'equipos143', 'epp143', 'calidad143', 'registros143', 'clima143', 'carencia', 'reentrada', 'plantillaCodigo', 'plantillaVersion', 'jornalesManual', 'nota143'];
+abrirNuevaOT = (function (_o) { return function (fecha, pid) { ot143 = { paso: pid ? 'lote' : 'labor', q: '', g: '', bod: false, ref: null }; window._plan85 = undefined; const r = _o.apply(this, arguments); try { if (!otDraft) return r;
+  if (pid) { recalc143(); const p = pl143(); const a = p && planes143().find(x => x.tipo === p.tipo); if (a) window._plan85 = a.id; pintar143(); }
+  else { Object.assign(otDraft, { plantillaId: '', tipo: '', insumos: [], jornales: '', especificacion: '', herramientas: '', epp: '' }); LIMPIAR143.forEach(k => delete otDraft[k]); pintarModalOT(); } } catch (e) {} return r; }; })(abrirNuevaOT);
+editarOT = (function (_e) { return function (id) { ot143 = { paso: 'revisar', q: '', g: '', bod: false }; return _e.apply(this, arguments); }; })(editarOT);
+syncOT = function () { if (!document.getElementById('ot143')) return; pintarLado143(); };
+function ir143(k) { if (k !== 'labor' && !otDraft.tipo) return; ot143.paso = k; pintar143(); const c = document.querySelector('.ot143-c'); if (c) c.scrollTop = 0; }
+function sig143(dir) { const i = PASOS143.findIndex(x => x[0] === ot143.paso); const j = Math.max(0, Math.min(PASOS143.length - 1, i + dir)); ir143(PASOS143[j][0]); }
+function pintar143() { const h = document.getElementById('ot143'); if (!h || !otDraft) return; const d = otDraft; const i = PASOS143.findIndex(x => x[0] === ot143.paso); const ae = document.activeElement && document.activeElement.id;
+  const al = alertas143(); const lt = lote143();
+  h.innerHTML = `<header class="ot143-h"><div class="ot143-ht"><span class="ot143-num">${d.id ? esc(d.numero) : esc(siguienteNumeroOT())} · ${d.id ? 'editar orden' : 'nueva orden de trabajo'}</span><h2>${esc(d.tipo || 'Elija la labor')}</h2><p>${lt ? esc(lt.nombre) + ' · ' + num(redondear(n0(d.area), 3)) + ' ha · ' : ''}${d.fechaProgramada ? esc(diaTxt32(d.fechaProgramada)) : ''}${pl143() ? ' · ' + esc(pl143().codigo) : ''}</p></div><button class="icon-btn" onclick="closeModal()" aria-label="Cerrar">✕</button></header>
+    <nav class="ot143-s" aria-label="Pasos de la orden">${PASOS143.map(([k, t], j) => `<button class="${j < i ? 'ok' : j === i ? 'on' : ''}" onclick="ir143('${k}')" ${j === i ? 'aria-current="step"' : ''}><i>${j < i ? '✓' : j + 1}</i><span>${t}</span>${k === 'insumos' && al.bod ? '<em></em>' : ''}</button>`).join('')}</nav>
+    <div class="ot143-b"><div class="ot143-c">${({ labor: pasoLabor143, lote: pasoLote143, cuadrilla: pasoCuadrilla143, insumos: pasoInsumos143, equipos: pasoEquipos143, pasos: pasoProc143, revisar: pasoRevisar143 })[ot143.paso]()}</div><aside class="ot143-l" id="ot143-l"></aside></div>
+    <footer class="ot143-f"><div class="ot143-ft" id="ot143-ft"></div><div class="ot143-fb">${i > 0 ? `<button class="btn ghost" onclick="sig143(-1)">Atrás</button>` : `<button class="btn ghost" onclick="closeModal()">Cancelar</button>`}${ot143.paso === 'revisar' ? `<button class="btn primary" onclick="crear143()"><span>${d.id ? 'Guardar cambios' : 'Crear orden<span class="ot143-sn"> ' + esc(siguienteNumeroOT()) + '</span>'}</span></button>` : `<button class="btn primary" onclick="sig143(1)" ${!d.tipo ? 'disabled' : ''}><span>Siguiente<span class="ot143-sn">: ${PASOS143[i + 1][1].toLowerCase()}</span></span></button>`}</div></footer>`;
+  pintarLado143(); try { hidratar32(h); } catch (e) {} if (ae) { const e = document.getElementById(ae); if (e) { e.focus(); try { e.setSelectionRange(e.value.length, e.value.length); } catch (x) {} } } }
+
+/* Resumen vivo */
+function cuentas143() { const d = otDraft; const P = calcPresupuesto(d); const pers = Math.max(1, d.asignados.length || n0(d.trabajadores) || 1); const ins = d.insumos.filter(i => i.nombre).map(i => ({ i, s: stock142(i, n0(i.cantidad), d.id) }));
+  const pl = pl143(); const l = lote143(); let eq = 0; if (pl && l) eq = (pl.equipos || []).reduce((s, e) => s + n0(e.horasHa) * n0(e.costoHora) * n0(e.cant || 1), 0) * n0(d.area) + n0(pl.otrosHa) * n0(d.area);
+  return { P, pers, dias: n0(P.jornales) / pers, ins, eq, total: n0(P.total) + eq }; }
+function alertas143() { const d = otDraft; const C = cuentas143(); const A = []; const bod = C.ins.filter(x => x.s.estado !== 'ok');
+  if (!d.tipo) A.push(['mal', 'Falta elegir la labor']); if (!n0(d.area)) A.push(['mal', 'El área a intervenir está en cero']);
+  if (!n0(d.jornales) && !C.ins.length) A.push(['mal', 'La orden no tiene jornales ni insumos']);
+  bod.forEach(x => A.push(['mal', x.s.it ? `Faltan ${num(redondear(x.s.falta, 2))} ${x.i.unidad || ''} de ${x.i.nombre} en la bodega` : `${x.i.nombre} no está registrado en la bodega`]));
+  if (!d.asignados.length) A.push(['duda', 'Sin personas asignadas: se pueden asignar después']);
+  else if (d.asignados.length < n0(d.trabajadores)) A.push(['duda', `Asignó ${d.asignados.length} de ${n0(d.trabajadores)} personas`]);
+  if (d.carencia) A.push(['duda', `Carencia de ${d.carencia} días: no coseche este lote hasta el ${fechaCorta(sumaDias46(d.fechaProgramada, d.carencia))}`]);
+  if (d.fechaProgramada && d.fechaProgramada < hoyLocal() && !d.id) A.push(['duda', 'La fecha programada ya pasó']);
+  const hoyOT = ordenes.filter(o => o.id !== d.id && o.loteId === d.loteId && o.fechaProgramada === d.fechaProgramada && !['Cerrada', 'Cancelada'].includes(o.estado)); if (hoyOT.length) A.push(['duda', `Ese día ya hay ${hoyOT.length === 1 ? 'otra orden' : hoyOT.length + ' órdenes'} en el mismo lote: ${hoyOT.map(o => o.numero).join(', ')}`]);
+  return { A, bod: bod.length }; }
+function pintarLado143() { const h = document.getElementById('ot143-l'); const ft = document.getElementById('ot143-ft'); if (!otDraft) return; const d = otDraft; const C = cuentas143(); const al = alertas143(); const l = lote143();
+  const parts = [['Mano de obra', n0(C.P.manoObra), 'var(--c3)'], ['Insumos', n0(C.P.insumos), 'var(--c1)'], ['Equipos y otros', C.eq, 'var(--c2)']].filter(x => x[1] > 0.5);
+  if (ft) ft.innerHTML = `<b>${fmt(C.total)}</b><span>${al.bod ? '<em>faltan insumos</em>' : num(redondear(n0(C.P.jornales), 1)) + ' jornales · ' + num(redondear(C.dias, 1)) + ' d'}</span>`;
+  if (!h) return; const as = d.asignados.map(persona32).filter(Boolean);
+  h.innerHTML = `<div class="ot143-lt"><small>Presupuesto de la orden</small><b>${fmt(C.total)}</b><span>${n0(d.area) ? fmt(C.total / n0(d.area)) + ' por hectárea' : ''}</span></div>
+    ${parts.length ? `<div class="ot143-bar">${parts.map(([t, v, c]) => `<i style="flex:${v};background:${c}" title="${t}"></i>`).join('')}</div><ul class="ot143-lk">${parts.map(([t, v, c]) => `<li><i style="background:${c}"></i>${t}<b>${fmt(v)}</b></li>`).join('')}</ul>` : ''}
+    <div class="ot143-lg"><div><small>Jornales</small><b>${num(redondear(n0(C.P.jornales), 1))}</b></div><div><small>Personas</small><b>${d.asignados.length || n0(d.trabajadores) || 1}</b></div><div><small>Días</small><b>${num(redondear(C.dias, 1))}</b></div><div><small>Plantas</small><b>${num(plantasOT143())}</b></div></div>
+    ${as.length ? `<div class="ot143-av">${as.slice(0, 6).map(x => avatar32(x.p)).join('')}<span>${esc(as.map(x => x.p.nombre.split(' ')[0]).join(', '))}</span></div>` : ''}
+    ${C.ins.length ? `<div class="ot143-lb"><small>Bodega</small>${C.ins.map(x => `<div class="${x.s.estado}"><span>${esc(x.i.nombre)}</span><b>${x.s.estado === 'ok' ? 'alcanza' : x.s.it ? 'faltan ' + num(redondear(x.s.falta, 1)) : 'no está'}</b></div>`).join('')}</div>` : ''}
+    ${al.A.length ? `<ul class="ot143-al">${al.A.slice(0, 5).map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('')}</ul>` : '<p class="ot143-okk">Todo listo para crear la orden.</p>'}`; try { hidratar32(h); } catch (e) {} }
+
+/* 1 · Labor */
+function pasoLabor143() { const d = otDraft; const P = plantillas.map(normPl142); const q = sinTildes32(ot143.q || '').toLowerCase(); const gs = [...new Set(P.map(p => p.grupo))]; const pls = planes143(); const l = lote143();
+  const F = P.filter(p => (!ot143.g || p.grupo === ot143.g) && (!q || sinTildes32(p.nombre + ' ' + p.tipo).toLowerCase().includes(q)));
+  const TG = {}; TIPOS_LABOR.forEach(t => { const g = GRUPO_TIPO142(t); (TG[g] = TG[g] || []).push(t); });
+  return `<div class="ot143-ti"><h3>¿Qué labor va a hacer?</h3><p>Toque la labor y la orden se llena sola con todo lo que requiere: pasos, cuadrilla, insumos de la bodega, herramientas, maquinaria y protección. Después puede cambiar cada cosa.</p></div>
+    <div class="ot143-tipos">${GRUPOS142.filter(g => TG[g]).map(g => `<div><small>${esc(g)}</small><div>${TG[g].map(t => `<button class="${d.tipo === t ? 'on' : ''}" onclick="elegirTipo143(${JSON.stringify(t).replace(/"/g, '&quot;')})">${esc(t)}</button>`).join('')}</div></div>`).join('')}</div>
+    <div class="sec-label">O parta de una de sus plantillas</div>
+    ${pls.length ? `<div class="ot143-plan"><small>Pendiente en el plan agronómico${l ? ' de ' + esc(l.nombre) : ''}</small>${pls.map(a => { const p = P.find(x => x.tipo === a.tipo); return `<button class="${window._plan85 === a.id ? 'on' : ''}" onclick="elegirPlan143('${a.id}')"><b>${esc(a.tipo)}</b><span>${esc(MESES_L[a.mes - 1])} ${a.anio}${p ? ' · con la plantilla ' + esc(p.codigo) : ''}</span></button>`; }).join('')}</div>` : ''}
+    <div class="ot143-bus"><input id="ot143-q" type="search" value="${esc(ot143.q)}" placeholder="Buscar plantilla o labor" oninput="ot143.q=this.value;pintar143()">${gs.length > 1 ? `<div class="pl142-fil">${['', ...gs].map(g => `<button type="button" class="${ot143.g === g ? 'on' : ''}" onclick="ot143.g='${g}';pintar143()">${g || 'Todas'}</button>`).join('')}</div>` : ''}</div>
+    <div class="ot143-gal">${F.map(p => { const C = l ? costoPl142(p, l) : costoPl142(p); const f = C.ins.filter(x => x.s.estado !== 'ok').length; return `<button class="ot143-pl ${d.plantillaId === p.id ? 'on' : ''}" onclick="elegirPl143('${p.id}')"><header><span>${esc(p.grupo)}</span><em>${esc(p.codigo)}</em></header><b>${esc(p.nombre)}</b><small>${esc(p.tipo)}</small>
+      <div class="ot143-plk"><span><b>${fmtCorto(C.total)}</b>${l ? 'en este lote' : 'por ha'}</span><span><b>${num(redondear(C.jor, 1))}</b>jornales</span><span><b>${(p.pasos || []).length}</b>pasos</span></div>${C.ins.length ? `<i class="${f ? 'mal' : 'ok'}">${f ? 'faltan ' + f + ' en la bodega' : 'la bodega alcanza'}</i>` : ''}</button>`; }).join('')}
+</div>
+    ${!P.length ? '<p class="hint">Aún no tiene plantillas. En Plantillas de labor puede traer las de la biblioteca de referencia.</p>' : ''}`; }
+function elegirPl143(pid) { aplicarPlantillaADraft(pid); recalc143(); const p = pl143(); const a = planes143().find(x => x.tipo === p.tipo); if (a && !window._plan85) window._plan85 = a.id; ot143.paso = 'lote'; pintar143(); }
+function elegirManual143(t) { if (!t) return; const era = !!otDraft.plantillaId; otDraft.plantillaId = ''; otDraft.tipo = t; if (era) { Object.assign(otDraft, { insumos: [], jornales: '' }); LIMPIAR143.forEach(k => delete otDraft[k]); } ['pasos143', 'equipos143', 'epp143', 'calidad143', 'registros143', 'clima143'].forEach(k => { if (!otDraft[k]) otDraft[k] = []; }); try { const R = req85(otDraft); if (!otDraft.pasos143.length) otDraft.pasos143 = R.pasos(cuentas85(otDraft)).map(t => ({ t, control: '' })); if (!otDraft.equipos143.length) otDraft.equipos143 = R.herr.map(h => h.t).concat(R.maq.map(h => h.t)); if (!otDraft.epp143.length) otDraft.epp143 = R.epp.map(h => h.t); } catch (e) {} sincronizarTextos143(); pintar143(); }
+/* Marcar la labor llena la orden sola: su plantilla si la tiene; si no, el estándar de referencia de esa labor y lo que pide la labor (herramientas, maquinaria y protección) */
+function refTipo143(t) { const B = BIB142(); const g = GRUPO_TIPO142(t); const n = s => sinTildes32(s).toLowerCase(); return B.find(b => b.tipo === t) || B.find(b => n(b.tipo).split(/[\s(—-]+/)[0] === n(t).split(/[\s(—-]+/)[0] && b.grupo === g) || null; }
+function catDe143(nombre) { return /fertil|urea|npk|\bcal\b|dolom|sulfato|abono|foliar|\d+-\d+-\d+|enmienda/i.test(nombre) ? 'fert' : /gasol|aceite|acpm|diesel|2t/i.test(nombre) ? 'comb' : /costal|lona|empaque/i.test(nombre) ? 'emp' : /colino|semilla|chapola/i.test(nombre) ? 'sem' : /fungic|insectic|herbic|plaguic|roya|broca|cicatriz|agroq/i.test(nombre) ? 'agro' : 'otro'; }
+function catItem143(it) { return catDe143((it.cat || '') + ' ' + it.nombre); }
+function opcionesBodega143(i) { const c = catDe143(i.slot || i.nombre); const E = existencias80(); return INV().items.filter(it => catItem143(it) === c).map(it => ({ it, q: (E[it.id] || { q: 0 }).q })).sort((a, b) => b.q - a.q); }
+function elegirTipo143(t) { const d = otDraft; const pl = plantillas.map(normPl142).filter(p => p.tipo === t); if (pl.length) { elegirPl143(pl[0].id); return; }
+  d.plantillaId = ''; d.tipo = t; Object.assign(d, { insumos: [], jornales: '' }); LIMPIAR143.forEach(k => delete d[k]); const ref = refTipo143(t); ot143.ref = ref ? normPl142(Object.assign(clonar(ref), { id: 'ref', v142: 0 })) : null; if (ot143.ref && ref.tipo !== t) ot143.ref.insumos.forEach(i => { if (/roya|broca/i.test(i.nombre)) i.nombre = 'Producto fitosanitario'; }); const l = lote143(); let R = null; try { R = req85(d); } catch (e) {}
+  if (ot143.ref) { const p = ot143.ref; d.pasos143 = p.pasos.map(x => ({ t: x.t, control: x.control || '' })); d.calidad143 = clonar(p.calidad || []); d.clima143 = (p.clima || []).slice(); d.registros143 = (p.registros || []).slice();
+    d.carencia = Math.max(0, ...(p.insumos || []).map(i => n0(i.carencia))) || null; d.reentrada = Math.max(0, ...(p.insumos || []).map(i => n0(i.reentrada))) || null;
+    d.insumos = (p.insumos || []).map(pi => { const o = opcionesBodega143({ nombre: pi.nombre }); const it = itemDe80(pi.nombre) || (o[0] && o[0].it) || null; const E = it ? existencias80()[it.id] : null;
+      return { nombre: it ? it.nombre : pi.nombre, slot: pi.nombre, itemId: it ? it.id : null, cantHa: redondear(cantHa142(pi, p), 3), cantidad: l ? redondear(cantLote142(pi, p, l) * fr143(), 2) : 0, unidad: it && it.unidad === pi.unidad ? it.unidad : pi.unidad, costoUnit: E && E.cp ? Math.round(E.cp) : n0(it && it.costo) || n0(pi.costoUnit), sinDosis: !n0(pi.dosis) }; });
+    if (l) d.jornales = redondear(jornalesLote142(p, l) * fr143(), 1); const pers = (p.cuadrilla || []).reduce((s, x) => s + n0(x.personas), 0); if (pers) d.trabajadores = pers; }
+  else { try { d.pasos143 = R.pasos(cuentas85(d)).map(x => ({ t: x, control: '' })); d.calidad143 = (R.cal || []).map(c => ({ criterio: c, meta: '', como: '' })); } catch (e) { d.pasos143 = []; } const std = LABOR_STD[t]; if (std && std.jh && l) d.jornales = redondear(std.jh * n0(d.area), 1); }
+  d.equipos143 = unicos143((ot143.ref ? (ot143.ref.equipos || []).map(e => e.nombre) : []).concat(R ? R.herr.map(h => h.t).concat(R.maq.map(h => h.t)) : []));
+  d.epp143 = unicos143((ot143.ref ? ot143.ref.eppL || [] : []).concat(R ? R.epp.map(h => h.t) : []));
+  sincronizarTextos143(); const a = planes143().find(x => x.tipo === t); if (a && !window._plan85) window._plan85 = a.id; ot143.paso = 'lote'; pintar143(); toast('La orden quedó armada para ' + t.toLowerCase() + '. Revise cada paso.', 'ok'); }
+function cambiarProd143(k, id) { const i = otDraft.insumos[k]; const it = INV().items.find(x => x.id === id); if (!i || !it) return; const E = existencias80()[it.id]; i.slot = i.slot || i.nombre; i.nombre = it.nombre; i.itemId = it.id; if (it.unidad && it.unidad !== i.unidad) { i.unidad = it.unidad; } i.costoUnit = E && E.cp ? Math.round(E.cp) : n0(it.costo) || i.costoUnit; pintar143(); }
+function elegirPlan143(aid) { const a = planesAgro.find(x => x.id === aid); if (!a) return; window._plan85 = window._plan85 === aid ? 'fuera' : aid; if (window._plan85 === aid) { otDraft.loteId = a.loteId || otDraft.loteId; otDraft.area = loteHa(otDraft.loteId); const p = plantillas.find(x => x.tipo === a.tipo); if (p) { aplicarPlantillaADraft(p.id); recalc143(); } else elegirTipo143(a.tipo); } pintar143(); }
+
+/* 2 · Lote y fecha */
+function pasoLote143() { const d = otDraft; const L = lotes.filter(l => activo(l) || l.id === d.loteId); const p = pl143(); const lt = lote143(); const hoy = hoyLocal(); const dias = [['Hoy', hoy], ['Mañana', sumaDias46(hoy, 1)], ['Pasado mañana', sumaDias46(hoy, 2)], ['Próximo lunes', sumaDias46(lunesDe(hoy), 7)]];
+  return `<div class="ot143-ti"><h3>¿Dónde y cuándo?</h3><p>El lote define las plantas, el área y las cantidades de la orden.</p></div>
+    <div class="ot143-lotes">${L.map(l => { const u = ultimaVez143(d.tipo, l.id); const C = p ? costoPl142(p, l) : null; return `<button class="${l.id === d.loteId ? 'on' : ''}" onclick="elegirLote143('${l.id}')"><b>${esc(l.nombre)}</b><small>${esc(nombreFinca(l.fincaId))}</small><div><span><b>${num(redondear(n0(l.hectareas), 3))}</b> ha</span><span><b>${num(plantasL142(l))}</b> plantas</span>${C ? `<span><b>${fmtCorto(C.total)}</b></span>` : ''}</div><i>${u ? 'Última ' + esc(d.tipo.toLowerCase()) + ': ' + fechaCorta(u) + ' ' + u.slice(0, 4) : 'Primera vez de esta labor aquí'}</i></button>`; }).join('')}</div>
+    <div class="ot143-g2"><div><div class="sec-label">Área a intervenir</div><div class="ot143-area"><input id="ot143-area" inputmode="decimal" value="${num(redondear(n0(d.area), 4))}" oninput="area143(this.value)"><span>ha de ${lt ? num(redondear(n0(lt.hectareas), 4)) : '—'}</span><button class="btn ghost small" onclick="area143('${lt ? n0(lt.hectareas) : ''}',true)">Todo el lote</button></div>
+      <input type="range" min="5" max="100" step="5" value="${Math.round(fr143() * 100)}" oninput="area143(${lt ? n0(lt.hectareas) : 0}*this.value/100,true)" aria-label="Porcentaje del lote"><p class="hint">${num(Math.round(fr143() * 100))} % del lote · ${num(plantasOT143())} plantas</p></div>
+      <div><div class="sec-label">Fecha programada</div><div class="pl142-chips">${dias.map(([t, f]) => `<button type="button" class="${d.fechaProgramada === f ? 'on' : ''}" onclick="otDraft.fechaProgramada='${f}';pintar143()">${t}</button>`).join('')}</div><input id="ot143-fecha" type="date" value="${d.fechaProgramada}" onchange="otDraft.fechaProgramada=this.value;pintar143()" style="margin-top:8px">
+      <div class="sec-label">Prioridad</div><div class="ot143-seg">${['Alta', 'Media', 'Baja'].map(x => `<button type="button" class="${d.prioridad === x ? 'on ' + x.toLowerCase() : ''}" onclick="otDraft.prioridad='${x}';pintar143()">${x}</button>`).join('')}</div></div></div>
+    ${(d.clima143 || []).length ? `<div class="ot143-nota"><b>Haga la labor con estas condiciones</b>${d.clima143.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : ''}`; }
+function elegirLote143(id) { otDraft.loteId = id; otDraft.area = loteHa(id); const p = pl143(); if (p) { aplicarPlantillaADraft(p.id); } recalc143(); pintar143(); }
+function area143(v, repintar) { otDraft.area = n0(String(v).replace(',', '.')); recalc143(); if (repintar) pintar143(); else pintarLado143(); }
+
+/* 3 · Cuadrilla */
+function pasoCuadrilla143() { const d = otDraft; const p = pl143(); const P = personas32(); const sel = new Set(d.asignados); const C = cuentas143(); const roles = (p && p.cuadrilla) || [];
+  const orden = P.slice().sort((a, b) => (sel.has(b.id) - sel.has(a.id)) || (a.rol === 'Recolector') - (b.rol === 'Recolector'));
+  return `<div class="ot143-ti"><h3>¿Quiénes la hacen?</h3><p>${p ? `La plantilla calcula <b>${num(redondear(n0(d.jornales), 1))} jornales</b> para ${num(plantasOT143())} plantas${p.base === 'planta' ? ', a ' + num(n0(p.rendPlantas)) + ' plantas por jornal' : ''}. ` : ''}Marque las personas y la app reparte el trabajo en días.</p></div>
+    <div class="ot143-k3"><div><small>Jornales</small><div class="ot143-num"><button onclick="jor143(-0.5)" aria-label="Menos">−</button><input id="ot143-jor" inputmode="decimal" value="${num(redondear(n0(d.jornales), 1))}" oninput="jor143(this.value,true)"><button onclick="jor143(0.5)" aria-label="Más">+</button></div>${d.jornalesManual && p ? `<button class="link" onclick="otDraft.jornalesManual=false;recalc143();pintar143()">Volver al cálculo de la plantilla</button>` : ''}</div>
+      <div><small>Personas</small><div class="ot143-num"><button onclick="trab143(-1)" aria-label="Menos">−</button><input value="${d.asignados.length || n0(d.trabajadores) || 1}" readonly><button onclick="trab143(1)" aria-label="Más">+</button></div></div>
+      <div><small>Duración</small><b>${num(redondear(C.dias, 1))} día${redondear(C.dias, 1) === 1 ? '' : 's'}</b><span>${fmt(n0(C.P.manoObra))} de mano de obra</span></div></div>
+    ${roles.length ? `<div class="ot143-roles">${roles.map(r => `<span><b>${esc(r.rol)}</b> × ${num(n0(r.personas))}</span>`).join('')}</div>` : ''}
+    <div class="sec-label">Personal de la finca <span class="sub">${sel.size ? sel.size + ' marcadas · la primera es la responsable' : 'toque para asignar'}</span></div>
+    ${P.length ? `<div class="ot143-per">${orden.map(x => { const k = d.asignados.indexOf(x.id); const ocup = ordenes.filter(o => o.id !== d.id && (o.asignados || []).includes(x.id) && o.fechaProgramada === d.fechaProgramada && !['Cerrada', 'Cancelada'].includes(o.estado)); return `<button class="${k >= 0 ? 'on' : ''}" onclick="persona143('${x.id}')">${avatar32(x.p)}<span><b>${esc(x.nombre)}</b><small>${esc(x.rol)}${ocup.length ? ' · ocupado en ' + esc(ocup[0].numero) : ''}</small></span>${k === 0 ? '<em>Responsable</em>' : k > 0 ? '<i>✓</i>' : ''}</button>`; }).join('')}</div>` : '<div class="empty">Aún no hay personas en Personal. Puede crear la orden y asignarla después.</div>'}
+    <label class="f" style="margin-top:12px">Responsable si no es de la lista<input id="ot143-resp" value="${esc(d.asignados.length ? '' : d.responsable || '')}" placeholder="Nombre del jefe de cuadrilla" oninput="otDraft.responsable=this.value"></label>`; }
+function persona143(id) { const d = otDraft; const i = d.asignados.indexOf(id); if (i >= 0) d.asignados.splice(i, 1); else d.asignados.push(id); d.trabajadores = Math.max(1, d.asignados.length || n0(d.trabajadores)); d.responsable = d.asignados.length ? (persona32(d.asignados[0]) || { p: {} }).p.nombre : d.responsable; pintar143(); }
+function jor143(v, escrito) { const d = otDraft; d.jornales = escrito ? n0(String(v).replace(',', '.')) : Math.max(0, redondear(n0(d.jornales) + v, 1)); d.jornalesManual = true; if (escrito) pintarLado143(); else pintar143(); }
+function trab143(dl) { const d = otDraft; if (d.asignados.length) { toast('Las personas salen de la lista: marque o desmarque abajo.'); return; } d.trabajadores = Math.max(1, n0(d.trabajadores) + dl); pintar143(); }
+
+/* 4 · Insumos de la bodega */
+function pasoInsumos143() { const d = otDraft; const I = INV().items; const E = existencias80(); const q = sinTildes32(ot143.qi || '').toLowerCase();
+  return `<div class="ot143-ti"><h3>Insumos de la bodega</h3><p>Lo que la orden saca de la bodega. Disponible es la existencia menos lo comprometido en otras órdenes abiertas; al cerrar la orden, lo usado sale de la bodega.</p></div>
+    ${d.insumos.length ? d.insumos.map((i, k) => { const s = stock142(i, n0(i.cantidad), d.id); const pct = s.it && n0(i.cantidad) ? Math.min(100, s.disp / n0(i.cantidad) * 100) : 0; const pu = n0(i.costoUnit) || precio142(i);
+      return `<div class="ot143-in ${s.estado}"><div class="ot143-inh"><div>${i.slot && i.slot !== i.nombre ? `<span class="ot143-slot">${esc(i.slot)}</span>` : ''}<b>${esc(i.nombre)}</b><small>${s.it ? esc(s.it.cat || '') : 'no está en la bodega'}${i.cantHa ? ' · ' + num(redondear(n0(i.cantHa), 3)) + ' ' + esc(i.unidad || '') + ' por ha' : ''}${i.sinDosis ? ' · <b class="pl142-mal">escriba la dosis de la etiqueta</b>' : ''}</small>${(() => { const O = opcionesBodega143(i); return O.length ? `<select class="ot143-prod" onchange="cambiarProd143(${k},this.value)" aria-label="Producto de la bodega">${O.some(x => x.it.id === i.itemId) ? '' : '<option value="">Elegir el producto de la bodega</option>'}${O.map(x => `<option value="${x.it.id}" ${x.it.id === i.itemId ? 'selected' : ''}>${esc(x.it.nombre)} · ${num(redondear(Math.max(0, x.q), 2))} ${esc(x.it.unidad || '')} en bodega</option>`).join('')}</select>` : ''; })()}</div><button class="rm" onclick="otDraft.insumos.splice(${k},1);pintar143()" aria-label="Quitar">✕</button></div>
+        <div class="ot143-inr"><label>Cantidad<span><input id="ot143-i${k}" inputmode="decimal" value="${num(redondear(n0(i.cantidad), 2))}" oninput="cant143(${k},this.value)"> ${esc(i.unidad || '')}</span></label><label>Precio<span>$<input inputmode="decimal" value="${Math.round(pu)}" oninput="otDraft.insumos[${k}].costoUnit=n0(this.value);pintarLado143()"></span></label><div class="ot143-inv"><small>Valor</small><b id="ot143-v${k}">${fmt(n0(i.cantidad) * pu)}</b></div></div>
+        <div class="ot143-st"><div class="ot143-sb"><i style="width:${pct}%"></i></div><span id="ot143-s${k}">${s.it ? `En bodega ${num(redondear(Math.max(0, s.existe), 2))}${s.res ? ' · comprometido ' + num(redondear(s.res, 2)) : ''} · disponible <b>${num(redondear(s.disp, 2))}</b>${s.falta > 0.0001 ? ` · <b class="pl142-mal">faltan ${num(redondear(s.falta, 2))}</b>` : ' · <b class="pl142-ok">alcanza</b>'}` : 'Regístrelo en la bodega para controlar la existencia.'}</span></div></div>`; }).join('') : '<p class="hint">La orden no usa insumos.</p>'}
+    <button class="btn ghost small" onclick="ot143.bod=!ot143.bod;pintar143()">${ot143.bod ? 'Cerrar la bodega' : '+ Agregar de la bodega'}</button>
+    ${ot143.bod ? `<div class="ot143-bod"><input id="ot143-qi" type="search" placeholder="Buscar en la bodega" value="${esc(ot143.qi || '')}" oninput="ot143.qi=this.value;pintar143()">${I.filter(it => !q || sinTildes32(it.nombre).toLowerCase().includes(q)).map(it => { const e = E[it.id] || { q: 0, cp: 0 }; return `<button onclick="addIns143('${it.id}')"><span><b>${esc(it.nombre)}</b><small>${esc(it.cat || '')}</small></span><span>${num(redondear(Math.max(0, e.q), 2))} ${esc(it.unidad || '')}</span></button>`; }).join('') || '<p class="hint">La bodega no tiene productos registrados.</p>'}${(ot143.qi || '').trim() && !I.some(it => norm80(it.nombre) === norm80(ot143.qi)) ? `<button onclick="addIns143('')"><span><b>Agregar «${esc(ot143.qi.trim())}»</b><small>no está en la bodega</small></span><span>+</span></button>` : ''}</div>` : ''}`; }
+function cant143(k, v) { const i = otDraft.insumos[k]; i.cantidad = n0(String(v).replace(',', '.')); i.manual = true; if (i.cantidad) i.sinDosis = false; const s = stock142(i, i.cantidad, otDraft.id); const h = document.getElementById('ot143-s' + k); const vv = document.getElementById('ot143-v' + k); if (vv) vv.textContent = fmt(i.cantidad * (n0(i.costoUnit) || precio142(i))); if (h && s.it) { h.innerHTML = `En bodega ${num(redondear(Math.max(0, s.existe), 2))}${s.res ? ' · comprometido ' + num(redondear(s.res, 2)) : ''} · disponible <b>${num(redondear(s.disp, 2))}</b>${s.falta > 0.0001 ? ` · <b class="pl142-mal">faltan ${num(redondear(s.falta, 2))}</b>` : ' · <b class="pl142-ok">alcanza</b>'}`; h.closest('.ot143-in').className = 'ot143-in ' + s.estado; } pintarLado143(); }
+function addIns143(id) { const it = id && INV().items.find(x => x.id === id); const nombre = it ? it.nombre : String(ot143.qi || '').trim(); if (!nombre) return; ot143.qi = ''; const E = it ? existencias80()[it.id] : null; otDraft.insumos.push({ nombre, itemId: it ? it.id : null, cantidad: 0, unidad: it ? it.unidad : 'kg', costoUnit: E && E.cp ? Math.round(E.cp) : n0(it && it.costo), manual: true }); ot143.bod = false; pintar143(); const k = otDraft.insumos.length - 1; const e = document.getElementById('ot143-i' + k); if (e) { e.focus(); e.select(); } }
+
+/* 5 · Equipos y protección */
+function pasoEquipos143() { const d = otDraft; let R = null; try { R = req85(d); } catch (e) {} const pl = pl143();
+  const eqOpc = unicos143([...new Set((d.equipos143 || []).concat(pl ? (pl.equipos || []).map(e => e.nombre) : []).concat(R ? R.herr.map(h => h.t).concat(R.maq.map(h => h.t)) : []))]);
+  const eppOpc = unicos143([...new Set((d.epp143 || []).concat(pl ? pl.eppL || [] : []).concat(R ? R.epp.map(h => h.t) : []).concat(EPP142))]);
+  const fila = (t, arr) => { let b = { ok: null, txt: '' }; try { b = buscaRecurso85(R85(t)); } catch (e) {} const on = (d[arr] || []).includes(t); return `<button class="ot143-ck ${on ? 'on' : ''}" onclick="togEq143('${arr}',${JSON.stringify(t).replace(/"/g, '&quot;')})"><i>${on ? '✓' : ''}</i><span><b>${esc(t)}</b><small class="${b.ok === true ? 'ok' : b.ok === false ? 'mal' : ''}">${esc(b.ok === true ? b.txt : b.ok === false ? b.txt : 'No está registrado en la bodega ni en activos')}</small></span></button>`; };
+  return `<div class="ot143-ti"><h3>Equipos y protección</h3><p>Marque lo que la cuadrilla debe llevar. La app revisa la bodega y los activos de la finca.</p></div>
+    <div class="ot143-g2"><div><div class="sec-label">Herramientas y equipos</div><div class="ot143-cks">${eqOpc.map(t => fila(t, 'equipos143')).join('')}</div><datalist id="ot143-act">${(typeof activos !== 'undefined' ? activos : []).filter(a => !a.baja).map(a => `<option value="${esc(a.nombre || '')}">`).join('')}${INV().items.map(it => `<option value="${esc(it.nombre)}">`).join('')}</datalist><div class="ot143-add"><input id="ot143-eq" list="ot143-act" placeholder="Agregar de los activos o de la bodega" onkeydown="if(event.key==='Enter'){togEq143('equipos143',this.value.trim());}"><button class="btn ghost small" onclick="togEq143('equipos143',document.getElementById('ot143-eq').value.trim())">Agregar</button></div></div>
+      <div><div class="sec-label">Elementos de protección</div><div class="ot143-cks">${eppOpc.map(t => fila(t, 'epp143')).join('')}</div><div class="ot143-add"><input id="ot143-ep" list="ot143-act" placeholder="Agregar otro elemento" onkeydown="if(event.key==='Enter'){togEq143('epp143',this.value.trim());}"><button class="btn ghost small" onclick="togEq143('epp143',document.getElementById('ot143-ep').value.trim())">Agregar</button></div></div></div>
+    ${d.reentrada || d.carencia ? `<div class="pl142-alerta">${d.reentrada ? `<span><b>${d.reentrada} horas</b> sin entrar al lote después de aplicar.</span>` : ''}${d.carencia ? `<span><b>${d.carencia} días</b> de carencia antes de cosechar.</span>` : ''}</div>` : ''}`; }
+function togEq143(arr, t) { if (!t) return; const a = otDraft[arr] = otDraft[arr] || []; const i = a.indexOf(t); if (i >= 0) a.splice(i, 1); else a.push(t); sincronizarTextos143(); pintar143(); }
+
+/* 6 · Procedimiento */
+function pasoProc143() { const d = otDraft; return `<div class="ot143-ti"><h3>Procedimiento</h3><p>Así lo verá la cuadrilla en su celular y en el formato impreso. Cada paso puede tener un punto de control.</p></div>
+    ${d.pasos143.map((x, k) => `<div class="pl142-paso"><span class="pl142-n">${k + 1}</span><div><textarea rows="2" id="ot143-p${k}" placeholder="Qué hacer y cómo" oninput="otDraft.pasos143[${k}].t=this.value;sincronizarTextos143()">${esc(x.t)}</textarea><input id="ot143-c${k}" value="${esc(x.control || '')}" placeholder="Punto de control: qué revisar antes de seguir" oninput="otDraft.pasos143[${k}].control=this.value;sincronizarTextos143()"></div><div class="pl142-pb"><button class="icon-btn" onclick="movPaso143(${k},-1)" aria-label="Subir">↑</button><button class="icon-btn" onclick="movPaso143(${k},1)" aria-label="Bajar">↓</button><button class="rm" onclick="otDraft.pasos143.splice(${k},1);sincronizarTextos143();pintar143()" aria-label="Quitar">✕</button></div></div>`).join('') || '<p class="hint">Sin pasos todavía.</p>'}
+    <button class="link" onclick="otDraft.pasos143.push({t:'',control:''});pintar143()">+ Agregar paso</button>
+    ${(d.calidad143 || []).length ? `<div class="sec-label">Cuándo queda bien hecha</div><div class="ot143-cal">${d.calidad143.map(c => `<div><b>${esc(c.criterio)}</b><span>${esc(c.meta || '')}${c.como ? ' · ' + esc(c.como) : ''}</span></div>`).join('')}</div>` : ''}
+    <label class="f" style="margin-top:12px">Indicaciones para esta orden<textarea rows="2" oninput="otDraft.nota143=this.value" placeholder="Ej. empezar por los surcos de la parte alta; el lote quedó con arvenses en la zona baja">${esc(d.nota143 || '')}</textarea></label>`; }
+function movPaso143(k, dl) { const a = otDraft.pasos143; const j = k + dl; if (j < 0 || j >= a.length) return; [a[k], a[j]] = [a[j], a[k]]; sincronizarTextos143(); pintar143(); }
+
+/* 7 · Revisar */
+function pasoRevisar143() { const d = otDraft; const C = cuentas143(); const al = alertas143(); const l = lote143() || {}; const as = d.asignados.map(persona32).filter(Boolean); const pa = window._plan85 && window._plan85 !== 'fuera' ? planesAgro.find(a => a.id === window._plan85) : null;
+  const sec = (k, t, body) => `<section class="ot143-rv"><header><h4>${t}</h4><button class="link" onclick="ir143('${k}')">Cambiar</button></header>${body}</section>`;
+  return `<div class="ot143-ti"><h3>Revise la orden antes de crearla</h3><p>${al.A.filter(a => a[0] === 'mal').length ? 'Hay puntos por resolver; puede crearla igual y resolverlos en el alistamiento.' : 'Todo está en orden.'}</p></div>
+    ${sec('labor', 'Labor', `<p><b>${esc(d.tipo)}</b>${pl143() ? ' · plantilla ' + esc(pl143().codigo) + ' versión ' + pl143().version : ' · a la medida'}${pa ? `<br><span class="ot143-pl-ok">Responde al plan agronómico de ${esc(MESES_L[pa.mes - 1].toLowerCase())}</span>` : ''}</p>`)}
+    ${sec('lote', 'Lote y fecha', `<div class="ot143-rk"><div><small>Lote</small><b>${esc(l.nombre || '—')}</b></div><div><small>Área</small><b>${num(redondear(n0(d.area), 3))} ha</b></div><div><small>Plantas</small><b>${num(plantasOT143())}</b></div><div><small>Fecha</small><b>${esc(diaTxt32(d.fechaProgramada))}</b></div><div><small>Prioridad</small><b>${esc(d.prioridad)}</b></div></div>`)}
+    ${sec('cuadrilla', 'Cuadrilla', `<p>${num(redondear(n0(d.jornales), 1))} jornales · ${as.length || n0(d.trabajadores) || 1} persona${(as.length || n0(d.trabajadores)) === 1 ? '' : 's'} · ${num(redondear(C.dias, 1))} día${redondear(C.dias, 1) === 1 ? '' : 's'}</p>${as.length ? `<div class="ot143-av">${as.map(x => avatar32(x.p)).join('')}<span>${esc(as.map(x => x.p.nombre).join(', '))}</span></div>` : d.responsable ? `<p>Responsable: ${esc(d.responsable)}</p>` : '<p class="hint">Sin personas asignadas todavía.</p>'}`)}
+    ${sec('insumos', 'Insumos', C.ins.length ? `<table class="dtable"><thead><tr><th>Insumo</th><th class="num">Cantidad</th><th class="num">Valor</th><th>Bodega</th></tr></thead><tbody>${C.ins.map(x => `<tr><td>${esc(x.i.nombre)}</td><td class="num">${num(redondear(n0(x.i.cantidad), 2))} ${esc(x.i.unidad || '')}</td><td class="num">${fmt(n0(x.i.cantidad) * n0(x.i.costoUnit))}</td><td>${x.s.estado === 'ok' ? '<span class="pl142-ok">alcanza</span>' : `<span class="pl142-mal">${x.s.it ? 'faltan ' + num(redondear(x.s.falta, 2)) : 'no está'}</span>`}</td></tr>`).join('')}</tbody></table>` : '<p class="hint">Sin insumos.</p>')}
+    ${sec('equipos', 'Equipos y protección', `<p>${(d.equipos143 || []).length ? esc(d.equipos143.join(' · ')) : 'Sin equipos'}</p><p class="hint">${(d.epp143 || []).length ? 'Protección: ' + esc(d.epp143.join(' · ')) : 'Sin elementos de protección marcados'}</p>`)}
+    ${sec('pasos', 'Procedimiento', `<ol class="fi142-pasos">${d.pasos143.filter(x => x.t).map(x => `<li><p>${esc(x.t)}</p>${x.control ? `<small>Control: ${esc(x.control)}</small>` : ''}</li>`).join('') || '<li><p>Sin pasos</p></li>'}</ol>`)}
+    ${al.A.length ? `<ul class="ot143-al big">${al.A.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('')}</ul>` : ''}`; }
+function crear143() { const d = otDraft; sincronizarTextos143(); if (d.nota143) d.especificacion = (d.especificacion ? d.especificacion + '\n' : '') + 'Indicaciones: ' + d.nota143; if (!d.tipo) { toast('Elija la labor.', 'err'); ir143('labor'); return; }
+  if (!n0(d.jornales) && !d.insumos.some(i => i.nombre)) { toast('La orden necesita jornales o al menos un insumo.', 'err'); ir143('cuadrilla'); return; }
+  if (window._plan85 === undefined || window._plan85 === null) window._plan85 = 'fuera';
+  const itemIds = d.insumos.map(i => i.itemId || null); const n = ordenes.length; const editId = d.id; guardarOT();
+  try { const o = editId ? ordenes.find(x => x.id === editId) : (ordenes.length > n ? ordenes[ordenes.length - 1] : null); if (o) { o.insumos.forEach((i, k) => { if (itemIds[k]) i.itemId = itemIds[k]; }); ['pasos143', 'equipos143', 'epp143', 'calidad143', 'registros143', 'clima143', 'carencia', 'reentrada', 'plantillaCodigo', 'plantillaVersion'].forEach(k => { if (d[k] != null) o[k] = clonar(d[k]); }); o.presupuesto = calcPresupuesto(o); guardarEstado(); } } catch (e) {} }
+
+/* ---------- El detalle de la orden usa la ficha de la plantilla ---------- */
+(function () { const _d = detalle85; detalle85 = function (o) { const D = _d.apply(this, arguments); try { if ((o.pasos143 || []).length) D.pasos = o.pasos143.filter(x => x.t).map(x => x.t + (x.control ? ' Control: ' + x.control + '.' : ''));
+  if ((o.calidad143 || []).length) D.cal = o.calidad143.map(c => c.criterio + (c.meta ? ': ' + c.meta : '') + (c.como ? ' (' + c.como.toLowerCase() + ')' : ''));
+  if ((o.epp143 || []).length) D.R = Object.assign({}, D.R, { epp: o.epp143.map(t => R85(t)) }); const p = o.plantillaId && plantillas.find(x => x.id === o.plantillaId); if (p && normPl142(p).objetivo) D.obj = p.objetivo; } catch (e) {} return D; }; })();
+(function () { const _h = htmlDetalle85; htmlDetalle85 = function (o) { let s = _h.apply(this, arguments); try { const extra = []; if (o.carencia) extra.push(`<b>${o.carencia} días</b> de carencia: no coseche este lote antes del ${fechaCorta(sumaDias46(o.fechaProgramada, o.carencia))}.`); if (o.reentrada) extra.push(`<b>${o.reentrada} horas</b> sin entrar al lote después de aplicar.`);
+  const ins = (o.insumos || []).filter(i => i.nombre).map(i => ({ i, s: stock142(i, n0(i.cantidad), o.id) })); const bod = ins.length && !['Cerrada', 'Cancelada'].includes(o.estado) ? `<div class="ot143-dbod">${ins.map(x => `<div class="${x.s.estado}"><span>${esc(x.i.nombre)}</span><span>${num(redondear(n0(x.i.cantidad), 2))} ${esc(x.i.unidad || '')}</span><b>${x.s.estado === 'ok' ? 'la bodega alcanza' : x.s.it ? 'faltan ' + num(redondear(x.s.falta, 2)) : 'no está en la bodega'}</b></div>`).join('')}</div>` : '';
+  if (bod) s = s.replace(/<section><h5><i>\d+<\/i>Cómo hacerla/, m => `<section><h5><i>·</i>Bodega para esta orden</h5>${bod}</section>` + m); if (extra.length) s = s.replace(/(<section><h5><i>\d+<\/i>Seguridad<\/h5>)/, `$1<div class="pl142-alerta">${extra.map(t => `<span>${t}</span>`).join('')}</div>`); } catch (e) {} return s; }; })();
+
+/* Una ventana nueva no hereda el formato de la anterior (la orden, la plantilla o la ficha dejaban la ventana sin márgenes) */
+(function () { const _o = openModal; openModal = function () { try { const b = document.getElementById('modal-box'); if (b) b.classList.remove('ot143-box', 'pl142-box', 'fi142-box'); } catch (e) {} return _o.apply(this, arguments); }; })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {

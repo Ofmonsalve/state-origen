@@ -31,9 +31,9 @@ ev(`pl142tab='insumos'; pintarPl142()`); ok(/faltan/.test(ev(`document.querySele
 ev(`pl142.objetivo = 'Prueba de versión'; guardarPl142()`); await espera(100); ok(J(`plantillas.find(p => p.id === '${pid}').version`) === 2, 'Al guardar un cambio sube la versión');
 // Orden desde la plantilla
 ev(`abrirNuevaOTDesdePlantilla('${pid}')`); await espera(200); ev(`(() => { const s = document.getElementById('ot-lote'); const l = lotes.find(x => /L01|Lote 1$/.test(x.nombre)); if (s) { s.value = l.id; s.dispatchEvent(new Event('change')); } })()`); await espera(200);
-const OT = J(`(() => ({ ins: otDraft.insumos.map(i => [i.nombre, i.cantidad, i.itemId]), jor: otDraft.jornales, area: otDraft.area, lote: otDraft.loteId, txt: (document.getElementById('ot142-bod') || {}).textContent || '' }))()`);
+const OT = J(`(() => ({ ins: otDraft.insumos.map(i => [i.nombre, i.cantidad, i.itemId]), jor: otDraft.jornales, area: otDraft.area, lote: otDraft.loteId, txt: ((document.getElementById('ot142-bod') || {}).textContent || '') + ' ' + (typeof alertas143 === 'function' ? alertas143().A.map(x => x[1]).join(' ') : '') }))()`);
 ok(OT.ins.length === 1 && OT.ins[0][2] === 'it-npk' && OT.ins[0][1] > 100, 'La orden lleva la cantidad del lote y el producto de la bodega (' + OT.ins[0][1] + ' kg)');
-ok(/no alcanza/.test(OT.txt), 'La orden avisa que la bodega no alcanza');
+ok(/no alcanza|Faltan .* en la bodega/.test(OT.txt), 'La orden avisa que la bodega no alcanza');
 ev(`try { guardarOT(); } catch (e) {}`); await espera(200);
 ok(J(`(() => { const p = plantillas.find(x => x.id === '${pid}'); const i = p.insumos[0]; const s = stock142(i, 10); return s.res > 100 && s.disp === 0; })()`), 'Lo de la orden abierta queda comprometido y ya no se ve disponible');
 ev(`fichaPl142('${pid}')`); await espera(100); ok(/Procedimiento/.test(ev(`document.getElementById('fi142').textContent`)) && /Costo por lote/.test(ev(`document.getElementById('fi142').textContent`)), 'La ficha técnica se arma para leer o imprimir');
