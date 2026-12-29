@@ -1,6 +1,6 @@
 # Mercado del café de State Origen: cada 5 minutos trae el precio interno de la FNC, la bolsa de Nueva York,
 # el dólar y la TRM (fuentes gratis) y los deja en usuarios/{uid}/mercado/fnc, que la app escucha en vivo.
-# En main escribe en Firebase con el secreto FIREBASE_CUENTA_SERVICIO; en la rama de prueba (v111-mercado) solo consulta y
+# En main escribe en Firebase con el secreto FIREBASE_CUENTA_SERVICIO; en la rama de prueba (v144-mercado-continuo) solo consulta y
 # muestra en el registro lo que guardaría, sin tocar la base. GitHub puede demorar unos minutos las corridas programadas.
 name: Mercado del café
 on:
@@ -8,17 +8,19 @@ on:
     - cron: '*/5 * * * *'
   workflow_dispatch: {}
   push:
-    branches: [v111-mercado]
+    branches: [v144-mercado-continuo]
     paths: ['agentes/mercado.mjs', '.github/workflows/mercado.yml']
 permissions:
   contents: read
+# GitHub dispara el cron pocas veces al día. Cada corrida se queda viva hasta 5 h 40 min actualizando cada 5 minutos;
+# la siguiente que GitHub dispare espera en fila (no corta a la que está viva) y arranca cuando esa termina.
 concurrency:
   group: mercado-del-cafe
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   mercado:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     env:
       HAY_CUENTA: ${{ secrets.FIREBASE_CUENTA_SERVICIO != '' }}
       ESCRIBE: ${{ github.ref == 'refs/heads/main' }}
@@ -35,7 +37,7 @@ jobs:
       - name: Consultar sin escribir
         if: env.ESCRIBE != 'true' || env.HAY_CUENTA != 'true'
         working-directory: agentes
-        run: node mercado.mjs --seco
+        run: node mercado.mjs --seco --minutos 11
       - name: Consultar y guardar en Firebase
         if: env.ESCRIBE == 'true' && env.HAY_CUENTA == 'true'
         working-directory: agentes
@@ -44,5 +46,5 @@ jobs:
         run: |
           umask 077
           printf '%s' "$FIREBASE_CUENTA_SERVICIO" > "$RUNNER_TEMP/cuenta.json"
-          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/cuenta.json" node mercado.mjs
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/cuenta.json" node mercado.mjs --minutos 340
           rm -f "$RUNNER_TEMP/cuenta.json"

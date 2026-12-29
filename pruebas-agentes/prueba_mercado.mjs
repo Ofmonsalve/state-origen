@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
-import { leerFNC, leerYahoo, leerTRM, armarMercado, guardarMercado, isoBogota, contratoC, elegirFNC } from '../agentes/mercado.mjs';
+import { leerFNC, leerYahoo, leerTRM, armarMercado, guardarMercado, isoBogota, contratoC, elegirFNC, enBucle } from '../agentes/mercado.mjs';
 
 const [appPath] = process.argv.slice(2);
 let fallas = 0; const ok = (c, m) => { console.log((c ? 'PASA ' : 'FALLA') + ' ' + m); if (!c) fallas++; };
@@ -39,6 +39,17 @@ ok(leerYahoo({ chart: { result: [{ meta: { regularMarketPrice: 2.87, regularMark
 const dolar = leerYahoo({ chart: { result: [{ meta: { regularMarketPrice: 3431.5, regularMarketTime: viernes } }] } }, 2500, 7000);
 const trm = leerTRM([{ valor: '3429.10', vigenciadesde: '2026-12-19T00:00:00.000', vigenciahasta: '2026-12-22T00:00:00.000' }, { valor: '3440.00', vigenciadesde: '2026-12-18T00:00:00.000', vigenciahasta: '2026-12-18T00:00:00.000' }], '2026-12-20');
 ok(trm && trm.v === 3429.1 && trm.fecha === '2026-12-20' && trm.hist.length === 2, 'TRM: la vigente el sábado es la que rige del 19 al 22 ' + JSON.stringify({ v: trm.v, fecha: trm.fecha }));
+
+// 1b. Modo continuo: cada corrida se queda viva y actualiza cada 5 minutos (reloj simulado)
+{
+  let t = 0; const horas = []; const dormir = async ms => { t += ms; };
+  const n = await enBucle(async () => { horas.push(t / 60000); t += 40000; }, { minutos: 340, cada: 5, ahora: () => t, dormir });
+  ok(n === 69 && horas[1] === 5 && horas[68] === 340, 'Continuo: 340 minutos dan 69 vueltas, una cada 5 minutos · ' + n + ' vueltas, última al minuto ' + horas[horas.length - 1]);
+  t = 0; let m = 0;
+  const n2 = await enBucle(async k => { m++; if (k === 2) throw new Error('página caída'); }, { minutos: 12, cada: 5, ahora: () => t, dormir });
+  ok(n2 === 3 && m === 3, 'Continuo: un error en una vuelta no detiene las siguientes');
+  t = 0; ok(await enBucle(async () => {}, { minutos: 0, cada: 5, ahora: () => t, dormir }) === 1, 'Continuo: sin minutos hace una sola vuelta, como antes');
+}
 
 // 2. El documento une lo nuevo con lo anterior y Firestore lo acepta
 process.env.TZ = 'UTC';
