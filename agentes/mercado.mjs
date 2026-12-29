@@ -10,6 +10,7 @@
 //   · datos.gov.co (Superintendencia Financiera): TRM vigente.
 // Si una fuente falla se conserva lo último que se tenía de ella, con su fecha y hora.
 // Uso: node mercado.mjs           (escribe en Firebase con GOOGLE_APPLICATION_CREDENTIALS)
+//      node mercado.mjs --minutos 340 --cada 5   (se queda 340 minutos y actualiza cada 5)
 //      node mercado.mjs --seco    (solo consulta las fuentes e imprime lo que guardaría; no toca la base)
 import { pathToFileURL } from 'node:url';
 
@@ -145,19 +146,42 @@ export async function guardarMercado(db, uid, fuentes, ahoraMs = Date.now()) {
   return db.runTransaction(async tx => { const s = await tx.get(ref); const d = armarMercado(s.exists ? s.data() : null, fuentes, ahoraMs); tx.set(ref, d); return d; });
 }
 
+// Repite una vuelta cada «cada» minutos durante «minutos» minutos (una sola vuelta si minutos es 0).
+// GitHub dispara la rutina programada pocas veces al día y con horas de atraso; así, cada corrida que llega
+// se queda viva varias horas y actualiza cada 5 minutos. Un error en una vuelta no detiene las siguientes.
+export async function enBucle(vuelta, { minutos = 0, cada = 5, ahora = () => Date.now(), dormir = ms => new Promise(r => setTimeout(r, ms)) } = {}) {
+  const fin = ahora() + minutos * 60000; let n = 0;
+  for (;;) {
+    const t0 = ahora(); n++;
+    try { await vuelta(n); } catch (e) { console.error('Vuelta ' + n + ':', e && e.message || e); }
+    const proxima = t0 + cada * 60000;
+    if (proxima > fin) return n;
+    await dormir(Math.max(0, proxima - ahora()));
+  }
+}
+
+const argNum = (nombre, def) => { const i = process.argv.indexOf(nombre); const v = i >= 0 ? Number(process.argv[i + 1]) : NaN; return v >= 0 ? v : def; };
+
 async function main() {
   const seco = process.argv.includes('--seco');
-  const f = await consultarFuentes();
+  const minutos = argNum('--minutos', 0), cada = argNum('--cada', 5) || 5;
   const resumen = d => ({ fnc: d.v, fecha: d.fecha, fncFuente: d.fuente, bolsaNY: d.bolsaNY, bolsaContrato: d.bolsaContrato, bolsaHora: d.bolsaHora, bolsaCierre: d.bolsaCierre, dolar: d.dolar, dolarHora: d.dolarHora, trm: d.trm, trmFecha: d.trmFecha, errores: d.errores });
-  if (seco) { console.log('Páginas FNC:', JSON.stringify(f.fncPaginas)); console.log('Prueba sin escribir:', JSON.stringify(resumen(armarMercado(null, f)), null, 1)); return; }
-  if (!f.fnc && !f.ny && !f.dolar && !f.trm) { console.error('Ninguna fuente respondió:', f.errores.join(' | ')); process.exitCode = 1; return; }
-  const { initializeApp, applicationDefault } = await import('firebase-admin/app');
-  const { getFirestore } = await import('firebase-admin/firestore');
-  initializeApp({ credential: applicationDefault() });
-  const db = getFirestore();
-  const uids = process.env.SO_UIDS ? process.env.SO_UIDS.split(',').map(s => s.trim()).filter(Boolean) : (await db.collection('usuarios').listDocuments()).map(d => d.id);
-  for (const uid of uids) { const d = await guardarMercado(db, uid, f); console.log(uid.slice(0, 6) + '…', JSON.stringify(resumen(d))); }
-  if (!uids.length) console.log('Sin cuentas en la base todavía.');
+  let db = null;
+  const vuelta = async n => {
+    const f = await consultarFuentes(), hora = isoBogota(Date.now()).slice(11, 16);
+    if (seco) { console.log('Vuelta ' + n + ' (' + hora + ') páginas FNC:', JSON.stringify(f.fncPaginas)); console.log('Prueba sin escribir:', JSON.stringify(resumen(armarMercado(null, f)), null, 1)); return; }
+    if (!f.fnc && !f.ny && !f.dolar && !f.trm) { console.error('Vuelta ' + n + ' (' + hora + '): ninguna fuente respondió:', f.errores.join(' | ')); if (!minutos) process.exitCode = 1; return; }
+    if (!db) {
+      const { initializeApp, applicationDefault } = await import('firebase-admin/app');
+      const { getFirestore } = await import('firebase-admin/firestore');
+      initializeApp({ credential: applicationDefault() }); db = getFirestore();
+    }
+    const uids = process.env.SO_UIDS ? process.env.SO_UIDS.split(',').map(s => s.trim()).filter(Boolean) : (await db.collection('usuarios').listDocuments()).map(d => d.id);
+    for (const uid of uids) { const d = await guardarMercado(db, uid, f); console.log('Vuelta ' + n + ' (' + hora + ') ' + uid.slice(0, 6) + '…', JSON.stringify(resumen(d))); }
+    if (!uids.length) console.log('Sin cuentas en la base todavía.');
+  };
+  const n = await enBucle(vuelta, { minutos, cada });
+  if (minutos) console.log('Listo: ' + n + ' vueltas en ' + minutos + ' minutos.');
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) main().catch(e => { console.error(e); process.exitCode = 1; });
