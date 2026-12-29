@@ -1,0 +1,38 @@
+// Prueba de la v146 (Finca en vivo con panel por lote). Uso: node prueba_vivo146.mjs ../src/state-origen-v146.html datos.json
+import fs from 'node:fs';
+import { JSDOM, VirtualConsole } from 'jsdom';
+const [appPath, demoPath] = process.argv.slice(2);
+let fallas = 0; const ok = (c, m) => { console.log((c ? 'PASA ' : 'FALLA') + ' ' + m); if (!c) fallas++; };
+const errores = [], vc = new VirtualConsole(); vc.on('jsdomError', e => errores.push(String(e && e.message || e)));
+const html = fs.readFileSync(appPath, 'utf8').replace(/<script src="https:\/\/[^"]+"><\/script>/g, '').replace(/<link[^>]+fonts[^>]+>/g, '');
+const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://local.prueba/', virtualConsole: vc,
+  beforeParse(w) { w.scrollTo = () => {}; w.alert = m => { w.__alert = m; }; w.confirm = () => true; w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} }); w.HTMLCanvasElement.prototype.getContext = () => null; w.URL.createObjectURL = () => 'blob:x'; } });
+const w = dom.window; const ev = c => w.eval(c); const J = c => JSON.parse(ev('JSON.stringify(' + c + ')')); const espera = ms => new Promise(r => setTimeout(r, ms));
+for (let i = 0; i < 300 && !ev('typeof datosCargados !== "undefined" && datosCargados'); i++) await espera(100);
+w.__demo = JSON.parse(fs.readFileSync(demoPath, 'utf8')); ev('aplicarEstado(window.__demo); window.__DEMO__ = false');
+const datosVacios = J(`muestreos.length === 0 && registros.length === 0`);
+ok(J(`!!VISTAS.vivo && AREAS27.find(a => a.k === 'cultivo').v[0] === 'vivo'`), 'Finca en vivo está en Finca, primera de Cultivo');
+ok(J(`lotes145(finca145()).map(corto145).join(',')`) === 'L01,L02', 'Los lotes se llaman L01 y L02 (' + J(`lotes145(finca145()).map(corto145).join(',')`) + ')');
+// la foto sale aunque la copia en la nube no exista
+ev(`(() => { const f = finca145(); if (f.sat && f.sat.id) { IMG32.delete(f.sat.id); try { localStorage.removeItem('so-img-' + f.sat.id); } catch (e) {} } VV145.fotos = {}; })()`);
+ev(`ir('vivo')`); await espera(1200);
+ok(J(`(() => { const f = finca145(); VV145.fotos = {}; foto145(f); return fotoTesoroOk145(f) && !!VV145.fotos.ge144; })()`), 'La foto de El Tesoro sale de la que viene en la app, sin leer la nube');
+ok(J(`(() => { const f = finca145(); const s = f.sat; f.sat = null; VV145.fotos = {}; foto145(f); const ok = !!VV145.fotos.ge144; f.sat = s; return ok; })()`), 'Y sale aunque la finca no tenga ninguna foto registrada');
+ok(J(`(() => { const f = finca145(); const s = f.sat; f.sat = { id: 'mia-rota' }; VV145.fotos = {}; foto145(f); VV145.fotos['p:mia-rota'].falla = true; foto145(f); const ok = !!VV145.fotos.ge144; f.sat = s; return ok; })()`), 'Si su propia foto no carga, se usa la de El Tesoro');
+const V = J(`(() => { const r = document.getElementById('vv145-root'); return { lotesC: r.querySelectorAll('.vv-lotes-c .vv-lrows button').length, chips: [...r.querySelectorAll('.vv-lt')].map(x => x.textContent.replace(/\\s+/g, ' ').trim()), d3: document.getElementById('vv-map').classList.contains('d3'), rail: r.querySelectorAll('.vv-rail .vv-card').length, dock: r.querySelectorAll('.vv-dock .vv-card').length }; })()`);
+console.log('finca', JSON.stringify(V));
+ok(V.lotesC === 2 && V.chips.every(c => /^L0[12]/.test(c)), 'Tarjeta de lotes y chips con L01 y L02');
+ok(V.d3, 'La vista 3D viene encendida');
+const l1 = J(`lotes145(finca145())[0].id`);
+ev(`abrirLote145('${l1}')`); await espera(500);
+const L = J(`(() => { const r = document.getElementById('vv145-root'); return { modo: VV145.modo, titulo: r.querySelector('.vv-title').textContent, back: !!r.querySelector('.vv-back'), est: !!r.querySelector('.vv-est'), chips: [...r.querySelectorAll('.vv-head .vv-chip')].map(x => x.textContent.trim()), ord: r.querySelector('.vv-ord h3').textContent }; })()`);
+console.log('lote', JSON.stringify(L));
+ok(L.modo === 'lote' && L.titulo === 'TES - L01 - CAS' && L.back && L.est && L.ord === 'Trabajo en el lote', 'Tocar un lote abre su propio panel');
+ok(L.chips.some(c => /plantas del diseño/.test(c)) && L.chips.some(c => /surcos/.test(c)), 'El panel del lote muestra plantas del diseño y surcos');
+for (const c of ['salud', 'Broca', 'Roya', 'faltantes', 'foto']) { ev(`capa145('${c}')`); await espera(40); }
+ev(`d3_145()`); await espera(100); ev(`d3_145()`);
+ev(`volverFinca145()`); await espera(300); ok(J(`VV145.modo`) === 'finca' && J(`document.querySelector('#vv145-root .vv-title').textContent`).includes('Tesoro'), 'Volver a la finca');
+ev(`ir('hoy')`); await espera(500); ok(J(`!!document.querySelector('#vv-hoy .vv-hoy-in canvas')`), 'Hoy muestra la entrada a la finca en vivo');
+if (datosVacios) ok(J(`!/ 0 órdenes/.test(document.getElementById('vv-hoy').textContent)`), 'Hoy no muestra ceros vacíos');
+const errs = errores.filter(e => !/Not implemented|navigation/.test(e)); ok(errs.length === 0, 'Sin errores de la página' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
+console.log(fallas ? fallas + ' FALLAS' : 'TODO PASA'); process.exit(fallas ? 1 : 0);
