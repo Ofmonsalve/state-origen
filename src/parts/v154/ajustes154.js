@@ -1,0 +1,10 @@
+/* v154 · Pestañas que caben en el celular: dos filas cuando alcanzan, deslizables con sombra cuando son muchas */
+function rieles154() { try { if (window.innerWidth > 760) { document.querySelectorAll('.aj154-wrap, .aj154-scroll').forEach(e => e.classList.remove('aj154-wrap', 'aj154-scroll', 'fin', 'medio')); return; }
+  document.querySelectorAll('.subnav, .subnav27, .cs-tabs, .capas.seg, .bg80-tabs, .p150-tab, .tabs, .seg, .vf148-seg').forEach(r => { if (!r.clientWidth) return; const bs = r.querySelectorAll(':scope > button'); if (bs.length < 2) return;
+    if (r.classList.contains('aj154-wrap')) return; const sw = r.scrollWidth, cw = r.clientWidth;
+    if (sw <= cw + 2) return; if (sw <= cw * 2.05 && bs.length <= 8) { r.classList.add('aj154-wrap'); r.classList.remove('aj154-scroll'); return; }
+    r.classList.add('aj154-scroll'); if (!r.dataset.aj154) { r.dataset.aj154 = '1'; const marca = () => { const fin = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4, ini = r.scrollLeft <= 4; r.classList.toggle('fin', fin && !ini); r.classList.toggle('medio', !fin && !ini); }; r.addEventListener('scroll', marca, { passive: true }); marca();
+      const on = r.querySelector(':scope > button.on, :scope > button.active, :scope > button[aria-selected="true"]'); if (on) try { r.scrollLeft = Math.max(0, on.offsetLeft - 24); marca(); } catch (e) {} } });
+  document.querySelectorAll('.tscroll').forEach(t => { if (t.dataset.aj154) return; t.dataset.aj154 = '1'; const m = () => t.classList.toggle('fin154', t.scrollLeft + t.clientWidth >= t.scrollWidth - 4 || t.scrollWidth <= t.clientWidth + 2); t.addEventListener('scroll', m, { passive: true }); m(); }); } catch (e) {} }
+(function () { let t = 0; const go = () => { clearTimeout(t); t = setTimeout(rieles154, 160); }; try { new MutationObserver(go).observe(document.getElementById('content') || document.body, { childList: true, subtree: true }); } catch (e) {} window.addEventListener('resize', go); go(); })();
+(function () { try { const _sv = showView; showView = function () { const r = _sv.apply(this, arguments); setTimeout(rieles154, 220); setTimeout(rieles154, 900); return r; }; } catch (e) {} })();

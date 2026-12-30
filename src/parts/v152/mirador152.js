@@ -39,7 +39,7 @@ function hoy152() { const v = document.getElementById('view-hoy'); const u = doc
   const A = anio149(); const Pr = ((typeof presupuestos !== 'undefined' && presupuestos) || {})[A]; let ti = 0, te = 0;
   if (Pr) { ti = ['ventas', 'otrosIng'].reduce((s, k) => s + (Pr[k] || []).reduce((x, y) => x + n0(y), 0), 0); te = Object.keys(Pr).filter(k => !['ventas', 'otrosIng'].includes(k) && Array.isArray(Pr[k])).reduce((s, k) => s + Pr[k].reduce((x, y) => x + n0(y), 0), 0); }
   const hoyD = new Date(hoyF + 'T12:00:00'); const fecha = 'Hoy · ' + hoyD.getDate() + ' ' + M152.MES[hoyD.getMonth()];
-  const nombre = String(f.nombre || 'La finca').replace(/^finca\s+/i, ''); const meta = [f.vereda, f.municipio, nf145(ha, 2) + ' ha', f.altitud ? num(n0(f.altitud)) + ' m' : ''].filter(Boolean).map(esc).join('<i>·</i>');
+  const nombre = String(f.nombre || 'La finca').replace(/^finca\s+/i, ''); const meta = [f.vereda, f.municipio, nf145(ha, 2) + '\u00a0ha', f.altitud ? num(n0(f.altitud)) + '\u00a0m' : ''].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('<i>·</i>');
   const capas = CAPAS145.filter(c => ['foto', 'salud', 'Broca', 'Roya'].includes(c[0])).map(c => `<button type="button" class="${c[0] === 'foto' ? 'on' : ''}" onclick="event.stopPropagation();VV145.capa='${c[0]}';ir('vivo')">${esc(c[1])}</button>`).join('');
   const pctP = P && P.diseno ? Math.min(100, P.vivas / P.diseno * 100) : null; const att = (typeof acc117 !== 'undefined' && acc117.length) || 0;
   const tile = (cls, k, v, d, extra, fn) => `<button type="button" class="mi152-t ${cls}" ${fn ? `onclick="${fn}"` : ''}><span class="k">${k}</span><b class="v">${v}</b>${d ? `<span class="d">${d}</span>` : ''}${extra || ''}</button>`;

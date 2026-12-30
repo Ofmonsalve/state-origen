@@ -1,0 +1,93 @@
+/* ================= v154 · Que todo quepa en la pantalla del celular =================
+   Omar (30 dic): en el celular el contenido se desborda. Las pestañas largas, las filas de chips y las tarjetas de lotes
+   corrían por fuera de la pantalla, la barra de arriba se montaba en celulares angostos y las cifras en letra de medición
+   eran más anchas que la letra de antes. Ahora todo se acomoda al ancho del teléfono. */
+@media (max-width: 760px) {
+  /* Barra de arriba: el rótulo se corta con puntos y nunca se monta sobre los botones */
+  Y #topbar .page-head { min-width:0 !important; width:calc(100vw - 180px) !important; max-width:calc(100vw - 180px) !important; }
+  Y #topbar .eyebrow27 { display:flex !important; align-items:center; gap:6px; width:calc(100vw - 180px) !important; min-width:0; max-width:calc(100vw - 180px) !important; overflow:hidden; }
+  Y #topbar .eyebrow27 .o114-eb { flex:0 1 auto; letter-spacing:.02em !important; }
+  Y #topbar .eyebrow27 .o114-eb { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  Y #topbar .eyebrow27 .ay98b, Y #topbar .eyebrow27 .pin95 { flex:0 0 auto; }
+  Y #topbar #page-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
+  /* Pestañas: si caben en dos filas se acomodan; si son muchas, se deslizan con una sombra que lo indica */
+  Y .aj154-wrap { flex-wrap:wrap !important; overflow:visible !important; row-gap:3px !important; }
+  Y .aj154-wrap > button { flex:1 1 auto !important; min-width:0 !important; white-space:nowrap; }
+  Y .aj154-scroll { -webkit-mask-image:linear-gradient(90deg, #000 0, #000 82%, transparent 100%); mask-image:linear-gradient(90deg, #000 0, #000 82%, transparent 100%); }
+  Y .aj154-scroll.fin { -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 14%, #000 100%); mask-image:linear-gradient(90deg, transparent 0, #000 14%, #000 100%); }
+  Y .aj154-scroll.medio { -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 12%, #000 86%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 12%, #000 86%, transparent 100%); }
+  Y .tscroll { -webkit-mask-image:linear-gradient(90deg, #000 88%, transparent); mask-image:linear-gradient(90deg, #000 88%, transparent); }
+  Y .tscroll.fin154 { -webkit-mask-image:none; mask-image:none; }
+  /* Finca en vivo: chips y capas en varias filas; las tarjetas de los lotes una debajo de otra */
+  Y #view-vivo .vv-chips, Y #view-vivo .vv-layers { flex-wrap:wrap !important; overflow:visible !important; margin-left:0 !important; margin-right:0 !important; padding-left:0 !important; padding-right:0 !important; }
+  Y #view-vivo .vv-muelle { display:grid !important; grid-template-columns:minmax(0, 1fr) !important; overflow:visible !important; margin:10px 0 0 !important; padding:0 !important; gap:10px !important; }
+  Y #view-vivo .vv-muelle > * { width:auto !important; min-width:0 !important; max-width:none !important; }
+  /* Rótulos en letra de medición: menos separación para que no se partan en tres renglones */
+  X :is(.vv-card h3, .vv-card header small, .k19 .k19-l, .p149-k small, .mi152-t .k, .card .title .sub) { letter-spacing:.05em !important; }
+  /* Cifras grandes: se ajustan al ancho del teléfono */
+  X .m67 article b, X .t42-kpi b { font-size:clamp(22px, 8.6vw, 36px) !important; }
+  X .k19 .k19-v { font-size:clamp(18px, 6.4vw, 26px) !important; }
+  Y .mi152-t .v { font-size:clamp(17px, 5.6vw, 21px); } Y .mi152-t.fnc .v { font-size:clamp(20px, 6.6vw, 25px); }
+  Y .mi152-id h1 { font-size:clamp(44px, 14vw, 58px); }
+  Y .u153-big b { font-size:clamp(26px, 9vw, 34px); }
+  Y .u153-hk b { font-size:clamp(13px, 4vw, 16px); }
+  /* Ningún bloque más ancho que su panel */
+  Y .content :is(.card, .t42-p, .p149, .m67 article, .vv-card, .k19, .mi152-t) { min-width:0; max-width:100%; }
+  Y .content :is(.card, .t42-p, .p149, .vv-card) :is(b, strong, em, span, small, p) { overflow-wrap:anywhere; }
+  /* Lo último de cada pantalla queda por encima de la barra de abajo */
+  Y .content { padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+/* ---------- Hoy en el computador: la vista de la finca sin la parte borrosa ---------- */
+@media (min-width: 900px) {
+  Y .mi152-fade { background:linear-gradient(90deg, #07090C 0%, rgba(7,9,12,.94) 22%, rgba(7,9,12,.55) 40%, rgba(7,9,12,0) 58%), linear-gradient(180deg, rgba(7,9,12,.45) 0%, rgba(7,9,12,0) 20%, rgba(7,9,12,0) 80%, rgba(7,9,12,.6) 100%) !important; }
+  Y .mi152-v { height:420px; }
+}
+
+/* ---------- Asistente para medir un lote ---------- */
+Y .a154 .a154-ey { display:block; font-family:'Geist Mono', ui-monospace, monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--g-oro, #A87420); margin-bottom:2px; }
+Y .a154 h3 { margin-top:0; }
+Y .a154-paso { display:flex; align-items:center; gap:8px; margin:16px 0 8px; } Y .a154-paso i { font-style:normal; width:22px; height:22px; border-radius:7px; display:grid; place-items:center; font-family:'Geist Mono', ui-monospace, monospace; font-size:11px; color:var(--g-menta, #0F9C85); border:1px solid currentColor; }
+Y .a154-paso b { font-size:14px; }
+Y .a154-ls { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:8px; }
+Y .a154-l { display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-height:84px; padding:11px 12px; border-radius:14px; text-align:left; cursor:pointer; background:var(--g-p, #fff); border:1px solid var(--g-ln2, rgba(0,0,0,.14)); color:var(--g-tx, inherit); font:inherit; }
+Y .a154-l b { font-family:'Geist Mono', ui-monospace, monospace; font-weight:500; font-size:18px; letter-spacing:-.02em; } Y .a154-l span { font-size:12px; color:var(--g-tx2, #666); }
+Y .a154-l small { margin-top:auto; font-size:10.5px; font-family:'Geist Mono', ui-monospace, monospace; letter-spacing:.04em; } Y .a154-l small.ok { color:var(--g-menta, #0F9C85); } Y .a154-l small.med { color:var(--g-ambar, #B87A12); }
+Y .a154-l.on { border-color:var(--g-oro, #A87420); box-shadow:inset 0 0 0 1px var(--g-oro, #A87420), 0 0 22px -12px rgba(233,199,126,.8); }
+Y .a154-l.nuevo b { color:var(--g-oro, #A87420); font-size:22px; }
+Y .a154-nuevo { margin-top:10px; }
+Y .a154-m { display:grid; gap:8px; }
+Y .a154-m > button { display:flex; align-items:flex-start; gap:12px; padding:12px; border-radius:14px; text-align:left; cursor:pointer; background:var(--g-p, #fff); border:1px solid var(--g-ln2, rgba(0,0,0,.14)); color:var(--g-tx, inherit); font:inherit; }
+Y .a154-m > button.on { border-color:var(--g-menta, #0F9C85); box-shadow:inset 0 0 0 1px var(--g-menta, #0F9C85), 0 0 22px -12px rgba(92,225,198,.8); }
+Y .a154-tx { display:grid; gap:2px; min-width:0; } Y .a154-tx b { font-size:14px; } Y .a154-tx span { font-size:12.5px; color:var(--g-tx2, #666); line-height:1.35; } Y .a154-tx small { font-family:'Geist Mono', ui-monospace, monospace; font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--g-tx3, #888); margin-top:2px; }
+Y .a154-ic { flex:0 0 38px; height:38px; border-radius:11px; border:1px solid var(--g-ln2, rgba(0,0,0,.14)); position:relative; background:rgba(92,225,198,.06); }
+Y .a154-ic::before, Y .a154-ic::after { content:''; position:absolute; }
+Y .a154-esq::before { inset:9px; border:1.6px solid var(--g-oro, #A87420); border-radius:2px; } Y .a154-esq::after { width:7px; height:7px; border-radius:50%; background:var(--g-menta, #0F9C85); left:6px; top:6px; box-shadow:0 0 8px var(--g-menta, #0F9C85); }
+Y .a154-and::before { inset:9px; border:1.6px dashed var(--g-oro, #A87420); border-radius:50% 40% 55% 45%; } Y .a154-and::after { width:7px; height:7px; border-radius:50%; background:var(--g-menta, #0F9C85); right:7px; bottom:9px; box-shadow:0 0 8px var(--g-menta, #0F9C85); }
+Y .a154-dib::before { left:9px; right:9px; top:9px; bottom:9px; background:linear-gradient(135deg, rgba(90,140,90,.5), rgba(40,70,50,.6)); border-radius:3px; } Y .a154-dib::after { left:12px; top:13px; width:14px; height:10px; border:1.6px solid var(--g-oro, #A87420); transform:skew(-12deg); }
+Y .a154-otro::before { left:10px; top:8px; width:18px; height:22px; border:1.6px solid var(--g-tx2, #777); border-radius:3px; } Y .a154-otro::after { left:14px; top:14px; width:10px; height:1.6px; background:var(--g-oro, #A87420); box-shadow:0 4px 0 var(--g-oro, #A87420), 0 8px 0 var(--g-oro, #A87420); }
+Y .a154-tip { margin:10px 0 0; padding:9px 11px; border-radius:11px; font-size:12px; color:var(--g-tx2, #666); border:1px dashed var(--g-ln2, rgba(0,0,0,.16)); }
+Y .a154-acc { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+Y .a154-acc > button { flex:1 1 150px; display:inline-flex; align-items:center; justify-content:center; gap:8px; height:44px; padding:0 14px; border-radius:12px; cursor:pointer; font:inherit; font-weight:600; font-size:13.5px; background:rgba(255,255,255,.02); color:var(--g-tx, inherit); border:1px solid var(--g-ln2, rgba(0,0,0,.16)); }
+Y .a154-acc > button b { font-family:'Geist Mono', ui-monospace, monospace; color:var(--g-menta, #0F9C85); font-size:16px; }
+Y .a154-acc > button.pri { background:linear-gradient(180deg, #F0D492, #D9B062); color:#16120A; border:0; box-shadow:0 10px 24px -14px rgba(233,190,110,.85); } Y .a154-acc > button.pri b { color:#16120A; }
+Y #view-vivo .vv-top .a154-vv { flex:1 1 100%; margin-top:6px; }
+@media (min-width: 761px) { Y #view-vivo .vv-top .a154-vv { flex:0 0 auto; margin-top:0; } Y #view-vivo .vv-top .a154-vv > button { flex:0 0 auto; } }
+
+/* ---------- Pantalla del GPS hecha para el celular en el campo ---------- */
+@media (max-width: 760px) {
+  Y #g36 .g36-cuerpo { display:flex !important; flex-direction:column !important; gap:10px; }
+  Y #g36 .g36-plano { order:1; } Y #g36 .g36-lado { order:2; display:flex; flex-direction:column; gap:10px; }
+  Y #g36 .g36-met { display:grid !important; grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:6px; }
+  Y #g36 .g36-btn { position:sticky; bottom:8px; z-index:3; width:100%; height:56px; font-size:16px !important; border-radius:16px !important; }
+  Y #g36 .g36-estado { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; }
+}
+X #g36 .g36-estado { background:rgba(13,17,22,.92) !important; border:1px solid var(--g-ln2) !important; border-radius:14px !important; padding:10px 12px !important; }
+X #g36 .g36-estado.ok b { color:var(--g-menta) !important; } X #g36 .g36-estado.med b { color:var(--g-ambar) !important; } X #g36 .g36-estado.mal b { color:var(--g-coral) !important; }
+X #g36 .g36-estado span { font-family:var(--g-mono) !important; font-size:11.5px !important; color:var(--g-tx2) !important; }
+X #g36 .g36-met > div { background:rgba(13,17,22,.92) !important; border:1px solid var(--g-ln) !important; border-radius:12px !important; padding:9px 10px !important; }
+X #g36 .g36-met b { font-family:var(--g-mono) !important; font-weight:500 !important; letter-spacing:-.03em !important; }
+X #g36 .g36-met span { font-family:var(--g-mono) !important; font-size:9.5px !important; letter-spacing:.07em !important; text-transform:uppercase !important; color:var(--g-tx3) !important; }
+X #g36 .g36-plano { border-radius:16px !important; overflow:hidden; border:1px solid var(--g-ln2) !important; background:linear-gradient(rgba(92,225,198,.05) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(90deg, rgba(92,225,198,.05) 1px, transparent 1px) 0 0/22px 22px, #0A0D11 !important; }
+
+Y .mi152-id .mi152-meta span { white-space:nowrap; }

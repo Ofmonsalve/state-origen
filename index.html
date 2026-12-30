@@ -7707,6 +7707,100 @@ body:not(#_):not(#__):not(#___):not(#____) .u153 .u153-led, body:not(#_):not(#__
 body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u117-list:has(> :nth-child(3n):last-child) { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
 body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u153-sinfig .u117-rt > small { display:-webkit-box !important; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:11.5px !important; line-height:1.35 !important; color:var(--g-tx2, #9CA9B4) !important; }
 
+/* ================= v154 · Que todo quepa en la pantalla del celular =================
+   Omar (30 dic): en el celular el contenido se desborda. Las pestañas largas, las filas de chips y las tarjetas de lotes
+   corrían por fuera de la pantalla, la barra de arriba se montaba en celulares angostos y las cifras en letra de medición
+   eran más anchas que la letra de antes. Ahora todo se acomoda al ancho del teléfono. */
+@media (max-width: 760px) {
+  /* Barra de arriba: el rótulo se corta con puntos y nunca se monta sobre los botones */
+  body:not(#_):not(#__):not(#___):not(#____) #topbar .page-head { min-width:0 !important; width:calc(100vw - 180px) !important; max-width:calc(100vw - 180px) !important; }
+  body:not(#_):not(#__):not(#___):not(#____) #topbar .eyebrow27 { display:flex !important; align-items:center; gap:6px; width:calc(100vw - 180px) !important; min-width:0; max-width:calc(100vw - 180px) !important; overflow:hidden; }
+  body:not(#_):not(#__):not(#___):not(#____) #topbar .eyebrow27 .o114-eb { flex:0 1 auto; letter-spacing:.02em !important; }
+  body:not(#_):not(#__):not(#___):not(#____) #topbar .eyebrow27 .o114-eb { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  body:not(#_):not(#__):not(#___):not(#____) #topbar .eyebrow27 .ay98b, body:not(#_):not(#__):not(#___):not(#____) #topbar .eyebrow27 .pin95 { flex:0 0 auto; }
+  body:not(#_):not(#__):not(#___):not(#____) #topbar #page-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
+  /* Pestañas: si caben en dos filas se acomodan; si son muchas, se deslizan con una sombra que lo indica */
+  body:not(#_):not(#__):not(#___):not(#____) .aj154-wrap { flex-wrap:wrap !important; overflow:visible !important; row-gap:3px !important; }
+  body:not(#_):not(#__):not(#___):not(#____) .aj154-wrap > button { flex:1 1 auto !important; min-width:0 !important; white-space:nowrap; }
+  body:not(#_):not(#__):not(#___):not(#____) .aj154-scroll { -webkit-mask-image:linear-gradient(90deg, #000 0, #000 82%, transparent 100%); mask-image:linear-gradient(90deg, #000 0, #000 82%, transparent 100%); }
+  body:not(#_):not(#__):not(#___):not(#____) .aj154-scroll.fin { -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 14%, #000 100%); mask-image:linear-gradient(90deg, transparent 0, #000 14%, #000 100%); }
+  body:not(#_):not(#__):not(#___):not(#____) .aj154-scroll.medio { -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 12%, #000 86%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 12%, #000 86%, transparent 100%); }
+  body:not(#_):not(#__):not(#___):not(#____) .tscroll { -webkit-mask-image:linear-gradient(90deg, #000 88%, transparent); mask-image:linear-gradient(90deg, #000 88%, transparent); }
+  body:not(#_):not(#__):not(#___):not(#____) .tscroll.fin154 { -webkit-mask-image:none; mask-image:none; }
+  /* Finca en vivo: chips y capas en varias filas; las tarjetas de los lotes una debajo de otra */
+  body:not(#_):not(#__):not(#___):not(#____) #view-vivo .vv-chips, body:not(#_):not(#__):not(#___):not(#____) #view-vivo .vv-layers { flex-wrap:wrap !important; overflow:visible !important; margin-left:0 !important; margin-right:0 !important; padding-left:0 !important; padding-right:0 !important; }
+  body:not(#_):not(#__):not(#___):not(#____) #view-vivo .vv-muelle { display:grid !important; grid-template-columns:minmax(0, 1fr) !important; overflow:visible !important; margin:10px 0 0 !important; padding:0 !important; gap:10px !important; }
+  body:not(#_):not(#__):not(#___):not(#____) #view-vivo .vv-muelle > * { width:auto !important; min-width:0 !important; max-width:none !important; }
+  /* Rótulos en letra de medición: menos separación para que no se partan en tres renglones */
+  :root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) :is(.vv-card h3, .vv-card header small, .k19 .k19-l, .p149-k small, .mi152-t .k, .card .title .sub) { letter-spacing:.05em !important; }
+  /* Cifras grandes: se ajustan al ancho del teléfono */
+  :root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) .m67 article b, :root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) .t42-kpi b { font-size:clamp(22px, 8.6vw, 36px) !important; }
+  :root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) .k19 .k19-v { font-size:clamp(18px, 6.4vw, 26px) !important; }
+  body:not(#_):not(#__):not(#___):not(#____) .mi152-t .v { font-size:clamp(17px, 5.6vw, 21px); } body:not(#_):not(#__):not(#___):not(#____) .mi152-t.fnc .v { font-size:clamp(20px, 6.6vw, 25px); }
+  body:not(#_):not(#__):not(#___):not(#____) .mi152-id h1 { font-size:clamp(44px, 14vw, 58px); }
+  body:not(#_):not(#__):not(#___):not(#____) .u153-big b { font-size:clamp(26px, 9vw, 34px); }
+  body:not(#_):not(#__):not(#___):not(#____) .u153-hk b { font-size:clamp(13px, 4vw, 16px); }
+  /* Ningún bloque más ancho que su panel */
+  body:not(#_):not(#__):not(#___):not(#____) .content :is(.card, .t42-p, .p149, .m67 article, .vv-card, .k19, .mi152-t) { min-width:0; max-width:100%; }
+  body:not(#_):not(#__):not(#___):not(#____) .content :is(.card, .t42-p, .p149, .vv-card) :is(b, strong, em, span, small, p) { overflow-wrap:anywhere; }
+  /* Lo último de cada pantalla queda por encima de la barra de abajo */
+  body:not(#_):not(#__):not(#___):not(#____) .content { padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+/* ---------- Hoy en el computador: la vista de la finca sin la parte borrosa ---------- */
+@media (min-width: 900px) {
+  body:not(#_):not(#__):not(#___):not(#____) .mi152-fade { background:linear-gradient(90deg, #07090C 0%, rgba(7,9,12,.94) 22%, rgba(7,9,12,.55) 40%, rgba(7,9,12,0) 58%), linear-gradient(180deg, rgba(7,9,12,.45) 0%, rgba(7,9,12,0) 20%, rgba(7,9,12,0) 80%, rgba(7,9,12,.6) 100%) !important; }
+  body:not(#_):not(#__):not(#___):not(#____) .mi152-v { height:420px; }
+}
+
+/* ---------- Asistente para medir un lote ---------- */
+body:not(#_):not(#__):not(#___):not(#____) .a154 .a154-ey { display:block; font-family:'Geist Mono', ui-monospace, monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--g-oro, #A87420); margin-bottom:2px; }
+body:not(#_):not(#__):not(#___):not(#____) .a154 h3 { margin-top:0; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-paso { display:flex; align-items:center; gap:8px; margin:16px 0 8px; } body:not(#_):not(#__):not(#___):not(#____) .a154-paso i { font-style:normal; width:22px; height:22px; border-radius:7px; display:grid; place-items:center; font-family:'Geist Mono', ui-monospace, monospace; font-size:11px; color:var(--g-menta, #0F9C85); border:1px solid currentColor; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-paso b { font-size:14px; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-ls { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:8px; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-l { display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-height:84px; padding:11px 12px; border-radius:14px; text-align:left; cursor:pointer; background:var(--g-p, #fff); border:1px solid var(--g-ln2, rgba(0,0,0,.14)); color:var(--g-tx, inherit); font:inherit; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-l b { font-family:'Geist Mono', ui-monospace, monospace; font-weight:500; font-size:18px; letter-spacing:-.02em; } body:not(#_):not(#__):not(#___):not(#____) .a154-l span { font-size:12px; color:var(--g-tx2, #666); }
+body:not(#_):not(#__):not(#___):not(#____) .a154-l small { margin-top:auto; font-size:10.5px; font-family:'Geist Mono', ui-monospace, monospace; letter-spacing:.04em; } body:not(#_):not(#__):not(#___):not(#____) .a154-l small.ok { color:var(--g-menta, #0F9C85); } body:not(#_):not(#__):not(#___):not(#____) .a154-l small.med { color:var(--g-ambar, #B87A12); }
+body:not(#_):not(#__):not(#___):not(#____) .a154-l.on { border-color:var(--g-oro, #A87420); box-shadow:inset 0 0 0 1px var(--g-oro, #A87420), 0 0 22px -12px rgba(233,199,126,.8); }
+body:not(#_):not(#__):not(#___):not(#____) .a154-l.nuevo b { color:var(--g-oro, #A87420); font-size:22px; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-nuevo { margin-top:10px; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-m { display:grid; gap:8px; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-m > button { display:flex; align-items:flex-start; gap:12px; padding:12px; border-radius:14px; text-align:left; cursor:pointer; background:var(--g-p, #fff); border:1px solid var(--g-ln2, rgba(0,0,0,.14)); color:var(--g-tx, inherit); font:inherit; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-m > button.on { border-color:var(--g-menta, #0F9C85); box-shadow:inset 0 0 0 1px var(--g-menta, #0F9C85), 0 0 22px -12px rgba(92,225,198,.8); }
+body:not(#_):not(#__):not(#___):not(#____) .a154-tx { display:grid; gap:2px; min-width:0; } body:not(#_):not(#__):not(#___):not(#____) .a154-tx b { font-size:14px; } body:not(#_):not(#__):not(#___):not(#____) .a154-tx span { font-size:12.5px; color:var(--g-tx2, #666); line-height:1.35; } body:not(#_):not(#__):not(#___):not(#____) .a154-tx small { font-family:'Geist Mono', ui-monospace, monospace; font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--g-tx3, #888); margin-top:2px; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-ic { flex:0 0 38px; height:38px; border-radius:11px; border:1px solid var(--g-ln2, rgba(0,0,0,.14)); position:relative; background:rgba(92,225,198,.06); }
+body:not(#_):not(#__):not(#___):not(#____) .a154-ic::before, body:not(#_):not(#__):not(#___):not(#____) .a154-ic::after { content:''; position:absolute; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-esq::before { inset:9px; border:1.6px solid var(--g-oro, #A87420); border-radius:2px; } body:not(#_):not(#__):not(#___):not(#____) .a154-esq::after { width:7px; height:7px; border-radius:50%; background:var(--g-menta, #0F9C85); left:6px; top:6px; box-shadow:0 0 8px var(--g-menta, #0F9C85); }
+body:not(#_):not(#__):not(#___):not(#____) .a154-and::before { inset:9px; border:1.6px dashed var(--g-oro, #A87420); border-radius:50% 40% 55% 45%; } body:not(#_):not(#__):not(#___):not(#____) .a154-and::after { width:7px; height:7px; border-radius:50%; background:var(--g-menta, #0F9C85); right:7px; bottom:9px; box-shadow:0 0 8px var(--g-menta, #0F9C85); }
+body:not(#_):not(#__):not(#___):not(#____) .a154-dib::before { left:9px; right:9px; top:9px; bottom:9px; background:linear-gradient(135deg, rgba(90,140,90,.5), rgba(40,70,50,.6)); border-radius:3px; } body:not(#_):not(#__):not(#___):not(#____) .a154-dib::after { left:12px; top:13px; width:14px; height:10px; border:1.6px solid var(--g-oro, #A87420); transform:skew(-12deg); }
+body:not(#_):not(#__):not(#___):not(#____) .a154-otro::before { left:10px; top:8px; width:18px; height:22px; border:1.6px solid var(--g-tx2, #777); border-radius:3px; } body:not(#_):not(#__):not(#___):not(#____) .a154-otro::after { left:14px; top:14px; width:10px; height:1.6px; background:var(--g-oro, #A87420); box-shadow:0 4px 0 var(--g-oro, #A87420), 0 8px 0 var(--g-oro, #A87420); }
+body:not(#_):not(#__):not(#___):not(#____) .a154-tip { margin:10px 0 0; padding:9px 11px; border-radius:11px; font-size:12px; color:var(--g-tx2, #666); border:1px dashed var(--g-ln2, rgba(0,0,0,.16)); }
+body:not(#_):not(#__):not(#___):not(#____) .a154-acc { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-acc > button { flex:1 1 150px; display:inline-flex; align-items:center; justify-content:center; gap:8px; height:44px; padding:0 14px; border-radius:12px; cursor:pointer; font:inherit; font-weight:600; font-size:13.5px; background:rgba(255,255,255,.02); color:var(--g-tx, inherit); border:1px solid var(--g-ln2, rgba(0,0,0,.16)); }
+body:not(#_):not(#__):not(#___):not(#____) .a154-acc > button b { font-family:'Geist Mono', ui-monospace, monospace; color:var(--g-menta, #0F9C85); font-size:16px; }
+body:not(#_):not(#__):not(#___):not(#____) .a154-acc > button.pri { background:linear-gradient(180deg, #F0D492, #D9B062); color:#16120A; border:0; box-shadow:0 10px 24px -14px rgba(233,190,110,.85); } body:not(#_):not(#__):not(#___):not(#____) .a154-acc > button.pri b { color:#16120A; }
+body:not(#_):not(#__):not(#___):not(#____) #view-vivo .vv-top .a154-vv { flex:1 1 100%; margin-top:6px; }
+@media (min-width: 761px) { body:not(#_):not(#__):not(#___):not(#____) #view-vivo .vv-top .a154-vv { flex:0 0 auto; margin-top:0; } body:not(#_):not(#__):not(#___):not(#____) #view-vivo .vv-top .a154-vv > button { flex:0 0 auto; } }
+
+/* ---------- Pantalla del GPS hecha para el celular en el campo ---------- */
+@media (max-width: 760px) {
+  body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-cuerpo { display:flex !important; flex-direction:column !important; gap:10px; }
+  body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-plano { order:1; } body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-lado { order:2; display:flex; flex-direction:column; gap:10px; }
+  body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-met { display:grid !important; grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:6px; }
+  body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-btn { position:sticky; bottom:8px; z-index:3; width:100%; height:56px; font-size:16px !important; border-radius:16px !important; }
+  body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-estado { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; }
+}
+:root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-estado { background:rgba(13,17,22,.92) !important; border:1px solid var(--g-ln2) !important; border-radius:14px !important; padding:10px 12px !important; }
+:root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-estado.ok b { color:var(--g-menta) !important; } :root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-estado.med b { color:var(--g-ambar) !important; } :root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-estado.mal b { color:var(--g-coral) !important; }
+:root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-estado span { font-family:var(--g-mono) !important; font-size:11.5px !important; color:var(--g-tx2) !important; }
+:root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-met > div { background:rgba(13,17,22,.92) !important; border:1px solid var(--g-ln) !important; border-radius:12px !important; padding:9px 10px !important; }
+:root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-met b { font-family:var(--g-mono) !important; font-weight:500 !important; letter-spacing:-.03em !important; }
+:root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-met span { font-family:var(--g-mono) !important; font-size:9.5px !important; letter-spacing:.07em !important; text-transform:uppercase !important; color:var(--g-tx3) !important; }
+:root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #g36 .g36-plano { border-radius:16px !important; overflow:hidden; border:1px solid var(--g-ln2) !important; background:linear-gradient(rgba(92,225,198,.05) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(90deg, rgba(92,225,198,.05) 1px, transparent 1px) 0 0/22px 22px, #0A0D11 !important; }
+
+body:not(#_):not(#__):not(#___):not(#____) .mi152-id .mi152-meta span { white-space:nowrap; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -8397,7 +8491,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '153';
+const APP_VERSION = '154';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -44494,7 +44588,9 @@ function dibujar145() {
     F = pintar145(oc, f, T0, { d3: true });
     // cielo y horizonte con neblina
     const sky = ctx.createLinearGradient(0, 0, 0, P.yTop); sky.addColorStop(0, '#1F2B27'); sky.addColorStop(1, '#4E5D56'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-    ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; try { ctx.filter = 'blur(2.5px) saturate(.85) brightness(.62)'; } catch (e) {}
+    for (let y = Math.floor(P.yTop); y < H; y++) { const v0 = P.vDe(y), v1 = P.vDe(y + 1); if (v1 < 0 || v0 > 1) continue; const vm = (Math.max(0, v0) + Math.min(1, v1)) / 2; const wr = P.Wb / P.d(vm); const wb = Math.max(wr * 1.9, W * 1.12); const sy = Math.max(0, v0) * off.height, sh = Math.max(1, (Math.min(1, v1) - Math.max(0, v0)) * off.height); ctx.drawImage(off, 0, sy, off.width, sh, P.cx - wb / 2, y, wb, 1.6); }
+    try { ctx.filter = 'none'; } catch (e) {} const sd = ctx.createLinearGradient(0, 0, W, 0); sd.addColorStop(0, 'rgba(6,10,9,.55)'); sd.addColorStop(.3, 'rgba(6,10,9,.12)'); sd.addColorStop(.7, 'rgba(6,10,9,.12)'); sd.addColorStop(1, 'rgba(6,10,9,.55)'); ctx.fillStyle = sd; ctx.fillRect(0, P.yTop, W, H - P.yTop);
     for (let y = Math.floor(P.yTop); y < H; y++) { const v0 = P.vDe(y), v1 = P.vDe(y + 1); if (v1 < 0 || v0 > 1) continue; const vm = (Math.max(0, v0) + Math.min(1, v1)) / 2; const wr = P.Wb / P.d(vm); const sy = Math.max(0, v0) * off.height, sh = Math.max(1, (Math.min(1, v1) - Math.max(0, v0)) * off.height); ctx.drawImage(off, 0, sy, off.width, sh, P.cx - wr / 2, y, wr, 1.6); }
     ctx.restore();
     // bruma de distancia: más densa hacia el horizonte
@@ -44884,7 +44980,7 @@ function hoy152() { const v = document.getElementById('view-hoy'); const u = doc
   const A = anio149(); const Pr = ((typeof presupuestos !== 'undefined' && presupuestos) || {})[A]; let ti = 0, te = 0;
   if (Pr) { ti = ['ventas', 'otrosIng'].reduce((s, k) => s + (Pr[k] || []).reduce((x, y) => x + n0(y), 0), 0); te = Object.keys(Pr).filter(k => !['ventas', 'otrosIng'].includes(k) && Array.isArray(Pr[k])).reduce((s, k) => s + Pr[k].reduce((x, y) => x + n0(y), 0), 0); }
   const hoyD = new Date(hoyF + 'T12:00:00'); const fecha = 'Hoy · ' + hoyD.getDate() + ' ' + M152.MES[hoyD.getMonth()];
-  const nombre = String(f.nombre || 'La finca').replace(/^finca\s+/i, ''); const meta = [f.vereda, f.municipio, nf145(ha, 2) + ' ha', f.altitud ? num(n0(f.altitud)) + ' m' : ''].filter(Boolean).map(esc).join('<i>·</i>');
+  const nombre = String(f.nombre || 'La finca').replace(/^finca\s+/i, ''); const meta = [f.vereda, f.municipio, nf145(ha, 2) + '\u00a0ha', f.altitud ? num(n0(f.altitud)) + '\u00a0m' : ''].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('<i>·</i>');
   const capas = CAPAS145.filter(c => ['foto', 'salud', 'Broca', 'Roya'].includes(c[0])).map(c => `<button type="button" class="${c[0] === 'foto' ? 'on' : ''}" onclick="event.stopPropagation();VV145.capa='${c[0]}';ir('vivo')">${esc(c[1])}</button>`).join('');
   const pctP = P && P.diseno ? Math.min(100, P.vivas / P.diseno * 100) : null; const att = (typeof acc117 !== 'undefined' && acc117.length) || 0;
   const tile = (cls, k, v, d, extra, fn) => `<button type="button" class="mi152-t ${cls}" ${fn ? `onclick="${fn}"` : ''}><span class="k">${k}</span><b class="v">${v}</b>${d ? `<span class="d">${d}</span>` : ''}${extra || ''}</button>`;
@@ -44985,6 +45081,64 @@ function menus153(k) { const s = document.querySelector('#u117-ind .u117-sheet')
     const z = viz153(v); if (z) rt.insertAdjacentHTML('beforeend', `<span class="u153-z">${z}</span>`); });
   s.querySelectorAll('.u117-list').forEach(l => { const n = l.children.length; l.dataset.n153 = n; if (n % 2 === 1) l.firstElementChild && l.firstElementChild.classList.add('u153-ancho'); const sec = l.closest('section'); const h3 = sec && sec.querySelector(':scope > h3'); if (h3 && !h3.querySelector('i')) h3.insertAdjacentHTML('beforeend', `<i>${n}</i>`); }); }
 (function () { try { const _i = indice117; indice117 = function (k) { M153.k = k; const r = _i.apply(this, arguments); try { menus153(k); } catch (e) { try { dlog('✗ menús 153: ' + e.message, 'err'); } catch (x) {} } return r; }; } catch (e) {} })();
+
+/* v154 · Pestañas que caben en el celular: dos filas cuando alcanzan, deslizables con sombra cuando son muchas */
+function rieles154() { try { if (window.innerWidth > 760) { document.querySelectorAll('.aj154-wrap, .aj154-scroll').forEach(e => e.classList.remove('aj154-wrap', 'aj154-scroll', 'fin', 'medio')); return; }
+  document.querySelectorAll('.subnav, .subnav27, .cs-tabs, .capas.seg, .bg80-tabs, .p150-tab, .tabs, .seg, .vf148-seg').forEach(r => { if (!r.clientWidth) return; const bs = r.querySelectorAll(':scope > button'); if (bs.length < 2) return;
+    if (r.classList.contains('aj154-wrap')) return; const sw = r.scrollWidth, cw = r.clientWidth;
+    if (sw <= cw + 2) return; if (sw <= cw * 2.05 && bs.length <= 8) { r.classList.add('aj154-wrap'); r.classList.remove('aj154-scroll'); return; }
+    r.classList.add('aj154-scroll'); if (!r.dataset.aj154) { r.dataset.aj154 = '1'; const marca = () => { const fin = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4, ini = r.scrollLeft <= 4; r.classList.toggle('fin', fin && !ini); r.classList.toggle('medio', !fin && !ini); }; r.addEventListener('scroll', marca, { passive: true }); marca();
+      const on = r.querySelector(':scope > button.on, :scope > button.active, :scope > button[aria-selected="true"]'); if (on) try { r.scrollLeft = Math.max(0, on.offsetLeft - 24); marca(); } catch (e) {} } });
+  document.querySelectorAll('.tscroll').forEach(t => { if (t.dataset.aj154) return; t.dataset.aj154 = '1'; const m = () => t.classList.toggle('fin154', t.scrollLeft + t.clientWidth >= t.scrollWidth - 4 || t.scrollWidth <= t.clientWidth + 2); t.addEventListener('scroll', m, { passive: true }); m(); }); } catch (e) {} }
+(function () { let t = 0; const go = () => { clearTimeout(t); t = setTimeout(rieles154, 160); }; try { new MutationObserver(go).observe(document.getElementById('content') || document.body, { childList: true, subtree: true }); } catch (e) {} window.addEventListener('resize', go); go(); })();
+(function () { try { const _sv = showView; showView = function () { const r = _sv.apply(this, arguments); setTimeout(rieles154, 220); setTimeout(rieles154, 900); return r; }; } catch (e) {} })();
+
+/* ================= v154 · Medir un lote, nuevo o existente, en tres toques =================
+   Omar (30 dic) iba a medir un lote con el celular y crear o corregir un lote no era intuitivo: las herramientas
+   existían (GPS esquina por esquina, caminando el borde, dibujar sobre la foto, importar de otro GPS) pero estaban
+   repartidas. Ahora hay un solo asistente: elija el lote o «Lote nuevo», elija cómo medir y empiece. Se abre desde el
+   menú Finca, desde Finca en vivo y desde el panel de cada lote. Las mediciones usan las mismas herramientas de siempre,
+   así que el área y la forma se guardan igual que antes. */
+let A154 = null;
+const METODOS154 = [
+  ['esq', 'Parado en cada esquina', 'Camine a cada esquina con el celular, toque «Marcar» y quédese quieto seis segundos', 'El más preciso con el GPS del teléfono'],
+  ['and', 'Caminando todo el borde', 'Toque «Empezar» y recorra el lindero; se guarda un punto cada pocos metros', 'Para bordes curvos o con muchas vueltas'],
+  ['dib', 'Dibujar sobre la foto', 'Toque las esquinas del lote sobre la foto aérea de la finca', 'Desde la casa, sin caminar'],
+  ['otro', 'Desde otro GPS o un archivo', 'KML de Google Earth, GPX, GeoJSON o coordenadas escritas', 'Garmin, Avenza, QField o un topógrafo']];
+function lotesFinca154() { try { const f = finca145() || (fincas || []).find(activo); return f ? (lotes || []).filter(l => activo(l) && l.fincaId === f.id) : []; } catch (e) { return []; } }
+function asistLote154(id) { const fs = (fincas || []).filter(activo); if (!fs.length) { toast('Primero cree la finca.', 'err'); return; } try { cerrar117(); } catch (e) {}
+  A154 = A154 && !id ? A154 : { lote: id || (lotesFinca154().length ? '' : 'nuevo'), metodo: 'esq', nombre: '', variedadId: '' }; if (id) A154.lote = id; pintarAsist154(); }
+function pintarAsist154() { const a = A154; if (!a) return; const f = finca145() || (fincas || []).find(activo); const ls = lotesFinca154();
+  const tarjeta = l => { const ha = (() => { try { return haLote145(f, l); } catch (e) { return n0(l.hectareas); } })(); const tiene = l.forma && l.forma.pts && l.forma.pts.length >= 3;
+    return `<button type="button" role="radio" aria-checked="${a.lote === l.id}" class="a154-l ${a.lote === l.id ? 'on' : ''}" onclick="A154.lote='${l.id}';pintarAsist154()"><b>${esc(corto152(l))}</b><span>${esc(variedad152(l) || 'Sin variedad')} · ${nf145(ha, 2)} ha</span><small class="${tiene ? 'ok' : 'med'}">${tiene ? 'Forma medida' : 'Sin forma medida'}</small></button>`; };
+  const sel = a.lote && a.lote !== 'nuevo' ? ls.find(l => l.id === a.lote) : null;
+  openModal(`<div class="a154"><small class="a154-ey">Lotes · medir y guardar</small><h3>${a.lote === 'nuevo' ? 'Lote nuevo' : sel ? 'Medir ' + esc(corto152(sel)) : 'Medir un lote'}</h3>
+    <p class="hint">${sel && sel.forma && sel.forma.pts && sel.forma.pts.length >= 3 ? 'La forma nueva reemplaza la que tiene; el área se calcula sola.' : 'El área, el perímetro y la altitud salen de la forma que mida.'}</p>
+    <div class="a154-paso"><i>1</i><b>¿Qué lote?</b></div>
+    <div class="a154-ls" role="radiogroup" aria-label="Lote">${ls.map(tarjeta).join('')}<button type="button" role="radio" aria-checked="${a.lote === 'nuevo'}" class="a154-l nuevo ${a.lote === 'nuevo' ? 'on' : ''}" onclick="A154.lote='nuevo';pintarAsist154()"><b>＋</b><span>Lote nuevo</span><small>Póngale nombre</small></button></div>
+    ${a.lote === 'nuevo' ? `<div class="fgrid c2 a154-nuevo"><label class="f">Nombre del lote<input id="a154-n" placeholder="Ej. L03 La Ceiba" value="${esc(a.nombre)}" oninput="A154.nombre=this.value"></label>
+      <label class="f">Variedad (opcional)<select id="a154-v" onchange="A154.variedadId=this.value"><option value="">Sin definir</option>${(variedades || []).map(v => `<option value="${v.id}" ${a.variedadId === v.id ? 'selected' : ''}>${esc(v.nombre)}</option>`).join('')}</select></label></div>` : ''}
+    <div class="a154-paso"><i>2</i><b>¿Cómo lo mide?</b></div>
+    <div class="a154-m" role="radiogroup" aria-label="Cómo medir">${METODOS154.map(([k, t, d, s]) => `<button type="button" role="radio" aria-checked="${a.metodo === k}" class="${a.metodo === k ? 'on' : ''}" onclick="A154.metodo='${k}';pintarAsist154()"><span class="a154-ic a154-${k}" aria-hidden="true"></span><span class="a154-tx"><b>${t}</b><span>${d}</span><small>${s}</small></span></button>`).join('')}</div>
+    ${['esq', 'and'].includes(a.metodo) ? `<p class="a154-tip">Abra la app en el navegador del celular, active la ubicación y salga a cielo abierto. Si se cierra la ventana, el avance se recupera.</p>` : ''}
+    <div class="modal-actions"><button class="btn ghost" onclick="A154=null;closeModal()">Cancelar</button><button class="btn primary" onclick="empezarAsist154()" ${a.lote ? '' : 'disabled'}>Empezar a medir</button></div></div>`);
+  const box = document.getElementById('modal-box'); if (box) box.classList.add('a154-box'); }
+function empezarAsist154() { const a = A154; if (!a || !a.lote) return; let l = null; const f = finca145() || (fincas || []).find(activo);
+  if (a.lote === 'nuevo') { const nombre = String((document.getElementById('a154-n') || {}).value || a.nombre || '').trim(); if (!nombre) { toast('Escriba el nombre del lote.', 'err'); const e = document.getElementById('a154-n'); if (e) e.focus(); return; }
+    if ((lotes || []).some(x => activo(x) && x.fincaId === f.id && String(x.nombre).toLowerCase() === nombre.toLowerCase())) { toast('Ya hay un lote con ese nombre en la finca.', 'err'); return; }
+    l = { id: uid('l'), fincaId: f.id, nombre, variedadId: a.variedadId || '', hectareas: '', fechaSiembra: '', densidad: '', cedulaCatastral: '', altitud: '', nuevo110: true, creado: ahoraISO() }; lotes.push(l);
+    try { registrarCambio('lote', l.id, l.nombre, 'Lote creado', 'Desde el asistente de medición'); } catch (e) {} }
+  else l = (lotes || []).find(x => x.id === a.lote); if (!l) { toast('No se encontró el lote.', 'err'); return; }
+  const m = a.metodo; A154 = null; mapaSt.fincaId = l.fincaId; mapaSt.loteId = l.id; mapaSt.sel = null; closeModal();
+  if (m === 'esq' || m === 'and') { gps36('lote', l.id); if (m === 'and') try { modo36('caminar'); } catch (e) {} return; }
+  abrirEditorForma('lote'); if (m === 'otro') try { efTab('archivo'); } catch (e) {} }
+/* Puertas de entrada: menú Finca, Finca en vivo y el panel de cada lote */
+function puertas154() { try {
+  const ls = document.querySelector('#u117-ind .vf148-ls'); if (ls && !ls.parentElement.querySelector('.a154-acc')) ls.insertAdjacentHTML('afterend', `<div class="a154-acc"><button type="button" class="pri" onclick="asistLote154('nuevo')"><b>＋</b>Lote nuevo</button><button type="button" onclick="asistLote154()"><b>⌖</b>Medir o corregir un lote</button></div>`);
+  const top = document.querySelector('#view-vivo .vv-top'); if (top) { const enLote = typeof VV145 !== 'undefined' && VV145.modo === 'lote' && VV145.loteId; const want = enLote ? 'lote:' + VV145.loteId : 'finca'; let b = top.querySelector('.a154-vv');
+    if (!b || b.dataset.k !== want) { if (b) b.remove(); top.insertAdjacentHTML('beforeend', `<div class="a154-vv a154-acc" data-k="${want}">${enLote ? `<button type="button" class="pri" onclick="asistLote154('${VV145.loteId}')"><b>⌖</b>Medir de nuevo este lote</button>` : `<button type="button" class="pri" onclick="asistLote154()"><b>⌖</b>Medir un lote</button><button type="button" onclick="asistLote154('nuevo')"><b>＋</b>Lote nuevo</button>`}</div>`); } }
+} catch (e) {} }
+(function () { let t = 0; const go = () => { clearTimeout(t); t = setTimeout(puertas154, 120); }; try { new MutationObserver(go).observe(document.body, { childList: true, subtree: true }); } catch (e) {} go(); })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
