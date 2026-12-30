@@ -7946,6 +7946,399 @@ body:not(#_):not(#__):not(#___):not(#____) .a154-acc > button.cd-ent { flex-basi
 @media (min-width: 1700px) { body:not(#_):not(#__):not(#___):not(#____) .content .t42-kpis:not(.m68-k) { grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)) !important; } }
 @media (min-width: 1600px) { body:not(#_):not(#__):not(#___):not(#____) .content { max-width:min(1720px, 100%) !important; } body:not(#_):not(#__):not(#___):not(#____) .t42-box { max-width:1720px !important; width:min(1720px, calc(100vw - 32px)) !important; } }
 
+/* ================= v160 · Procesamiento y trazabilidad (Mirador) =================
+   La planta de beneficio como un tablero de instrumentos: cada estación con su color (recibo cereza, fermentación ámbar,
+   secado oro, reposo menta), fichas de vidrio, cifras en Geist Mono y títulos en Instrument Serif. */
+.z160, .z160-ov { --z-bg:var(--g-bg, #07090C); --z-p:var(--g-p, #0D1116); --z-p2:var(--g-p2, #131920); --z-p3:var(--g-p3, #19212A); --z-ln:var(--g-ln, rgba(190,215,235,.085)); --z-ln2:var(--g-ln2, rgba(190,215,235,.16));
+  --z-tx:var(--g-tx, #EAF0F3); --z-tx2:var(--g-tx2, #9CA9B4); --z-tx3:var(--g-tx3, #66727D); --z-oro:var(--g-oro, #E9C77E); --z-menta:var(--g-menta, #5CE1C6); --z-ambar:var(--g-ambar, #F2B450); --z-coral:var(--g-coral, #F2766B);
+  --z-mono:var(--g-mono, 'Geist Mono', ui-monospace, Menlo, monospace); --z-serif:var(--g-serif, 'Instrument Serif', Georgia, serif);
+  --z-vid:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0) 46%), rgba(13,17,22,.92); --z-sh:inset 0 1px 0 rgba(255,255,255,.05), 0 24px 48px -34px rgba(0,0,0,.95);
+  color:var(--z-tx); font-variant-numeric:tabular-nums; }
+:root[data-tef="light"] .z160, :root[data-tef="light"] .z160-ov { --z-vid:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.7)), #fff; --z-sh:0 1px 0 rgba(15,25,35,.04), 0 18px 40px -30px rgba(15,25,35,.35); --z-bg:#F3F5F6; }
+.z160 *, .z160-ov * { box-sizing:border-box; }
+.z160 .mono, .z160-ov .mono { font-family:var(--z-mono); letter-spacing:-.01em; }
+.z160-ey:not(#_z) { display:block; font-family:var(--z-mono) !important; font-size:10px !important; letter-spacing:.12em !important; text-transform:uppercase !important; color:var(--z-tx3); font-weight:500; }
+.z160-h1 { font-family:var(--z-serif); font-weight:400; font-size:clamp(30px, 7.4vw, 46px); line-height:1.02; letter-spacing:-.01em; color:var(--z-tx); margin:6px 0 6px; }
+.z160-h2 { font-family:var(--z-serif); font-weight:400; font-size:clamp(24px, 6vw, 32px); line-height:1.05; color:var(--z-tx); }
+.z160-h2.mono { font-family:var(--z-mono); font-size:clamp(19px, 5vw, 26px); font-weight:500; letter-spacing:-.02em; }
+.z160-i { width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.z160-nota { color:var(--z-tx3); font-size:12px; line-height:1.5; margin:10px 0 0; }
+.z160-vac { color:var(--z-tx3); font-size:12.5px; margin:6px 2px; padding:14px; border:1px dashed var(--z-ln2); border-radius:14px; text-align:center; }
+.z160-aviso { margin:12px 0 0; padding:10px 12px; border-radius:12px; background:rgba(242,180,80,.08); border:1px solid rgba(242,180,80,.25); color:var(--z-tx); font-size:12.5px; line-height:1.45; }
+
+/* Botones propios */
+.z160 .z160-bt, .z160-ov .z160-bt { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 16px; border-radius:13px; font-family:inherit; font-size:14px; font-weight:600; line-height:1.15; cursor:pointer; border:1px solid var(--z-ln2); background:rgba(255,255,255,.025); color:var(--z-tx); transition:transform .12s ease, background .15s ease, border-color .15s ease; text-align:left; -webkit-tap-highlight-color:transparent; }
+.z160 .z160-bt:hover, .z160-ov .z160-bt:hover { border-color:rgba(233,199,126,.45); }
+.z160 .z160-bt:active, .z160-ov .z160-bt:active { transform:scale(.98); }
+.z160 .z160-bt.pri, .z160-ov .z160-bt.pri { background:linear-gradient(180deg, #F2D898, #D7AC5C); color:#17120A; border:0; box-shadow:0 12px 28px -16px rgba(233,190,110,.9), inset 0 1px 0 rgba(255,255,255,.5); }
+.z160 .z160-bt.pri:disabled, .z160-ov .z160-bt.pri:disabled { opacity:.4; cursor:not-allowed; box-shadow:none; }
+.z160 .z160-bt.sm, .z160-ov .z160-bt.sm { min-height:36px; padding:0 12px; font-size:12.5px; border-radius:11px; font-weight:500; }
+.z160 .z160-bt.xs, .z160-ov .z160-bt.xs { min-height:28px; padding:0 10px; font-size:11.5px; border-radius:9px; font-weight:500; }
+.z160 .z160-bt.lg, .z160-ov .z160-bt.lg { min-height:56px; padding:0 22px; font-size:15px; border-radius:16px; }
+.z160 .z160-bt.lg span { display:flex; flex-direction:column; gap:3px; } .z160 .z160-bt.lg small { font-weight:500; font-size:11.5px; opacity:.72; }
+.z160 .z160-bt .z160-i, .z160-ov .z160-bt .z160-i { width:17px; height:17px; }
+.z160 .z160-bt.lg .z160-i { width:22px; height:22px; stroke-width:2; }
+.z160-ib { display:inline-grid; place-items:center; width:44px; height:44px; border-radius:14px; border:1px solid var(--z-ln2); background:rgba(255,255,255,.03); color:var(--z-tx); cursor:pointer; flex:none; }
+.z160-chip { display:inline-flex; align-items:center; gap:6px; min-height:28px; padding:0 10px; border-radius:9px; border:1px solid rgba(233,199,126,.28); background:rgba(233,199,126,.07); color:var(--z-oro); font-size:12px; font-weight:500; cursor:pointer; white-space:nowrap; }
+.z160-chip.on { background:var(--z-oro); color:#17120A; border-color:var(--z-oro); }
+.z160-chip .z160-i { width:14px; height:14px; }
+
+/* Riel de pestañas de la vista */
+.z160-riel { display:flex !important; gap:4px; padding:4px !important; margin:0 0 16px !important; overflow-x:auto; scrollbar-width:none; background:rgba(13,17,22,.85) !important; border:1px solid var(--g-ln, rgba(190,215,235,.09)) !important; border-radius:14px !important; }
+.z160-riel::-webkit-scrollbar { display:none; }
+.z160-riel > button { flex:1 0 auto; min-height:40px; padding:0 14px; border-radius:10px !important; border:0 !important; background:transparent !important; color:var(--g-tx2, #9CA9B4) !important; font-weight:500; font-size:13.5px; cursor:pointer; white-space:nowrap; }
+.z160-riel > button.on { background:var(--g-p3, #19212A) !important; color:var(--g-tx, #EAF0F3) !important; box-shadow:inset 0 -2px 0 var(--g-menta, #5CE1C6) !important; }
+:root[data-tef="light"] .z160-riel { background:#fff !important; }
+
+/* Encabezado de la planta */
+.z160-hero { position:relative; display:grid; gap:18px; padding:22px 20px 20px; border-radius:22px; border:1px solid var(--z-ln); background:
+  radial-gradient(600px 260px at 100% 0%, rgba(233,199,126,.11), transparent 62%), radial-gradient(420px 220px at 0% 100%, rgba(92,225,198,.07), transparent 60%),
+  linear-gradient(rgba(92,225,198,.035) 1px, transparent 1px) 0 0/24px 24px, linear-gradient(90deg, rgba(92,225,198,.035) 1px, transparent 1px) 0 0/24px 24px, var(--z-p); box-shadow:var(--z-sh); overflow:hidden; }
+.z160-hero p { margin:0; color:var(--z-tx2); font-size:13.5px; line-height:1.5; max-width:56ch; }
+.z160-ha { display:flex; flex-direction:column; gap:10px; }
+.z160-ha > .z160-bt.lg { width:100%; justify-content:flex-start; }
+.z160-hb { display:flex; gap:8px; flex-wrap:wrap; } .z160-hb .z160-bt { flex:1 1 auto; }
+
+/* Café esperando */
+.z160-sec { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+.z160-sec > div > b { display:block; margin-top:4px; font-size:16px; font-weight:600; color:var(--z-tx); letter-spacing:-.01em; }
+.z160-espera, .z160-hechos, .z160-bal, .z160-rec { margin-top:14px; padding:18px 16px 16px; border-radius:20px; border:1px solid var(--z-ln); background:var(--z-vid); box-shadow:var(--z-sh); }
+.z160-espera { border-color:rgba(242,118,107,.28); background:radial-gradient(360px 160px at 0 0, rgba(242,118,107,.10), transparent 70%), var(--z-vid); }
+.z160-espera .z160-sec .z160-ey { color:var(--z-coral); }
+.z160-esl { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px; }
+.z160-eg { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:4px 10px; padding:14px; border-radius:16px; border:1px solid var(--z-ln2); background:rgba(255,255,255,.02); color:var(--z-tx); text-align:left; cursor:pointer; font:inherit; }
+.z160-eg:hover { border-color:rgba(242,118,107,.5); }
+.z160-eg .z160-dia { font-weight:600; font-size:14px; } .z160-eg b { font-size:22px; font-weight:500; justify-self:end; } .z160-eg b small { font-size:11px; color:var(--z-tx3); }
+.z160-eg > span:not(.z160-dia) { grid-column:1/-1; color:var(--z-tx2); font-size:12px; }
+.z160-eg em:not(#_z) { grid-column:1/-1; font-style:normal; font-size:11.5px; color:var(--z-coral); font-family:var(--z-mono); letter-spacing:.04em; text-transform:uppercase; margin-top:6px; }
+.z160-eg.viejo em:not(#_z) { color:var(--z-ambar); text-transform:none; font-family:inherit; letter-spacing:0; }
+.z160-eg.mas { place-content:center; text-align:center; grid-template-columns:1fr; }
+.z160-dia { font-weight:600; }
+
+/* Línea de proceso */
+.z160-linea { display:flex; align-items:stretch; gap:0; margin:16px 0 12px; overflow-x:auto; scrollbar-width:none; padding:2px; }
+.z160-linea::-webkit-scrollbar { display:none; }
+.z160-st { --c:var(--z-tx2); position:relative; flex:1 0 150px; display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto auto; gap:2px 10px; align-items:center; padding:12px 12px 12px; border-radius:16px; border:1px solid var(--z-ln); background:var(--z-vid); color:var(--z-tx); cursor:pointer; text-align:left; font:inherit; min-width:150px; }
+.z160-st .z160-i { grid-row:1/3; width:26px; height:26px; color:var(--c); padding:5px; border-radius:10px; background:color-mix(in srgb, var(--c) 14%, transparent); box-sizing:content-box; }
+.z160-st span { display:flex; flex-direction:column; min-width:0; } .z160-st span b { font-size:13.5px; font-weight:600; } .z160-st span small { font-size:10.5px; color:var(--z-tx3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.z160-st em { grid-row:1; grid-column:3; font-style:normal; font-size:22px; font-weight:500; color:var(--c); line-height:1; }
+.z160-st i { grid-row:2; grid-column:2/4; font-style:normal; font-size:11px; color:var(--z-tx2); justify-self:end; }
+.z160-st.on { border-color:var(--c); box-shadow:0 0 0 1px var(--c) inset, 0 14px 30px -20px var(--c); }
+.z160-flecha { flex:0 0 18px; align-self:center; height:2px; background:linear-gradient(90deg, var(--z-ln2), var(--z-ln2)); position:relative; }
+.z160-flecha::after { content:''; position:absolute; right:0; top:-3px; border:4px solid transparent; border-left-color:var(--z-ln2); border-right:0; }
+.e-recibo { --c:var(--z-coral); } .e-ferm { --c:var(--z-ambar); } .e-secado { --c:var(--z-oro); } .e-reposo { --c:var(--z-menta); } .e-listo { --c:var(--z-tx2); }
+
+/* Tablero por estación */
+.z160-tab { display:grid; gap:12px; }
+.z160-col { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.z160-colh { display:none; }
+.z160-tab:not(.filtro) .z160-col:has(> .z160-vac:only-of-type) { display:none; }
+.z160-tab.filtro .z160-col.fuera { display:none; }
+.z160-tab:not(.filtro) .z160-col > .z160-vac { display:none; }
+.z160-b { position:relative; display:flex; flex-direction:column; gap:12px; padding:14px 14px 12px; border-radius:18px; border:1px solid var(--z-ln); background:linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, transparent), transparent 55%), var(--z-vid); box-shadow:var(--z-sh); cursor:pointer; outline:none; transition:border-color .15s ease, transform .15s ease; }
+.z160-b::before { content:''; position:absolute; left:14px; right:14px; top:0; height:2px; border-radius:0 0 3px 3px; background:var(--c); box-shadow:0 0 14px var(--c); opacity:.85; }
+.z160-b:hover, .z160-b:focus-visible { border-color:color-mix(in srgb, var(--c) 55%, transparent); }
+.z160-b header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.z160-cod { font-family:var(--z-mono); font-size:12.5px; font-weight:500; color:var(--z-oro); letter-spacing:-.01em; white-space:nowrap; }
+.z160-met { font-size:11px; color:var(--z-tx2); padding:3px 8px; border-radius:999px; border:1px solid var(--z-ln2); white-space:nowrap; }
+.z160-bm { display:grid; grid-template-columns:118px 1fr; gap:12px; align-items:center; }
+.z160-bd { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.z160-bd b { font-family:var(--z-mono); font-size:20px; font-weight:500; letter-spacing:-.02em; } .z160-bd b small { font-family:inherit; font-size:11px; color:var(--z-tx3); font-weight:400; }
+.z160-bd span { font-size:12.5px; color:var(--z-tx); line-height:1.35; } .z160-bd span .mono { color:var(--z-tx3); font-size:11px; }
+.z160-bd em { font-style:normal; font-size:11.5px; color:var(--z-tx2); }
+.z160-b footer { display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--z-ln); padding-top:10px; }
+.z160-orig { font-size:11px; color:var(--z-tx3); font-family:var(--z-mono); white-space:nowrap; }
+
+/* Medidor de arco */
+.z160-arco { width:100%; height:auto; display:block; overflow:visible; }
+.z160-arco path { fill:none; stroke-linecap:round; }
+.z160-arco .ab { stroke:rgba(190,215,235,.10); stroke-width:9; }
+.z160-arco .aband { stroke:var(--z-menta); stroke-opacity:.22; stroke-width:9; stroke-linecap:butt; }
+.z160-arco .av { stroke:var(--c, var(--z-oro)); stroke-width:9; filter:drop-shadow(0 0 6px color-mix(in srgb, var(--c, var(--z-oro)) 55%, transparent)); }
+.z160-arco .av.ok { stroke:var(--z-menta); } .z160-arco .av.mal { stroke:var(--z-coral); }
+.z160-arco .at { stroke:rgba(190,215,235,.22); stroke-width:1; }
+.z160-arco .ag { font-family:var(--z-mono); font-size:17px; font-weight:500; fill:var(--z-tx); text-anchor:middle; letter-spacing:-.03em; }
+.z160-arco .as { font-family:var(--z-mono); font-size:7.6px; fill:var(--z-tx3); text-anchor:middle; letter-spacing:.04em; }
+:root[data-tef="light"] .z160-arco .ab { stroke:rgba(15,25,35,.08); }
+
+/* Terminados */
+.z160-hf { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.z160-q { flex:1 1 220px; display:flex; align-items:center; gap:8px; padding:0 12px; min-height:40px; border-radius:12px; border:1px solid var(--z-ln2); background:rgba(7,9,12,.6); color:var(--z-tx3); }
+.z160-q input:not(#_z) { flex:1; width:100%; border:0 !important; background:transparent !important; box-shadow:none !important; min-width:0; padding:0 !important; height:38px; color:var(--z-tx) !important; font-size:13px; }
+.z160-hf select { min-height:40px; border-radius:12px; padding:0 10px; }
+.z160-fhead { display:none; }
+.z160-fl { display:flex; flex-direction:column; gap:6px; }
+.z160-fh { display:grid; grid-template-columns:1fr auto; gap:4px 10px; align-items:center; padding:12px; border-radius:14px; border:1px solid var(--z-ln); background:rgba(255,255,255,.015); color:var(--z-tx); text-align:left; cursor:pointer; font:inherit; }
+.z160-fh:hover { border-color:var(--z-ln2); background:rgba(255,255,255,.035); }
+.z160-fm { display:flex; flex-direction:column; min-width:0; } .z160-fm b { font-size:13px; font-weight:600; } .z160-fm small { font-size:11.5px; color:var(--z-tx3); }
+.z160-fk { font-size:13px; justify-self:end; } .z160-fk small { color:var(--z-tx3); font-size:10.5px; }
+.z160-ff { font-size:12px; color:var(--z-tx2); } .z160-ff::before { content:'factor '; font-family:inherit; color:var(--z-tx3); } .z160-ff.mal { color:var(--z-coral); }
+.z160-hu { font-size:11px; color:var(--z-tx3); justify-self:end; } .z160-hu.bien { color:var(--z-menta); } .z160-hu.mal { color:var(--z-coral); } .z160-hu.medio { color:var(--z-ambar); }
+.z160-es { grid-column:1/-1; justify-self:start; font-size:11px; padding:3px 9px; border-radius:999px; border:1px solid var(--z-ln2); color:var(--z-tx2); }
+.z160-es.v { color:var(--z-menta); border-color:rgba(92,225,198,.35); } .z160-es.l { color:var(--z-oro); border-color:rgba(233,199,126,.35); } .z160-es.b { color:var(--z-tx); }
+.z160-fh > .z160-cod { grid-column:1; } .z160-fh > .z160-fm { grid-column:1; }
+.z160-vt { margin-top:10px; width:100%; }
+
+/* Balance */
+.z160-fac { text-align:right; } .z160-fac b { display:block; font-size:30px; font-weight:500; color:var(--z-menta); line-height:1; margin:4px 0; } .z160-fac b.va { color:var(--z-ambar); } .z160-fac small { font-size:11px; color:var(--z-tx3); }
+.z160-bl { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.z160-bi { --c:var(--z-oro); position:relative; padding:12px 12px 16px; border-radius:14px; border:1px solid var(--z-ln); background:rgba(255,255,255,.015); overflow:hidden; }
+.z160-bi span:not(#_z) { display:block; font-family:var(--z-mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase !important; color:var(--z-tx3); }
+.z160-bi b { display:block; font-size:22px; font-weight:500; margin-top:6px; letter-spacing:-.02em; } .z160-bi small { font-size:10.5px; color:var(--z-tx3); }
+.z160-bi i { position:absolute; left:0; bottom:0; height:3px; width:var(--p); background:var(--c); box-shadow:0 0 10px var(--c); border-radius:0 3px 3px 0; }
+.z160-bi.cer { --c:var(--z-coral); } .z160-bi.lin { --c:var(--z-ambar); } .z160-bi.cps { --c:var(--z-oro); } .z160-bi.ven { --c:var(--z-menta); } .z160-bi.bod { --c:#8FB4FF; }
+.z160-calma { display:flex; gap:14px; align-items:center; margin-top:14px; padding:18px; border-radius:18px; border:1px dashed var(--z-ln2); color:var(--z-tx2); }
+.z160-calma .z160-i { width:30px; height:30px; color:var(--z-menta); } .z160-calma b { display:block; color:var(--z-tx); margin-bottom:4px; } .z160-calma span { font-size:13px; line-height:1.5; }
+.z160-pie { display:flex; justify-content:center; margin:18px 0 6px; }
+.z160-tecnica { margin-top:8px; }
+
+/* Hoja a pantalla completa */
+body.z160-lock { overflow:hidden; }
+.z160-ov { position:fixed; inset:0; z-index:58; display:none; }
+.z160-ov.on { display:block; }
+.z160-ovbg { position:absolute; inset:0; background:rgba(3,5,7,.62); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); animation:zf160 .18s ease both; }
+.z160-sheet { position:absolute; inset:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; background:
+  linear-gradient(rgba(92,225,198,.028) 1px, transparent 1px) 0 0/28px 28px, linear-gradient(90deg, rgba(92,225,198,.028) 1px, transparent 1px) 0 0/28px 28px, radial-gradient(800px 420px at 90% -10%, rgba(233,199,126,.08), transparent 60%), var(--z-bg);
+  padding:calc(12px + env(safe-area-inset-top, 0px)) 14px calc(28px + env(safe-area-inset-bottom, 0px)); animation:zs160 .24s cubic-bezier(.2,.8,.2,1) both; }
+:root[data-tef="light"] .z160-sheet { background:#F3F5F6; }
+@keyframes zf160 { from { opacity:0 } } @keyframes zs160 { from { transform:translateY(18px); opacity:0 } }
+@media (prefers-reduced-motion: reduce) { .z160-ovbg, .z160-sheet { animation:none; } }
+.z160-shh { position:sticky; top:calc(-12px - env(safe-area-inset-top, 0px)); z-index:3; display:flex; align-items:center; gap:12px; margin:-12px -14px 12px; padding:calc(12px + env(safe-area-inset-top, 0px)) 14px 12px; background:linear-gradient(180deg, var(--z-bg) 70%, transparent); }
+.z160-shc { min-width:0; flex:1; } .z160-shs { display:block; font-size:12px; color:var(--z-tx2); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.z160-shm { display:none; gap:8px; }
+
+/* Flujo: mandar a procesar */
+.z160-pasos { display:flex; gap:6px; list-style:none; margin:0 0 14px; padding:0; }
+.z160-pasos li { flex:1; display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--z-tx3); padding:8px 10px; border-radius:11px; border:1px solid var(--z-ln); background:var(--z-p); white-space:nowrap; }
+.z160-pasos li i { font-style:normal; display:grid; place-items:center; width:18px; height:18px; border-radius:50%; border:1px solid currentColor; font-family:var(--z-mono); font-size:10px; flex:none; }
+.z160-pasos li.ok { color:var(--z-menta); border-color:rgba(92,225,198,.3); } .z160-pasos li.cur { color:var(--z-oro); border-color:rgba(233,199,126,.35); }
+.z160-paso { padding:16px 14px; border-radius:20px; border:1px solid var(--z-ln); background:var(--z-vid); box-shadow:var(--z-sh); margin-bottom:12px; }
+.z160-ph { display:flex; gap:12px; align-items:flex-start; margin-bottom:14px; }
+.z160-ph b { display:block; font-size:16px; font-weight:600; letter-spacing:-.01em; } .z160-ph small { display:block; color:var(--z-tx2); font-size:12.5px; margin-top:3px; line-height:1.45; }
+.z160-n { display:grid; place-items:center; width:30px; height:30px; border-radius:10px; background:rgba(233,199,126,.12); color:var(--z-oro); font-family:var(--z-mono); font-weight:500; flex:none; }
+.z160-gs { display:flex; flex-direction:column; gap:8px; }
+.z160-g { border-radius:16px; border:1px solid var(--z-ln2); background:rgba(255,255,255,.015); overflow:hidden; }
+.z160-g.on { border-color:rgba(233,199,126,.55); background:rgba(233,199,126,.05); }
+.z160-gh { width:100%; display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto auto; gap:2px 12px; align-items:center; padding:14px; border:0; background:transparent; color:var(--z-tx); text-align:left; cursor:pointer; font:inherit; }
+.z160-ck { grid-row:1/3; display:grid; place-items:center; width:24px; height:24px; border-radius:8px; border:1.5px solid var(--z-ln2); font-style:normal; font-weight:700; color:#17120A; font-size:13px; }
+.z160-g.on .z160-ck { background:var(--z-oro); border-color:var(--z-oro); }
+.z160-gh b { grid-row:1/3; grid-column:3; font-size:22px; font-weight:500; } .z160-gh b small { font-size:11px; color:var(--z-tx3); }
+.z160-gl { font-size:12px; color:var(--z-tx2); }
+.z160-gx { display:block; width:100%; border:0; border-top:1px solid var(--z-ln); background:transparent; color:var(--z-tx3); font:inherit; font-size:11.5px; padding:8px; cursor:pointer; }
+.z160-gp { display:flex; flex-direction:column; border-top:1px solid var(--z-ln); }
+.z160-pz { display:grid; grid-template-columns:auto 1fr auto; gap:2px 10px; align-items:center; padding:9px 14px; border-bottom:1px solid var(--z-ln); font-size:13px; cursor:pointer; }
+.z160-pz input { width:18px; height:18px; accent-color:var(--z-oro); grid-row:1/3; } .z160-pz small { grid-column:2/4; font-size:10.5px; color:var(--z-tx3); } .z160-pz b { font-weight:500; font-size:13px; }
+.z160-mts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.z160-mt { display:flex; flex-direction:column; gap:6px; padding:12px; border-radius:14px; border:1px solid var(--z-ln2); background:rgba(255,255,255,.015); color:var(--z-tx); text-align:left; cursor:pointer; font:inherit; min-height:118px; }
+.z160-mt b { font-size:13.5px; font-weight:600; } .z160-mt small { font-size:11px; color:var(--z-tx2); line-height:1.4; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.z160-mt span { margin-top:auto; font-size:10px; color:var(--z-tx3); letter-spacing:.02em; }
+.z160-mt.on { border-color:var(--z-oro); background:linear-gradient(180deg, rgba(233,199,126,.13), rgba(233,199,126,.03)); box-shadow:0 0 0 1px var(--z-oro) inset; } .z160-mt.on span { color:var(--z-oro); }
+.z160-var { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:12px; } .z160-var span { font-size:12px; color:var(--z-tx2); margin-right:4px; }
+.z160-var button { min-height:36px; padding:0 14px; border-radius:10px; border:1px solid var(--z-ln2); background:transparent; color:var(--z-tx); font:inherit; font-size:13px; cursor:pointer; }
+.z160-var button.on { background:var(--z-oro); color:#17120A; border-color:var(--z-oro); font-weight:600; }
+.z160-rcs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.z160-rc { position:relative; display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto auto; gap:2px 10px; align-items:center; padding:12px; border-radius:14px; border:1px solid var(--z-ln2); background:rgba(255,255,255,.015); color:var(--z-tx); text-align:left; cursor:pointer; font:inherit; }
+.z160-rc .z160-i { grid-row:1/4; width:22px; height:22px; color:var(--z-ambar); } .z160-rc b { font-size:13px; font-weight:600; } .z160-rc > span { font-size:11px; color:var(--z-oro); } .z160-rc small { font-size:10.5px; color:var(--z-menta); grid-column:2; }
+.z160-rc.uso small { color:var(--z-coral); } .z160-rc.uso { opacity:.78; }
+.z160-rc.on, .z160-rc:has(input:checked) { border-color:var(--z-oro); box-shadow:0 0 0 1px var(--z-oro) inset; background:rgba(233,199,126,.07); }
+.z160-rc input { position:absolute; opacity:0; pointer-events:none; }
+.z160-rc.nuevo .z160-i { color:var(--z-oro); } .z160-rc.nuevo small, .z160-rc.no small { color:var(--z-tx3); } .z160-rc.no { grid-template-columns:1fr; align-content:center; } .z160-rc.no small { grid-column:1; }
+.z160-mini { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+.z160-mini > * { min-width:0; } .z160-mini .z160-chk { grid-column:1/-1; } .z160-mini label { display:flex; flex-direction:column; gap:6px; font-size:11.5px; color:var(--z-tx2); }
+.z160-mini input { min-height:46px; font-size:16px; padding:0 12px; border-radius:12px; width:100%; }
+.z160-mini input[type="number"] { font-family:var(--z-mono); font-size:18px; }
+.z160-chk { flex-direction:row !important; align-items:center; gap:10px !important; font-size:13px !important; color:var(--z-tx) !important; padding:10px 0; }
+.z160-chk input { width:20px !important; min-height:20px !important; height:20px; accent-color:var(--z-oro); }
+.z160-res { position:sticky; bottom:calc(-28px - env(safe-area-inset-bottom, 0px)); z-index:3; display:flex; flex-direction:column; gap:10px; margin:6px -14px -28px; padding:14px 14px calc(16px + env(safe-area-inset-bottom, 0px)); background:linear-gradient(0deg, var(--z-bg) 78%, transparent); }
+.z160-rs { display:flex; flex-direction:column; gap:2px; } .z160-rs b { font-size:20px; font-weight:500; color:var(--z-oro); } .z160-rs small { font-size:12px; color:var(--z-tx2); }
+.z160-res .z160-bt.lg { width:100%; }
+
+/* Bache creado */
+.z160-ok { max-width:520px; margin:6vh auto 0; text-align:center; display:flex; flex-direction:column; align-items:center; gap:10px; padding:8px; }
+.z160-okq { width:150px; height:150px; padding:10px; border-radius:20px; background:#fff; box-shadow:0 20px 50px -24px rgba(233,199,126,.6); }
+.z160-okq svg { width:100%; height:100%; display:block; }
+.z160-okc { font-size:clamp(26px, 7vw, 36px); font-weight:500; color:var(--z-oro); letter-spacing:-.02em; }
+.z160-ok p { margin:0; color:var(--z-tx); font-size:14px; } .z160-ok .z160-okt { color:var(--z-tx2); font-size:13px; line-height:1.55; max-width:44ch; }
+.z160-oka { display:flex; flex-direction:column; gap:8px; width:100%; margin-top:10px; } .z160-oka .z160-bt { width:100%; justify-content:center; }
+
+/* Ficha del bache */
+.z160-rail { display:flex; gap:0; list-style:none; margin:0 -14px 12px; padding:2px 14px 4px; overflow-x:auto; scrollbar-width:none; }
+.z160-rail::-webkit-scrollbar { display:none; }
+.z160-rail li { flex:0 0 auto; position:relative; padding-right:22px; }
+.z160-rail li:not(:last-child)::after { content:''; position:absolute; right:4px; top:15px; width:14px; height:2px; background:var(--z-ln2); }
+.z160-rail li.ok:not(:last-child)::after { background:rgba(92,225,198,.5); }
+.z160-rail button { display:flex; align-items:center; gap:8px; border:0; background:transparent; color:var(--z-tx3); font:inherit; font-size:12px; padding:0; cursor:pointer; white-space:nowrap; }
+.z160-rail i { font-style:normal; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; border:1px solid var(--z-ln2); font-family:var(--z-mono); font-size:11px; flex:none; }
+.z160-rail li.ok i { background:rgba(92,225,198,.14); border-color:rgba(92,225,198,.45); color:var(--z-menta); } .z160-rail li.ok button { color:var(--z-tx2); }
+.z160-rail li.cur i { background:var(--c, var(--z-oro)); border-color:var(--c, var(--z-oro)); color:#0A0D10; box-shadow:0 0 0 4px color-mix(in srgb, var(--c, var(--z-oro)) 22%, transparent), 0 0 18px var(--c, var(--z-oro)); animation:zp160 2.2s ease-in-out infinite; }
+.z160-rail li.cur button { color:var(--z-tx); font-weight:600; } .z160-rail li.mal i { border-color:var(--z-coral); }
+@keyframes zp160 { 50% { box-shadow:0 0 0 7px color-mix(in srgb, var(--c, var(--z-oro)) 10%, transparent), 0 0 22px var(--c, var(--z-oro)); } }
+@media (prefers-reduced-motion: reduce) { .z160-rail li.cur i { animation:none; } }
+.z160-fg { display:grid; gap:12px; }
+.z160-fgl, .z160-fgr { display:flex; flex-direction:column; gap:12px; min-width:0; }
+.z160-ah { --c:var(--z-oro); padding:16px; border-radius:22px; border:1px solid color-mix(in srgb, var(--c) 35%, transparent); background:radial-gradient(420px 200px at 100% 0, color-mix(in srgb, var(--c) 13%, transparent), transparent 70%), var(--z-vid); box-shadow:var(--z-sh); }
+.z160-fi.e-recibo .z160-ah, .z160-fi.e-recibo .z160-rail { --c:var(--z-coral); } .z160-fi.e-ferm .z160-ah, .z160-fi.e-ferm .z160-rail { --c:var(--z-ambar); } .z160-fi.e-secado .z160-ah, .z160-fi.e-secado .z160-rail { --c:var(--z-oro); } .z160-fi.e-reposo .z160-ah, .z160-fi.e-reposo .z160-rail { --c:var(--z-menta); } .z160-fi.e-listo .z160-ah { --c:var(--z-menta); }
+.z160-ahh { margin-bottom:12px; } .z160-ahh .z160-ey { color:var(--c); } .z160-ahh b { display:block; font-family:var(--z-serif); font-weight:400; font-size:26px; line-height:1.05; margin-top:6px; }
+.z160-ahg { display:grid; grid-template-columns:1fr; gap:14px; align-items:center; }
+.z160-ahg .z160-arco { max-width:280px; margin:0 auto; }
+.z160-ahg dl { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0; }
+.z160-ahg dl div { padding:10px 12px; border-radius:12px; border:1px solid var(--z-ln); background:rgba(255,255,255,.015); }
+.z160-ahg dt:not(#_z) { font-family:var(--z-mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase !important; color:var(--z-tx3); } .z160-ahg dd { margin:4px 0 0; font-size:13.5px; font-weight:500; color:var(--z-tx); }
+.z160-ahd { margin:14px 0 0; font-size:12.5px; color:var(--z-tx2); line-height:1.55; }
+.z160-aha { display:flex; flex-direction:column; gap:8px; margin-top:14px; } .z160-aha .z160-bt { width:100%; justify-content:center; }
+.z160-frm .z160-nota:first-child { margin-top:0; margin-bottom:12px; }
+.z160-frm .z160-rcs.sm { margin-bottom:4px; }
+.z160-ts { padding:10px 0; border-bottom:1px solid var(--z-ln); margin-top:0; } .z160-tsn { grid-column:1/-1; font-size:13px; font-weight:600; } .z160-tsn .mono { color:var(--z-oro); font-size:11px; font-weight:400; }
+.z160-box { padding:16px; border-radius:20px; border:1px solid var(--z-ln); background:var(--z-vid); box-shadow:var(--z-sh); }
+.z160-boxh { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; }
+.z160-curva { padding:14px 14px 8px; border-radius:20px; border:1px solid var(--z-ln); background:var(--z-vid); box-shadow:var(--z-sh); }
+.z160-cv { width:100%; height:auto; max-height:230px; display:block; color:var(--c, var(--z-oro)); margin-top:8px; }
+.z160-fi.e-ferm .z160-cv { color:var(--z-ambar); }
+.z160-cv .cg { stroke:rgba(190,215,235,.07); } .z160-cv .ct { font-family:var(--z-mono); font-size:12px; fill:var(--z-tx3); } .z160-cv .cbt { fill:var(--z-menta); }
+.z160-cv .cb { fill:var(--z-menta); fill-opacity:.1; stroke:var(--z-menta); stroke-opacity:.35; stroke-dasharray:3 3; }
+.z160-cv .ca { fill:url(#zg160); } .z160-cv .cl { fill:none; stroke:currentColor; stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; } .z160-cv .cp { fill:var(--z-bg); stroke:currentColor; stroke-width:2; }
+.z160-tr { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.z160-tr li { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; align-items:center; padding:12px; border-radius:14px; border:1px solid var(--z-ln); background:rgba(255,255,255,.015); }
+.z160-tr li > i { grid-row:1/3; display:grid; place-items:center; width:36px; height:36px; border-radius:11px; background:rgba(255,255,255,.04); color:var(--z-tx2); font-style:normal; }
+.z160-tr li.vivo { border-color:rgba(233,199,126,.4); } .z160-tr li.vivo > i { color:var(--z-oro); background:rgba(233,199,126,.1); }
+.z160-tr b { font-size:13px; font-weight:600; } .z160-tr b .mono { color:var(--z-tx3); font-weight:400; font-size:11px; } .z160-tr small { display:block; font-size:11.5px; color:var(--z-tx2); margin-top:2px; }
+.z160-tr .z160-chip { grid-column:2; justify-self:start; } .z160-tr em:not(#_z) { grid-column:2; font-style:normal; font-size:10px; font-family:var(--z-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--z-oro); }
+.z160-bb { display:flex; flex-direction:column; margin-top:10px; }
+.z160-bb > div { display:flex; justify-content:space-between; align-items:baseline; padding:10px 0; border-bottom:1px dashed var(--z-ln2); font-size:13px; color:var(--z-tx2); }
+.z160-bb > div.neg b { color:var(--z-coral); } .z160-bb > div.fin { border-bottom:0; color:var(--z-tx); font-weight:600; } .z160-bb > div.fin b { color:var(--z-oro); font-size:22px; }
+.z160-bb b { font-size:17px; font-weight:500; } .z160-bb b small { font-size:11px; color:var(--z-tx3); }
+.z160-or { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.z160-pr { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.z160-pr span { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:10px; background:rgba(255,255,255,.03); border:1px solid var(--z-ln); font-size:12px; color:var(--z-tx); }
+.z160-pr span b { font-size:12px; font-weight:500; color:var(--z-oro); } .z160-pr span i { font-style:normal; font-size:10px; color:var(--z-tx3); }
+.z160-qrb { display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:center; }
+.z160-qrb > svg { width:96px; height:96px; background:#fff; border-radius:12px; padding:6px; }
+.z160-qrb b { display:block; font-size:15px; font-weight:500; color:var(--z-oro); margin:4px 0 10px; word-break:break-all; }
+
+/* Trazabilidad */
+.z160-tzh { padding:22px 18px 18px; border-radius:22px; border:1px solid var(--z-ln); box-shadow:var(--z-sh); background:radial-gradient(520px 240px at 100% 0, rgba(92,225,198,.09), transparent 60%), linear-gradient(rgba(92,225,198,.03) 1px, transparent 1px) 0 0/24px 24px, linear-gradient(90deg, rgba(92,225,198,.03) 1px, transparent 1px) 0 0/24px 24px, var(--z-p); }
+.z160-tzh p { margin:0; color:var(--z-tx2); font-size:13.5px; line-height:1.5; max-width:60ch; }
+.z160-tzb { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.z160-tzq { flex:1 1 100%; display:flex; align-items:center; gap:10px; min-height:54px; padding:0 16px; border-radius:16px; border:1px solid var(--z-ln2); background:rgba(7,9,12,.7); color:var(--z-tx3); }
+.z160-tzq:focus-within { border-color:rgba(92,225,198,.55); box-shadow:0 0 0 3px rgba(92,225,198,.14); }
+.z160-tzq .z160-i { width:20px; height:20px; }
+.z160-tzq input:not(#_z) { flex:1; min-width:0; border:0 !important; background:transparent !important; box-shadow:none !important; height:52px; padding:0 !important; font-family:var(--z-mono); font-size:16px; color:var(--z-tx) !important; letter-spacing:.01em; text-transform:uppercase; }
+.z160-tzq input::placeholder { text-transform:none; color:var(--z-tx3); }
+.z160-tzb > .z160-bt { flex:1 1 auto; }
+.z160-tzs { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; } .z160-tzs:empty { display:none; }
+.z160-tzs button { display:inline-flex; align-items:baseline; gap:8px; padding:8px 12px; border-radius:11px; border:1px solid var(--z-ln2); background:rgba(255,255,255,.02); color:var(--z-tx); font:inherit; cursor:pointer; }
+.z160-tzs b { color:var(--z-oro); font-size:12.5px; font-weight:500; } .z160-tzs small { font-size:11px; color:var(--z-tx3); }
+.z160-recl { display:grid; grid-template-columns:1fr; gap:8px; }
+.z160-rci { position:relative; display:flex; flex-direction:column; gap:4px; padding:14px 64px 14px 14px; border-radius:14px; border:1px solid var(--z-ln); background:rgba(255,255,255,.015); text-align:left; color:var(--z-tx); cursor:pointer; font:inherit; }
+.z160-rci:hover { border-color:var(--z-ln2); } .z160-rci b { font-size:14px; font-weight:500; color:var(--z-oro); } .z160-rci small { font-size:11.5px; color:var(--z-tx2); }
+.z160-rci i { --c:var(--z-menta); position:absolute; right:12px; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%; background:conic-gradient(var(--c) calc(var(--p) * 1%), rgba(190,215,235,.1) 0); display:grid; place-items:center; }
+.z160-rci i::before { content:''; position:absolute; inset:4px; border-radius:50%; background:var(--z-p); } .z160-rci i em { position:relative; font-style:normal; font-size:11px; color:var(--z-tx); }
+.z160-rci i.pr { --c:var(--z-ambar); } .z160-rci i.fa { --c:var(--z-coral); }
+.z160-tzg { display:grid; gap:12px; margin-top:12px; } .z160-tzg > *, .z160-nd, .z160-ndc, .z160-tzr > * { min-width:0; } .z160-ndc { overflow-wrap:anywhere; } .z160-nds .z160-chip { white-space:normal; }
+.z160-lin .z160-sec b { font-size:18px; color:var(--z-oro); }
+.z160-nds { list-style:none; margin:4px 0 0; padding:0; position:relative; }
+.z160-nds::before { content:''; position:absolute; left:19px; top:20px; bottom:20px; width:2px; background:linear-gradient(180deg, var(--z-coral), var(--z-ambar) 35%, var(--z-oro) 60%, var(--z-menta)); opacity:.55; border-radius:2px; }
+.z160-nd { position:relative; display:grid; grid-template-columns:40px 1fr; gap:12px; padding:8px 0 14px; }
+.z160-ndi { position:relative; z-index:1; display:grid; place-items:center; width:40px; height:40px; border-radius:13px; background:var(--z-p2); border:1px solid var(--z-ln2); color:var(--c, var(--z-oro)); }
+.z160-nd.on .z160-ndi { background:var(--c, var(--z-oro)); color:#0A0D10; box-shadow:0 0 0 4px color-mix(in srgb, var(--c, var(--z-oro)) 20%, transparent), 0 0 20px var(--c, var(--z-oro)); }
+.z160-nd.vacio .z160-ndi { color:var(--z-tx3); border-style:dashed; } .z160-nd.vacio .z160-ndc { opacity:.65; }
+.z160-nd.n-origen { --c:#8FD18B; } .z160-nd.n-cosecha { --c:var(--z-coral); } .z160-nd.n-bache { --c:var(--z-coral); } .z160-nd.n-ferm { --c:var(--z-ambar); } .z160-nd.n-secado { --c:var(--z-oro); } .z160-nd.n-lc { --c:var(--z-menta); } .z160-nd.n-venta { --c:var(--z-menta); }
+.z160-ndc { min-width:0; padding:12px 14px; border-radius:16px; border:1px solid var(--z-ln); background:rgba(255,255,255,.015); }
+.z160-nd.on .z160-ndc { border-color:color-mix(in srgb, var(--c) 55%, transparent); background:color-mix(in srgb, var(--c) 6%, transparent); }
+.z160-ndc .z160-ey { color:var(--c); margin-bottom:8px; } .z160-ndc > b { display:block; font-size:15px; font-weight:600; } .z160-ndc > small, .z160-ndc small { display:block; font-size:11.5px; color:var(--z-tx2); margin-top:4px; line-height:1.45; }
+.z160-ndl { display:flex; flex-direction:column; gap:10px; }
+.z160-lo { display:grid; grid-template-columns:56px 1fr; gap:12px; align-items:center; } .z160-lo b { display:block; font-size:14px; font-weight:600; margin-bottom:6px; }
+.z160-poly { width:56px; height:56px; padding:4px; border-radius:12px; background:rgba(143,209,139,.08); border:1px solid rgba(143,209,139,.25); }
+.z160-poly path { fill:rgba(143,209,139,.25); stroke:#8FD18B; stroke-width:1.6; stroke-linejoin:round; }
+.z160-ndb { display:flex; flex-direction:column; gap:8px; }
+.z160-ndb > div, .z160-ndt { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:8px 0; border-bottom:1px dashed var(--z-ln); }
+.z160-ndb > div:last-child, .z160-ndt:last-child { border-bottom:0; }
+.z160-ndb span, .z160-ndt span { font-size:12.5px; color:var(--z-tx); } .z160-ndb b { font-size:13px; font-weight:500; margin-left:auto; } .z160-ndb small, .z160-ndt small { flex:1 1 100%; margin-top:0 !important; }
+.z160-ndt.on { background:color-mix(in srgb, var(--c) 8%, transparent); border-radius:10px; padding:8px; }
+.z160-av { color:var(--z-ambar) !important; }
+.z160-tzr { display:flex; flex-direction:column; gap:12px; }
+.z160-int { display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center; }
+.z160-intr { --c:var(--z-menta); position:relative; width:84px; height:84px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(var(--c) calc(var(--p) * 1%), rgba(190,215,235,.09) 0); }
+.z160-intr::before { content:''; position:absolute; inset:7px; border-radius:50%; background:var(--z-p); }
+.z160-intr b { position:relative; font-size:24px; font-weight:500; line-height:1; margin-top:-8px; } .z160-intr small { position:absolute; bottom:14px; font-size:10px; color:var(--z-tx3); }
+.z160-int b:not(.mono) { display:block; font-size:15px; margin-top:4px; } .z160-int > div > small { display:block; font-family:var(--z-mono); color:var(--z-oro); font-size:12px; margin-top:4px; }
+.z160-kp { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.z160-kp > div { padding:10px 12px; border-radius:12px; border:1px solid var(--z-ln); } .z160-kp span:not(#_z) { display:block; font-family:var(--z-mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase !important; color:var(--z-tx3); } .z160-kp b { display:block; font-size:20px; font-weight:500; margin-top:4px; }
+.z160-lks { list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; }
+.z160-lks li { display:grid; grid-template-columns:24px 1fr; gap:10px; padding:9px 0; border-bottom:1px solid var(--z-ln); }
+.z160-lks li:last-child { border-bottom:0; }
+.z160-lks li i { display:grid; place-items:center; width:22px; height:22px; border-radius:7px; font-style:normal; font-size:12px; font-weight:700; }
+.z160-lks li.ok i { background:rgba(92,225,198,.15); color:var(--z-menta); } .z160-lks li.fa i { background:rgba(242,180,80,.14); color:var(--z-ambar); }
+.z160-lks b { display:block; font-size:12.5px; font-weight:600; } .z160-lks small { display:block; font-size:11.5px; color:var(--z-tx2); margin-top:2px; line-height:1.4; }
+.z160-dl { display:flex; flex-direction:column; gap:8px; } .z160-dl .z160-bt { width:100%; justify-content:center; }
+
+/* Celular: estaciones en cuatro columnas, terminados en dos líneas y balance en filas */
+@media (max-width: 719px) {
+  .z160-mini { grid-template-columns:1fr; } .z160-mini.c3 { grid-template-columns:1fr 1fr; } .z160-mini.c3 label:has(input[type="datetime-local"]), .z160-mini.c3 label:has(input[type="date"]) { grid-column:1/-1; }
+  .z160-linea { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; overflow:visible; }
+  .z160-flecha { display:none; }
+  .z160-st { min-width:0; grid-template-columns:1fr; grid-template-rows:auto; justify-items:center; text-align:center; gap:4px; padding:10px 4px 10px; border-radius:14px; }
+  .z160-st .z160-i { grid-row:auto; width:20px; height:20px; padding:5px; }
+  .z160-st span small { display:none; } .z160-st span b { font-size:11.5px; }
+  .z160-st em { grid-row:auto; grid-column:auto; font-size:20px; order:-1; } .z160-st .z160-i { order:-2; }
+  .z160-st i { grid-row:auto; grid-column:auto; justify-self:center; font-size:10px; }
+  .z160-fh { grid-template-columns:1fr auto; grid-template-areas:"cod kg" "fm ff" "es hu"; gap:3px 10px; padding:11px 12px; }
+  .z160-fh > .z160-cod { grid-area:cod; } .z160-fh > .z160-fm { grid-area:fm; flex-direction:row; gap:6px; align-items:baseline; flex-wrap:wrap; } .z160-fk { grid-area:kg; } .z160-ff { grid-area:ff; justify-self:end; } .z160-es { grid-area:es; } .z160-hu { grid-area:hu; align-self:center; }
+  .z160-fac { text-align:left; width:100%; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; } .z160-fac b { margin:0; } .z160-fac .z160-ey { width:100%; }
+  .z160-bl { grid-template-columns:1fr; gap:0; border:1px solid var(--z-ln); border-radius:14px; overflow:hidden; }
+  .z160-bi { display:grid; grid-template-columns:1fr auto auto; align-items:baseline; gap:8px; border:0; border-bottom:1px solid var(--z-ln); border-radius:0; padding:12px 12px 14px; }
+  .z160-bi:last-child { border-bottom:0; } .z160-bi b { margin:0; font-size:18px; } .z160-bi small { min-width:58px; }
+  .z160-hero { padding:20px 16px 16px; }
+}
+/* Celular angosto */
+@media (max-width: 380px) {
+  .z160-bm { grid-template-columns:100px 1fr; } .z160-mts, .z160-rcs { grid-template-columns:1fr; } .z160-mt { min-height:0; }
+  .z160-bl { grid-template-columns:1fr; } .z160-pasos li { font-size:10.5px; padding:7px 8px; }
+}
+
+/* Tableta y computador */
+@media (min-width: 720px) {
+  .z160-hero { grid-template-columns:1fr auto; align-items:end; padding:28px 28px 26px; }
+  .z160-ha { min-width:320px; }
+  .z160-bl { grid-template-columns:repeat(5, 1fr); }
+  .z160-mts { grid-template-columns:repeat(4, 1fr); }
+  .z160-rcs { grid-template-columns:repeat(3, 1fr); }
+  .z160-mini { grid-template-columns:repeat(2, minmax(0, 260px)); } .z160-mini.c3 { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  .z160-recl { grid-template-columns:repeat(2, 1fr); }
+  .z160-sheet { padding:24px 28px 40px; }
+  .z160-shh { margin:-24px -28px 14px; padding:20px 28px 14px; top:-24px; }
+  .z160-shm { display:flex; }
+  .z160-fx, .z160-fi { max-width:1180px; margin:0 auto; }
+  .z160-res { flex-direction:row; align-items:center; justify-content:space-between; margin:6px -28px -40px; padding:16px 28px 22px; } .z160-res .z160-bt.lg { width:auto; min-width:260px; }
+  .z160-aha { flex-direction:row; flex-wrap:wrap; } .z160-aha .z160-bt { width:auto; }
+  .z160-ahg { grid-template-columns:minmax(220px, 300px) 1fr; } .z160-ahg dl { grid-template-columns:1fr 1fr; }
+  .z160-oka { flex-direction:row; justify-content:center; } .z160-oka .z160-bt { width:auto; }
+  .z160-tzb > .z160-bt { flex:0 0 auto; } .z160-tzq { flex:1 1 360px; }
+  .z160-fhead:not(#_z) { display:grid; grid-template-columns:minmax(150px, 1.1fr) minmax(130px, 1fr) 150px 70px 130px minmax(140px, 1fr); gap:12px; padding:0 14px 8px; font-family:var(--z-mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--z-tx3); }
+  .z160-fh { grid-template-columns:minmax(150px, 1.1fr) minmax(130px, 1fr) 150px 70px 130px minmax(140px, 1fr); gap:12px; padding:10px 14px; }
+  .z160-fh > .z160-cod, .z160-fh > .z160-fm { grid-column:auto; } .z160-fk { justify-self:start; } .z160-ff::before { content:''; } .z160-hu { justify-self:start; } .z160-es { grid-column:auto; justify-self:start; }
+}
+@media (min-width: 980px) {
+  .z160-tab { grid-template-columns:repeat(4, minmax(0, 1fr)); align-items:start; }
+  .z160-tab .z160-col, .z160-tab.filtro .z160-col.fuera { display:flex !important; }
+  .z160-tab .z160-col > .z160-vac { display:block !important; }
+  .z160-tab.filtro .z160-col.fuera { opacity:.32; }
+  .z160-colh { --c:var(--z-tx2); display:flex; align-items:center; gap:8px; padding:4px 4px 2px; color:var(--z-tx2); font-size:12px; } .z160-colh .z160-i { color:var(--c); width:16px; height:16px; } .z160-colh b { font-weight:600; color:var(--z-tx); } .z160-colh span { margin-left:auto; color:var(--c); font-size:12px; }
+  .z160-col { min-height:120px; padding:10px; border-radius:20px; background:rgba(255,255,255,.012); border:1px solid var(--z-ln); }
+  .z160-linea { display:none; }
+  .z160-bm { grid-template-columns:1fr; gap:8px; } .z160-bm .z160-arco { max-width:180px; margin:0 auto; }
+  .z160-bd { text-align:center; align-items:center; } .z160-bd b { font-size:22px; }
+  .z160-b footer { flex-direction:column; align-items:stretch; gap:8px; } .z160-b footer .z160-bt { width:100%; } .z160-orig { text-align:center; }
+  .z160-colh em { font-style:normal; font-family:var(--z-mono); font-size:11px; color:var(--z-tx3); }
+  .z160-fg { grid-template-columns:minmax(0, 1.55fr) minmax(300px, 1fr); align-items:start; }
+  .z160-tzg { grid-template-columns:minmax(0, 1.6fr) minmax(320px, 1fr); align-items:start; }
+  .z160-tzr { position:sticky; top:84px; }
+  .z160-rail { margin:0 0 14px; padding:2px 0 4px; }
+}
+@media (min-width: 1400px) {
+  .z160-recl { grid-template-columns:repeat(3, 1fr); }
+}
+
 /* ================= v159 · Planilla de labores, planilla de cosecha, fechas y horas ================= */
 /* ---- Hoja propia de fecha y hora ---- */
 input.fh159-oculto { position:absolute !important; opacity:0 !important; pointer-events:none !important; width:1px !important; height:1px !important; overflow:hidden !important; }
@@ -8974,7 +9367,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '159';
+const APP_VERSION = '160';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -46319,6 +46712,362 @@ function kiloVenta159() { const pc = document.getElementById('vt-pc'); if (!pc |
   const kv = document.getElementById('vt-kv159'); const limpio = s => n0(String(s).replace(/[^\d,]/g, '').replace(',', '.'));
   kv.addEventListener('input', () => { const k = limpio(kv.value); pc.value = k ? Math.round(k * CARGA) : ''; pc.dispatchEvent(new Event('input', { bubbles: true })); try { totVenta(); } catch (e) {} });
   pc.addEventListener('input', e => { if (e.isTrusted) { const c = n0(pc.value); kv.value = c ? Math.round(c / CARGA) : ''; } }); try { totVenta(); } catch (e) {} }
+
+/* ================= v160 · Procesamiento y trazabilidad, rehechos =================
+   Pedido de Omar (30 dic): Procesamiento se veía básico, largo y poco claro, y mandar el café del día a procesar era un
+   formulario largo. Trazabilidad también debía subir de nivel.
+   1. Procesamiento (la vista de beneficio) es ahora la planta en vivo: el café que espera proceso, la línea de proceso
+      (recibo → fermentación → secado → reposo) con una ficha viva por bache que dice cuánto lleva, dónde está y qué sigue,
+      y abajo lo terminado y el balance de masa.
+   2. «Mandar café a procesar» se hace en tres toques: qué café (la cereza de hoy viene marcada), cómo (el método con su
+      tiempo típico) y dónde empieza (la caneca o el secadero). Al guardar, el bache ya tiene código, pesadas ligadas y su
+      primera caneca o tanda abierta.
+   3. La ficha del bache muestra la etapa de ahora con un medidor y una sola acción principal: anotar pH, pasar a secado,
+      medir humedad, terminar el secado o el reposo. El protocolo técnico completo (v99/v102) sigue a un toque.
+   4. Trazabilidad: un buscador con lector QR y la línea de origen de cualquier código, del lote a la venta, con canecas y
+      secado, la integridad del expediente (v133) y sus descargas.
+   No cambia la forma de los datos: usa los mismos campos del bache (proc99, ruta119, registroIds, kgSalida…). */
+const Z160 = { est: 'todas', todos: false, tabla: false, q: '', flujo: null, ficha: null, tz: '' };
+const EST160 = [['recibo', 'Recibo', 'Flote y despulpado'], ['ferm', 'Fermentación', 'Canecas y tanques, hasta el lavado'], ['secado', 'Secado', 'Marquesinas, camas y patios'], ['reposo', 'Reposo', 'Pergamino seco estabilizando'], ['listo', 'Terminado', 'En bodega, en lote o vendido']];
+const ICO160 = {
+  recibo: '<path d="M4 9h16l-2 10H6L4 9Z"/><path d="M8 9a4 4 0 0 1 8 0"/>',
+  ferm: '<path d="M7 3h10M8 3v4l-3 4v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8l-3-4V3"/><path d="M5 13h14"/><circle cx="10" cy="16.5" r=".9"/><circle cx="14" cy="17.5" r=".7"/>',
+  secado: '<path d="M3 20h18M5 20V10l7-5 7 5v10"/><circle cx="12" cy="13" r="2.4"/><path d="M12 8.4v1M8.4 13h-1M16.6 13h-1"/>',
+  reposo: '<path d="M6 21h12l-1.5-12h-9L6 21Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
+  listo: '<path d="M4 12.5 9.5 18 20 7"/>',
+  qr: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v2M14 18h2v2M18 18h2v2h-2"/>',
+  atras: '<path d="M15 5l-7 7 7 7"/>', cerrar: '<path d="M6 6l12 12M18 6 6 18"/>', mas: '<path d="M12 5v14M5 12h14"/>', buscar: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+  lote: '<path d="M3 18 9 6l5 8 3-4 4 8H3Z"/>', persona: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6"/>', venta: '<path d="M4 7h16l-1.5 11h-13L4 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>', caja: '<path d="M4 8l8-4 8 4v8l-8 4-8-4V8Z"/><path d="M4 8l8 4 8-4M12 12v8"/>'
+};
+const ic160 = (k, c) => `<svg class="z160-i ${c || ''}" viewBox="0 0 24 24" aria-hidden="true">${ICO160[k] || ''}</svg>`;
+const esFerm160 = k => !!(k && ETAPAS99[k] && ETAPAS99[k].lect === 'ferm');
+const esSec160 = k => !!(k && ETAPAS99[k] && ETAPAS99[k].lect === 'sec');
+const kg160 = v => num(redondear(n0(v), n0(v) >= 100 ? 0 : 1));
+const ahoraLocal160 = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+function haceTxt160(iso) { if (!iso) return ''; const h = horas119(iso); if (h == null) return ''; if (h < 1) return 'hace un momento'; if (h < 24) return 'hace ' + num(Math.round(h)) + ' h'; const d = Math.round(h / 24); return d === 1 ? 'ayer' : 'hace ' + num(d) + ' días'; }
+function diaTxt160(f) { const H = hoyLocal(); if (f === H) return 'Hoy'; if (f === sumarDias(H, -1)) return 'Ayer'; return fechaCorta(f); }
+function rango160(ek, k) { const p = ((ETAPAS99[ek] || {}).p || []).find(x => x.k === k); return p ? [p.min, p.max] : [null, null]; }
+
+/* ---------- 1. Dónde va cada bache en la línea ---------- */
+function estacion160(b) {
+  const A = avance99(b); const k = A.actual; const R = ruta119(b); const abS = R.s.some(t => t.ini && !t.fin), abF = R.f.some(t => t.ini && !t.fin);
+  let e = !k || (k === 'calidad' && n0(b.kgSalida)) ? 'listo' : k === 'reposo' || k === 'calidad' ? 'reposo' : esSec160(k) ? 'secado' : esFerm160(k) || ['lavado', 'remojo', 'escurrido', 'desmucilaginado'].includes(k) ? 'ferm' : 'recibo';
+  if (abS && (e === 'recibo' || e === 'ferm')) e = 'secado'; else if (abF && e === 'recibo') e = 'ferm';
+  return e;
+}
+function vivo160(b) {
+  const P = proc99(b), A = avance99(b), R = ruta119(b), x = infoBache(b), est = estacion160(b); const es = A.es; const fk = es.find(esFerm160), sk = es.find(esSec160);
+  const fOpen = R.f.filter(t => t.ini && !t.fin), sOpen = R.s.filter(t => t.ini && !t.fin); const M = METODOS99[P.m] || {};
+  const o = { b, P, A, R, x, est, fk, sk, fOpen, sOpen, M, met: (M.t || b.metodo || 'Proceso') + (P.v ? ' ' + String(P.v).toLowerCase() : ''), etapa: A.actual ? ETAPAS99[A.actual].t : 'Proceso completo' };
+  const donde = L => L.map(t => recip119(t.rec)).filter(Boolean);
+  if (est === 'ferm') { const E = P.e[fk] || {}; const L = (E.l || []).slice().sort((a, c) => String(a.h).localeCompare(String(c.h))); const ini = (fOpen[0] && fOpen[0].ini) || E.ini || (L[0] && L[0].h);
+    o.enFerm = A.actual === fk; o.L = L; o.ult = L[L.length - 1]; o.ini = ini; o.h = o.enFerm ? horas119(ini) : (valoresEtapa99(b, fk).horas != null ? n0(valoresEtapa99(b, fk).horas) : null); o.rg = rango160(fk, 'horas'); o.donde = donde(fOpen.length ? fOpen : R.f.slice(-1)); }
+  else if (est === 'secado') { const E = P.e[sk] || {}; const L = (E.l || []).slice().sort((a, c) => String(a.d).localeCompare(String(c.d))); const ini = E.ini || (sOpen[0] && String(sOpen[0].ini || '').slice(0, 10)) || (L[0] && L[0].d);
+    o.L = L; o.ult = L[L.length - 1]; o.ini = ini; o.dias = ini ? Math.max(0, Math.round((parseFecha(hoyLocal()) - parseFecha(String(ini).slice(0, 10))) / 864e5)) : null; o.rgD = rango160(sk, 'dias'); o.hum = o.ult && o.ult.hum != null && o.ult.hum !== '' ? n0(o.ult.hum) : null; o.hum0 = L.length && n0(L[0].hum) ? Math.max(n0(L[0].hum), 30) : 55; o.rgH = humRango22(); o.donde = donde(sOpen.length ? sOpen : R.s.slice(-1)); }
+  else if (est === 'reposo') { const E = P.e.reposo || {}; const ini = E.ini || b.secadoFin; o.ini = ini; o.dias = ini ? Math.max(0, Math.round((parseFecha(hoyLocal()) - parseFecha(String(ini).slice(0, 10))) / 864e5)) : null; o.rgD = rango160('reposo', 'dias'); o.donde = donde(R.s.slice(-1)); }
+  else if (est === 'recibo') { o.ini = b.creado || b.fecha; o.h = horas119(b.creado || (b.fecha + 'T12:00')); o.rg = [0, 8]; }
+  o.acc = acciones160(o); return o;
+}
+function acciones160(o) { const id = o.b.id; const f = (t, form) => ({ t, on: `ficha160('${id}','${form}')` });
+  if (o.est === 'recibo') return o.fk ? [f('Pasar a fermentar', 'aFerm'), f('Ir directo al secado', 'aSec')] : [f('Pasar a secado', 'aSec')];
+  if (o.est === 'ferm') return o.enFerm ? [f('Anotar pH y Brix', 'lect'), f('Lavar y pasar a secado', 'aSec')] : [f('Pasar a secado', 'aSec')];
+  if (o.est === 'secado') return [f('Medir humedad', 'lect'), f('Terminar el secado', 'finSec')];
+  if (o.est === 'reposo') return [f('Terminar el reposo', 'finRep')].concat(o.x.lcs.length ? [] : [f('Armar lote comercial', 'lc')]);
+  return o.x.lcs.length || !o.x.kgS ? [{ t: 'Ver trazabilidad', on: `traza160('${esc(o.b.codigo || codigoBache(o.b))}')` }] : [f('Armar lote comercial', 'lc'), { t: 'Ver trazabilidad', on: `traza160('${esc(o.b.codigo || codigoBache(o.b))}')` }];
+}
+
+/* ---------- 2. Instrumentos: medidor de arco y curva de lecturas ---------- */
+function arco160(fr, banda, tono, grande, sub, cls) { const R = 46, C = Math.PI * R; const f = Math.max(0, Math.min(1, fr || 0)); const [a, z] = banda || [0, 0];
+  const seg = (p, q) => `${(C * Math.max(0, q - p)).toFixed(1)} ${C.toFixed(1)}`;
+  return `<svg class="z160-arco ${cls || ''}" viewBox="0 0 120 70" role="img" aria-label="${esc(grande)} ${esc(sub || '')}"><path d="M14 62a46 46 0 0 1 92 0" class="ab"/>${z > a ? `<path d="M14 62a46 46 0 0 1 92 0" class="aband" stroke-dasharray="${seg(a, z)}" stroke-dashoffset="${(-C * a).toFixed(1)}"/>` : ''}<path d="M14 62a46 46 0 0 1 92 0" class="av ${tono || ''}" stroke-dasharray="${seg(0, f)}"/>
+    ${[0, .25, .5, .75, 1].map(t => { const an = Math.PI * (1 - t); const x1 = 60 + Math.cos(an) * 53, y1 = 62 - Math.sin(an) * 53, x2 = 60 + Math.cos(an) * 57, y2 = 62 - Math.sin(an) * 57; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="at"/>`; }).join('')}
+    <text x="60" y="52" class="ag">${esc(grande)}</text>${sub ? `<text x="60" y="66" class="as">${esc(sub)}</text>` : ''}</svg>`; }
+function medidor160(o, grande) {
+  if (o.est === 'ferm' && o.enFerm) { const [lo, hi] = o.rg; const mx = Math.max(n0(hi) * 1.25, n0(o.h) * 1.05, 24); const t = o.h == null ? '' : o.h > hi ? 'mal' : o.h >= lo ? 'ok' : 'va';
+    return arco160(n0(o.h) / mx, [n0(lo) / mx, n0(hi) / mx], t, o.h == null ? '—' : txtHoras119(o.h), (grande ? 'ideal ' : 'de ') + num(lo) + '–' + num(hi) + ' h'); }
+  if (o.est === 'secado') { const [lo, hi] = o.rgH; const h0 = o.hum0, fl = 8; const fr = o.hum == null ? 0 : (h0 - o.hum) / (h0 - fl); const t = o.hum == null ? '' : o.hum < lo ? 'mal' : o.hum <= hi ? 'ok' : 'va';
+    return arco160(fr, [(h0 - hi) / (h0 - fl), (h0 - lo) / (h0 - fl)], t, o.hum == null ? 'sin medir' : num(o.hum) + ' %', 'meta ' + num(lo) + '–' + num(hi) + ' %'); }
+  if (o.est === 'reposo') { const [lo, hi] = o.rgD; const mx = Math.max(n0(hi), n0(o.dias)); const t = o.dias >= lo ? 'ok' : 'va'; return arco160(n0(o.dias) / mx, [n0(lo) / mx, 1], t, o.dias == null ? '—' : num(o.dias) + ' d', grande ? 'ideal ' + num(lo) + '–' + num(hi) + ' días' : 'ideal ' + num(lo) + '+ días'); }
+  if (o.est === 'recibo') { const t = o.h > 8 ? 'mal' : 'va'; return arco160(Math.min(1, n0(o.h) / 12), [0, 8 / 12], t, o.h == null ? '—' : txtHoras119(o.h), grande ? 'máximo 8 h' : 'máx. 8 h'); }
+  if (o.est === 'ferm') { return arco160(1, [0, 0], 'ok', o.h != null ? txtHoras119(o.h) : 'lista', 'fermentó'); }
+  const f = o.x.factor; return arco160(f ? Math.min(1, (6.2 - f) / 2) : 0, [(6.2 - 5.4) / 2, (6.2 - 4.8) / 2], f && f >= 4.8 && f <= 5.4 ? 'ok' : 'va', f ? num(redondear(f, 2)) : '—', 'factor');
+}
+function curva160(o) {
+  const ferm = o.est === 'ferm' && o.enFerm; const L = (o.L || []).filter(p => ferm ? p.ph != null && p.ph !== '' && p.h : p.hum != null && p.hum !== '' && p.d); if (L.length < 1) return '';
+  const W = 520, Hh = 150, pad = [34, 14, 22, 10]; const xs = L.map(p => Date.parse(ferm ? p.h : p.d + 'T12:00')); const x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 36e5);
+  const ys = L.map(p => n0(ferm ? p.ph : p.hum)); const band = ferm ? rango160(o.fk, 'phFin') : o.rgH; const yMin = ferm ? Math.min(3.6, ...ys) : Math.min(8, ...ys), yMax = ferm ? Math.max(6.4, ...ys) : Math.max(o.hum0 || 55, ...ys);
+  const X = t => pad[0] + (W - pad[0] - pad[1]) * (t - x0) / ((x1 - x0) || 1), Y = v => pad[3] + (Hh - pad[2] - pad[3]) * (1 - (v - yMin) / ((yMax - yMin) || 1));
+  const d = L.map((p, i) => (i ? 'L' : 'M') + X(xs[i]).toFixed(1) + ' ' + Y(ys[i]).toFixed(1)).join(' ');
+  const area = d + ` L${X(xs[xs.length - 1]).toFixed(1)} ${(Hh - pad[2]).toFixed(1)} L${X(xs[0]).toFixed(1)} ${(Hh - pad[2]).toFixed(1)} Z`;
+  const ticks = [yMin, (yMin + yMax) / 2, yMax].map(v => `<text x="${pad[0] - 6}" y="${(Y(v) + 3).toFixed(1)}" class="ct" text-anchor="end">${num(redondear(v, ferm ? 1 : 0))}</text><line x1="${pad[0]}" x2="${W - pad[1]}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="cg"/>`).join('');
+  const bd = band && band[0] != null && band[1] != null ? `<rect x="${pad[0]}" width="${W - pad[0] - pad[1]}" y="${Y(band[1]).toFixed(1)}" height="${Math.max(2, Y(band[0]) - Y(band[1])).toFixed(1)}" class="cb"/><text x="${W - pad[1] - 4}" y="${(Y(band[1]) - 4).toFixed(1)}" class="ct cbt" text-anchor="end">${ferm ? 'punto de lavado' : 'meta'}</text>` : '';
+  const pts = L.map((p, i) => `<circle cx="${X(xs[i]).toFixed(1)}" cy="${Y(ys[i]).toFixed(1)}" r="3.2" class="cp"/>`).join('');
+  const lab = [L[0], L[L.length - 1]].filter((p, i, a) => i === 0 || a[0] !== p).map((p, i) => { const t = ferm ? p.h : p.d; return `<text x="${(i ? W - pad[1] : pad[0]).toFixed(1)}" y="${Hh - 6}" class="ct" text-anchor="${i ? 'end' : 'start'}">${esc(ferm ? fechaCorta(String(t).slice(0, 10)) + ' ' + String(t).slice(11, 16) : fechaCorta(t))}</text>`; }).join('');
+  return `<div class="z160-curva"><div class="z160-ey">${ferm ? 'pH de la masa' : 'Humedad del grano'} · ${L.length} lectura${L.length === 1 ? '' : 's'}</div><svg viewBox="0 0 ${W} ${Hh}" class="z160-cv" role="img" aria-label="Curva de ${ferm ? 'pH' : 'humedad'}"><defs><linearGradient id="zg160" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>${ticks}${bd}<path d="${area}" class="ca"/><path d="${d}" class="cl"/>${pts}${lab}</svg></div>`;
+}
+
+/* ---------- 3. La pantalla de Procesamiento ---------- */
+function pendientes160() { const L = registros.filter(r => !beneficioDeRegistro(r) && n0(r.kg) > 0); const G = new Map();
+  L.forEach(r => { const k = r.fecha + '|' + (r.loteId || ''); if (!G.has(k)) G.set(k, { k, fecha: r.fecha, loteId: r.loteId, rs: [] }); G.get(k).rs.push(r); });
+  return [...G.values()].map(g => Object.assign(g, { kg: g.rs.reduce((s, r) => s + n0(r.kg), 0), personas: new Set(g.rs.map(r => r.trabajadorId || r.recolector)).size })).sort((a, b) => b.fecha.localeCompare(a.fecha) || b.kg - a.kg); }
+function loteCorto160(id) { const l = lotes.find(x => x.id === id); if (!l) return '—'; const m = String(l.nombre || '').match(/\bL\s*0*(\d{1,2})\b/i) || String(l.nombre || '').match(/lote\s*0*(\d{1,2})/i); return m ? 'L' + String(+m[1]).padStart(2, '0') : l.nombre; }
+function recipTxt160(r) { return r ? `${esc(r.nombre)} <span class="mono">${esc(r.cod)}</span>` : 'sin caneca ni secadero'; }
+function tarjeta160(o) { const b = o.b; const cod = b.codigo || codigoBache(b); const a0 = o.acc[0];
+  const linea = o.est === 'ferm' && o.enFerm ? (o.ult ? `pH ${num(o.ult.ph)}${o.ult.brix != null && o.ult.brix !== '' ? ' · ' + num(o.ult.brix) + ' °Bx' : ''} · ${haceTxt160(o.ult.h)}` : 'sin lecturas aún') : o.est === 'secado' ? `día ${num(o.dias || 0)} de ${num(o.rgD[0])}–${num(o.rgD[1])}${o.ult ? ' · medido ' + diaTxt160(o.ult.d).toLowerCase() : ''}` : o.est === 'reposo' ? `${kg160(o.x.kgS)} kg de pergamino · ${o.b.humedad ? num(o.b.humedad) + ' %' : 'sin humedad'}` : o.est === 'ferm' ? esc(o.etapa) : `${o.x.personas} recolector${o.x.personas === 1 ? '' : 'es'}`;
+  return `<article class="z160-b e-${o.est}" tabindex="0" onclick="ficha160('${b.id}')" onkeydown="if(event.key==='Enter')ficha160('${b.id}')">
+    <header><span class="z160-cod mono">${esc(cod)}</span><span class="z160-met">${esc(o.met)}</span></header>
+    <div class="z160-bm">${medidor160(o)}<div class="z160-bd"><b>${kg160(o.x.kgC)} <small>kg cereza</small></b><span>${o.donde && o.donde.length ? o.donde.map(recipTxt160).join(', ') : esc(loteCorto160(b.loteId)) + ' · ' + diaTxt160(b.fecha)}</span><em>${linea}</em></div></div>
+    ${a0 ? `<footer><button type="button" class="z160-bt pri sm" onclick="event.stopPropagation();${a0.on}">${esc(a0.t)}</button><span class="z160-orig">${esc(loteCorto160(b.loteId))} · ${diaTxt160(b.fecha)}</span></footer>` : ''}</article>`; }
+function pintar160(host) {
+  const an = csSt.anio || hoyLocal().slice(0, 4); const V = beneficios.map(vivo160); const enProc = V.filter(o => o.est !== 'listo'); const pend = pendientes160(); const kgPend = pend.reduce((s, g) => s + g.kg, 0);
+  const porEst = k => enProc.filter(o => o.est === k); const kgProc = enProc.reduce((s, o) => s + o.x.kgC, 0); const kgRep = porEst('reposo').reduce((s, o) => s + o.x.kgS, 0);
+  const listos = V.filter(o => o.est === 'listo' && String(o.b.fecha).slice(0, 4) === an).sort((a, b) => String(b.b.fecha).localeCompare(String(a.b.fecha)));
+  const anios = [...new Set([hoyLocal().slice(0, 4)].concat(beneficios.map(b => String(b.fecha).slice(0, 4))))].filter(a => /^\d{4}$/.test(a)).sort().reverse();
+  const titulo = enProc.length ? `${num(enProc.length)} bache${enProc.length === 1 ? '' : 's'} en proceso` : pend.length ? 'Café esperando proceso' : 'La planta está al día';
+  const sub = [enProc.length ? kg160(kgProc) + ' kg de cereza en la línea' : '', kgRep ? kg160(kgRep) + ' kg de pergamino en reposo' : '', kgPend ? kg160(kgPend) + ' kg esperando' : ''].filter(Boolean).join(' · ') || 'Cuando recoja café, aquí lo manda a procesar en tres pasos.';
+  const est = EST160.slice(0, 4).map(([k, t, d]) => { const L = porEst(k); return `<button type="button" class="z160-st e-${k}${Z160.est === k ? ' on' : ''}" onclick="Z160.est=Z160.est==='${k}'?'todas':'${k}';pintar160()" aria-pressed="${Z160.est === k}">${ic160(k)}<span><b>${t}</b><small>${esc(d)}</small></span><em class="mono">${L.length}</em><i class="mono">${L.length ? kg160(L.reduce((s, o) => s + (k === 'reposo' ? o.x.kgS : o.x.kgC), 0)) + ' kg' : '—'}</i></button>`; }).join('<span class="z160-flecha" aria-hidden="true"></span>');
+  const col = ([k, t]) => { const L = porEst(k).sort((a, b) => String(a.b.fecha).localeCompare(String(b.b.fecha))); return `<section class="z160-col e-${k}${Z160.est !== 'todas' && Z160.est !== k ? ' fuera' : ''}"><div class="z160-colh">${ic160(k)}<b>${t}</b><em>${L.length ? kg160(L.reduce((s, o) => s + (k === 'reposo' ? o.x.kgS : o.x.kgC), 0)) + ' kg' : ''}</em><span class="mono">${L.length}</span></div>${L.map(tarjeta160).join('') || `<p class="z160-vac">${k === 'recibo' ? 'Nada recién recibido' : k === 'ferm' ? 'Ninguna caneca ocupada' : k === 'secado' ? 'Ningún secadero ocupado' : 'Nada en reposo'}</p>`}</section>`; };
+  const espera = pend.length ? `<section class="z160-espera"><div class="z160-sec"><div><span class="z160-ey">Esperando proceso</span><b>${kg160(kgPend)} kg de cereza sin bache</b></div><span class="z160-nota" style="margin:0">Toque un día para mandarlo a procesar</span></div>
+      <div class="z160-esl">${pend.slice(0, 6).map(g => { const viejo = g.fecha < sumarDias(hoyLocal(), -2); return `<button type="button" class="z160-eg${viejo ? ' viejo' : ''}" onclick="flujo160('${esc(g.k)}')"><span class="z160-dia">${diaTxt160(g.fecha)}</span><b class="mono">${kg160(g.kg)} <small>kg</small></b><span>${esc(loteCorto160(g.loteId))} · ${g.rs.length} pesada${g.rs.length === 1 ? '' : 's'} · ${g.personas} recolector${g.personas === 1 ? '' : 'es'}</span>${viejo ? '<em>Lleva más de dos días: revise si ya se procesó</em>' : '<em>Procesar</em>'}</button>`; }).join('')}${pend.length > 6 ? `<button type="button" class="z160-eg mas" onclick="flujo160()"><b>+${pend.length - 6}</b><span>grupos más</span></button>` : ''}</div></section>` : '';
+  const buscar = String(Z160.q || '').trim().toUpperCase(); const vis = listos.filter(o => !buscar || String(o.b.codigo || '').toUpperCase().includes(buscar) || String(o.met).toUpperCase().includes(buscar) || String(nombreLote(o.b.loteId)).toUpperCase().includes(buscar));
+  const fila = o => { const x = o.x; const h = x.hum; const estado = x.est === 'Vendido' ? ['Vendido', 'v'] : x.lcs.length ? ['En lote ' + x.lcs.map(p => p.codigo).join(', '), 'l'] : x.kgS ? ['En bodega', 'b'] : ['Sin pergamino', 'm'];
+    return `<button type="button" class="z160-fh" onclick="ficha160('${o.b.id}')"><span class="z160-cod mono">${esc(o.b.codigo || codigoBache(o.b))}</span><span class="z160-fm"><b>${esc(o.met)}</b><small>${diaTxt160(o.b.fecha)} · ${esc(loteCorto160(o.b.loteId))}</small></span><span class="z160-fk mono">${kg160(x.kgC)} → ${x.kgS ? kg160(x.kgS) : '—'} <small>kg</small></span><span class="z160-ff mono${x.factor && (x.factor < 4.4 || x.factor > 5.8) ? ' mal' : ''}">${x.factor ? num(redondear(x.factor, 2)) : '—'}</span><span class="z160-hu ${h.c}">${b0(h)}</span><span class="z160-es ${estado[1]}">${esc(estado[0])}</span></button>`; };
+  const b0 = h => h.t === 'Sin medir' ? 'Sin humedad' : h.t === 'En rango' ? 'Humedad en rango' : h.t;
+  const rsA = registros.filter(r => String(r.fecha).slice(0, 4) === an); const kgReg = rsA.reduce((s, r) => s + n0(r.kg), 0); const bsA = beneficios.filter(b => String(b.fecha).slice(0, 4) === an);
+  const cps = bsA.reduce((s, b) => s + n0(b.kgSalida), 0); const kgCcps = bsA.filter(b => n0(b.kgSalida)).reduce((s, b) => s + infoBache(b).kgC, 0); const vend = bsA.reduce((s, b) => s + vendidoDeBache(b), 0); const fac = cps ? kgCcps / cps : null;
+  const enLinea = V.filter(o => o.est !== 'listo' && o.est !== 'reposo' && String(o.b.fecha).slice(0, 4) === an).reduce((s, o) => s + o.x.kgC, 0);
+  const bal = [['Cereza recogida', kgReg, 'cer', 'kg'], ['En la línea', enLinea, 'lin', 'kg cereza'], ['Pergamino seco', cps, 'cps', 'kg'], ['Vendido', vend, 'ven', 'kg'], ['En bodega', Math.max(0, cps - vend), 'bod', 'kg']];
+  host.innerHTML = `<div class="z160" id="z160">
+    <header class="z160-hero"><div class="z160-ht"><span class="z160-ey">Procesamiento · beneficio del café</span><div class="z160-h1">${esc(titulo)}</div><p>${esc(sub)}</p></div>
+      <div class="z160-ha"><button type="button" class="z160-bt pri lg" onclick="flujo160()">${ic160('mas')}<span><b>Mandar café a procesar</b><small>${kgPend ? kg160(kgPend) + ' kg esperando' : 'Elegir la cereza, el método y la caneca'}</small></span></button>
+        <div class="z160-hb"><button type="button" class="z160-bt gh sm" onclick="recipientes160()">Canecas y secaderos</button><button type="button" class="z160-bt gh sm" onclick="traza160()">${ic160('buscar')}Trazabilidad</button></div></div></header>
+    ${espera}
+    <nav class="z160-linea" aria-label="Línea de proceso">${est}</nav>
+    <div class="z160-tab${Z160.est !== 'todas' ? ' filtro' : ''}">${EST160.slice(0, 4).map(col).join('')}</div>
+    ${!enProc.length && !pend.length ? `<div class="z160-calma">${ic160('listo')}<div><b>No hay café en proceso</b><span>Cuando pese la cereza del día, toque «Mandar café a procesar» y escoja la caneca. El bache queda con código y su recorrido empieza solo.</span></div></div>` : ''}
+    <section class="z160-hechos"><div class="z160-sec"><div><span class="z160-ey">Terminados ${esc(an)}</span><b>${num(listos.length)} bache${listos.length === 1 ? '' : 's'} · ${kg160(cps)} kg de pergamino</b></div><div class="z160-hf"><label class="z160-q">${ic160('buscar')}<input type="search" placeholder="Buscar código, método o lote" value="${esc(Z160.q)}" oninput="Z160.q=this.value;clearTimeout(window._zq160);window._zq160=setTimeout(()=>{pintar160();const i=document.querySelector('.z160-q input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},180)" aria-label="Buscar bache"></label><select onchange="csSt.anio=this.value;pintar160()" aria-label="Año">${anios.map(a => `<option ${a === an ? 'selected' : ''}>${a}</option>`).join('')}</select></div></div>
+      <div class="z160-fhead"><span>Bache</span><span>Método</span><span>Cereza → pergamino</span><span>Factor</span><span>Humedad</span><span>Estado</span></div>
+      <div class="z160-fl">${(Z160.todos ? vis : vis.slice(0, 8)).map(fila).join('') || '<p class="z160-vac">Sin baches terminados en este año.</p>'}</div>
+      ${vis.length > 8 ? `<button type="button" class="z160-bt gh sm z160-vt" onclick="Z160.todos=!Z160.todos;pintar160()">${Z160.todos ? 'Ver menos' : 'Ver los ' + num(vis.length)}</button>` : ''}</section>
+    <section class="z160-bal"><div class="z160-sec"><div><span class="z160-ey">Balance de masa ${esc(an)}</span><b>De la cereza al pergamino vendido</b></div><div class="z160-fac"><span class="z160-ey">Factor</span><b class="mono${fac && (fac < 4.8 || fac > 5.4) ? ' va' : ''}">${fac ? num(redondear(fac, 2)) : '—'}</b><small>kg cereza por kg de pergamino · usual 4,8 a 5,4</small></div></div>
+      <div class="z160-bl">${bal.map(([t, v, c, u]) => `<div class="z160-bi ${c}"><span>${t}</span><b class="mono">${kg160(v)}</b><small>${u}</small><i style="--p:${Math.max(2, Math.min(100, (c === 'cer' || c === 'lin' ? v / Math.max(1, kgReg) : v * (fac || 5.1) / Math.max(1, kgReg)) * 100)).toFixed(1)}%"></i></div>`).join('')}</div>
+      <p class="z160-nota">Las barras del pergamino van en equivalente de cereza (× factor) para compararlas con lo recogido.</p></section>
+    <div class="z160-pie"><button type="button" class="z160-bt gh sm" onclick="Z160.tabla=!Z160.tabla;pintar160()">${Z160.tabla ? 'Ocultar la tabla técnica' : 'Tabla técnica de baches y lotes comerciales'}</button></div>
+    ${Z160.tabla ? '<div id="z160-tabla" class="z160-tecnica"></div>' : ''}</div>`;
+  if (Z160.tabla) { const t = document.getElementById('z160-tabla'); try { renderBeneficio22(t); if (typeof decorarBeneficio99 === 'function') decorarBeneficio99(t, an); } catch (e) { t.innerHTML = '<p class="hint">No se pudo armar la tabla: ' + esc(e.message) + '</p>'; } }
+}
+/* Toma el lugar de la pestaña de beneficio; Calidad y Trilla siguen igual, con el mismo riel de pestañas */
+(function () { const _r = renderPoscosecha95; renderPoscosecha95 = function () { if (pc95.tab !== 'beneficio') { const r = _r.apply(this, arguments); try { riel160(); } catch (e) {} return r; }
+    const root = document.getElementById('pc95-root'); if (!root) return; if (!csSt.anio) csSt.anio = hoyLocal().slice(0, 4);
+    root.innerHTML = `<div class="z160-riel" role="tablist">${PC95_TABS.map(([k, t]) => `<button type="button" role="tab" class="${pc95.tab === k ? 'on' : ''}" aria-selected="${pc95.tab === k}" onclick="pc95.tab='${k}';renderPoscosecha95()">${k === 'beneficio' ? 'Procesamiento' : esc(t)}</button>`).join('')}</div><div id="z160-host"></div>`;
+    try { pintar160(document.getElementById('z160-host')); } catch (e) { try { dlog('✗ v160 procesamiento: ' + e.message, 'err'); } catch (x) {} document.getElementById('z160-host').innerHTML = '<p class="hint">No se pudo pintar Procesamiento: ' + esc(e.message) + '</p>'; } }; })();
+function riel160() { const root = document.getElementById('pc95-root'); if (!root || root.querySelector('.z160-riel')) return; const t = root.querySelector('.pc95-tabs'); const f = root.querySelector('.pc95-flujo'); if (f) f.remove(); if (t) { t.classList.add('z160-riel'); const b = t.querySelector('button'); if (b) b.textContent = 'Procesamiento'; } }
+const _pintar160 = pintar160; pintar160 = function (host) { host = host || document.getElementById('z160-host'); if (!host) return; return _pintar160(host); };
+/* El panel de mando de arriba repetía lo mismo: en Procesamiento ya no se pone */
+try { PUENTES149.poscosecha = () => ''; } catch (e) {}
+(function () { const ren = () => { try { const a = AREAS27.find(x => x.k === 'poscosecha'); if (a) a.t = 'Procesamiento'; CORTO27.poscosecha = 'Procesamiento'; if (VISTAS.poscosecha) { VISTAS.poscosecha.t = 'Procesamiento'; VISTAS.poscosecha.s = 'El café de hoy a la caneca, al secado y al reposo, con cada bache en vivo'; } if (vistaActual === 'poscosecha') { const t = document.getElementById('page-title'), u = document.getElementById('page-sub'); if (t) t.textContent = VISTAS.poscosecha.t; if (u) u.textContent = VISTAS.poscosecha.s; } } catch (e) {} };
+
+  const nom = () => { try { document.querySelectorAll('[data-nav="poscosecha"], [data-v153="poscosecha"], [onclick*="(\'poscosecha\')"]').forEach(root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (/^\s*Beneficio( y transformación)?\s*$/.test(n.textContent)) n.textContent = n.textContent.replace(/Beneficio( y transformación)?/, 'Procesamiento'); } }); } catch (e) {} };
+  try { setTimeout(() => { ren(); nom(); }, 0); document.addEventListener('DOMContentLoaded', () => { ren(); nom(); }); setInterval(nom, 1500); const _sv = showView; showView = function () { const r = _sv.apply(this, arguments); try { nom(); } catch (e) {} return r; }; } catch (e) {} })();
+
+/* ---------- 4. Hoja a pantalla completa (ficha, flujo y trazabilidad) ---------- */
+function hoja160(html, cls) { let el = document.getElementById('sh160'); if (!el) { el = document.createElement('div'); el.id = 'sh160'; document.body.appendChild(el);
+    document.addEventListener('keydown', e => { const s = document.getElementById('sh160'); if (e.key === 'Escape' && s && s.classList.contains('on') && !document.getElementById('modal-overlay').classList.contains('open')) cerrarHoja160(); }); }
+  const nueva = !el.classList.contains('on'); el.className = 'z160-ov on ' + (cls || ''); el.innerHTML = `<div class="z160-ovbg" onclick="cerrarHoja160()"></div><div class="z160-sheet" role="dialog" aria-modal="true">${html}</div>`; document.body.classList.add('z160-lock');
+  if (nueva) { const s = el.querySelector('.z160-sheet'); if (s) s.scrollTop = 0; } }
+function cerrarHoja160() { const el = document.getElementById('sh160'); if (el) { el.className = 'z160-ov'; el.innerHTML = ''; } document.body.classList.remove('z160-lock'); Z160.ficha = null; Z160.flujo = null; try { if (vistaActual === 'poscosecha') pintar160(); } catch (e) {} }
+function hojaAbierta160() { const el = document.getElementById('sh160'); return !!(el && el.classList.contains('on')); }
+/* Si otra pantalla guarda algo (editar el bache, el protocolo), la ficha abierta se vuelve a pintar con lo nuevo */
+(function () { const _r = render; render = function () { const r = _r.apply(this, arguments); try { if (hojaAbierta160() && Z160.ficha && !Z160.ficha.form) pintarFicha160(); } catch (e) {} return r; }; })();
+
+/* ---------- 5. Mandar café a procesar: qué, cómo y dónde ---------- */
+function flujo160(k) { const P = pendientes160(); if (!P.length) { toast('Toda la cereza registrada ya tiene bache. Registre primero la cosecha del día.', 'ok'); return; }
+  const ult = beneficios.slice().sort((a, b) => String(b.creado || b.fecha).localeCompare(String(a.creado || a.fecha)))[0]; const m0 = ult && ult.proc99 ? ult.proc99.m : 'lavado';
+  const sel = new Set(); const g0 = k ? P.find(g => g.k === k) : null; (g0 ? [g0] : P.filter(g => g.fecha === P[0].fecha && g.loteId === P[0].loteId)).forEach(g => g.rs.forEach(r => sel.add(r.id)));
+  Z160.flujo = { sel, abiertos: new Set(), m: METODOS99[m0] ? m0 : 'lavado', v: '', rec: '', flotes: '', ini: ahoraLocal160(), hecho: null }; pintarFlujo160(); }
+function recDe160(m, v) { const es = etapasDe99(m, v); return es.some(esFerm160) ? 'f' : 's'; }
+function libres160(tipo) { return recips119().filter(r => (TIPOS_REC119[r.tipo] || [])[2] === tipo).map(r => ({ r, uso: enUso119(r.id) })); }
+function pintarFlujo160() { const F = Z160.flujo; if (!F) return;
+  if (F.hecho) return pintarHecho160();
+  const P = pendientes160(); const rs = registros.filter(r => F.sel.has(r.id)); const kg = rs.reduce((s, r) => s + n0(r.kg), 0); const lts = [...new Set(rs.map(r => r.loteId))];
+  const M = METODOS99[F.m]; const tipo = recDe160(F.m, F.v); if (F.rec && !(recip119(F.rec) && (TIPOS_REC119[recip119(F.rec).tipo] || [])[2] === tipo)) F.rec = '';
+  const Ls = libres160(tipo); if (!F.rec) { const lib = Ls.find(x => !x.uso.length); F.rec = lib ? lib.r.id : '__nuevo'; }
+  const es = etapasDe99(F.m, F.v); const fk = es.find(esFerm160), sk = es.find(esSec160); const rh = fk ? rango160(fk, 'horas') : null, rd = sk ? rango160(sk, 'dias') : null;
+  const borr = rs.length ? { id: '_nuevo160', loteId: (lts.map(l => [l, rs.filter(r => r.loteId === l).reduce((s, r) => s + n0(r.kg), 0)]).sort((a, b) => b[1] - a[1])[0] || [])[0], fecha: String(F.ini).slice(0, 10) || hoyLocal(), tipo: rs[0].tipo || 'Principal', pasada: rs[0].pasada || 1 } : null;
+  let cod = '—'; try { if (borr) cod = codigoBache(borr); } catch (e) {}
+  const grupo = g => { const on = g.rs.filter(r => F.sel.has(r.id)).length; const todo = on === g.rs.length; const ab = F.abiertos.has(g.k);
+    return `<div class="z160-g${on ? ' on' : ''}${todo ? '' : on ? ' parcial' : ''}"><button type="button" class="z160-gh" onclick="tgGrupo160('${esc(g.k)}')" aria-pressed="${!!on}"><i class="z160-ck">${on ? (todo ? '✓' : '–') : ''}</i><span class="z160-dia">${diaTxt160(g.fecha)}</span><b class="mono">${kg160(g.kg)} <small>kg</small></b><span class="z160-gl">${esc(loteCorto160(g.loteId))} · ${g.rs.length} pesada${g.rs.length === 1 ? '' : 's'} · ${g.personas} recolector${g.personas === 1 ? '' : 'es'}</span></button>
+      <button type="button" class="z160-gx" onclick="tgAbrir160('${esc(g.k)}')" aria-expanded="${ab}">${ab ? 'Ocultar pesadas' : 'Ver pesadas'}</button>
+      ${ab ? `<div class="z160-gp">${g.rs.slice().sort((a, b) => n0(b.kg) - n0(a.kg)).map(r => `<label class="z160-pz"><input type="checkbox" ${F.sel.has(r.id) ? 'checked' : ''} onchange="tgPesada160('${r.id}',this.checked)"><span>${esc(r.recolector || nombreTrabajador(r.trabajadorId))}</span><b class="mono">${kg160(r.kg)} kg</b><small class="mono">${esc(codigoPesada(r))}</small></label>`).join('')}</div>` : ''}</div>`; };
+  const tile = ([k, m]) => { const e2 = etapasDe99(k); const f2 = e2.find(esFerm160), s2 = e2.find(esSec160); const h2 = f2 ? rango160(f2, 'horas') : null, d2 = s2 ? rango160(s2, 'dias') : null;
+    return `<button type="button" class="z160-mt${F.m === k ? ' on' : ''}" onclick="Z160.flujo.m='${k}';Z160.flujo.v='';Z160.flujo.rec='';pintarFlujo160()" aria-pressed="${F.m === k}"><b>${esc(m.t)}</b><small>${esc(m.d)}</small><span class="mono">${[h2 ? 'fermenta ' + num(h2[0]) + '–' + num(h2[1]) + ' h' : 'sin caneca', d2 ? 'seca ' + num(d2[0]) + '–' + num(d2[1]) + ' d' : ''].filter(Boolean).join(' · ')}</span></button>`; };
+  const recT = ({ r, uso }) => { const T = TIPOS_REC119[r.tipo] || []; return `<button type="button" class="z160-rc${F.rec === r.id ? ' on' : ''}${uso.length ? ' uso' : ''}" onclick="Z160.flujo.rec='${r.id}';pintarFlujo160()" aria-pressed="${F.rec === r.id}">${ic160(tipo === 'f' ? 'ferm' : 'secado')}<b>${esc(r.nombre)}</b><span class="mono">${esc(r.cod)}</span><small>${uso.length ? 'Ocupada con ' + esc(uso[0].b.codigo || '') : 'Libre'}${n0(r.cap) ? ' · ' + num(r.cap) + ' kg' : ''} · ${esc(T[0] || '')}</small></button>`; };
+  const sigNuevo = tipo === 'f' ? 'caneca' : 'marquesina'; const codNuevo = TIPOS_REC119[sigNuevo][1] + '-' + String(recips119().filter(r => r.tipo === sigNuevo).length + 1).padStart(2, '0');
+  const ok = rs.length > 0;
+  hoja160(`<div class="z160-fx">
+    <header class="z160-shh"><button type="button" class="z160-ib" onclick="cerrarHoja160()" aria-label="Cerrar">${ic160('cerrar')}</button><div><span class="z160-ey">Procesamiento</span><div class="z160-h2">Mandar café a procesar</div></div></header>
+    <ol class="z160-pasos"><li class="${ok ? 'ok' : 'cur'}"><i>1</i>Qué café</li><li class="${ok ? 'ok' : ''}"><i>2</i>Cómo</li><li class="${ok && (F.rec || F.rec === '__no') ? 'ok' : ''}"><i>3</i>Dónde empieza</li></ol>
+    <section class="z160-paso"><div class="z160-ph"><span class="z160-n">1</span><div><b>¿Qué cereza va a este bache?</b><small>Viene marcada la del último día. Puede sumar otros días o quitar pesadas.</small></div></div>
+      <div class="z160-gs">${(F.viejos ? P : P.filter(g => g.fecha >= sumarDias(hoyLocal(), -21) || g.rs.some(r => F.sel.has(r.id)))).map(grupo).join('')}${!F.viejos && P.some(g => g.fecha < sumarDias(hoyLocal(), -21) && !g.rs.some(r => F.sel.has(r.id))) ? `<button type="button" class="z160-gx" onclick="Z160.flujo.viejos=true;pintarFlujo160()">Ver cereza de hace más de tres semanas sin bache (${P.filter(g => g.fecha < sumarDias(hoyLocal(), -21)).length} días)</button>` : ''}</div>${lts.length > 1 ? `<p class="z160-aviso">Este bache mezcla café de ${lts.length} lotes. Cada pesada guarda su lote y la trazabilidad los muestra todos; el código del bache lleva el lote con más kilos.</p>` : ''}</section>
+    <section class="z160-paso"><div class="z160-ph"><span class="z160-n">2</span><div><b>¿Cómo lo va a procesar?</b><small>El método trae su protocolo, sus etapas y los rangos de cada medición.</small></div></div>
+      <div class="z160-mts">${Object.entries(METODOS99).map(tile).join('')}</div>
+      ${M.v ? `<div class="z160-var"><span>${F.m === 'honey' ? 'Tipo de honey' : 'Después de la fermentación'}</span>${M.v.map(o => `<button type="button" class="${F.v === o ? 'on' : ''}" onclick="Z160.flujo.v=Z160.flujo.v==='${o}'?'':'${o}';Z160.flujo.rec='';pintarFlujo160()">${esc(o)}</button>`).join('')}</div>` : ''}</section>
+    <section class="z160-paso"><div class="z160-ph"><span class="z160-n">3</span><div><b>${tipo === 'f' ? '¿En qué caneca o tanque empieza a fermentar?' : '¿En qué secadero empieza?'}</b><small>${tipo === 'f' ? 'El natural y el honey van directo al secadero; los demás fermentan primero.' : 'Este método no fermenta en caneca: el café va directo a secar.'}</small></div></div>
+      <div class="z160-rcs">${Ls.map(recT).join('')}<button type="button" class="z160-rc nuevo${F.rec === '__nuevo' ? ' on' : ''}" onclick="Z160.flujo.rec='__nuevo';pintarFlujo160()">${ic160('mas')}<b>${tipo === 'f' ? 'Caneca nueva' : 'Secadero nuevo'}</b><span class="mono">${esc(codNuevo)}</span><small>Se crea con su código y su etiqueta</small></button><button type="button" class="z160-rc no${F.rec === '__no' ? ' on' : ''}" onclick="Z160.flujo.rec='__no';pintarFlujo160()"><b>Lo anoto después</b><small>El bache queda en recibo</small></button></div>
+      <div class="z160-mini"><label>Inicio<input type="datetime-local" value="${esc(F.ini)}" onchange="Z160.flujo.ini=this.value;pintarFlujo160()"></label><label>Flotes retirados (kg, opcional)<input type="number" min="0" step="0.1" value="${esc(F.flotes)}" onchange="Z160.flujo.flotes=this.value;pintarFlujo160()" placeholder="0"></label></div></section>
+    <footer class="z160-res"><div class="z160-rs"><span class="z160-ey">Bache nuevo</span><b class="mono">${esc(cod)}</b><small>${ok ? kg160(kg) + ' kg · ' + esc(M.t + (F.v ? ' ' + F.v.toLowerCase() : '')) + (F.rec && F.rec !== '__no' ? ' · ' + (F.rec === '__nuevo' ? codNuevo : esc(recip119(F.rec) ? recip119(F.rec).cod : '')) : '') : 'Marque la cereza que entra'}${rh && rd ? ' · listo en unos ' + num(Math.round(rh[0] / 24 + rd[0])) + ' a ' + num(Math.round(rh[1] / 24 + rd[1])) + ' días' : rd ? ' · listo en unos ' + num(rd[0]) + ' a ' + num(rd[1]) + ' días' : ''}</small></div>
+      <button type="button" class="z160-bt pri lg" ${ok ? '' : 'disabled'} onclick="crearBache160()">Empezar el proceso</button></footer></div>`, 'flujo');
+}
+function tgGrupo160(k) { const F = Z160.flujo; const g = pendientes160().find(x => x.k === k); if (!g) return; const todo = g.rs.every(r => F.sel.has(r.id)); g.rs.forEach(r => todo ? F.sel.delete(r.id) : F.sel.add(r.id)); pintarFlujo160(); }
+function tgAbrir160(k) { const F = Z160.flujo; F.abiertos.has(k) ? F.abiertos.delete(k) : F.abiertos.add(k); pintarFlujo160(); }
+function tgPesada160(id, on) { const F = Z160.flujo; on ? F.sel.add(id) : F.sel.delete(id); pintarFlujo160(); }
+function marcarHasta160(b, hasta, fin) { const P = proc99(b); const es = etapasDe99(P.m, P.v); const i = es.indexOf(hasta); (i < 0 ? [] : es.slice(0, i)).forEach(k => { const E = P.e[k] = P.e[k] || { v: {} }; if (!E.ok) { E.ok = true; if (fin && !E.fin) E.fin = String(fin).slice(0, 10); } }); }
+async function crearBache160() { const F = Z160.flujo; if (!F) return; const rs = registros.filter(r => F.sel.has(r.id) && !beneficioDeRegistro(r)); if (!rs.length) { toast('Marque la cereza que entra al bache.', 'err'); return; }
+  const ini = F.ini || ahoraLocal160(); const fecha = String(ini).slice(0, 10); const ultR = rs.map(r => r.fecha).sort().pop(); if (fecha < ultR) { toast('El inicio no puede ser antes de la recolección (' + fechaCorta(ultR) + ').', 'err'); return; }
+  const kg = rs.reduce((s, r) => s + n0(r.kg), 0); const porLote = new Map(); rs.forEach(r => porLote.set(r.loteId, (porLote.get(r.loteId) || 0) + n0(r.kg))); const loteId = [...porLote.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  const M = METODOS99[F.m]; const b = { id: uid('bn'), loteId, fecha, metodo: M.t + (F.v ? ' ' + F.v.toLowerCase() : ''), kgEntrada: redondear(kg, 2), kgSalida: null, fermentacionHoras: null, secado: '', secadoInicio: null, secadoFin: null, kgPasilla: null, humedad: null, tipo: rs[0].tipo || 'Principal', pasada: rs[0].pasada || 1, registroIds: rs.map(r => r.id), creado: ahoraISO() };
+  b.proc99 = { m: F.m, v: F.v || '', e: {} }; const E = b.proc99.e; const es = etapasDe99(F.m, F.v); const fl = n0(F.flotes) || null;
+  E.recepcion = { ok: true, fin: fecha, v: { kgIn: redondear(kg, 1) } }; if (es.includes('flotacion')) E.flotacion = { ok: true, fin: fecha, v: fl ? { flotes: fl, flotesPct: redondear(fl / kg * 100, 1) } : {} };
+  b.codigo = codigoBache(b); const tipo = recDe160(F.m, F.v); let rec = F.rec; if (rec === '__nuevo') rec = nuevoRec119('', tipo === 'f' ? 'caneca' : 'marquesina').id;
+  if (rec && rec !== '__no' && recip119(rec)) { const k = es.find(tipo === 'f' ? esFerm160 : esSec160); marcarHasta160(b, k, fecha); const R = ruta119(b); const kgIn = redondear(kg - (fl || 0), 1);
+    if (tipo === 'f') { E[k] = Object.assign(E[k] || { v: {} }, { ini }); R.f.push({ id: uid('fe'), n: 1, codigo: codTramo119(b, 'F', 1), rec, kg: kgIn, ini, fin: null, modo: F.m === 'anaerobico' ? 'Sin aire (anaeróbica)' : F.m === 'inoculo' ? 'Con inóculo' : 'Con aire (aeróbica)', nota: '', creado: ahoraISO() }); }
+    else { E[k] = Object.assign(E[k] || { v: {} }, { ini: fecha, v: { metodo: recip119(rec).tipo === 'cama' ? 'Camas africanas' : recip119(rec).tipo === 'patio' ? 'Patio / elba' : recip119(rec).tipo === 'secador' ? 'Secador mecánico' : 'Marquesina solar' } }); R.s.push({ id: uid('se'), n: 1, codigo: codTramo119(b, 'S', 1), rec, de: '', kg: kgIn, ini, fin: null, nota: '', creado: ahoraISO() }); b.secadoInicio = fecha; } }
+  beneficios.push(b); rs.forEach(r => { r.beneficioId = b.id; }); try { sincronizar99(b); } catch (e) {}
+  registrarCambio('beneficio', b.id, 'Bache ' + b.codigo, 'Creación', num(redondear(kg, 1)) + ' kg de cereza (' + rs.length + ' pesadas) · ' + b.metodo + (rec && rec !== '__no' && recip119(rec) ? ' · empieza en ' + nombreRec119(rec) : ''), { loteId: b.loteId, registroIds: b.registroIds });
+  await guardarEstado(); F.hecho = b.id; pintarFlujo160(); try { if (vistaActual === 'poscosecha') pintar160(); } catch (e) {} }
+function pintarHecho160() { const b = beneficios.find(x => x.id === Z160.flujo.hecho); if (!b) return cerrarHoja160(); const o = vivo160(b); const R = ruta119(b); const t = R.f[0] || R.s[0]; const r = t && recip119(t.rec); const cod = b.codigo;
+  const qr = typeof qrSVG32 === 'function' ? qrSVG32('STATE ORIGEN | ' + cod, 150) : '';
+  hoja160(`<div class="z160-ok"><div class="z160-okq">${qr}</div><span class="z160-ey">Bache creado</span><div class="z160-okc mono">${esc(cod)}</div><p>${kg160(o.x.kgC)} kg de cereza · ${esc(o.met)}${r ? ' · ' + (R.f[0] ? 'fermentando en ' : 'secando en ') + esc(r.nombre) + ' ' + esc(r.cod) : ''}</p>
+    <p class="z160-okt">${r ? (R.f[0] ? 'Anote el pH y el Brix cada 4 a 6 horas desde la ficha del bache. Cuando el grano suene a cascajo, toque «Lavar y pasar a secado».' : 'Mida la humedad cada uno o dos días desde la ficha del bache, hasta que llegue a ' + humRango22().join(' a ') + ' %.') : 'Cuando lo ponga en una caneca o un secadero, anótelo desde la ficha del bache.'}</p>
+    <div class="z160-oka"><button type="button" class="z160-bt pri lg" onclick="ficha160('${b.id}')">Abrir la ficha del bache</button>${r ? `<button type="button" class="z160-bt gh" onclick="cerrarHoja160();etiqueta119('${esc(r.cod)}','${esc(r.nombre)}','')">Etiqueta de ${esc(r.cod)}</button>` : ''}<button type="button" class="z160-bt gh" onclick="cerrarHoja160()">Listo</button></div></div>`, 'hecho');
+}
+
+/* ---------- 6. La ficha del bache ---------- */
+function ficha160(id, form) { const b = beneficios.find(x => x.id === id); if (!b) return; Z160.flujo = null; Z160.ficha = { id, form: form || null }; pintarFicha160(); }
+function pintarFicha160() { const Fi = Z160.ficha; if (!Fi) return; const b = beneficios.find(x => x.id === Fi.id); if (!b) return cerrarHoja160(); const o = vivo160(b); const cod = b.codigo || codigoBache(b); const A = o.A; const P = o.P;
+  const rail = A.es.map((k, i) => { const s = A.st[i]; const cur = k === A.actual; return `<li class="${s.ok ? 'ok' : cur ? 'cur' : ''}${s.malos.length ? ' mal' : ''}"><button type="button" onclick="cerrarHoja160();protocolo99('${b.id}','${k}')" title="Abrir la etapa en el protocolo"><i>${s.ok ? '✓' : i + 1}</i><span>${esc(ETAPAS99[k].t.replace(/^Control de calidad del pergamino$/, 'Calidad'))}</span></button></li>`; }).join('');
+  const est = EST160.find(e => e[0] === o.est); const R = o.R;
+  const hechos = (() => { if (o.est === 'ferm' && o.enFerm) return [['Empezó', o.ini ? fechaCorta(String(o.ini).slice(0, 10)) + ' ' + String(o.ini).slice(11, 16) : '—'], ['Lleva', o.h != null ? txtHoras119(o.h) : '—'], ['Rango', num(o.rg[0]) + ' a ' + num(o.rg[1]) + ' h'], ['Última lectura', o.ult ? 'pH ' + num(o.ult.ph) + (o.ult.brix != null && o.ult.brix !== '' ? ' · ' + num(o.ult.brix) + ' °Bx' : '') + (o.ult.temp != null && o.ult.temp !== '' ? ' · ' + num(o.ult.temp) + ' °C' : '') : 'ninguna']];
+    if (o.est === 'secado') return [['Empezó', o.ini ? fechaCorta(String(o.ini).slice(0, 10)) : '—'], ['Días', o.dias != null ? num(o.dias) + ' de ' + num(o.rgD[0]) + ' a ' + num(o.rgD[1]) : '—'], ['Meta', humRango22().join(' a ') + ' %'], ['Última medida', o.ult ? num(o.ult.hum) + ' % · ' + diaTxt160(o.ult.d).toLowerCase() : 'ninguna']];
+    if (o.est === 'reposo') return [['Seco desde', o.ini ? fechaCorta(String(o.ini).slice(0, 10)) : '—'], ['Días', o.dias != null ? num(o.dias) : '—'], ['Pergamino', kg160(o.x.kgS) + ' kg'], ['Humedad', b.humedad ? num(b.humedad) + ' %' : 'sin medir']];
+    if (o.est === 'recibo') return [['Recibido', diaTxt160(b.fecha)], ['Cereza', kg160(o.x.kgC) + ' kg'], ['Pesadas', num(o.x.rs.length)], ['Siguiente', o.fk ? 'fermentar' : 'secar']];
+    if (o.est === 'ferm') return [['Fermentó', o.h != null ? txtHoras119(o.h) : '—'], ['Etapa', o.etapa], ['Cereza', kg160(o.x.kgC) + ' kg'], ['Siguiente', 'secado']];
+    return [['Pergamino', o.x.kgS ? kg160(o.x.kgS) + ' kg' : '—'], ['Factor', o.x.factor ? num(redondear(o.x.factor, 2)) : '—'], ['Humedad', b.humedad ? num(b.humedad) + ' %' : 'sin medir'], ['Estado', o.x.est]]; })();
+  const ahora = Fi.form ? formFicha160(o, Fi.form) : `<div class="z160-ahg">${medidor160(o, true)}<dl>${hechos.map(([t, v]) => `<div><dt>${esc(t)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
+      <p class="z160-ahd">${esc(A.actual ? ETAPAS99[A.actual].d : 'Todas las etapas del protocolo están listas.')}</p>
+      <div class="z160-aha">${o.acc.map((a, i) => `<button type="button" class="z160-bt ${i ? 'gh' : 'pri'}" onclick="${a.on}">${esc(a.t)}</button>`).join('')}<button type="button" class="z160-bt gh" onclick="cerrarHoja160();protocolo99('${b.id}')">Protocolo completo</button></div>`;
+  const tramo = (t, k) => { const r = recip119(t.rec); const h = horas119(t.ini, t.fin); return `<li class="${t.fin ? '' : 'vivo'}"><i>${ic160(k === 'f' ? 'ferm' : 'secado')}</i><div><b>${r ? esc(r.nombre) : 'Sin recipiente'} <span class="mono">${r ? esc(r.cod) : ''}</span></b><small>${[t.kg ? kg160(t.kg) + ' kg' : '', k === 'f' ? esc(t.modo || '') : t.hum != null ? num(t.hum) + ' % humedad' : '', h != null ? (t.fin ? txtHoras119(h) : 'lleva ' + txtHoras119(h)) : '', t.kgSeco != null ? kg160(t.kgSeco) + ' kg secos' : ''].filter(Boolean).join(' · ')}</small></div><button type="button" class="z160-chip mono" onclick="traza160('${esc(t.codigo)}')">${esc(t.codigo)}</button>${t.fin ? '' : '<em>En curso</em>'}</li>`; };
+  const pers = new Map(); o.x.rs.forEach(r => { const k = r.trabajadorId || r.recolector; const a = pers.get(k) || { n: r.recolector || nombreTrabajador(r.trabajadorId), kg: 0 }; a.kg += n0(r.kg); pers.set(k, a); });
+  const fl = (P.e.flotacion && P.e.flotacion.v && n0(P.e.flotacion.v.flotes)) || 0; const est2 = o.x.kgS ? o.x.kgS : o.x.kgC / 5.1;
+  const bal = [['Cereza', o.x.kgC], fl ? ['Flotes', -fl] : null, [o.x.kgS ? 'Pergamino seco' : 'Pergamino esperado', est2]].filter(Boolean);
+  hoja160(`<div class="z160-fi e-${o.est}">
+    <header class="z160-shh"><button type="button" class="z160-ib" onclick="cerrarHoja160()" aria-label="Volver">${ic160('atras')}</button><div class="z160-shc"><span class="z160-ey">${esc(est ? est[1] : '')} · ${esc(CICLO_TXT(b.tipo))}</span><div class="z160-h2 mono">${esc(cod)}</div><span class="z160-shs">${esc(o.met)} · ${esc(o.x.lotes.join(', '))} · ${diaTxt160(b.fecha)}</span></div>
+      <div class="z160-shm"><button type="button" class="z160-bt gh sm" onclick="cerrarHoja160();editarBache22('${b.id}')">Editar datos</button><button type="button" class="z160-bt gh sm" onclick="traza160('${esc(cod)}')">${ic160('buscar')}Trazabilidad</button></div></header>
+    <ol class="z160-rail">${rail}</ol>
+    <div class="z160-fg"><div class="z160-fgl">
+      <section class="z160-ah"><div class="z160-ahh"><span class="z160-ey">${A.actual ? 'Ahora · etapa ' + (A.es.indexOf(A.actual) + 1) + ' de ' + A.es.length : 'Proceso completo'}</span><b>${esc(Fi.form ? tituloForm160(Fi.form, o) : o.etapa)}</b></div>${ahora}</section>
+      ${Fi.form ? '' : curva160(o)}
+      <section class="z160-box"><div class="z160-boxh"><span class="z160-ey">Dónde ha estado el café</span><button type="button" class="z160-bt gh sm" onclick="cerrarHoja160();recipientes119('${b.id}')">Canecas</button></div>
+        ${R.f.length || R.s.length ? `<ul class="z160-tr">${R.f.map(t => tramo(t, 'f')).join('')}${R.s.map(t => tramo(t, 's')).join('')}</ul>` : '<p class="z160-vac">Todavía no se ha puesto en una caneca ni en un secadero.</p>'}</section></div>
+    <aside class="z160-fgr">
+      <section class="z160-box"><span class="z160-ey">Balance del bache</span><div class="z160-bb">${bal.map(([t, v], i) => `<div class="${v < 0 ? 'neg' : ''}${i === bal.length - 1 ? ' fin' : ''}"><span>${esc(t)}</span><b class="mono">${v < 0 ? '−' : ''}${kg160(Math.abs(v))} <small>kg</small></b></div>`).join('')}</div>
+        <p class="z160-nota">${o.x.factor ? 'Factor ' + num(redondear(o.x.factor, 2)) + ' kg de cereza por kg de pergamino (usual 4,8 a 5,4).' : 'El pergamino esperado usa un factor de 5,1; el real sale al terminar el secado.'}</p></section>
+      <section class="z160-box"><span class="z160-ey">Origen</span><div class="z160-or">${[...new Set(o.x.rs.map(r => r.loteId).concat([b.loteId]))].filter(Boolean).map(l => `<button type="button" class="z160-chip" onclick="traza160('${esc(codLote119(l))}')">${ic160('lote')}${esc(nombreLote(l))}</button>`).join('')}</div>
+        <div class="z160-pr">${[...pers.values()].sort((a, c) => c.kg - a.kg).map(p => `<span>${esc(p.n)}<b class="mono">${kg160(p.kg)}</b></span>`).join('')}</div></section>
+      <section class="z160-box z160-qrb">${typeof qrSVG32 === 'function' ? qrSVG32('STATE ORIGEN | ' + cod, 96) : ''}<div><span class="z160-ey">Código del bache</span><b class="mono">${esc(cod)}</b><button type="button" class="z160-bt gh sm" onclick="traza160('${esc(cod)}')">Ver la cadena completa</button></div></section>
+    </aside></div></div>`, 'ficha');
+}
+function tituloForm160(f, o) { return { lect: o.est === 'secado' ? 'Medir la humedad' : 'Anotar pH, Brix y temperatura', aFerm: 'Pasar a fermentar', aSec: o.est === 'ferm' && o.enFerm ? 'Lavar y pasar a secado' : 'Pasar a secado', finSec: 'Terminar el secado', finRep: 'Terminar el reposo', lc: 'Armar el lote comercial' }[f] || ''; }
+function formFicha160(o, f) { const b = o.b; const id = b.id; const pie = (t) => `<div class="z160-aha"><button type="button" class="z160-bt pri" onclick="guardarForm160('${f}')">${esc(t)}</button><button type="button" class="z160-bt gh" onclick="Z160.ficha.form=null;pintarFicha160()">Cancelar</button></div>`;
+  const recs = tipo => { const L = libres160(tipo); const pre = (L.find(x => !x.uso.length) || {}).r; return `<div class="z160-rcs sm">${L.map(({ r, uso }) => `<label class="z160-rc${uso.length ? ' uso' : ''}"><input type="radio" name="zr160" value="${r.id}" ${pre && pre.id === r.id ? 'checked' : ''}>${ic160(tipo === 'f' ? 'ferm' : 'secado')}<b>${esc(r.nombre)}</b><span class="mono">${esc(r.cod)}</span><small>${uso.length ? 'Ocupada con ' + esc(uso[0].b.codigo || '') : 'Libre'}</small></label>`).join('')}<label class="z160-rc nuevo"><input type="radio" name="zr160" value="__nuevo" ${pre ? '' : 'checked'}>${ic160('mas')}<b>${tipo === 'f' ? 'Caneca nueva' : 'Secadero nuevo'}</b><small>Se crea con su código</small></label></div>`; };
+  if (f === 'lect' && o.est === 'secado') return `<div class="z160-frm"><div class="z160-mini c3"><label>Humedad del grano (%)<input id="zf-hum" type="number" min="5" max="70" step="0.1" inputmode="decimal" autofocus></label><label>Temperatura del grano (°C)<input id="zf-temp" type="number" step="0.1" inputmode="decimal"></label><label>Volteos del día<input id="zf-vol" type="number" min="0" step="1" inputmode="numeric"></label><label>Fecha<input id="zf-d" type="date" value="${hoyLocal()}"></label></div><p class="z160-nota">Meta: ${humRango22().join(' a ')} %. Si el grano pasa de 40 °C, cúbralo o voltee más seguido.</p>${pie('Guardar la medida')}</div>`;
+  if (f === 'lect') return `<div class="z160-frm"><div class="z160-mini c3"><label>pH<input id="zf-ph" type="number" min="2" max="8" step="0.01" inputmode="decimal" autofocus></label><label>°Brix<input id="zf-brix" type="number" min="0" max="40" step="0.1" inputmode="decimal"></label><label>Temperatura (°C)<input id="zf-temp" type="number" step="0.1" inputmode="decimal"></label><label>Hora<input id="zf-h" type="datetime-local" value="${ahoraLocal160()}"></label></div><p class="z160-nota">Punto de lavado: pH ${(r => r[0] != null ? num(r[0]) + ' a ' + num(r[1]) : '4,2 a 4,6')(rango160(o.fk, 'phFin'))} y el grano suena a cascajo al apretarlo.</p>${pie('Guardar la lectura')}</div>`;
+  if (f === 'aFerm') return `<div class="z160-frm"><p class="z160-nota">Escoja la caneca o el tanque. El tramo recibe su propio código para la etiqueta.</p>${recs('f')}<div class="z160-mini"><label>Kilos que entran<input id="zf-kg" type="number" min="0" step="0.1" value="${redondear(o.x.kgC, 1)}"></label><label>Inicio<input id="zf-i" type="datetime-local" value="${ahoraLocal160()}"></label></div>${pie('Empezar a fermentar')}</div>`;
+  if (f === 'aSec') return `<div class="z160-frm"><p class="z160-nota">${o.fOpen.length ? 'Se cierra ' + o.fOpen.map(t => esc(t.codigo)).join(', ') + ' con la hora de ahora y se marcan el lavado y el escurrido como listos. ' : ''}Escoja dónde se va a secar.</p>${recs('s')}<div class="z160-mini"><label>Kilos húmedos que entran (opcional)<input id="zf-kg" type="number" min="0" step="0.1"></label><label>Inicio del secado<input id="zf-i" type="datetime-local" value="${ahoraLocal160()}"></label></div>${pie('Pasar a secado')}</div>`;
+  if (f === 'finSec') { const ab = o.R.s.filter(t => !t.fin); const filas = (ab.length ? ab : [null]).map((t, i) => `<div class="z160-mini c3 z160-ts"${t ? ` data-t="${t.id}"` : ''}>${t ? `<span class="z160-tsn">${esc(nombreRec119(t.rec))} <span class="mono">${esc(t.codigo)}</span></span>` : ''}<label>Kilos de pergamino seco<input class="zf-ks" type="number" min="0" step="0.1" inputmode="decimal" ${i === 0 ? 'autofocus' : ''}></label><label>Humedad final (%)<input class="zf-hf" type="number" min="5" max="20" step="0.1" inputmode="decimal" value="${o.hum != null && i === 0 ? o.hum : ''}"></label></div>`).join('');
+    return `<div class="z160-frm">${filas}<div class="z160-mini"><label>Fecha en que terminó<input id="zf-f" type="date" value="${hoyLocal()}"></label><label class="z160-chk"><input id="zf-lc" type="checkbox"> Armar ya el lote comercial (sin reposo)</label></div><p class="z160-nota">Con los kilos secos sale el factor real del bache. Después viene el reposo de ${(r => num(r[0]) + ' a ' + num(r[1]))(rango160('reposo', 'dias'))} días antes de trillar o vender.</p>${pie('Terminar el secado')}</div>`; }
+  if (f === 'finRep') return `<div class="z160-frm"><div class="z160-mini"><label>Humedad al final del reposo (%)<input id="zf-hr" type="number" min="5" max="20" step="0.1" value="${b.humedad || ''}"></label><label>Fecha<input id="zf-f" type="date" value="${hoyLocal()}"></label></div>${o.x.lcs.length ? '' : '<label class="z160-chk"><input id="zf-lc" type="checkbox" checked> Armar el lote comercial para la venta</label>'}${pie('Terminar el reposo')}</div>`;
+  if (f === 'lc') return `<div class="z160-frm"><p class="z160-nota">Se crea un lote comercial con los ${kg160(o.x.kgS)} kg de este bache, con su código y su origen. Si quiere juntar varios baches en un mismo lote, hágalo desde Ventas, en Lotes comerciales.</p>${pie('Crear el lote comercial')}</div>`;
+  return '';
+}
+function v160(id) { const e = document.getElementById(id); return e ? e.value : ''; }
+function nuevaLC160(b) { const p = { id: uid('pt'), clase: 'Lote comercial', fecha: hoyLocal(), tipo: 'Pergamino seco', proceso: b.metodo, humedad: b.humedad, factor: null, taza: null, notas: '', beneficioIds: [b.id], kg: null, fincaId: (lotes.find(l => l.id === b.loteId) || {}).fincaId || '' }; p.codigo = nuevoCodigoLC(p); partidas.push(p);
+  registrarCambio('partida', p.id, p.codigo, 'Creación', 'Desde el bache ' + b.codigo + ' · ' + num(n0(b.kgSalida)) + ' kg', { beneficioId: b.id }); return p; }
+async function guardarForm160(f) { const Fi = Z160.ficha; const b = beneficios.find(x => x.id === Fi.id); if (!b) return; const o = vivo160(b); const P = o.P; const R = o.R; let txt = '';
+  const recSel = tipo => { const e = document.querySelector('input[name="zr160"]:checked'); let r = e ? e.value : ''; if (!r || r === '__nuevo') r = nuevoRec119('', tipo === 'f' ? 'caneca' : 'marquesina').id; return r; };
+  if (f === 'lect') { const sec = o.est === 'secado'; const ek = sec ? o.sk : o.fk; const E = P.e[ek] = P.e[ek] || { v: {} }; E.l = E.l || [];
+    if (sec) { const h = v160('zf-hum'); if (h === '' || !(n0(h) > 0)) { toast('Escriba la humedad del grano.', 'err'); return; } E.l.push({ d: v160('zf-d') || hoyLocal(), hum: n0(h), temp: v160('zf-temp') === '' ? null : n0(v160('zf-temp')), volteos: v160('zf-vol') === '' ? null : n0(v160('zf-vol')) }); if (!E.ini) E.ini = v160('zf-d') || hoyLocal(); txt = 'Humedad ' + num(n0(h)) + ' %'; }
+    else { const ph = v160('zf-ph'), bx = v160('zf-brix'), tp = v160('zf-temp'); if (ph === '' && bx === '' && tp === '') { toast('Escriba al menos el pH, el Brix o la temperatura.', 'err'); return; } const h = v160('zf-h') || ahoraLocal160(); E.l.push({ h, ph: ph === '' ? null : n0(ph), brix: bx === '' ? null : n0(bx), temp: tp === '' ? null : n0(tp) }); if (!E.ini) E.ini = h; txt = 'Lectura ' + (ph !== '' ? 'pH ' + num(n0(ph)) : '') + (bx !== '' ? ' · ' + num(n0(bx)) + ' °Bx' : ''); }
+    registrarCambio('beneficio', b.id, 'Bache ' + b.codigo, 'Edición', txt); }
+  else if (f === 'aFerm') { const rec = recSel('f'); const ini = v160('zf-i') || ahoraLocal160(); const k = o.fk; if (!k) return; marcarHasta160(b, k, ini); P.e[k] = Object.assign(P.e[k] || { v: {} }, { ini: P.e[k] && P.e[k].ini || ini }); const n = R.f.reduce((m, x) => Math.max(m, x.n), 0) + 1;
+    R.f.push({ id: uid('fe'), n, codigo: codTramo119(b, 'F', n), rec, kg: n0(v160('zf-kg')) || null, ini, fin: null, modo: P.m === 'anaerobico' ? 'Sin aire (anaeróbica)' : P.m === 'inoculo' ? 'Con inóculo' : 'Con aire (aeróbica)', nota: '', creado: ahoraISO() }); txt = 'Fermentando en ' + nombreRec119(rec);
+    registrarCambio('beneficio', b.id, 'Bache ' + b.codigo, 'Edición', 'Fermentación ' + R.f[R.f.length - 1].codigo + ' en ' + nombreRec119(rec)); }
+  else if (f === 'aSec') { const rec = recSel('s'); const ini = v160('zf-i') || ahoraLocal160(); const k = o.sk; if (!k) return; R.f.filter(t => !t.fin).forEach(t => { t.fin = ini; }); if (o.fk && P.e[o.fk] && !P.e[o.fk].ok) { P.e[o.fk].ok = true; P.e[o.fk].fin = String(ini).slice(0, 10); }
+    marcarHasta160(b, k, ini); const r = recip119(rec); P.e[k] = Object.assign(P.e[k] || { v: {} }, { ini: String(ini).slice(0, 10) }); P.e[k].v = Object.assign(P.e[k].v || {}, { metodo: P.e[k].v && P.e[k].v.metodo || (r && r.tipo === 'cama' ? 'Camas africanas' : r && r.tipo === 'patio' ? 'Patio / elba' : r && r.tipo === 'secador' ? 'Secador mecánico' : 'Marquesina solar') });
+    const n = R.s.reduce((m, x) => Math.max(m, x.n), 0) + 1; const de = R.f.length ? R.f[R.f.length - 1].id : ''; R.s.push({ id: uid('se'), n, codigo: codTramo119(b, 'S', n), rec, de, kg: n0(v160('zf-kg')) || null, ini, fin: null, nota: '', creado: ahoraISO() }); if (!b.secadoInicio) b.secadoInicio = String(ini).slice(0, 10);
+    txt = 'Secando en ' + nombreRec119(rec); registrarCambio('beneficio', b.id, 'Bache ' + b.codigo, 'Edición', 'Secado ' + R.s[R.s.length - 1].codigo + ' en ' + nombreRec119(rec)); }
+  else if (f === 'finSec') { const fecha = v160('zf-f') || hoyLocal(); const filas = [...document.querySelectorAll('.z160-ts')]; let tot = 0, hsum = 0, hkg = 0; const reg = [];
+    for (const el of filas) { const ks = n0(el.querySelector('.zf-ks').value), hf = el.querySelector('.zf-hf').value; if (!(ks > 0)) { toast('Escriba los kilos de pergamino seco.', 'err'); return; } if (hf !== '' && (n0(hf) < 5 || n0(hf) > 20)) { toast('La humedad final debe estar entre 5 y 20 %.', 'err'); return; } reg.push([el.dataset.t, ks, hf === '' ? null : n0(hf)]); }
+    if (fecha < String(b.fecha)) { toast('El secado no puede terminar antes de empezar el bache.', 'err'); return; }
+    reg.forEach(([tid, ks, hf]) => { const t = tid && R.s.find(x => x.id === tid); if (t) { t.fin = fecha + 'T' + ahoraLocal160().slice(11, 16); t.kgSeco = ks; if (hf != null) t.hum = hf; } tot += ks; if (hf != null) { hsum += hf * ks; hkg += ks; } });
+    const previos = R.s.filter(t => t.fin && !reg.some(x => x[0] === t.id) && t.kgSeco != null).reduce((s, t) => s + n0(t.kgSeco), 0); tot += previos;
+    const k = o.sk; const E = P.e[k] = P.e[k] || { v: {} }; E.ok = true; E.fin = fecha; E.v = Object.assign(E.v || {}, hkg ? { humFin: redondear(hsum / hkg, 1) } : {}); marcarHasta160(b, k, fecha);
+    b.kgSalida = redondear(tot, 1); if (hkg) b.humedad = redondear(hsum / hkg, 1); b.secadoFin = fecha; if (!b.secadoInicio) b.secadoInicio = E.ini || fecha; if (o.A.es.includes('reposo')) P.e.reposo = Object.assign(P.e.reposo || { v: {} }, { ini: fecha });
+    txt = 'Secado terminado · ' + num(b.kgSalida) + ' kg de pergamino · factor ' + num(redondear(infoBache(b).kgC / b.kgSalida, 2)); registrarCambio('beneficio', b.id, 'Bache ' + b.codigo, 'Edición', txt);
+    if (document.getElementById('zf-lc') && document.getElementById('zf-lc').checked && !infoBache(b).lcs.length) { try { sincronizar99(b); } catch (e) {} const p = nuevaLC160(b); txt += ' · lote ' + p.codigo; } }
+  else if (f === 'finRep') { const fecha = v160('zf-f') || hoyLocal(); const E = P.e.reposo = P.e.reposo || { v: {} }; E.ok = true; E.fin = fecha; const h = v160('zf-hr'); if (h !== '') { E.v = Object.assign(E.v || {}, { hum: n0(h) }); b.humedad = n0(h); } txt = 'Reposo terminado';
+    registrarCambio('beneficio', b.id, 'Bache ' + b.codigo, 'Edición', txt + (h !== '' ? ' · ' + num(n0(h)) + ' %' : '')); if (document.getElementById('zf-lc') && document.getElementById('zf-lc').checked && !infoBache(b).lcs.length && n0(b.kgSalida)) { const p = nuevaLC160(b); txt += ' · lote ' + p.codigo; } }
+  else if (f === 'lc') { if (!n0(b.kgSalida)) { toast('El bache aún no tiene pergamino seco.', 'err'); return; } if (infoBache(b).lcs.length) { toast('Este bache ya está en un lote comercial.', 'ok'); } else { const p = nuevaLC160(b); txt = 'Lote comercial ' + p.codigo; } }
+  b.modificado = ahoraISO(); try { sincronizar99(b); } catch (e) {} await guardarEstado(); Z160.ficha.form = null; pintarFicha160(); try { if (vistaActual === 'poscosecha') pintar160(); } catch (e) {} if (txt) toast(txt, 'ok'); }
+function recipientes160() { recipientes119(''); }
+
+/* ---------- 7. Trazabilidad: buscador, línea de origen e integridad ---------- */
+function traza160(code) { if (code != null) { coSt.trazaQ = String(code); } coSt.tab = 'traza'; if (hojaAbierta160()) { const el = document.getElementById('sh160'); el.className = 'z160-ov'; el.innerHTML = ''; document.body.classList.remove('z160-lock'); Z160.ficha = null; } if (vistaActual !== 'comercial') ir('comercial'); else renderComercial(); }
+function objetivoTz160(ref) { if (!ref) return null; const o = ref.o; if (ref.tipo === 'venta') return ['v', o.id]; if (ref.tipo === 'partida') return ['p', o.id]; if (ref.tipo === 'bache') return ['b', o.id];
+  if (ref.tipo === 'pesada') { const b = beneficioDeRegistro(o); return b ? ['b', b.id] : null; } return null; }
+function nodo160(k, t, cuerpo, on, vacio) { return `<li class="z160-nd n-${k}${on ? ' on' : ''}${vacio ? ' vacio' : ''}"><span class="z160-ndi">${ic160(k === 'origen' ? 'lote' : k === 'cosecha' ? 'persona' : k === 'bache' ? 'recibo' : k === 'ferm' ? 'ferm' : k === 'secado' ? 'secado' : k === 'lc' ? 'caja' : 'venta')}</span><div class="z160-ndc"><span class="z160-ey">${esc(t)}</span>${cuerpo}</div></li>`; }
+function miniPoligono160(l) { try { const g = geoLote133(l); const p = g && g.poly; if (!p || p.length < 3) return ''; const xs = p.map(q => q[0]), ys = p.map(q => q[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); const s = 52 / Math.max(x1 - x0, y1 - y0, 1e-9);
+    return `<svg viewBox="0 0 60 60" class="z160-poly" aria-hidden="true"><path d="${p.map((q, i) => (i ? 'L' : 'M') + (4 + (q[0] - x0) * s).toFixed(1) + ' ' + (56 - (q[1] - y0) * s).toFixed(1)).join(' ')} Z"/></svg>`; } catch (e) { return ''; } }
+function sugTz160(v) { clearTimeout(window._tq160); window._tq160 = setTimeout(() => { const s = document.getElementById('tz160-sug'); if (s) s.innerHTML = sugerencias22(v).slice(0, 8).map(x => `<button type="button" onclick="coSt.trazaQ='${esc(x.c)}';renderComercial()"><b class="mono">${esc(x.c)}</b><small>${esc(x.t)}</small></button>`).join(''); }, 160); }
+function pintarTraza160(host) {
+  const q = String(coSt.trazaQ || '').trim(); const ref = q ? resolverCodigo22(q) : null; const sug = q && !ref ? sugerencias22(q).slice(0, 8) : [];
+  const recientes = [].concat(ventas.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 3).map(v => ['v', v.id, codigoVenta(v), 'Venta', fechaCorta(v.fecha) + ' · ' + terceroNombre(v.terceroId, v.comprador), n0(v.kg)]),
+    partidas.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 3).map(p => ['p', p.id, p.codigo, p.clase || 'Lote comercial', fechaCorta(p.fecha), kgPartida(p)]),
+    beneficios.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 4).map(b => ['b', b.id, b.codigo || codigoBache(b), 'Bache', fechaCorta(b.fecha) + ' · ' + (b.metodo || ''), n0(b.kgSalida) || infoBache(b).kgC]));
+  const buscador = `<header class="z160-tzh"><div><span class="z160-ey">Trazabilidad</span><div class="z160-h1">${ref ? 'Línea de origen' : 'Del árbol a la venta, por código'}</div><p>${ref ? 'Todo lo que tocó este café: lote, recolectores, bache, canecas, secado, lote comercial y venta.' : 'Escriba o lea cualquier código: un bache, una caneca, un secado, un lote comercial, una venta, una pesada o un lote.'}</p></div>
+    <div class="z160-tzb"><label class="z160-tzq">${ic160('buscar')}<input id="tz160-q" value="${esc(q)}" placeholder="Ej. ${esc(beneficios[0] ? (beneficios.slice(-1)[0].codigo || '') : 'TES-26P-B07-3')}" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter'){coSt.trazaQ=this.value.trim();renderComercial()}" oninput="sugTz160(this.value)"></label>
+      <button type="button" class="z160-bt pri" onclick="coSt.trazaQ=document.getElementById('tz160-q').value.trim();renderComercial()">Buscar</button><button type="button" class="z160-bt gh" onclick="lectorQR37()" aria-label="Leer un código QR">${ic160('qr')}Leer QR</button>${q ? `<button type="button" class="z160-bt gh" onclick="coSt.trazaQ='';renderComercial()">Limpiar</button>` : ''}</div>
+    <div id="tz160-sug" class="z160-tzs">${sug.map(x => `<button type="button" onclick="coSt.trazaQ='${esc(x.c)}';renderComercial()"><b class="mono">${esc(x.c)}</b><small>${esc(x.t)}</small></button>`).join('')}</div>
+    ${q && !ref ? `<p class="z160-aviso">No encontré el código «${esc(q)}».${typeof codigoConDV === 'function' && !codigoConDV(q) ? ' Revise que esté completo: el último número es de control.' : ''}</p>` : ''}</header>`;
+  if (!ref) { host.innerHTML = `<div class="z160 z160-tz">${buscador}<section class="z160-rec"><div class="z160-sec"><div><span class="z160-ey">Recientes</span><b>Abra cualquiera para ver su línea de origen</b></div><button type="button" class="z160-bt gh sm" onclick="abrirExpedientes133()">Todos los expedientes</button></div><p class="z160-nota" style="margin:-4px 0 12px">Expediente de origen: cada bache, lote comercial y venta trae su ruta, el balance de masas, el polígono del lote y la verificación de cada eslabón, para descargar en PDF.</p>
+      <div class="z160-recl">${recientes.map(([t, id, c, k, d, kg]) => { let E = null; try { E = expediente133(t, id); } catch (e) {} const p = E ? E.pct : null; return `<button type="button" class="z160-rci" onclick="coSt.trazaQ='${esc(c)}';renderComercial()"><span class="z160-ey">${esc(k)}</span><b class="mono">${esc(c)}</b><small>${esc(d)} · ${kg160(kg)} kg</small>${p != null ? `<i class="${p >= 0.85 ? 'ok' : p >= 0.6 ? 'pr' : 'fa'}" style="--p:${Math.round(p * 100)}"><em class="mono">${Math.round(p * 100)}</em></i>` : ''}</button>`; }).join('') || '<p class="z160-vac">Aún no hay baches, lotes comerciales ni ventas.</p>'}</div></section></div>`; return; }
+  const C = cadena22(ref); const tg = objetivoTz160(ref) || (C.V.length === 1 ? ['v', C.V[0].id] : C.P.length === 1 ? ['p', C.P[0].id] : C.B.length === 1 ? ['b', C.B[0].id] : null); let E = null; try { if (tg) E = expediente133(tg[0], tg[1]); } catch (e) {}
+  const regs = C.R; const lids = [...new Set(regs.map(r => r.loteId).concat(C.B.map(b => b.loteId)).filter(Boolean))]; const kgC = regs.reduce((s, r) => s + n0(r.kg), 0);
+  const pers = new Map(); regs.forEach(r => { const k = r.trabajadorId || r.recolector; const a = pers.get(k) || { n: r.recolector || nombreTrabajador(r.trabajadorId), kg: 0, c: '' }; a.kg += n0(r.kg); try { const t = trabajadores.find(x => x.id === r.trabajadorId); if (t) a.c = codPersona(t); } catch (e) {} pers.set(k, a); });
+  const Q = q.toUpperCase(); const es = c => !!c && String(c).toUpperCase() === Q; const chip = c => `<button type="button" class="z160-chip mono${es(c) ? ' on' : ''}" onclick="coSt.trazaQ='${esc(c)}';renderComercial()">${esc(c)}</button>`;
+  const tramos = C.B.flatMap(b => { const R = b.ruta119 || { f: [], s: [] }; return [].concat((R.f || []).map(t => ({ b, t, k: 'f' })), (R.s || []).map(t => ({ b, t, k: 's' }))); });
+  const fechas = regs.map(r => r.fecha).sort();
+  const nodos = [
+    nodo160('origen', 'Origen · ' + (lids.length === 1 ? 'lote' : num(lids.length) + ' lotes'), `<div class="z160-ndl">${lids.map(id => { const l = lotes.find(x => x.id === id); if (!l) return ''; const g = E && E.G.find(x => x.l.id === id); return `<div class="z160-lo">${miniPoligono160(l)}<div><b>${esc(l.nombre)}</b>${chip(codLote119(id))}<small>${[l.variedadId ? nombreVariedad(l.variedadId) : '', g && g.area ? num(redondear(g.area, 3)) + ' ha' : '', g && g.T ? num(Math.round(g.T.zmin)) + '–' + num(Math.round(g.T.zmax)) + ' msnm' : '', g && g.c ? redondear(g.c[0], 5) + ', ' + redondear(g.c[1], 5) : ''].filter(Boolean).map(esc).join(' · ')}</small></div></div>`; }).join('') || '<small>Sin lote de origen</small>'}</div>`, ref.tipo === 'lote', !lids.length),
+    nodo160('cosecha', 'Cosecha', regs.length ? `<b>${kg160(kgC)} kg de cereza</b><small>${num(regs.length)} pesadas · ${fechas.length ? diaTxt160(fechas[0]) + (fechas[fechas.length - 1] !== fechas[0] ? ' a ' + diaTxt160(fechas[fechas.length - 1]).toLowerCase() : '') : ''} · ${num(pers.size)} recolector${pers.size === 1 ? '' : 'es'}</small><div class="z160-pr">${[...pers.values()].sort((a, b) => b.kg - a.kg).slice(0, 10).map(p => `<span>${esc(p.n)}${p.c ? ` <i class="mono">${esc(p.c)}</i>` : ''}<b class="mono">${kg160(p.kg)}</b></span>`).join('')}${pers.size > 10 ? `<span>y ${pers.size - 10} más</span>` : ''}</div>` : '<small>Sin pesadas ligadas</small>', ['pesada', 'persona', 'pase', 'pago'].includes(ref.tipo), !regs.length),
+    nodo160('bache', 'Beneficio · ' + (C.B.length === 1 ? 'bache' : num(C.B.length) + ' baches'), C.B.length ? `<div class="z160-ndb">${C.B.map(b => { const x = infoBache(b); return `<div>${chip(b.codigo || codigoBache(b))}<span>${esc(b.metodo || '')} · ${diaTxt160(b.fecha)}</span><b class="mono">${kg160(x.kgC)} → ${x.kgS ? kg160(x.kgS) : '…'} kg</b>${x.factor ? `<small class="mono">factor ${num(redondear(x.factor, 2))}</small>` : '<small>en proceso</small>'}<button type="button" class="z160-bt gh xs" onclick="ficha160('${b.id}')">Ficha</button></div>`; }).join('')}</div>` : '<small>Sin bache</small>', ref.tipo === 'bache' && !ref.tramo119, !C.B.length),
+    nodo160('ferm', 'Fermentación', tramos.filter(x => x.k === 'f').map(({ b, t }) => { const r = recip119(t.rec); const h = horas119(t.ini, t.fin); return `<div class="z160-ndt${ref.tramo119 && ref.tramo119.t.id === t.id ? ' on' : ''}">${chip(t.codigo)}<span>${r ? esc(r.nombre) + ' ' : ''}${r ? chip(r.cod) : ''}</span><small>${t.kg ? kg160(t.kg) + ' kg · ' : ''}${esc(t.modo || '')}${h != null ? ' · ' + txtHoras119(h) + (t.fin ? '' : ' (en curso)') : ''}</small></div>`; }).join('') || '<small>Sin caneca registrada</small>', ref.tramo119 && ref.tramo119.k === 'f', !tramos.some(x => x.k === 'f')),
+    nodo160('secado', 'Secado', tramos.filter(x => x.k === 's').map(({ b, t }) => { const r = recip119(t.rec); const h = horas119(t.ini, t.fin); return `<div class="z160-ndt${ref.tramo119 && ref.tramo119.t.id === t.id ? ' on' : ''}">${chip(t.codigo)}<span>${r ? esc(r.nombre) + ' ' : ''}${r ? chip(r.cod) : ''}</span><small>${h != null ? txtHoras119(h) + (t.fin ? '' : ' (en curso)') : ''}${t.hum != null ? ' · ' + num(t.hum) + ' % humedad' : ''}${t.kgSeco != null ? ' · ' + kg160(t.kgSeco) + ' kg secos' : ''}</small></div>`; }).join('') || (C.B.some(b => b.secado || b.secadoInicio) ? `<small>${esc([...new Set(C.B.map(b => b.secado).filter(Boolean))].join(', '))}${C.B.some(b => b.humedad) ? ' · humedad ' + C.B.filter(b => b.humedad).map(b => num(b.humedad) + ' %').join(', ') : ''}</small>` : '<small>Sin secado registrado</small>'), ref.tramo119 && ref.tramo119.k === 's', !tramos.some(x => x.k === 's') && !C.B.some(b => b.secado)),
+    nodo160('lc', 'Lote comercial', C.P.length ? `<div class="z160-ndb">${C.P.map(p => `<div>${chip(p.codigo)}<span>${esc(p.clase || 'Lote comercial')}${p.nombre ? ' · ' + esc(p.nombre) : ''}</span><b class="mono">${kg160(kgPartida(p))} kg</b>${p.taza ? `<small>taza ${num(p.taza)}</small>` : ''}</div>`).join('')}</div>` : '<small>Todavía no está en un lote comercial</small>', ref.tipo === 'partida', !C.P.length),
+    nodo160('venta', 'Venta', C.V.length ? `<div class="z160-ndb">${C.V.map(v => `<div>${chip(codigoVenta(v))}<span>${esc(terceroNombre(v.terceroId, v.comprador))} · ${diaTxt160(v.fecha)}</span><b class="mono">${kg160(v.kg)} kg</b></div>`).join('')}</div>${C.estimado ? '<small class="z160-av">Origen estimado: la venta no tiene lote comercial asignado.</small>' : ''}` : '<small>Sin vender</small>', ref.tipo === 'venta', !C.V.length)];
+  const ok = E ? E.chk.filter(c => c.ok).length : 0;
+  const lado = E ? `<aside class="z160-tzr"><section class="z160-box z160-int"><div class="z160-intr" style="--p:${Math.round(E.pct * 100)}"><b class="mono">${Math.round(E.pct * 100)}</b><small>%</small></div><div><span class="z160-ey">Integridad del expediente</span><b>${ok} de ${E.chk.length} eslabones documentados</b><small>${esc(E.O.codigo)}</small></div></section>
+      <section class="z160-box"><div class="z160-kp"><div><span>Cereza</span><b class="mono">${kg160(E.kgC)}</b></div><div><span>Pergamino</span><b class="mono">${kg160(E.kgCps)}</b></div><div><span>Factor</span><b class="mono">${E.cc != null ? num(redondear(E.cc, 2)) : '—'}</b></div><div><span>Recolectores</span><b class="mono">${num(E.recs.size)}</b></div></div></section>
+      <section class="z160-box"><span class="z160-ey">Eslabones</span><ul class="z160-lks">${E.chk.map(c => `<li class="${c.ok ? 'ok' : 'fa'}"><i>${c.ok ? '✓' : '!'}</i><div><b>${esc(c.t)}</b><small>${esc(c.ok ? c.d : c.como)}</small></div></li>`).join('')}</ul></section>
+      <section class="z160-box z160-dl"><button type="button" class="z160-bt pri" onclick="pdfExpediente133('${tg[0]}','${tg[1]}')">Expediente en PDF</button><button type="button" class="z160-bt gh" onclick="abrirExpediente133('${tg[0]}','${tg[1]}')">Ver el expediente técnico</button>${E.G.some(x => x.ll) ? `<button type="button" class="z160-bt gh" onclick="bajarGeo133('${tg[0]}','${tg[1]}')">Polígonos en GeoJSON</button>` : ''}</section></aside>` : `<aside class="z160-tzr"><section class="z160-box"><span class="z160-ey">Expediente</span><p class="z160-nota">El expediente de origen se arma para un bache, un lote comercial o una venta. Toque uno de sus códigos en la línea.</p></section></aside>`;
+  host.innerHTML = `<div class="z160 z160-tz">${buscador}<div class="z160-tzg"><section class="z160-box z160-lin"><div class="z160-sec"><div><span class="z160-ey">${esc({ venta: 'Venta', partida: 'Lote comercial', bache: ref.tramo119 ? (ref.tramo119.k === 'f' ? 'Fermentación' : 'Secado') : ref.recip119 ? 'Caneca o secadero' : 'Bache', pesada: 'Pesada', persona: 'Recolector', lote: 'Lote', pase: 'Pase', pago: 'Liquidación', movimiento: 'Movimiento' }[ref.tipo] || 'Código')}</span><b class="mono">${esc(q.toUpperCase())}</b></div>${ref.recip119 ? `<small class="z160-nota">${esc(ref.recip119.nombre)}: se muestra su último uso.</small>` : ''}</div><ol class="z160-nds">${nodos.join('')}</ol></section>${lado}</div></div>`;
+}
+(function () { const _t = coTraza; coTraza = function () { const host = document.getElementById('co-cuerpo'); if (!host) return _t.apply(this, arguments); if (Z160.tz === 'tecnica') { const r = _t.apply(this, arguments); host.insertAdjacentHTML('afterbegin', `<div class="z160 z160-pie"><button type="button" class="z160-bt gh sm" onclick="Z160.tz='';renderComercial()">Volver a la trazabilidad nueva</button></div>`); return r; }
+    try { pintarTraza160(host); host.insertAdjacentHTML('beforeend', `<div class="z160 z160-pie"><button type="button" class="z160-bt gh sm" onclick="Z160.tz='tecnica';renderComercial()">Consulta técnica de antes</button></div>`); } catch (e) { try { dlog('✗ v160 trazabilidad: ' + e.message, 'err'); } catch (x) {} return _t.apply(this, arguments); } }; })();
+/* El lector QR y abrirTraza22 caen en la trazabilidad nueva */
+(function () { try { const _a = abrirTraza22; abrirTraza22 = function (code) { if (hojaAbierta160()) { const el = document.getElementById('sh160'); el.className = 'z160-ov'; el.innerHTML = ''; document.body.classList.remove('z160-lock'); Z160.ficha = null; } return _a.apply(this, arguments); }; } catch (e) {} })();
+/* Desde la búsqueda de comandos */
+(function () { try { const _c = catalogoComandos; catalogoComandos = function () { const L = _c.apply(this, arguments); try { L.unshift({ sec: 'Acciones', t: 'Mandar café a procesar', s: 'La cereza del día a la caneca o al secadero, con código', fn: () => { pc95.tab = 'beneficio'; ir('poscosecha'); setTimeout(() => flujo160(), 120); }, ic: 'i-oper' }); } catch (e) {} return L; }; } catch (e) {} })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {

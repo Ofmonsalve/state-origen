@@ -11,5 +11,7 @@ python3 inyectar_clima.py state-origen-v157map.html
 python3 version158.py state-origen-v157map.html
 # v159: planilla de labores y de cosecha con horas y pausas, fechas y horas seguras, dos variedades por lote, valor del kilo
 python3 merge159.py state-origen-v157map.html
+# v160: Procesamiento y trazabilidad rehechos
+python3 merge160.py state-origen-v157map.html
 cp state-origen-v157map.html ../index.html
 echo "Listo: index.html"
