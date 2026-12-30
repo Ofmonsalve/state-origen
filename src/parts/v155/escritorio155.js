@@ -1,0 +1,7 @@
+/* ================= v155 · Computador de 1280 a 1920 de ancho =================
+   Omar (30 dic): en el escritorio «no ajusta bien todo, no se ve tan bonito». En pantallas anchas el contenido quedaba en
+   1320 px pegado a la izquierda, con un vacío a la derecha, y las filas de cifras dejaban una tarjeta sola en la última fila.
+   Aquí las filas de tarjetas se reparten en filas parejas según el ancho real (8 tarjetas: 4 y 4, o 8 en una fila). */
+function filas155() { if (window.innerWidth < 761) return; document.querySelectorAll('.content .t42-kpis:not(.m68-k), .content .k19-grid').forEach(g => { const n = [...g.children].filter(c => c.offsetParent !== null || getComputedStyle(c).display !== 'none').length; if (n < 2) return; const W = g.clientWidth; if (!W) return;
+  const min = g.classList.contains('k19-grid') ? 170 : 150; const cabe = Math.max(1, Math.floor((W + 10) / (min + 10))); const filas = Math.ceil(n / Math.min(n, cabe)); const cols = Math.ceil(n / filas); const v = 'repeat(' + cols + ', minmax(0, 1fr))'; if (g.style.getPropertyValue('grid-template-columns') !== v) g.style.setProperty('grid-template-columns', v, 'important'); }); }
+(function () { let t = 0; const go = () => { clearTimeout(t); t = setTimeout(filas155, 140); }; try { new MutationObserver(go).observe(document.getElementById('content') || document.body, { childList: true, subtree: true }); } catch (e) {} window.addEventListener('resize', go); go(); })();
