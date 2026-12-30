@@ -4,7 +4,9 @@
 // Fuente gratis: Open-Meteo (open-meteo.com, datos CC BY 4.0), con la altitud de la finca para corregir la temperatura.
 //   · Lo reciente: el servicio de pronóstico, que entrega cada hora de los últimos 10 días (modelos de alta resolución) y
 //     la lectura «actual» de cada corrida (cada 15 minutos). Volver a pedir 10 días tapa cualquier corrida que GitHub se salte.
-//   · La historia: el archivo histórico (reanálisis ERA5 / ERA5-Land), cada hora desde 2016, y la normal 1991-2020.
+//   · La historia: el archivo histórico, cada hora desde 2017 con el mismo modelo del pronóstico (ECMWF IFS, 9 km), así la
+//     serie es pareja. La normal 1991-2020 sale del reanálisis ERA5 (0,25°), ajustado mes a mes a ese modelo con los años
+//     en que existen los dos (2017 en adelante): resta en temperatura y humedad, proporción en lluvia, radiación, ET0 y viento.
 // Son datos de modelo para la coordenada, no una estación en la finca: la app lo dice y deja comparar con el pluviómetro.
 // Dónde queda (usuarios/{uid}/...), nunca en la colección «clima», que es de los registros manuales de la app:
 //   climaHoras/{finca}_{AAAA-MM}  cada hora de cada día del mes y las lecturas de cada corrida
@@ -19,7 +21,7 @@ import { pathToFileURL } from 'node:url';
 import { decodificar } from './codec.mjs';
 
 export const ZONA = 'America/Bogota';
-export const HIST_DESDE = '2016-01-01';
+export const HIST_DESDE = '2017-01-01'; // desde aquí el archivo trae el mismo modelo del pronóstico (ECMWF IFS, 9 km)
 export const NORMAL = [1991, 2020];
 export const PRUEBA = { id: 'prueba-el-tesoro', nombre: 'El Tesoro', lat: 6.3177, lon: -73.1032, alt: 1970 };
 const URL_PRON = 'https://api.open-meteo.com/v1/forecast';
@@ -109,8 +111,8 @@ export async function traerReciente(p, ahoraMs = Date.now()) {
   for (const [nom, k] of Object.entries(ACTUAL)) if (c[nom] != null) lect[k] = r1(Number(c[nom]));
   return { pasado, pron: pron.slice(0, 72), lect: lect.fecha ? lect : null, elev: j.elevation, gridLat: j.latitude, gridLon: j.longitude };
 }
-export async function traerArchivo(p, desde, hasta, mapa = Object.assign({}, VARS, SUELO_ARCH)) {
-  const j = await pedir(URL_ARCH, Object.assign(base(p), { hourly: Object.keys(mapa).join(','), start_date: desde, end_date: hasta, models: 'best_match' }));
+export async function traerArchivo(p, desde, hasta, mapa = Object.assign({}, VARS, SUELO_ARCH), modelo = 'ecmwf_ifs') {
+  const j = await pedir(URL_ARCH, Object.assign(base(p), { hourly: Object.keys(mapa).join(','), start_date: desde, end_date: hasta, models: modelo }));
   return { dias: porDia(j.hourly, mapa), elev: j.elevation, gridLat: j.latitude, gridLon: j.longitude };
 }
 
@@ -193,7 +195,7 @@ const idDoc = (f, s) => String(f).replace(/[^\w-]/g, '_') + '_' + s;
 export function unirMes(previo, fincaId, mes, nuevos, fuente, lect, meta) {
   const d = Object.assign({ fincaId, mes, dias: {} }, previo || {}); d.dias = Object.assign({}, d.dias || {});
   for (const [fecha, h] of Object.entries(nuevos)) { if (fecha.slice(0, 7) !== mes) continue; const dd = fecha.slice(8, 10);
-    const vie = d.dias[dd] || {}; if (vie.src === 'modelo' && fuente === 'era5') continue;
+    const vie = d.dias[dd] || {}; if (vie.src === 'modelo' && fuente === 'archivo') continue;
     const H = Object.assign({}, vie.h || {}); for (const k of CLAVES) if (h[k]) { const a = (H[k] || Array(24).fill(null)).slice(); h[k].forEach((x, i) => { if (x != null) a[i] = k === 'hs' ? r3(x) : r1(x); }); H[k] = a; }
     d.dias[dd] = Object.assign({}, vie, { h: H, src: fuente }); }
   if (lect && lect.fecha && lect.fecha.slice(0, 7) === mes) { const dd = lect.fecha.slice(8, 10); const x = Object.assign({}, d.dias[dd] || { h: {}, src: fuente }); const L = (x.lect || []).filter(l => l.h !== lect.h); const { fecha, ...resto } = lect; L.push(resto); L.sort((a, b) => a.h.localeCompare(b.h)); x.lect = L.slice(-96); d.dias[dd] = x; }
@@ -211,7 +213,7 @@ export function unirAnio(previo, fincaId, anio, docMes) {
   for (const k of DIARIAS) d.cols[k] = (d.cols[k] || Array(366).fill(null)).slice();
   const mm = docMes.mes.slice(5, 7);
   for (const [dd, x] of Object.entries(docMes.dias || {})) { const r = resumirDia(x.h || {}); if (!r) continue; const i = diaDelAnio(anio + '-' + mm + '-' + dd);
-    for (const k of DIARIAS) d.cols[k][i] = r[k] == null ? null : r[k]; d.src[i] = x.src === 'era5' ? 'e' : 'm'; }
+    for (const k of DIARIAS) d.cols[k][i] = r[k] == null ? null : r[k]; d.src[i] = x.src === 'archivo' ? 'a' : 'm'; }
   d.perfil[mm] = perfilMes(docMes.dias); return d;
 }
 async function guardarMeses(db, uid, finca, porFecha, fuente, lect, metaPunto, act) {
@@ -240,28 +242,47 @@ export async function fincasConPunto(db, uid) {
   return [...out.values()];
 }
 
-// Historia: cada hora desde 2016 al detalle, y desde 1991 (6 variables) para la normal y la tendencia
+// Ajuste de sesgo mes a mes de una serie (ERA5) hacia otra (el modelo actual), con los días que tienen las dos
+export function sesgoMensual(actual, vieja) {
+  const A = Array.from({ length: 12 }, () => ({ n: 0, t: [0, 0], tmax: [0, 0], tmin: [0, 0], hr: [0, 0], ll: [0, 0], rad: [0, 0], et0: [0, 0], v: [0, 0] }));
+  for (const [f, x] of Object.entries(actual)) { const y = vieja[f]; if (!y) continue; const a = A[+f.slice(5, 7) - 1]; let toda = true;
+    for (const k of ['t', 'tmax', 'tmin', 'hr', 'll', 'rad', 'et0', 'v']) if (!ok(x[k]) || !ok(y[k])) toda = false; if (!toda) continue;
+    a.n++; for (const k of ['t', 'tmax', 'tmin', 'hr', 'll', 'rad', 'et0', 'v']) { a[k][0] += x[k]; a[k][1] += y[k]; } }
+  const resta = k => A.map(a => a.n >= 60 ? r2((a[k][0] - a[k][1]) / a.n) : null), prop = k => A.map(a => a.n >= 60 && a[k][1] > 0 ? r3(a[k][0] / a[k][1]) : null);
+  return { dias: A.map(a => a.n), t: resta('t'), tmax: resta('tmax'), tmin: resta('tmin'), hr: resta('hr'), ll: prop('ll'), rad: prop('rad'), et0: prop('et0'), v: prop('v') };
+}
+export function aplicarSesgo(vieja, S) {
+  const out = {};
+  for (const [f, y] of Object.entries(vieja)) { const m = +f.slice(5, 7) - 1, x = {};
+    for (const k of ['t', 'tmax', 'tmin', 'hr']) x[k] = ok(y[k]) ? y[k] + (S[k][m] == null ? 0 : S[k][m]) : null;
+    for (const k of ['ll', 'rad', 'et0', 'v']) x[k] = ok(y[k]) ? y[k] * (S[k][m] == null ? 1 : S[k][m]) : null;
+    if (ok(x.hr)) x.hr = Math.min(100, Math.max(0, x.hr)); out[f] = x; }
+  return out;
+}
+
+// Historia: cada hora desde 2017 al detalle (modelo actual), y ERA5 desde 1991 (6 variables) para la normal y la tendencia
 export async function historia(db, uid, finca, ahoraMs = Date.now(), registro = console.log) {
   const hasta = sumarDias(hoyBogota(ahoraMs), -8); const act = isoBogota(ahoraMs); let elev = null, grid = null;
-  const largos = {};
-  for (let a = NORMAL[0]; a <= +hasta.slice(0, 4); a++) {
-    const desde = a + '-01-01', fin = a + '-12-31' < hasta ? a + '-12-31' : hasta;
-    if (a >= +HIST_DESDE.slice(0, 4)) {
-      const r = await traerArchivo(finca, desde, fin); elev = r.elev; grid = [r.gridLat, r.gridLon];
-      Object.assign(largos, diarioCorto(r.dias));
-      const n = await guardarMeses(db, uid, finca, r.dias, 'era5', null, { lat: finca.lat, lon: finca.lon, alt: finca.alt, elevFuente: elev }, act);
-      registro(`  ${a}: ${Object.keys(r.dias).length} días por hora, ${n} meses`);
-    } else {
-      const r = await traerArchivo(finca, desde, fin, NORMAL_VARS); Object.assign(largos, diarioCorto(r.dias)); registro(`  ${a}: ${Object.keys(r.dias).length} días para la normal`);
-    }
-    if (!process.env.SO_SIN_PAUSA) await new Promise(res => setTimeout(res, 1200));
+  const actual = {}, vieja = {}, pausa = () => process.env.SO_SIN_PAUSA ? null : new Promise(res => setTimeout(res, 1200));
+  const tramo = a => [a + '-01-01', a + '-12-31' < hasta ? a + '-12-31' : hasta];
+  for (let a = +HIST_DESDE.slice(0, 4); a <= +hasta.slice(0, 4); a++) {
+    const [desde, fin] = tramo(a); const r = await traerArchivo(finca, desde, fin); elev = r.elev; grid = [r.gridLat, r.gridLon];
+    Object.assign(actual, diarioCorto(r.dias));
+    const n = await guardarMeses(db, uid, finca, r.dias, 'archivo', null, { lat: finca.lat, lon: finca.lon, alt: finca.alt, elevFuente: elev }, act);
+    registro(`  ${a}: ${Object.keys(r.dias).length} días por hora, ${n} meses`); await pausa();
   }
+  for (let a = NORMAL[0]; a <= +hasta.slice(0, 4) - 1; a++) {
+    const [desde, fin] = tramo(a); const r = await traerArchivo(finca, desde, fin, NORMAL_VARS, 'era5'); Object.assign(vieja, diarioCorto(r.dias));
+    registro(`  ${a}: ${Object.keys(r.dias).length} días ERA5`); await pausa();
+  }
+  const S = sesgoMensual(actual, vieja), viejaAj = aplicarSesgo(vieja, S);
+  const largos = {}; for (const [f, x] of Object.entries(viejaAj)) if (f < HIST_DESDE) largos[f] = x; Object.assign(largos, actual);
   const C = climatologia(largos);
-  await db.doc(`usuarios/${uid}/climaNormal/${idDoc(finca.id, 'normal').replace(/_normal$/, '')}`).set(Object.assign(C, {
-    fincaId: finca.id, lat: finca.lat, lon: finca.lon, alt: finca.alt, elevFuente: elev, grid, act,
-    fuente: 'Open-Meteo, archivo histórico (reanálisis ERA5 y ERA5-Land de Copernicus/ECMWF), corregido a la altitud de la finca',
+  await db.doc(`usuarios/${uid}/climaNormal/${String(finca.id).replace(/[^\w-]/g, '_')}`).set(Object.assign(C, {
+    fincaId: finca.id, lat: finca.lat, lon: finca.lon, alt: finca.alt, elevFuente: elev, grid, act, ajuste: S, ajustePeriodo: HIST_DESDE.slice(0, 4) + '-' + (+hasta.slice(0, 4) - 1),
+    fuente: 'Open-Meteo: ECMWF IFS 9 km desde ' + HIST_DESDE.slice(0, 4) + ' y reanálisis ERA5 de Copernicus antes, ajustado mes a mes al IFS con los años en que existen los dos; corregido a la altitud de la finca',
   }));
-  return { hasta, anios: Object.keys(C.anual).length };
+  return { hasta, anios: Object.keys(C.anual).length, ajusteT: S.t };
 }
 
 export async function correrFinca(db, uid, finca, { forzarHistoria = false, ahoraMs = Date.now(), registro = console.log } = {}) {
@@ -287,15 +308,6 @@ export async function correrFinca(db, uid, finca, { forzarHistoria = false, ahor
 
 async function main() {
   const seco = process.argv.includes('--seco'), forzar = process.argv.includes('--historia');
-  if (process.argv.includes('--comparar')) {
-    const P = Object.assign(base(PRUEBA), { daily: 'temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum,shortwave_radiation_sum', start_date: '2023-01-01', end_date: '2025-12-31' });
-    const fuentes = [['arch best', URL_ARCH, 'best_match'], ['era5_land', URL_ARCH, 'era5_land'], ['era5', URL_ARCH, 'era5'], ['ecmwf_ifs', URL_ARCH, 'ecmwf_ifs'], ['histfc best', 'https://historical-forecast-api.open-meteo.com/v1/forecast', 'best_match']];
-    for (const [n, u, m] of fuentes) { try { const j = await pedir(u, Object.assign({}, P, { models: m })); const D = j.daily; const mm = {};
-      D.time.forEach((t, i) => { const k = t.slice(5, 7); const o = mm[k] || (mm[k] = { t: [], tx: [], tn: [], ll: [], r: [] }); o.t.push(D.temperature_2m_mean[i]); o.tx.push(D.temperature_2m_max[i]); o.tn.push(D.temperature_2m_min[i]); o.ll.push(D.precipitation_sum[i]); o.r.push(D.shortwave_radiation_sum[i]); });
-      const K = Object.keys(mm).sort(); console.log(n.padEnd(12), 'elev', j.elevation, 'grid', j.latitude, j.longitude, '| T', r1(prom(K.map(k => prom(mm[k].t)))), 'Tx', r1(prom(K.map(k => prom(mm[k].tx)))), 'Tn', r1(prom(K.map(k => prom(mm[k].tn)))), 'll/año', Math.round(suma(D.precipitation_sum) / 3), 'rad', r1(prom(D.shortwave_radiation_sum)));
-      console.log('   T mes', K.map(k => r1(prom(mm[k].t))).join(' '), '| ll mes', K.map(k => Math.round(suma(mm[k].ll) / 3)).join(' ')); } catch (e) { console.log(n, 'falla', e.message); } }
-    return;
-  }
   if (seco) {
     const r = await traerReciente(PRUEBA);
     const dias = Object.keys(r.pasado).sort(); const ayer = dias[dias.length - 2], hoy = dias[dias.length - 1];
@@ -308,8 +320,10 @@ async function main() {
     const hasta = sumarDias(hoyBogota(), -8), a = await traerArchivo(PRUEBA, sumarDias(hasta, -30), hasta);
     const fa = Object.keys(a.dias).sort(); console.log('Archivo histórico:', fa.length, 'días', fa[0], '→', fa[fa.length - 1], '· variables:', Object.keys(a.dias[fa[0]] || {}).join(','), '· altitud', a.elev);
     console.log('Resumen archivo ' + fa[fa.length - 1] + ':', JSON.stringify(resumirDia(a.dias[fa[fa.length - 1]])));
-    const n = await traerArchivo(PRUEBA, '2020-01-01', '2020-12-31', NORMAL_VARS); const c = climatologia(diarioCorto(n.dias), [2020, 2020]);
-    console.log('Prueba de normal (solo 2020):', JSON.stringify({ t: c.mensual.t, ll: c.mensual.ll, anual: c.anual['2020'] }));
+    const ia = await traerArchivo(PRUEBA, '2023-01-01', '2024-12-31', NORMAL_VARS), ea = await traerArchivo(PRUEBA, '2023-01-01', '2024-12-31', NORMAL_VARS, 'era5');
+    const S = sesgoMensual(diarioCorto(ia.dias), diarioCorto(ea.dias)); console.log('Ajuste ERA5 → IFS (2023-2024): T', JSON.stringify(S.t), '· lluvia ×', JSON.stringify(S.ll));
+    const c = climatologia(aplicarSesgo(diarioCorto(ea.dias), S), [2023, 2024]), c0 = climatologia(diarioCorto(ia.dias), [2023, 2024]);
+    console.log('Normal 2023-24 ERA5 ajustado vs IFS: T', JSON.stringify(c.mensual.t), 'vs', JSON.stringify(c0.mensual.t));
     return;
   }
   const { initializeApp, applicationDefault } = await import('firebase-admin/app');

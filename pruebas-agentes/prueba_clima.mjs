@@ -39,7 +39,7 @@ globalThis.fetch = async url => {
   const u = new URL(url), p = Object.fromEntries(u.searchParams); uso.pedidos.push(u.host + ' ' + (p.start_date || 'reciente'));
   assert.equal(p.latitude, '6.32'); assert.equal(p.longitude, '-73.1'); assert.equal(p.elevation, '1970'); assert.equal(p.timezone, 'America/Bogota');
   const vars = p.hourly.split(',');
-  if (u.host.startsWith('archive')) return { ok: true, status: 200, json: async () => ({ latitude: 6.3, longitude: -73.1, elevation: 1970, hourly: serie(p.start_date, p.end_date, vars) }) };
+  if (u.host.startsWith('archive')) { assert.ok(['ecmwf_ifs', 'era5'].includes(p.models)); if (p.models === 'ecmwf_ifs') assert.ok(p.start_date >= '2017-01-01'); return { ok: true, status: 200, json: async () => ({ latitude: 6.3, longitude: -73.1, elevation: 1970, hourly: serie(p.start_date, p.end_date, vars, p.models === 'era5' ? 1.4 : 0) }) }; }
   // Pronóstico: 10 días atrás y 3 adelante, todo en hora de Bogotá
   return { ok: true, status: 200, json: async () => ({ latitude: 6.32, longitude: -73.1, elevation: 1970, hourly: serie('2026-12-20', '2027-01-01', vars, 0.5),
     current: { time: '2026-12-30T12:30', temperature_2m: 21.3, relative_humidity_2m: 71, precipitation: 0, weather_code: 2, cloud_cover: 55, wind_speed_10m: 7.2, wind_direction_10m: 80, wind_gusts_10m: 15, shortwave_radiation: 640, surface_pressure: 805, is_day: 1 } }) };
@@ -67,12 +67,12 @@ fincas = await C.fincasConPunto(db, UID); assert.equal(fincas[0].lat, 6.31771);
 const log = [];
 const r = await C.correrFinca(db, UID, fincas[0], { ahoraMs: AHORA, registro: x => log.push(x) });
 assert.ok(r.historia && r.historia.hasta === '2026-12-22', JSON.stringify(r));
-const arch = uso.pedidos.filter(p => p.startsWith('archive')); assert.equal(arch.length, 2026 - 1991 + 1);
+const arch = uso.pedidos.filter(p => p.startsWith('archive')); assert.equal(arch.length, (2026 - 2017 + 1) + (2025 - 1991 + 1));
 const horas = [...db.D.keys()].filter(k => k.includes('/climaHoras/'));
-assert.equal(horas.length, 11 * 12, 'un documento por mes desde ene 2016 hasta dic 2026');
+assert.equal(horas.length, 10 * 12, 'un documento por mes desde ene 2017 hasta dic 2026');
 const dic = db.D.get(`usuarios/${UID}/climaHoras/f1_2026-12`);
 assert.equal(dic.dias['22'].src, 'modelo', 'el modelo reciente manda sobre el archivo');
-assert.equal(dic.dias['19'].src, 'era5');
+assert.equal(dic.dias['19'].src, 'archivo');
 assert.equal(dic.dias['30'].h.t.filter(x => x != null).length, 13, 'hoy solo hasta las 12:00 de Bogotá');
 assert.ok(!dic.dias['31'], 'nada del futuro en la base');
 assert.equal(dic.dias['30'].lect.length, 1); assert.equal(dic.dias['30'].lect[0].h, '12:30'); assert.equal(dic.dias['30'].lect[0].t, 21.3);
@@ -81,12 +81,15 @@ const anio = db.D.get(`usuarios/${UID}/climaDiario/f1_2026`); const i = C.diaDel
 assert.equal(anio.cols.n[i], 24); assert.ok(anio.cols.tmed[i] > 17 && anio.cols.tmed[i] < 21, String(anio.cols.tmed[i]));
 assert.ok(anio.cols.tMan[i] != null && anio.cols.tTar[i] > anio.cols.tMan[i], 'la tarde más caliente que la mañana');
 assert.ok(anio.cols.rad[i] > 10 && anio.cols.rad[i] < 25, 'radiación en MJ/m² al día: ' + anio.cols.rad[i]);
-assert.equal(anio.cols.dir[i], 90); assert.equal(anio.src[i], 'm'); assert.equal(anio.src[C.diaDelAnio('2026-06-01')], 'e');
+assert.equal(anio.cols.dir[i], 90); assert.equal(anio.src[i], 'm'); assert.equal(anio.src[C.diaDelAnio('2026-06-01')], 'a');
 assert.equal(anio.perfil['12'].t.length, 24);
 // 4. Normal
 const nor = db.D.get(`usuarios/${UID}/climaNormal/f1`);
 assert.equal(nor.periodo, '1991-2020'); assert.equal(nor.anios, 30); assert.equal(nor.mensual.t.length, 12); assert.equal(nor.diaAnio.t.length, 366);
 assert.ok(nor.anual['1995'].ll > 0 && nor.anual['2025'].completo); assert.ok(!nor.anual['2026'].completo);
+// ERA5 venía 1,4 °C más caliente: el ajuste lo resta y 1995 queda en el nivel del modelo actual
+assert.ok(nor.ajuste.t.every(x => Math.abs(x + 1.4) < 0.05), JSON.stringify(nor.ajuste.t));
+assert.ok(Math.abs(nor.anual['1995'].t - nor.anual['2018'].t) < 0.3, nor.anual['1995'].t + ' vs ' + nor.anual['2018'].t);
 // 5. Meta con pronóstico y la lectura
 const meta = db.D.get(`usuarios/${UID}/climaMeta/f1`);
 assert.equal(meta.historiaHasta, '2026-12-22'); assert.ok(meta.pron.length > 24 && meta.pron[0].h === '2026-12-30T13:00'); assert.equal(meta.ultima.t, 21.3);
