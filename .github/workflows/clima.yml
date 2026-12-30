@@ -1,0 +1,55 @@
+# Clima automático de State Origen: cada 30 minutos trae el clima del punto de cada finca (Open-Meteo, gratis) y lo deja
+# en usuarios/{uid}/climaHoras, climaDiario, climaNormal y climaMeta. La primera vez trae también la historia (por hora
+# desde 2016 y la normal 1991-2020). En main escribe en Firebase con el secreto FIREBASE_CUENTA_SERVICIO; en la rama de
+# prueba (clima-auto) solo consulta la fuente e imprime lo que guardaría, sin tocar la base.
+# GitHub puede demorar o saltarse corridas programadas: cada corrida vuelve a pedir los últimos 10 días y tapa los huecos.
+name: Clima automático
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+    inputs:
+      historia:
+        description: 'Volver a traer toda la historia (desde 1991)'
+        type: boolean
+        default: false
+  push:
+    branches: [clima-auto]
+    paths: ['agentes/clima.mjs', '.github/workflows/clima.yml']
+permissions:
+  contents: read
+concurrency:
+  group: clima-automatico
+  cancel-in-progress: false
+jobs:
+  clima:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      HAY_CUENTA: ${{ secrets.FIREBASE_CUENTA_SERVICIO != '' }}
+      ESCRIBE: ${{ github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: agentes
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar
+        working-directory: agentes
+        run: npm ci --omit=dev
+      - name: Consultar sin escribir
+        if: env.ESCRIBE != 'true' || env.HAY_CUENTA != 'true'
+        working-directory: agentes
+        run: node clima.mjs --seco
+      - name: Consultar y guardar en Firebase
+        if: env.ESCRIBE == 'true' && env.HAY_CUENTA == 'true'
+        working-directory: agentes
+        env:
+          FIREBASE_CUENTA_SERVICIO: ${{ secrets.FIREBASE_CUENTA_SERVICIO }}
+          HISTORIA: ${{ inputs.historia && '--historia' || '' }}
+        run: |
+          umask 077
+          printf '%s' "$FIREBASE_CUENTA_SERVICIO" > "$RUNNER_TEMP/cuenta.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/cuenta.json" node clima.mjs $HISTORIA
+          rm -f "$RUNNER_TEMP/cuenta.json"
