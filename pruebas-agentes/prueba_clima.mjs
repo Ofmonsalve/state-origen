@@ -115,3 +115,5 @@ assert.ok(Buffer.byteLength(JSON.stringify(lleno)) < 600000, 'mes con 48 lectura
 console.log('Documentos:', db.D.size, '· mayor:', mayor.k.split('/').slice(2).join('/'), Math.round(mayor.b / 1024) + ' KB', mayor.c + ' campos',
   '· mes lleno de lecturas', Math.round(Buffer.byteLength(JSON.stringify(lleno)) / 1024) + ' KB');
 console.log('Prueba del clima automático: todo bien');
+// Con un argumento, deja la base de prueba (solo la cuenta) en un JSON para la prueba de la app
+if (process.argv[2]) { const o = {}; for (const [k, v] of db.D) if (k.startsWith(`usuarios/${UID}/`)) o[k.slice(`usuarios/${UID}/`.length)] = v; (await import('node:fs')).writeFileSync(process.argv[2], JSON.stringify(o)); console.log('Base de prueba en', process.argv[2]); }
