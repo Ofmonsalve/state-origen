@@ -7946,6 +7946,183 @@ body:not(#_):not(#__):not(#___):not(#____) .a154-acc > button.cd-ent { flex-basi
 @media (min-width: 1700px) { body:not(#_):not(#__):not(#___):not(#____) .content .t42-kpis:not(.m68-k) { grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)) !important; } }
 @media (min-width: 1600px) { body:not(#_):not(#__):not(#___):not(#____) .content { max-width:min(1720px, 100%) !important; } body:not(#_):not(#__):not(#___):not(#____) .t42-box { max-width:1720px !important; width:min(1720px, calc(100vw - 32px)) !important; } }
 
+/* ================= v159 · Planilla de labores, planilla de cosecha, fechas y horas ================= */
+/* ---- Hoja propia de fecha y hora ---- */
+input.fh159-oculto { position:absolute !important; opacity:0 !important; pointer-events:none !important; width:1px !important; height:1px !important; overflow:hidden !important; }
+[data-fh159] ~ .fch61 { display:none !important; }
+body:not(#_):not(#__):not(#___):not(#____) .fh159-b { display:flex !important; align-items:center; gap:10px; width:100%; min-height:46px; padding:0 14px !important; border-radius:12px !important; border:1px solid var(--border-strong, rgba(190,215,235,.2)) !important; background:var(--surface-2, #0d1116) !important; color:var(--text) !important; font:500 15px/1.2 var(--f-body) !important; text-align:left; cursor:pointer; box-shadow:none !important; }
+body:not(#_):not(#__):not(#___):not(#____) .fh159-b:hover { border-color:var(--accent) !important; }
+body:not(#_):not(#__):not(#___):not(#____) .fh159-b:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+body:not(#_):not(#__):not(#___):not(#____) .fh159-b i { display:inline-flex; color:var(--accent); width:18px; height:18px; flex:none; } body:not(#_):not(#__):not(#___):not(#____) .fh159-b i svg { width:18px; height:18px; }
+body:not(#_):not(#__):not(#___):not(#____) .fh159-b b { font-weight:550; letter-spacing:.005em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+body:not(#_):not(#__):not(#___):not(#____) .fh159-b.vacio b { color:var(--text-faint); font-weight:450; }
+body:not(#_):not(#__):not(#___):not(#____) .fh159-b:disabled { opacity:.55; cursor:not-allowed; }
+.fh159 { position:fixed; inset:0; z-index:12000; background:rgba(3,5,7,.6); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); display:flex; align-items:flex-end; justify-content:center; animation:fade .14s ease-out; }
+@media (min-width: 760px) { .fh159 { align-items:center; } }
+.fh159 .fh-s { width:min(460px, 100%); max-height:92vh; overflow:auto; background:#0C1015; color:#EAF0F3; border:1px solid rgba(190,215,235,.14); border-radius:24px 24px 0 0; padding:10px 18px calc(16px + env(safe-area-inset-bottom)); box-shadow:0 -30px 80px -30px #000; font-family:Geist, Inter, system-ui, sans-serif; }
+@media (min-width: 760px) { .fh159 .fh-s { border-radius:24px; padding-bottom:18px; } }
+.fh159 .fh-asa { width:40px; height:4px; border-radius:4px; background:rgba(190,215,235,.22); margin:0 auto 12px; }
+.fh159 header small { font-family:Geist, Inter, sans-serif; font-size:12px; font-weight:600; letter-spacing:.03em; color:#E9C77E; }
+.fh159 header h3 { margin:4px 0 14px; font-family:'Instrument Serif', Georgia, serif; font-weight:400; font-size:30px; line-height:1.05; color:#F4EFE4; text-transform:none; }
+.fh159 button { font:inherit; cursor:pointer; }
+.fh159 .fh-at { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+.fh159 .fh-at button, .fh159 .fh-aj button { height:36px; padding:0 13px; border-radius:999px; border:1px solid rgba(190,215,235,.16); background:transparent; color:#C9D3DB; font-size:13px; font-weight:500; }
+.fh159 .fh-at button.on { background:#E9C77E; border-color:#E9C77E; color:#1A1408; font-weight:600; }
+.fh159 .fh-mes { display:flex; align-items:center; justify-content:space-between; margin:4px 0 8px; }
+.fh159 .fh-mes b { font-weight:550; font-size:15px; text-transform:capitalize; }
+.fh159 .fh-mes button { width:40px; height:40px; border-radius:50%; border:1px solid rgba(190,215,235,.16); background:transparent; color:#EAF0F3; font-size:20px; }
+.fh159 .fh-sem, .fh159 .fh-cal { display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; text-align:center; }
+.fh159 .fh-sem span { font-family:'Geist Mono', monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#66727D; padding:4px 0; }
+.fh159 .fh-cal button { aspect-ratio:1; border-radius:12px; border:1px solid transparent; background:rgba(255,255,255,.025); color:#EAF0F3; font-size:14px; font-family:'Geist Mono', monospace; }
+.fh159 .fh-cal button.hoy { border-color:rgba(233,199,126,.5); }
+.fh159 .fh-cal button.on { background:#E9C77E; color:#1A1408; font-weight:700; }
+.fh159 .fh-cal button:disabled { opacity:.22; cursor:not-allowed; }
+.fh159 .fh-rel { display:grid; grid-template-columns:1.25fr 1fr; gap:14px; }
+.fh159 .fh-rel small { display:block; font-size:11.5px; font-weight:550; color:#7E8B96; margin-bottom:6px; }
+.fh159 .fh-hs { display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; max-height:260px; overflow:auto; }
+.fh159 .fh-ms { display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; }
+.fh159 .fh-hs button, .fh159 .fh-ms button { height:44px; border-radius:10px; border:1px solid rgba(190,215,235,.1); background:rgba(255,255,255,.025); color:#EAF0F3; font-family:'Geist Mono', monospace; font-size:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; }
+.fh159 .fh-hs button i { font-style:normal; font-family:Geist, sans-serif; font-size:9px; color:#7E8B96; margin-top:3px; }
+.fh159 .fh-hs button.on, .fh159 .fh-ms button.on { background:#E9C77E; color:#1A1408; border-color:#E9C77E; font-weight:700; } .fh159 .fh-hs button.on i { color:#3A2D10; }
+.fh159 .fh-aj { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; } .fh159 .fh-aj button { flex:1 1 auto; border-radius:10px; font-family:'Geist Mono', monospace; font-size:12px; }
+.fh159 footer { display:flex; align-items:center; gap:8px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(190,215,235,.08); }
+.fh159 footer > :first-child { margin-right:auto; }
+.fh159 .fh-ok { height:46px; padding:0 26px; border-radius:14px; border:0; background:linear-gradient(180deg, #F0D394, #D7AE5C); color:#1A1408; font-weight:650; font-size:15px; }
+.fh159 .fh-c, .fh159 .fh-q { height:46px; padding:0 16px; border-radius:14px; border:1px solid rgba(190,215,235,.16); background:transparent; color:#C9D3DB; font-weight:500; }
+.fh159 .fh-q { color:#F08A7A; border-color:rgba(240,138,122,.3); }
+@media (max-width: 380px) { .fh159 .fh-rel { grid-template-columns:1fr; } }
+body:not(#_):not(#__):not(#___):not(#____) .fh159-otra { border-left:1px solid var(--border) !important; }
+
+/* ---- Planilla de labores ---- */
+.pl159 { position:fixed; inset:0; z-index:9000; background:rgba(4,6,8,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:flex; justify-content:center; }
+.pl159 .pl-w { position:relative; display:flex; flex-direction:column; width:min(1040px, 100%); height:100%; color:#EAF0F3; font-family:Geist, Inter, system-ui, sans-serif;
+  background:radial-gradient(900px 460px at 90% -12%, rgba(233,199,126,.09), transparent 62%), radial-gradient(700px 420px at -10% 110%, rgba(92,225,198,.05), transparent 60%), #07090C; }
+@media (min-width: 900px) { .pl159 { padding:24px; } .pl159 .pl-w { border-radius:26px; border:1px solid rgba(190,215,235,.14); box-shadow:0 40px 90px -40px #000; overflow:hidden; } }
+.pl159 button { font:inherit; cursor:pointer; }
+.pl159 .pl-h { flex:none; display:flex; align-items:center; gap:14px; padding:16px 18px 14px; border-bottom:1px solid rgba(190,215,235,.08); background:linear-gradient(180deg, rgba(233,199,126,.06), transparent); }
+.pl159 .pl-h > div { flex:1; min-width:0; }
+.pl159 .pl-h small, .pl159 .pl-l, .pl159 .pl-dl small, .pl159 .pl-pk small, .pl159 .pl-rk small, .pl159 .pl-ref small { display:block; font-family:Geist, Inter, system-ui, sans-serif !important; font-size:11.5px !important; font-weight:550; letter-spacing:.01em !important; text-transform:none !important; color:#7E8B96; }
+.pl159 .pl-h small { color:#E9C77E; font-weight:600; letter-spacing:.04em !important; }
+.pl159 .pl-h h2 { margin:3px 0 2px; font-family:'Instrument Serif', Georgia, serif; font-weight:400; font-size:clamp(26px, 6.5vw, 38px); line-height:1; color:#F4EFE4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pl159 .pl-h > div > span { display:block; font-size:13px; color:#9CA9B4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pl159 .pl-cl { flex:none; width:42px; height:42px; border-radius:50%; border:1px solid rgba(190,215,235,.18); background:rgba(255,255,255,.03); color:#EAF0F3; font-size:22px; }
+.pl159 .pl-desc { flex:none; height:38px; padding:0 14px; border-radius:12px; border:1px solid rgba(190,215,235,.18); background:transparent; color:#C9D3DB; font-size:13px; }
+.pl159 .pl-b { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; padding:6px 16px 30px; display:grid; gap:14px; align-content:start; }
+@media (min-width: 1100px) { .pl159 .pl-b { grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); padding:18px 22px 30px; } .pl159 .pl-s:nth-child(4) { grid-column:1 / -1; } .pl159 .pl-res { grid-column:1 / -1; } }
+.pl159 .pl-s { padding:16px; border-radius:20px; background:rgba(13,17,22,.86); border:1px solid rgba(190,215,235,.1); display:grid; gap:12px; align-content:start; min-width:0; }
+.pl159 .pl-s > h3 { display:grid; grid-template-columns:auto 1fr; column-gap:12px; align-items:baseline; margin:0 0 2px; font-family:'Instrument Serif', Georgia, serif; font-weight:400; font-size:24px; line-height:1.1; color:#F4EFE4; }
+.pl159 .pl-s > h3 i { grid-row:span 2; font-style:normal; font-family:'Geist Mono', monospace; font-size:11px; color:#E9C77E; border:1px solid rgba(233,199,126,.4); border-radius:7px; padding:3px 6px; align-self:start; margin-top:4px; }
+.pl159 .pl-s > h3 small { font-family:Geist, sans-serif; font-size:12.5px; color:#7E8B96; line-height:1.4; margin-top:3px; }
+.pl159 .f { display:grid; gap:6px; font-size:12px; font-weight:550; color:#9CA9B4; min-width:0; }
+.pl159 .f input, .pl159 .f select, .pl159 .pl-pick input, .pl159 .pl-ins input, .pl159 .pl-obs, .pl159 .pl-pk input, .pl159 .pl-pzi select, .pl159 .pl-pzi input, .pl159 .pl-ph input { width:100%; min-height:44px; border-radius:12px; border:1px solid rgba(190,215,235,.16); background:#0A0D11; color:#EAF0F3; padding:0 12px; font:500 14.5px Geist, sans-serif; box-sizing:border-box; }
+.pl159 .f input:focus, .pl159 select:focus, .pl159 .pl-pick input:focus, .pl159 .pl-ins input:focus, .pl159 .pl-obs:focus { outline:none; border-color:#E9C77E; box-shadow:0 0 0 3px rgba(233,199,126,.15); }
+.pl159 .pl-f2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+.pl159 .pl-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.pl159 .pl-chips button { min-height:36px; padding:0 13px; border-radius:999px; border:1px solid rgba(190,215,235,.16); background:transparent; color:#C9D3DB; font-size:13px; font-weight:500; }
+.pl159 .pl-chips button.on { background:#E9C77E; border-color:#E9C77E; color:#1A1408; font-weight:650; }
+.pl159 .pl-lotes { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px; }
+.pl159 .pl-lotes button { display:grid; gap:3px; text-align:left; padding:11px 12px; border-radius:14px; border:1px solid rgba(190,215,235,.14); background:rgba(255,255,255,.02); color:#EAF0F3; }
+.pl159 .pl-lotes button b { font-family:'Geist Mono', monospace; font-size:13px; font-weight:600; } .pl159 .pl-lotes button span { font-size:12px; color:#8A97A2; }
+.pl159 .pl-lotes button.on { border-color:#E9C77E; box-shadow:inset 0 0 0 1px #E9C77E; background:rgba(233,199,126,.07); }
+.pl159 .pl-vivo { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:10px 12px; border-radius:14px; background:rgba(92,225,198,.05); border:1px dashed rgba(92,225,198,.28); font-size:13px; color:#9CA9B4; }
+.pl159 .pl-vivo b, .j44 .pl-vivo b { color:#EAF0F3; font-weight:600; }
+.pl-dot { width:9px; height:9px; border-radius:50%; background:#5CE1C6; box-shadow:0 0 0 0 rgba(92,225,198,.6); animation:pl159p 1.6s infinite; }
+@keyframes pl159p { 0% { box-shadow:0 0 0 0 rgba(92,225,198,.55); } 70% { box-shadow:0 0 0 10px rgba(92,225,198,0); } 100% { box-shadow:0 0 0 0 rgba(92,225,198,0); } }
+.pl159 .btn, .pz159 .btn { height:38px; padding:0 14px; border-radius:12px; font-weight:600; font-size:13px; }
+.pl159 .btn.primary, .pz159 .btn.primary { border:0; background:linear-gradient(180deg, #F0D394, #D7AE5C); color:#1A1408; }
+.pl159 .btn.ghost, .pz159 .btn.ghost { border:1px solid rgba(190,215,235,.2); background:transparent; color:#EAF0F3; }
+.pl159 .btn:disabled { opacity:.4; cursor:not-allowed; }
+.pl-tl { padding:16px 2px 4px; }
+.pl-tlr { position:relative; height:12px; border-radius:6px; background:rgba(190,215,235,.08); }
+.pl-tlr > i { position:absolute; top:-4px; bottom:-4px; width:1px; background:rgba(190,215,235,.18); }
+.pl-tlr > i span { position:absolute; top:18px; left:50%; transform:translateX(-50%); font-style:normal; font-family:'Geist Mono', monospace; font-size:10px; color:#66727D; white-space:nowrap; }
+.pl-tlj { position:absolute; top:0; bottom:0; border-radius:6px; background:linear-gradient(90deg, #D7AE5C, #F0D394); }
+.pl-tlp { position:absolute; top:0; bottom:0; background:repeating-linear-gradient(135deg, #07090C 0 3px, #3A3020 3px 6px); border-radius:2px; }
+.pl-now { position:absolute; top:-6px; bottom:-6px; width:2px; background:#5CE1C6; box-shadow:0 0 10px #5CE1C6; }
+.pl159 .pl-tl { margin-bottom:14px; }
+.pl-pz { display:grid; gap:8px; }
+.pl-pzi { display:grid; grid-template-columns:minmax(110px, 1.1fr) minmax(0, 1fr) auto minmax(0, 1fr) auto 30px; gap:6px; align-items:center; padding:6px; border-radius:14px; background:rgba(255,255,255,.02); border:1px solid rgba(190,215,235,.08); }
+.pl-pzi > span { font-size:12px; color:#66727D; } .pl-pzi > b { font-family:'Geist Mono', monospace; font-size:12px; color:#E9C77E; white-space:nowrap; padding:0 4px; }
+.pl-pzi select, .pl-pzi input, .pl-pzi .fh159-b { min-height:40px !important; }
+.pl-pzi .fh159-b { padding:0 10px !important; font-size:14px !important; gap:6px; white-space:nowrap; } .pl-pzi .fh159-b i { display:none !important; }
+@media (max-width: 560px) { .pz159 .pl-pzi { grid-template-columns:repeat(2, minmax(0, 1fr)) auto 30px; } .pz159 .pl-pzi > select { grid-column:1 / 3; grid-row:1; } .pz159 .pl-pzi > span { display:none; } .pz159 .pl-pzi > b { grid-column:3; grid-row:1; justify-self:end; } .pz159 .pl-pzi > .pl-x { grid-column:4; grid-row:1; } .pz159 .pl-pzi > select + input + .fh159-b { grid-column:1 / 2; grid-row:2; } .pz159 .pl-pzi > span + input + .fh159-b { grid-column:2 / 3; grid-row:2; } }
+.pl159 .pl-pzi { grid-template-columns:repeat(2, minmax(0, 1fr)) auto 30px; } .pl159 .pl-pzi > select { grid-column:1 / 3; grid-row:1; } .pl159 .pl-pzi > span { display:none; } .pl159 .pl-pzi > b { grid-column:3; grid-row:1; justify-self:end; } .pl159 .pl-pzi > .pl-x { grid-column:4; grid-row:1; } .pl159 .pl-pzi > select + input + .fh159-b { grid-column:1 / 2; grid-row:2; } .pl159 .pl-pzi > span + input + .fh159-b { grid-column:2 / 3; grid-row:2; }
+.pl-x { width:30px; height:30px; border-radius:50%; border:1px solid rgba(190,215,235,.16); background:transparent; color:#9CA9B4; font-size:16px; line-height:1; cursor:pointer; padding:0; }
+.pl159 .pl-dl, .pl159 .pl-rk { display:grid; grid-template-columns:repeat(auto-fit, minmax(128px, 1fr)); gap:8px; }
+.pl159 .pl-dl > div, .pl159 .pl-rk > div { padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.025); border:1px solid rgba(190,215,235,.08); min-width:0; }
+.pl159 .pl-dl b, .pl159 .pl-rk b { display:block; margin-top:4px; font-family:'Geist Mono', monospace; font-size:15px; font-weight:600; color:#EAF0F3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pl159 .pl-dl > div:nth-child(3) b { color:#5CE1C6; }
+@media (max-width: 560px) { .pl159 .pl-dl, .pl159 .pl-rk { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+.pl159 .pl-seg { display:inline-flex; flex-wrap:wrap; gap:4px; padding:4px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid rgba(190,215,235,.1); }
+.pl159 .pl-seg button { min-height:36px; padding:0 12px; border-radius:10px; border:0; background:transparent; color:#9CA9B4; font-size:13px; font-weight:550; }
+.pl159 .pl-seg button.on { background:#E9C77E; color:#1A1408; }
+.pl159 .pl-seg-l { display:flex; } .pl159 .pl-seg-l button { flex:1; }
+.pl159 .pl-ref { padding:8px 12px; border-radius:12px; background:rgba(255,255,255,.02); border:1px dashed rgba(190,215,235,.14); } .pl159 .pl-ref b { font-family:'Geist Mono', monospace; font-size:16px; color:#EAF0F3; } .pl159 .pl-ref span { font-size:11.5px; color:#66727D; font-weight:450; }
+.pl159 .pl-ps { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:10px; }
+.pl159 .pl-p { display:grid; gap:10px; padding:12px; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015)); border:1px solid rgba(190,215,235,.12); }
+.pl159 .pl-p > header { display:flex; align-items:center; gap:10px; } .pl159 .pl-p > header b { flex:1; font-size:15px; font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pl159 .pl-p .av32, .pl159 .pl-people .av32 { width:32px; height:32px; flex:none; }
+.pl159 .pl-ph { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:13px; color:#9CA9B4; }
+.pl159 .pl-ph .link { border:0; background:none; padding:0; color:#E9C77E; font-size:12.5px; font-weight:550; text-decoration:underline dotted; text-underline-offset:3px; }
+.pl159 .pl-ph > span { font-family:'Geist Mono', monospace; font-size:12.5px; color:#C9D3DB; }
+.pl159 .pl-ph .link { flex:1 0 100%; text-align:left; } .pl159 .pl-ph label { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:8px; flex:1 1 140px; font-size:12px; }
+.pl159 .pl-pk { display:grid; grid-template-columns:1fr 1fr; gap:10px 8px; align-items:end; } .pl159 .pl-pk > div:nth-child(2) { grid-column:1 / -1; order:3; } .pl159 .pl-pk > div:nth-child(2) .pl-seg { display:flex; } .pl159 .pl-pk > div:nth-child(2) .pl-seg button { flex:1; } .pl159 .pl-pk > div:nth-child(2) input { width:100%; }
+.pl159 .pl-pk > div { min-width:0; } .pl159 .pl-pk b { display:block; margin-top:4px; font-family:'Geist Mono', monospace; font-size:14.5px; font-weight:600; white-space:nowrap; }
+.pl159 .pl-pk .pl-pago { color:#E9C77E; text-align:right; } .pl159 .pl-pk > div:last-child small { text-align:right; }
+.pl159 .pl-pk .pl-seg { padding:3px; margin-top:4px; } .pl159 .pl-pk .pl-seg button { min-height:30px; padding:0 8px; font-family:'Geist Mono', monospace; font-size:12px; }
+.pl159 .pl-obs { min-height:38px !important; font-size:13px !important; background:transparent !important; border-style:dashed !important; }
+.pl159 .pl-pick { display:flex; flex-wrap:wrap; gap:8px; } .pl159 .pl-pick input { flex:1 1 180px; width:auto; }
+.pl159 .pl-people, .j44 .mp159 + * { }
+.pl159 .pl-people { display:flex; flex-wrap:wrap; gap:6px; }
+.pl159 .pl-people button { display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 14px 0 5px; border-radius:999px; border:1px solid rgba(190,215,235,.14); background:rgba(255,255,255,.02); color:#EAF0F3; font-size:13.5px; }
+.pl159 .pl-people button:hover { border-color:#E9C77E; }
+.pl159 .pl-people em { font-style:normal; font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:#7FB4E8; }
+.pl159 .pl-people .hint { font-size:13px; color:#66727D; }
+.pl159 .pl-ins { display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) 30px; gap:6px; align-items:center; }
+@media (max-width: 560px) { .pl159 .pl-ins { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) 30px; } .pl159 .pl-ins > input:first-child { grid-column:1 / -1; } .pl159 .pl-f2 { grid-template-columns:1fr; } }
+.pl159 .pl-res { background:linear-gradient(160deg, rgba(233,199,126,.09), rgba(13,17,22,.9) 55%); border-color:rgba(233,199,126,.22); }
+.pl159 .pl-res .pl-rk b { font-size:17px; } .pl159 .pl-res .pl-rk > div:first-child b { color:#E9C77E; }
+.pl159 .pl-nota { margin:0; font-size:13px; line-height:1.5; color:#9CA9B4; }
+.pl159 .pl-f { flex:none; display:flex; align-items:center; gap:14px; padding:12px 18px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid rgba(190,215,235,.1); background:rgba(7,9,12,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+.pl159 .pl-f > div { flex:1; min-width:0; display:grid; }
+.pl159 .pl-f > div > b { font-family:'Instrument Serif', Georgia, serif; font-weight:400; font-size:30px; line-height:1; color:#F4EFE4; }
+.pl159 .pl-f > div > span { font-size:12.5px; color:#9CA9B4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .pl159 .pl-f em { font-style:normal; font-size:12.5px; color:#F08A7A; }
+.pl159 .pl-f .btn.primary { height:50px; padding:0 30px; border-radius:16px; font-size:15.5px; box-shadow:0 12px 30px -12px rgba(233,199,126,.6); }
+body:not(#_):not(#__):not(#___):not(#____) .pl159 .fh159-b { min-height:44px !important; background:#0A0D11 !important; border-color:rgba(190,215,235,.16) !important; color:#EAF0F3 !important; }
+body:not(#_):not(#__):not(#___):not(#____) .pl159 .fh159-b i { color:#E9C77E; }
+
+/* ---- Planilla de cosecha: el mismo nivel ---- */
+body:not(#_):not(#__):not(#___):not(#____) .j44-sec { border-bottom:0 !important; margin:14px 0 !important; padding:18px !important; border-radius:20px !important; background:linear-gradient(180deg, rgba(255,255,255,.028), rgba(255,255,255,.012)) !important; border:1px solid rgba(190,215,235,.1) !important; }
+body:not(#_):not(#__):not(#___):not(#____) .j44-sec h3 { font-family:'Instrument Serif', Georgia, serif !important; font-weight:400 !important; font-size:25px !important; line-height:1.1 !important; letter-spacing:0 !important; color:#F4EFE4 !important; }
+body:not(#_):not(#__):not(#___):not(#____) .j44-sec header p { font-size:12.5px !important; color:#7E8B96 !important; line-height:1.45 !important; }
+body:not(#_):not(#__):not(#___):not(#____) .j44-n { font-family:'Geist Mono', monospace !important; color:#E9C77E !important; border-color:rgba(233,199,126,.42) !important; border-radius:7px !important; margin-top:5px !important; }
+body:not(#_):not(#__):not(#___):not(#____) .j44-lote { border-radius:14px !important; }
+body:not(#_):not(#__):not(#___):not(#____) .j44-row { border-bottom:0 !important; margin:8px 0 !important; padding:12px !important; border-radius:16px !important; background:rgba(255,255,255,.022) !important; border:1px solid rgba(190,215,235,.1) !important; }
+body:not(#_):not(#__):not(#___):not(#____) .j44-main { padding-bottom:130px !important; }
+body:not(#_):not(#__):not(#___):not(#____) .j44-foot { backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+.pz159 { display:grid; gap:10px; margin-top:12px; }
+.pz159 .pl-vivo { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:10px 12px; border-radius:14px; background:rgba(92,225,198,.05); border:1px dashed rgba(92,225,198,.28); font-size:13px; color:#9CA9B4; }
+.pz159 .pl-pzi select, .pz159 .pl-pzi input { width:100%; min-height:40px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); padding:0 10px; font:500 14px var(--f-body); box-sizing:border-box; }
+.pz159 .pl-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.pz159 .pl-chips button { min-height:34px; padding:0 12px; border-radius:999px; border:1px solid rgba(190,215,235,.16); background:transparent; color:#C9D3DB; font:500 13px var(--f-body); cursor:pointer; }
+.pz159 .pl-x { color:var(--text-soft); }
+.mp159 { display:flex; flex-wrap:wrap; gap:6px; width:100%; margin-bottom:6px; }
+.mp159 .btn { height:36px; padding:0 13px; border-radius:12px; font-size:13px; font-weight:600; border:1px solid rgba(190,215,235,.2); background:transparent; color:var(--text); }
+.mp159 .btn:disabled { opacity:.4; }
+
+/* ---- Lote con dos variedades y venta por kilo ---- */
+.v159 { display:grid; gap:8px; padding:12px; border-radius:14px; border:1px dashed var(--border-strong, rgba(190,215,235,.2)); }
+.v159 > span { font-size:12px; font-weight:600; color:var(--text-soft); }
+.v159 label { display:grid; gap:6px; font-size:12px; color:var(--text-soft); } .v159 label b { font-family:var(--f-mono); color:var(--text); }
+.v159 input[type=range] { accent-color:var(--accent); width:100%; }
+.vt-k159 { margin:10px 0 0; padding:10px 12px; border-radius:12px; background:color-mix(in srgb, var(--accent) 8%, transparent); border:1px solid color-mix(in srgb, var(--accent) 25%, transparent); font-size:13px; line-height:1.5; color:var(--text-soft); }
+.vt-k159 b { color:var(--text); font-family:var(--f-mono); font-weight:600; }
+.lq-kg159 { display:block; font-size:11px; color:var(--text-faint); font-family:var(--f-mono); white-space:nowrap; }
+
+.pl159 .pl-tipos { display:flex; flex-wrap:wrap; gap:6px; }
+.pl159 .pl-tipos .pl-mas { border-style:dashed; color:#E9C77E; }
+.pl159 .pl-tlr > i span { font-family:Geist, sans-serif; letter-spacing:0; }
+
 </style>
 <style id="css-mapa156">
 /* ================= v156 · Mapa 3D en cuatro escalas ================= */
@@ -8797,7 +8974,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '158';
+const APP_VERSION = '159';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -14077,7 +14254,7 @@ function renderComercial() {
     <div class="mp-actions"><button class="btn ghost small" onclick="abrirPartida()">+ Lote comercial</button><button class="btn primary small" onclick="abrirVenta()">+ Venta</button></div></div>
     <div class="k19-grid">
       ${kpi19('Ventas ' + an, fmtCorto(val.reduce((s, x) => s + x.neto + x.ret, 0)), num(redondear(kg / CARGA, 2)) + ' cargas · ' + vAn.length + ' ventas' + (val.some(x => x.ret) ? ' · retención ' + fmtCorto(val.reduce((s, x) => s + x.ret, 0)) : ''), '', 'i-venta')}
-      ${kpi19('Precio promedio', kg ? fmtCorto(bruto / kg * CARGA) : '—', 'por carga de ' + CARGA + ' kg' + (ref && kg ? ' · ref. ' + fmtCorto(ref) : ''), '', 'i-finanzas')}
+      ${kpi19('Valor del kilo', kg ? fmt(Math.round(bruto / kg)) : '—', kg ? fmtCorto(bruto / kg * CARGA) + ' la carga de ' + CARGA + ' kg' + (ref ? ' · ref. ' + fmtCorto(ref) : '') : 'sin ventas en el periodo', '', 'i-finanzas')}
       ${kpi19('Por cobrar', fmtCorto(cartera), ventas.filter(v => saldoVenta(v) > 0).length + ' ventas con saldo', cartera > 0 ? 'medio' : 'bien', 'i-cuentas')}
       ${kpi19('Pergamino en bodega', num(redondear(Math.max(0, bodega) / CARGA, 1)) + ' <small>cargas</small>', num(Math.round(Math.max(0, bodega))) + ' kg' + (ref ? ' · ' + fmtCorto(Math.max(0, bodega) / CARGA * ref) : ''), '', 'i-oper')}
       ${kpi19('Lotes comerciales abiertos', partidas.filter(p => disponiblePartida(p) > 0.5).length, beneficiosLibres().length + ' bache(s) sin lote comercial', beneficiosLibres().length ? 'medio' : '', 'i-plan')}
@@ -15536,7 +15713,7 @@ function repFichaLote(p) {
   const img = imagenMaquetaLote(l, 'estructura', 1600, 1000); if (img) R.imagen(img, R.cw, R.cw * 1000 / 1600, 'Vista realista del lote con su forma, cafetos, sombrío y vía. Escala y norte en la imagen.');
   const pr = proyeccionLote(l) || {}; const ref = f.geoRef; const c = g ? centroidePol(g.poly) : null; const ll = c && ref && typeof desproyectar === 'function' ? desproyectar(c[0], c[1], ref) : null; const edad = edadLote(l);
   R.seccion(1, 'Identificación y diseño de siembra');
-  R.kv([['Finca', f.nombre || '—', true], ['Código del lote', g ? g.cod : (l.codigo || '—'), true], ['Variedad', nombreVariedad(l.variedadId) || '—'], ['Fecha de siembra', l.fechaSiembra ? fechaPDF(l.fechaSiembra) : '—'], ['Edad', edad ? num(redondear(edad, 1)) + ' años' : '—'], ['Área registrada', num(n0(l.hectareas)) + ' ha'],
+  R.kv([['Finca', f.nombre || '—', true], ['Código del lote', g ? g.cod : (l.codigo || '—'), true], ['Variedad', (typeof variedadesTxt159 === 'function' ? variedadesTxt159(l) : nombreVariedad(l.variedadId)) || '—'], ['Fecha de siembra', l.fechaSiembra ? fechaPDF(l.fechaSiembra) : '—'], ['Edad', edad ? num(redondear(edad, 1)) + ' años' : '—'], ['Área registrada', num(n0(l.hectareas)) + ' ha'],
     ['Área de la forma', g ? num(redondear(g.haForma, 3)) + ' ha' : '—'], ['Fuente de la forma', (l.forma && l.forma.fuente) || 'esquemática'], ['Distancia surcos × plantas', g ? num(g.ds) + ' × ' + num(g.dp) + ' m' : '—'], ['Trazado', g ? (g.trazado === 'contorno' ? 'en curvas de nivel' : g.trazado) : '—'],
     ['Surcos', g ? num(g.nS) : '—'], ['Plantas trazadas', g ? num(g.total) : '—'], ['Plantas vivas', pr.vivas != null ? num(pr.vivas) : '—'], ['Plantas faltantes', pr.faltantes != null ? num(pr.faltantes) : '—', false, pr.faltantes ? 'alerta' : null],
     ['Densidad', g ? num(Math.round(g.total / g.ha)) + ' pl/ha' : '—'], ['Altitud', g ? num(Math.round(g.zmin)) + ' – ' + num(Math.round(g.zmax)) + ' msnm' : (f.altitud ? num(f.altitud) + ' msnm' : '—')], ['Pendiente media', g ? num(Math.round(g.pend)) + ' %' : '—'], ['Centro del lote', ll ? ll[0].toFixed(5) + ', ' + ll[1].toFixed(5) : '—']], 2);
@@ -15615,7 +15792,7 @@ function repSuelo(p) {
   const l = lotes.find(x => x.id === p.lote) || lotesActivos()[0]; if (!l) return; const an = suelos.filter(s => s.loteId === l.id).sort((a, b) => b.fecha.localeCompare(a.fecha)); const su = an[0];
   if (!su) { toast('El lote no tiene análisis de suelo registrado.', 'err'); return; }
   const R = new InformePDF({ titulo: 'Análisis de suelo y plan de fertilización', subtitulo: l.nombre + ' · interpretación, relaciones entre bases, enmiendas y dosis por planta', codigo: 'SUE', periodo: 'Análisis del ' + fechaPDF(su.fecha), fincaId: l.fincaId }); R.portada();
-  R.kv([['Lote', l.nombre, true], ['Laboratorio', su.laboratorio || '—'], ['Profundidad', (su.profundidad || 20) + ' cm'], ['Textura', su.textura || '—'], ['Variedad', nombreVariedad(l.variedadId) || '—'], ['Edad del cultivo', num(redondear(edadLote(l) || 0, 1)) + ' años']], 2);
+  R.kv([['Lote', l.nombre, true], ['Laboratorio', su.laboratorio || '—'], ['Profundidad', (su.profundidad || 20) + ' cm'], ['Textura', su.textura || '—'], ['Variedad', (typeof variedadesTxt159 === 'function' ? variedadesTxt159(l) : nombreVariedad(l.variedadId)) || '—'], ['Edad del cultivo', num(redondear(edadLote(l) || 0, 1)) + ' años']], 2);
   R.seccion(1, 'Interpretación del análisis', 'Niveles frente a los rangos de referencia para café que usted puede ajustar en Suelo y clima.');
   const K = [['pH', 'pH', ''], ['MO', 'Materia orgánica', '%'], ['P', 'Fósforo (P)', 'mg/kg'], ['K', 'Potasio (K)', 'cmol/kg'], ['Ca', 'Calcio (Ca)', 'cmol/kg'], ['Mg', 'Magnesio (Mg)', 'cmol/kg'], ['Al', 'Aluminio (Al)', 'cmol/kg'], ['S', 'Azufre (S)', 'mg/kg'], ['B', 'Boro (B)', 'mg/kg'], ['Zn', 'Zinc (Zn)', 'mg/kg'], ['Cu', 'Cobre (Cu)', 'mg/kg'], ['Fe', 'Hierro (Fe)', 'mg/kg'], ['Mn', 'Manganeso (Mn)', 'mg/kg'], ['CICE', 'CIC efectiva', 'cmol/kg']];
   const prev = an[1];
@@ -22067,7 +22244,7 @@ function blob32(dataURL) { const [cab, b64] = dataURL.split(','); const bin = at
 function contextoLote32(l) { if (!l) return 'Sin lote.'; const f = fincas.find(x => x.id === l.fincaId) || {}; const S = suelos.filter(s => s.loteId === l.id).sort((a, b) => a.fecha.localeCompare(b.fecha)).pop(); const C = climaVentana32(f.id, sumarDias(hoyLocal(), -30), hoyLocal()); const g = geomLote(l);
   const san = ['Broca', 'Roya'].map(t => { try { const c = campanas(l.id, t)[0]; return c ? t + ' ' + redondear(c.prom, 1) + ' % (' + c.fecha + ')' : null; } catch (e) { return null; } }).filter(Boolean);
   const lab = labores.filter(x => x.loteId === l.id).sort((a, b) => a.fecha.localeCompare(b.fecha)).slice(-6).map(x => x.fecha + ' ' + x.tipo + (x.insumo ? ' (' + x.insumo + ')' : ''));
-  return ['Finca: ' + (f.nombre || '') + ', ' + [f.municipio, f.departamento].filter(Boolean).join(', ') + ', Colombia. Altitud ' + (f.altitud || '?') + ' m.', 'Lote: ' + l.nombre + ', ' + n0(l.hectareas) + ' ha, variedad ' + nombreVariedad(l.variedadId) + ', sembrado ' + (l.fechaSiembra || '?') + (g ? ', ' + g.total + ' plantas a ' + g.ds + ' × ' + g.dp + ' m' : '') + '.',
+  return ['Finca: ' + (f.nombre || '') + ', ' + [f.municipio, f.departamento].filter(Boolean).join(', ') + ', Colombia. Altitud ' + (f.altitud || '?') + ' m.', 'Lote: ' + l.nombre + ', ' + n0(l.hectareas) + ' ha, variedad ' + (typeof variedadesTxt159 === 'function' ? variedadesTxt159(l) : nombreVariedad(l.variedadId)) + ', sembrado ' + (l.fechaSiembra || '?') + (g ? ', ' + g.total + ' plantas a ' + g.ds + ' × ' + g.dp + ' m' : '') + '.',
     S ? 'Último análisis de suelo (' + S.fecha + '): pH ' + S.pH + ', MO ' + S.MO + ' %, P ' + S.P + ', K ' + S.K + ', Ca ' + S.Ca + ', Mg ' + S.Mg + ', Al ' + S.Al + '.' : 'Sin análisis de suelo.', C ? 'Clima últimos 30 días: lluvia ' + Math.round(C.lluvia) + ' mm, temperatura media ' + redondear(C.tmed, 1) + ' °C, humedad ' + Math.round(C.hrMed || 0) + ' %.' : 'Sin datos de clima recientes.', san.length ? 'Últimos muestreos: ' + san.join('; ') + '.' : '', lab.length ? 'Labores recientes: ' + lab.join('; ') + '.' : '', 'Fecha de hoy: ' + hoyLocal() + '.'].filter(Boolean).join('\n'); }
 function promptDiag32(d) { const l = lotes.find(x => x.id === d.loteId); return `Eres un ingeniero agrónomo especialista en café arábica en Colombia (referencias: Cenicafé y Federación Nacional de Cafeteros). Analiza las fotos adjuntas de una planta de café y diagnostica el problema más probable: plaga, enfermedad, deficiencia o toxicidad nutricional, daño abiótico, o planta sana.
 
@@ -33276,7 +33453,7 @@ function pintarJ44() { const o = document.getElementById('j44'); if (!o || !J) r
 
   const s1 = sec44(1, 'Lugar y pase', 'Dónde y en qué pase de la cosecha se recogió.', `
     <div class="j44-g3"><label class="f">Fecha<input type="date" data-f="fecha" value="${esc(J.fecha)}" max="${hoyLocal()}" onchange="setJ44('fecha',this.value)"></label>${fincaSel}<div class="f"><span class="j44-l">Cosecha</span>${seg44([['Principal', 'Principal'], ['Secundaria', 'Mitaca']], J.tipo, "setJ44.bind(null,'tipo')")}</div></div>
-    <div class="j44-l">Lote</div><div class="j44-lotes">${L.map(l => { const u = l.id === (lt && lt.id) ? ud : ultimoDiaLote44(l.id); return `<button type="button" class="j44-lote ${l.id === J.loteId ? 'on' : ''}" onclick="elegirLote44('${l.id}')"><b>${esc(l.nombre)}</b><span>${esc(nombreVariedad(l.variedadId) || 'Sin variedad')}${n0(l.hectareas) ? ' · ' + num(n0(l.hectareas)) + ' ha' : ''}</span><small>${u ? 'Última: ' + fechaCorta(u.fecha) + ' · hace ' + u.dias + ' d' : 'Sin recolección previa'}</small></button>`; }).join('') || '<div class="hint">No hay lotes activos. Créelos en Predio.</div>'}</div>
+    <div class="j44-l">Lote</div><div class="j44-lotes">${L.map(l => { const u = l.id === (lt && lt.id) ? ud : ultimoDiaLote44(l.id); return `<button type="button" class="j44-lote ${l.id === J.loteId ? 'on' : ''}" onclick="elegirLote44('${l.id}')"><b>${esc(l.nombre)}</b><span>${esc((typeof variedadesTxt159 === 'function' ? variedadesTxt159(l) : nombreVariedad(l.variedadId)) || 'Sin variedad')}${n0(l.hectareas) ? ' · ' + num(n0(l.hectareas)) + ' ha' : ''}</span><small>${u ? 'Última: ' + fechaCorta(u.fecha) + ' · hace ' + u.dias + ' d' : 'Sin recolección previa'}</small></button>`; }).join('') || '<div class="hint">No hay lotes activos. Créelos en Predio.</div>'}</div>
     <div class="j44-l">Pase</div><div class="j44-pases">${PC.map(x => `<button type="button" class="j44-pase ${x.n === Number(J.pasada) ? 'on' : ''} ${x.estado === 'Cerrado' ? 'cerrado' : ''}" onclick="setJ44('pasada',${x.n})"><b>${esc(x.codigo)}</b><span>${x.p && x.p.clase ? esc(x.p.clase) + ' · ' : ''}${x.estado}</span><small>${x.dias} día${x.dias === 1 ? '' : 's'} · ${f44(x.kg, 0)} kg${x.ult ? ' · últ. ' + fechaCorta(x.ult) : ''}</small></button>`).join('')}
       <button type="button" class="j44-pase nuevo ${Number(J.pasada) === nuevo ? 'on' : ''}" onclick="setJ44('pasada',${nuevo})"><b>+ Pase ${nuevo}</b><span>Iniciar uno nuevo</span><small>${codCosecha(String(J.fecha).slice(0, 4), J.tipo)}-P${String(nuevo).padStart(2, '0')}</small></button></div>
     ${ud ? `<p class="j44-ctx">En ${esc(lt.nombre)} se recogió por última vez el ${fechaCorta(ud.fecha)} (hace ${ud.dias} días): ${f44(ud.kg)} kg con ${ud.n} persona${ud.n === 1 ? '' : 's'}${ud.kgh ? ', ' + f44(ud.kgh) + ' kg/h' : ''}.</p>` : ''}`);
@@ -38448,7 +38625,7 @@ function renderLiq109() {
     </div>
     <div class="card lq109-tabla"><div class="tscroll"><table class="dtable"><thead><tr><th>Persona</th><th class="num">Kg</th><th class="num">Recolección</th><th class="num">Otras labores</th><th class="num">Descuentos</th><th class="num">Bonificación</th><th class="num">Ya pagado</th><th class="num">Neto pendiente</th><th></th></tr></thead><tbody>
       ${L.map(x => { const t = trabajadores.find(y => y.id === x.tid) || {}; const desc = x.ant + x.des + x.cuotaMan + x.cuotaSug; return `<tr><td><b>${esc(t.nombre || '—')}</b><br><span class="mono lq109-cod">${esc(codPersona(t))}</span>${x.fam118 ? '<br><span class="pill fam118">Familiar · sin efectivo</span>' : ''}</td>
-        <td class="num">${x.kg ? num(redondear(x.kg, 1)) : '—'}</td><td class="num">${x.recol ? fmt(x.recol) : '—'}</td><td class="num">${x.otras ? fmt(x.otras) : '—'}${x.porLabor.length ? `<br><small class="lq109-sub">${esc(x.porLabor.slice(0, 2).map(o => o.tipo.split(' ')[0].toLowerCase()).join(', '))}${x.porLabor.length > 2 ? '…' : ''}</small>` : ''}</td>
+        <td class="num">${x.kg ? num(redondear(x.kg, 1)) : '—'}</td><td class="num">${x.recol ? fmt(x.recol) : '—'}${x.recol && x.kg ? '<small class="lq-kg159">' + num(redondear(x.kg, 1)) + ' kg × ' + fmt(Math.round(x.recol / x.kg)) + '</small>' : ''}</td><td class="num">${x.otras ? fmt(x.otras) : '—'}${x.porLabor.length ? `<br><small class="lq109-sub">${esc(x.porLabor.slice(0, 2).map(o => o.tipo.split(' ')[0].toLowerCase()).join(', '))}${x.porLabor.length > 2 ? '…' : ''}</small>` : ''}</td>
         <td class="num">${desc && x.bruto ? '−' + fmt(desc) : '—'}</td><td class="num">${x.bon && x.bruto ? '+' + fmt(x.bon) : '—'}</td><td class="num">${x.pagadoYa ? fmt(x.pagadoYa) : '—'}</td>
         <td class="num"><b>${x.bruto ? fmt(Math.max(0, x.neto)) : '—'}</b>${x.bruto && x.neto < -0.5 ? `<br><small class="lq109-alerta">anticipo mayor que lo ganado</small>` : ''}</td>
         <td class="actions"><button class="btn ${x.bruto ? 'primary' : 'ghost'} small" onclick="detalle109('${x.tid}')">${x.bruto ? (x.fam118 ? 'Registrar' : 'Liquidar') : 'Ver'}</button></td></tr>`; }).join('') || `<tr><td colspan="9"><div class="empty">Nadie tiene recolección ni labores en este corte.</div></td></tr>`}
@@ -45924,6 +46101,224 @@ function puertasCD155() { try { const ls = document.querySelector('#u117-ind .a1
 function filas155() { if (window.innerWidth < 761) return; document.querySelectorAll('.content .t42-kpis:not(.m68-k), .content .k19-grid').forEach(g => { const n = [...g.children].filter(c => c.offsetParent !== null || getComputedStyle(c).display !== 'none').length; if (n < 2) return; const W = g.clientWidth; if (!W) return;
   const min = g.classList.contains('k19-grid') ? 170 : 150; const cabe = Math.max(1, Math.floor((W + 10) / (min + 10))); const filas = Math.ceil(n / Math.min(n, cabe)); const cols = Math.ceil(n / filas); const v = 'repeat(' + cols + ', minmax(0, 1fr))'; if (g.style.getPropertyValue('grid-template-columns') !== v) g.style.setProperty('grid-template-columns', v, 'important'); }); }
 (function () { let t = 0; const go = () => { clearTimeout(t); t = setTimeout(filas155, 140); }; try { new MutationObserver(go).observe(document.getElementById('content') || document.body, { childList: true, subtree: true }); } catch (e) {} window.addEventListener('resize', go); go(); })();
+
+/* ================= v159 · Fechas y horas que no se borran ni se cambian =================
+   Omar (30 dic): «las fechas, las horas y las horas de descanso… se borra mucho, se troca mucho». Los campos nativos de fecha y hora
+   del celular aceptan dígitos sueltos, y la planilla se vuelve a dibujar con cada cambio, así que una hora a medio escribir quedaba
+   guardada a medias o con el día y el mes trocados. Aquí cada fecha y cada hora se escoge en una hoja propia, en español, con
+   atajos (Hoy, Ayer, 6:30 a. m.), y el valor solo se entrega al campo cuando se toca «Listo»: nunca queda un dato a medias.
+   Los descansos aceptan además cualquier cantidad de minutos. */
+const FH159 = { el: null, tipo: '', v: '', mes: null };
+const MES159 = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DIA159 = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+function ymd159(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function deYmd159(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : null; }
+function txtFecha159(s, largo) { const d = deYmd159(s); if (!d) return 'Escoger fecha'; const h = deYmd159(hoyLocal()); const dif = Math.round((h - d) / 864e5); const rel = dif === 0 ? 'Hoy' : dif === 1 ? 'Ayer' : dif === 2 ? 'Anteayer' : '';
+  const base = (largo ? DIA159[d.getDay()] + ' ' : DIA159[d.getDay()].slice(0, 3) + ' ') + d.getDate() + ' ' + (largo ? 'de ' + MES159[d.getMonth()] + ' de ' : MES159[d.getMonth()].slice(0, 3) + ' ') + d.getFullYear(); return rel && !largo ? rel + ' · ' + base : base; }
+function txtHora159(s) { const m = /^(\d{1,2}):(\d{2})/.exec(String(s || '')); if (!m) return 'Escoger hora'; let h = +m[1]; const ap = h < 12 ? 'a. m.' : 'p. m.'; const h12 = h % 12 === 0 ? 12 : h % 12; return h12 + ':' + m[2] + ' ' + ap; }
+const _valDesc159 = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+function etiquetar159(el) { const b = el._fh159; if (!b) return; const v = _valDesc159.get.call(el); b.querySelector('b').textContent = el.type === 'date' ? txtFecha159(v) : txtHora159(v); b.classList.toggle('vacio', !v); b.disabled = el.disabled; }
+function realzar159() { document.querySelectorAll('input[type="date"]:not([data-fh159]), input[type="time"]:not([data-fh159])').forEach(el => { if (el.closest('#fh159')) return; el.dataset.fh159 = '1';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'fh159-b ' + (el.type === 'date' ? 'fecha' : 'hora'); b.innerHTML = `<i aria-hidden="true">${el.type === 'date' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'}</i><b></b>`; b.setAttribute('aria-label', (el.type === 'date' ? 'Fecha' : 'Hora') + ': escoger');
+    b.addEventListener('click', e => { e.preventDefault(); abrirFH159(el); }); el.insertAdjacentElement('afterend', b); el.classList.add('fh159-oculto'); el._fh159 = b;
+    try { Object.defineProperty(el, 'value', { configurable: true, get() { return _valDesc159.get.call(this); }, set(v) { _valDesc159.set.call(this, v); etiquetar159(this); } }); } catch (e) {}
+    etiquetar159(el); }); document.querySelectorAll('input[data-fh159]').forEach(el => { if (el._fh159 && el._fh159.disabled !== el.disabled) etiquetar159(el); }); }
+function abrirFH159(el) { FH159.el = el; FH159.tipo = el.type; FH159.v = _valDesc159.get.call(el) || (el.type === 'date' ? hoyLocal() : '06:30'); const d = deYmd159(FH159.v) || new Date(); FH159.mes = new Date(d.getFullYear(), d.getMonth(), 1, 12); pintarFH159(); }
+function cerrarFH159() { const o = document.getElementById('fh159'); if (o) o.remove(); FH159.el = null; }
+function listoFH159() { const el = FH159.el; if (!el) return cerrarFH159(); const v = FH159.v; cerrarFH159(); if (_valDesc159.get.call(el) === v) return; _valDesc159.set.call(el, v); etiquetar159(el); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
+function quitarFH159() { FH159.v = ''; listoFH159(); }
+function pintarFH159() { let o = document.getElementById('fh159'); if (!o) { o = document.createElement('div'); o.id = 'fh159'; o.className = 'fh159'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.addEventListener('click', e => { if (e.target === o) cerrarFH159(); }); document.body.appendChild(o); }
+  const el = FH159.el; const lbl = (el.closest('label') && (el.closest('label').firstChild || {}).textContent || '').trim() || (el.type === 'date' ? 'Fecha' : 'Hora'); const puedeQuitar = !el.required && !el.closest('.j44') ;
+  o.innerHTML = `<div class="fh-s"><div class="fh-asa"></div><header><small>${esc(lbl.slice(0, 40))}</small><h3>${FH159.tipo === 'date' ? esc(txtFecha159(FH159.v, true)) : esc(txtHora159(FH159.v))}</h3></header>${FH159.tipo === 'date' ? cal159(el) : reloj159()}
+    <footer>${puedeQuitar && _valDesc159.get.call(el) ? '<button type="button" class="fh-q" onclick="quitarFH159()">Quitar</button>' : '<span></span>'}<button type="button" class="fh-c" onclick="cerrarFH159()">Cancelar</button><button type="button" class="fh-ok" onclick="listoFH159()">Listo</button></footer></div>`; }
+function cal159(el) { const h = deYmd159(hoyLocal()); const min = el.min || '', max = el.max || ''; const ok = s => (!min || s >= min) && (!max || s <= max); const M = FH159.mes; const ini = new Date(M.getFullYear(), M.getMonth(), 1, 12); const off = (ini.getDay() + 6) % 7; const dias = new Date(M.getFullYear(), M.getMonth() + 1, 0).getDate();
+  const atajo = (t, n) => { const d = new Date(h); d.setDate(d.getDate() - n); const s = ymd159(d); return ok(s) ? `<button type="button" class="${FH159.v === s ? 'on' : ''}" onclick="FH159.v='${s}';FH159.mes=new Date(${d.getFullYear()},${d.getMonth()},1,12);pintarFH159()">${t}</button>` : ''; };
+  let cel = ''; for (let i = 0; i < off; i++) cel += '<span></span>'; for (let k = 1; k <= dias; k++) { const s = ymd159(new Date(M.getFullYear(), M.getMonth(), k, 12)); cel += `<button type="button" class="${s === FH159.v ? 'on' : ''} ${s === ymd159(h) ? 'hoy' : ''}" ${ok(s) ? `onclick="FH159.v='${s}';pintarFH159()"` : 'disabled'}>${k}</button>`; }
+  return `<div class="fh-at">${atajo('Hoy', 0)}${atajo('Ayer', 1)}${atajo('Anteayer', 2)}${atajo('Hace una semana', 7)}</div>
+    <div class="fh-mes"><button type="button" aria-label="Mes anterior" onclick="FH159.mes=new Date(FH159.mes.getFullYear(),FH159.mes.getMonth()-1,1,12);pintarFH159()">‹</button><b>${MES159[M.getMonth()]} ${M.getFullYear()}</b><button type="button" aria-label="Mes siguiente" onclick="FH159.mes=new Date(FH159.mes.getFullYear(),FH159.mes.getMonth()+1,1,12);pintarFH159()">›</button></div>
+    <div class="fh-sem">${['lu', 'ma', 'mi', 'ju', 'vi', 'sá', 'do'].map(x => `<span>${x}</span>`).join('')}</div><div class="fh-cal">${cel}</div>`; }
+function reloj159() { const m = /^(\d{1,2}):(\d{2})/.exec(FH159.v) || [0, 6, 30]; const H = +m[1], Mi = +m[2]; const set = (h, mi) => `FH159.v='${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}';pintarFH159()`;
+  const tH = h => (h % 12 === 0 ? 12 : h % 12); const horas = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4];
+  const ahora = new Date(); const comunes = [['6:00', 6, 0], ['6:30', 6, 30], ['7:00', 7, 0], ['12:00', 12, 0], ['13:00', 13, 0], ['15:00', 15, 0], ['16:00', 16, 0]];
+  return `<div class="fh-at">${comunes.map(([t, h, mi]) => `<button type="button" class="${H === h && Mi === mi ? 'on' : ''}" onclick="${set(h, mi)}">${txtHora159(String(h).padStart(2, '0') + ':' + String(mi).padStart(2, '0')).replace(':00 ', ' ')}</button>`).join('')}<button type="button" onclick="${set(ahora.getHours(), Math.floor(ahora.getMinutes() / 5) * 5)}">Ahora</button></div>
+    <div class="fh-rel"><div><small>Hora</small><div class="fh-hs">${horas.map(h => `<button type="button" class="${h === H ? 'on' : ''}" onclick="${set(h, Mi)}">${tH(h)}<i>${h < 12 ? 'a. m.' : 'p. m.'}</i></button>`).join('')}</div></div>
+      <div><small>Minutos</small><div class="fh-ms">${[0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(mi => `<button type="button" class="${mi === Mi ? 'on' : ''}" onclick="${set(H, mi)}">:${String(mi).padStart(2, '0')}</button>`).join('')}</div>
+        <div class="fh-aj"><button type="button" onclick="${set((H + 23) % 24, Mi)}">− 1 h</button><button type="button" onclick="${set(Mi === 0 ? (H + 23) % 24 : H, Mi === 0 ? 59 : Mi - 1)}">− 1 min</button><button type="button" onclick="${set(Mi === 59 ? (H + 1) % 24 : H, Mi === 59 ? 0 : Mi + 1)}">+ 1 min</button><button type="button" onclick="${set((H + 1) % 24, Mi)}">+ 1 h</button></div></div></div>`; }
+/* Descansos: además de 0, 30, 45, 60 y 90 minutos, cualquier cantidad */
+function pausaOtra159() { const v0 = n0(J && J.pausa); let o = document.getElementById('fh159'); if (o) o.remove(); o = document.createElement('div'); o.id = 'fh159'; o.className = 'fh159'; o.addEventListener('click', e => { if (e.target === o) cerrarFH159(); }); document.body.appendChild(o); FH159.p = v0;
+  const pinta = () => { o.innerHTML = `<div class="fh-s"><div class="fh-asa"></div><header><small>Pausas de la jornada (almuerzo y descansos)</small><h3>${FH159.p} min</h3></header><div class="fh-at">${[10, 15, 20, 30, 40, 45, 50, 60, 75, 90, 105, 120].map(m => `<button type="button" class="${FH159.p === m ? 'on' : ''}" onclick="FH159.p=${m};FH159.pp()">${m} min</button>`).join('')}</div>
+    <div class="fh-aj"><button type="button" onclick="FH159.p=Math.max(0,FH159.p-5);FH159.pp()">− 5 min</button><button type="button" onclick="FH159.p=Math.max(0,FH159.p-1);FH159.pp()">− 1</button><button type="button" onclick="FH159.p=Math.min(300,FH159.p+1);FH159.pp()">+ 1</button><button type="button" onclick="FH159.p=Math.min(300,FH159.p+5);FH159.pp()">+ 5 min</button></div>
+    <footer><span></span><button type="button" class="fh-c" onclick="cerrarFH159()">Cancelar</button><button type="button" class="fh-ok" onclick="const v=FH159.p;cerrarFH159();setJ44('pausa',v)">Listo</button></footer></div>`; }; FH159.pp = pinta; pinta(); }
+function pausas159() { try { document.querySelectorAll('.j44-l').forEach(l => { if (!/Pausas/.test(l.textContent)) return; const f = l.parentElement; if (!f || f.querySelector('.fh159-otra')) return; const v = n0(J && J.pausa); const fijo = [0, 30, 45, 60, 90].includes(v);
+    const seg = l.nextElementSibling; (seg || f).insertAdjacentHTML(seg ? 'beforeend' : 'beforeend', `<button type="button" class="fh159-otra ${fijo ? '' : 'on'}" onclick="pausaOtra159()">${fijo ? 'Otra' : v + ' min'}</button>`); }); } catch (e) {} }
+(function () { try { const _o = openModal; openModal = function () { const r = _o.apply(this, arguments); try { realzar159(); } catch (e) {} return r; }; } catch (e) {}
+  let t = 0; const go = () => { clearTimeout(t); t = setTimeout(() => { realzar159(); pausas159(); }, 60); }; try { new MutationObserver(go).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] }); } catch (e) {} go();
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('fh159')) { e.stopPropagation(); cerrarFH159(); } }, true); })();
+
+/* ================= v159 · Un lote con dos variedades =================
+   Omar (30 dic): «los lotes pueden tener 2 variedades en un solo lote». El lote sigue con su variedad principal (la que ya usan
+   la cosecha, las pesadas y los informes) y además guarda la segunda con la parte del lote que ocupa y cómo están repartidas. */
+function variedadesLote159(l) { if (!l) return []; const V = Array.isArray(l.variedades159) && l.variedades159.length ? l.variedades159 : (l.variedadId ? [{ variedadId: l.variedadId, pct: 100 }] : []); return V.filter(v => v && v.variedadId); }
+function variedadesTxt159(l) { const V = variedadesLote159(l); if (!V.length) return ''; if (V.length === 1) return nombreVariedad(V[0].variedadId); return V.map(v => nombreVariedad(v.variedadId) + ' ' + num(Math.round(n0(v.pct))) + ' %').join(' · '); }
+try { variedad152 = function (l) { try { return variedadesTxt159(l); } catch (e) { return ''; } }; } catch (e) {}
+(function () { try { const _e = editarEntidad; editarEntidad = function (tipo, id) { const r = _e.apply(this, arguments); if (tipo !== 'lote') return r; try { const l = lotes.find(x => x.id === id); const sel = document.getElementById('ed-variedadId'); if (!l || !sel || document.getElementById('ed-var2')) return r; const V = variedadesLote159(l); const v2 = V[1] || null;
+      const lab = sel.closest('label'); lab.insertAdjacentHTML('afterend', `<div class="f v159" id="ed-v159"><span>Segunda variedad del lote (opcional)</span><select id="ed-var2" onchange="v159Ver()"><option value="">Solo una variedad</option>${variedades.map(v => `<option value="${v.id}" ${v2 && v2.variedadId === v.id ? 'selected' : ''}>${esc(v.nombre)}</option>`).join('')}</select>
+        <div id="ed-v159b" ${v2 ? '' : 'hidden'}><label>Parte del lote con la segunda variedad <b id="ed-v159p">${num(v2 ? Math.round(n0(v2.pct)) : 30)} %</b><input id="ed-var2p" type="range" min="5" max="95" step="5" value="${v2 ? Math.round(n0(v2.pct)) : 30}" oninput="document.getElementById('ed-v159p').textContent=this.value+' %'"></label>
+        <label>Cómo están repartidas<select id="ed-var2r">${['Por surcos', 'Por zonas del lote', 'Mezcladas en el mismo surco'].map(t => `<option ${l.reparto159 === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div></div>`); } catch (e) {} return r; }; } catch (e) {}
+  try { const _g = guardarEdicion; guardarEdicion = function (tipo, id) { let pend = null; if (tipo === 'lote') { const s2 = document.getElementById('ed-var2'); const s1 = document.getElementById('ed-variedadId'); if (s2) pend = { v1: s1 ? s1.value : '', v2: s2.value, p: n0((document.getElementById('ed-var2p') || {}).value) || 30, r: (document.getElementById('ed-var2r') || {}).value || '' }; }
+      const r = _g.apply(this, arguments); if (pend) { const l = lotes.find(x => x.id === id); if (l) { const antes = variedadesTxt159(l); if (pend.v2 && pend.v2 !== pend.v1 && pend.v1) { l.variedades159 = [{ variedadId: pend.v1, pct: 100 - pend.p }, { variedadId: pend.v2, pct: pend.p }]; l.reparto159 = pend.r; } else { delete l.variedades159; delete l.reparto159; }
+        const desp = variedadesTxt159(l); if (antes !== desp) { try { registrarCambio('lote', l.id, l.nombre, 'Variedades', (antes || 'sin variedad') + ' → ' + (desp || 'sin variedad')); } catch (e) {} } guardarEstado(); try { renderTodo(); } catch (e) {} } } return r; }; } catch (e) {} })();
+function v159Ver() { const s = document.getElementById('ed-var2'); const b = document.getElementById('ed-v159b'); if (s && b) b.hidden = !s.value; }
+/* En el análisis de zoqueo o renovación, el lote se mide con la mezcla real: producción y prima ponderadas, y la roya solo en la parte susceptible */
+(function () { try { const _e = estado155; estado155 = function (loteId) { const st = _e.apply(this, arguments); if (!st) return st; const V = variedadesLote159(st.l); if (V.length < 2) return st; const P = V.map(v => ({ V: varDe155(nombreVariedad(v.variedadId)), p: n0(v.pct) / 100 })); const sp = P.reduce((s, x) => s + x.p, 0) || 1;
+    st.V = { n: variedadesTxt159(st.l), res: P.every(x => x.V.res), sus: P.filter(x => !x.V.res).reduce((s, x) => s + x.p, 0) / sp, f: P.reduce((s, x) => s + x.V.f * x.p, 0) / sp, prima: P.reduce((s, x) => s + x.V.prima * x.p, 0) / sp, porte: P[0].V.porte, taza: P[0].V.taza, d: 'Mezcla de ' + variedadesTxt159(st.l) }; st.vari = st.V.n; return st; }; } catch (e) {} })();
+
+/* ================= v159 · Planilla de labores, al nivel de la de cosecha =================
+   Omar (30 dic): «la de labores está demasiado simple y básica que ni siquiera se puede cargar al lote la labor realizada… tiene
+   que mejorarla sustancial y significativamente para hacerla robusta y profesional», con la hora inicial y final de cada persona y
+   las pausas (almuerzo, media mañana u otra) marcadas, para medir las horas exactas trabajadas; y varias personas el mismo día.
+   La planilla guarda una labor por persona (con su lote, su horario, sus pausas, sus horas y su pago), que es lo que ya lee la
+   liquidación de cada trabajador y los costos del lote; los insumos quedan en una labor aparte del mismo día y del mismo lote. */
+const PL159_BORR = 'so-planilla-labor159';
+let PL = null;
+const PAUSAS159 = [['Media mañana', '09:00', '09:15'], ['Almuerzo', '12:00', '13:00'], ['Media tarde', '15:00', '15:15']];
+function mins159(h) { const m = /^(\d{1,2}):(\d{2})/.exec(String(h || '')); return m ? +m[1] * 60 + +m[2] : null; }
+function hm159(m) { m = Math.max(0, Math.round(m)); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+function durTxt159(min) { if (min == null || !isFinite(min)) return '—'; min = Math.round(min); const h = Math.floor(min / 60), m = min % 60; return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min'; }
+function ahora159() { const d = new Date(); return hm159(d.getHours() * 60 + d.getMinutes()); }
+/* Minutos de pausa dentro del horario de una persona: solo cuenta la parte de cada pausa que cae entre su entrada y su salida */
+function pausaDentro159(pausas, ini, fin) { const a = mins159(ini), b = mins159(fin); if (a == null || b == null || b <= a) return 0; return (pausas || []).reduce((s, p) => { const x = mins159(p.ini), y = mins159(p.fin); if (x == null || y == null || y <= x) return s + (p.min ? n0(p.min) : 0); return s + Math.max(0, Math.min(b, y) - Math.max(a, x)); }, 0); }
+function horasPers159(P, p) { const ini = p.ent || P.hIni, fin = p.sal || P.hFin; const a = mins159(ini), b = mins159(fin); if (a == null || b == null || b <= a) return null; return (b - a - pausaDentro159(P.pausas, ini, fin)) / 60; }
+function cfgL159() { const c = cfgCosecha(); return { valorJornal: n0(c.valorJornal) || 65000, horasJornal: n0(c.horasJornal) || 8 }; }
+function nuevaPL159(o) { const c = cfgL159(); const lt = lotesActivos()[0]; return Object.assign({ fecha: hoyLocal(), loteId: lt ? lt.id : '', tipo: (o && o.tipo) || TIPOS_LABOR[0], forma: 'jornal', unidad: 'árbol', valorJornal: c.valorJornal, valorUnit: 0, hIni: '06:30', hFin: '15:00', pausas: PAUSAS159.slice(1, 2).map(([t, a, b]) => ({ id: uid('pz'), t, ini: a, fin: b })), personas: [], insumos: [], carencia: '', nota: '', resp: '', filtro: '', enCurso: null }, o || {}); }
+function guardarBorr159() { try { if (PL) localStorage.setItem(PL159_BORR, JSON.stringify(PL)); } catch (e) {} }
+function leerBorr159() { try { const b = JSON.parse(localStorage.getItem(PL159_BORR) || 'null'); return b && b.personas ? b : null; } catch (e) { return null; } }
+function abrirPlanillaLabor159(o) { try { cerrar117(); closeModal(); } catch (e) {} const b = !(o && o.limpio) ? leerBorr159() : null; PL = b || nuevaPL159(o && !o.limpio ? o : null); if (o && o.tipo && !b) PL.tipo = o.tipo; if (o && o.persona && !b) agregarPL159(o.persona, true);
+  let w = document.getElementById('pl159'); if (!w) { w = document.createElement('div'); w.id = 'pl159'; w.className = 'pl159'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); document.body.appendChild(w); } document.documentElement.classList.add('rz155-on'); pintarPL159();
+  if (b) toast('Se recuperó la planilla de labores sin guardar del ' + fechaCorta(b.fecha) + ' (' + b.personas.length + ' personas).', '', { label: 'Empezar de cero', fn: () => { try { localStorage.removeItem(PL159_BORR); } catch (e) {} abrirPlanillaLabor159({ limpio: true }); } }); }
+function cerrarPL159() { const w = document.getElementById('pl159'); if (w) w.remove(); if (!document.getElementById('rz155') && !document.getElementById('ed155') && !document.getElementById('cd155')) document.documentElement.classList.remove('rz155-on'); }
+function setPL159(k, v, sin) { PL[k] = v; guardarBorr159(); if (!sin) pintarPL159(); else totPL159(); }
+function agregarPL159(pid, sin) { if (PL.personas.some(p => p.pid === pid)) return; const x = personasCosecha().find(y => y.pid === pid); if (!x) return; PL.personas.push({ id: uid('pp'), pid, nombre: x.nombre, fotoId: x.t && x.t.fotoId, ent: null, sal: null, cant: PL.forma === 'contrato' ? 0 : 1, obs: '' }); if (!sin) { guardarBorr159(); pintarPL159(); } }
+function quitarPL159(id) { PL.personas = PL.personas.filter(p => p.id !== id); guardarBorr159(); pintarPL159(); }
+function persPL159(id) { return PL.personas.find(p => p.id === id); }
+function costoPers159(p) { const h = horasPers159(PL, p); const c = cfgL159(); if (PL.forma === 'contrato') return { h, cant: n0(p.cant), unidad: PL.unidad, vu: n0(PL.valorUnit), costo: Math.round(n0(p.cant) * n0(PL.valorUnit)) };
+  if (PL.forma === 'horas') { const vh = n0(PL.valorJornal) / c.horasJornal; return { h, cant: h != null ? redondear(h / c.horasJornal, 3) : 0, unidad: 'jornal', vu: n0(PL.valorJornal), vh, costo: Math.round((h || 0) * vh) }; }
+  return { h, cant: n0(p.cant), unidad: 'jornal', vu: n0(PL.valorJornal), costo: Math.round(n0(p.cant) * n0(PL.valorJornal)) }; }
+function totalesPL159() { const T = PL.personas.map(p => ({ p, c: costoPers159(p) })); const mo = T.reduce((s, x) => s + x.c.costo, 0); const hs = T.reduce((s, x) => s + (x.c.h || 0), 0); const ins = PL.insumos.reduce((s, i) => s + n0(i.costo), 0); const lt = lotes.find(l => l.id === PL.loteId); const ha = n0(lt && lt.hectareas) || 0; return { T, mo, hs, ins, total: mo + ins, ha, porHa: ha ? (mo + ins) / ha : null, lt }; }
+function alertasPL159() { const A = []; if (!PL.tipo) A.push('Falta la labor'); if (!PL.fecha) A.push('Falta la fecha'); if (!PL.personas.length && !PL.insumos.length) A.push('Agregue al menos una persona o un insumo');
+  if (mins159(PL.hFin) != null && mins159(PL.hIni) != null && mins159(PL.hFin) <= mins159(PL.hIni)) A.push('La hora final va antes de la inicial'); PL.personas.forEach(p => { const h = horasPers159(PL, p); if (h == null) A.push(p.nombre + ': revise su horario'); if (PL.forma === 'contrato' && !(n0(p.cant) > 0)) A.push(p.nombre + ': escriba cuántas unidades hizo'); });
+  if (PL.forma === 'contrato' && !(n0(PL.valorUnit) > 0) && PL.personas.length) A.push('Falta el valor por ' + PL.unidad); return A; }
+function lineaPL159() { const L0 = 300, L1 = 1140, W = L1 - L0; const x = m => Math.max(0, Math.min(100, (m - L0) / W * 100)); const a = mins159(PL.hIni), b = mins159(PL.hFin); const ok = a != null && b != null && b > a;
+  return `<div class="pl-tl"><div class="pl-tlr">${[6, 9, 12, 15, 18].map(h => `<i style="left:${x(h * 60)}%"><span>${h > 12 ? h - 12 : h}${h < 12 ? ' a. m.' : ' p. m.'}</span></i>`).join('')}${ok ? `<b class="pl-tlj" style="left:${x(a)}%;width:${x(b) - x(a)}%"></b>` : ''}${(PL.pausas || []).map(p => { const s = mins159(p.ini), e = mins159(p.fin); return s != null && e != null && e > s ? `<b class="pl-tlp" style="left:${x(s)}%;width:${Math.max(.8, x(e) - x(s))}%" title="${esc(p.t)}"></b>` : ''; }).join('')}${PL.enCurso ? `<em class="pl-now" style="left:${x(mins159(ahora159()))}%"></em>` : ''}</div></div>`; }
+function pintarPL159() { const w = document.getElementById('pl159'); if (!w || !PL) return; const sc = w.querySelector('.pl-b') ? w.querySelector('.pl-b').scrollTop : 0; const c = cfgL159(); const ls = lotesActivos(); const tipos = [...new Set((typeof tiposPlan === 'function' ? tiposPlan().filter(t => grupoDe(t) !== 'cosecha') : []).concat(TIPOS_LABOR))];
+  const T = totalesPL159(); const ya = new Set(PL.personas.map(p => p.pid)); const filtro = normalizar(PL.filtro || ''); const disp = personasCosecha().filter(x => !ya.has(x.pid) && (!filtro || normalizar(x.nombre).includes(filtro)));
+  const a = mins159(PL.hIni), b = mins159(PL.hFin); const span = a != null && b != null && b > a ? b - a : null; const pz = span != null ? pausaDentro159(PL.pausas, PL.hIni, PL.hFin) : 0; const A = alertasPL159(); const lt = T.lt;
+  const fila = p => { const k = costoPers159(p); const propio = !!(p.ent || p.sal); return `<article class="pl-p"><header>${typeof avatar32 === 'function' ? avatar32({ nombre: p.nombre, fotoId: p.fotoId }) : ''}<b>${esc(p.nombre)}</b><button type="button" class="pl-x" onclick="quitarPL159('${p.id}')" aria-label="Quitar a ${esc(p.nombre)}">×</button></header>
+      <div class="pl-ph"><button type="button" class="link" onclick="const p=persPL159('${p.id}');if(p.ent||p.sal){p.ent=null;p.sal=null}else{p.ent=PL.hIni;p.sal=PL.hFin}guardarBorr159();pintarPL159()">${propio ? 'Horario propio' : 'Horario de la cuadrilla'}</button>${propio ? `<label>Entró<input type="time" value="${esc(p.ent || '')}" onchange="persPL159('${p.id}').ent=this.value;guardarBorr159();pintarPL159()"></label><label>Salió<input type="time" value="${esc(p.sal || '')}" onchange="persPL159('${p.id}').sal=this.value;guardarBorr159();pintarPL159()"></label>` : `<span>${esc(txtHora159(PL.hIni))} a ${esc(txtHora159(PL.hFin))}</span>`}</div>
+      <div class="pl-pk"><div><small>Horas trabajadas</small><b>${k.h != null ? durTxt159(k.h * 60) : '—'}</b></div>${PL.forma === 'jornal' ? `<div><small>Jornales</small><span class="pl-seg">${[0.5, 1, 1.5, 2].map(v => `<button type="button" class="${n0(p.cant) === v ? 'on' : ''}" onclick="persPL159('${p.id}').cant=${v};guardarBorr159();pintarPL159()">${num(v)}</button>`).join('')}</span></div>` : PL.forma === 'contrato' ? `<div><small>${esc(PL.unidad)}s hechos</small><input type="text" inputmode="decimal" value="${p.cant || ''}" placeholder="0" oninput="persPL159('${p.id}').cant=n0(this.value.replace(',','.'));guardarBorr159();totPL159()"></div>` : `<div><small>Equivale a</small><b>${num(redondear(k.cant, 2))} jornal</b></div>`}<div><small>Pago</small><b class="pl-pago" data-pl="${p.id}">${fmt(k.costo)}</b></div></div>
+      <input class="pl-obs" placeholder="Nota sobre ${esc(p.nombre)} (opcional)" value="${esc(p.obs || '')}" oninput="persPL159('${p.id}').obs=this.value;guardarBorr159()"></article>`; };
+  w.innerHTML = `<div class="pl-w"><header class="pl-h"><button type="button" class="pl-cl" onclick="cerrarPL159()" aria-label="Cerrar">×</button><div><small>Labores · planilla del día</small><h2>${esc(PL.tipo)}</h2><span>${esc(lt ? corto152(lt) : 'General')} · ${esc(txtFecha159(PL.fecha))} · ${PL.personas.length} ${PL.personas.length === 1 ? 'persona' : 'personas'}</span></div><button type="button" class="pl-desc" onclick="if(confirm('¿Descartar esta planilla?')){try{localStorage.removeItem(PL159_BORR)}catch(e){};cerrarPL159()}">Descartar</button></header>
+    <div class="pl-b">
+      <section class="pl-s"><h3><i>01</i>Qué y dónde<small>La labor, el lote al que se carga y la fecha.</small></h3>
+        <div class="pl-f2"><label class="f">Fecha<input type="date" value="${esc(PL.fecha)}" max="${hoyLocal()}" onchange="setPL159('fecha',this.value)"></label><label class="f">Responsable<select onchange="setPL159('resp',this.value,true)"><option value="">Sin indicar</option>${personasCosecha().map(x => `<option ${PL.resp === x.nombre ? 'selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select></label></div>
+        <small class="pl-l">Labor</small><div class="pl-chips">${tiposVis159(tipos).map(t => `<button type="button" class="${PL.tipo === t ? 'on' : ''}" onclick="setPL159('tipo','${esc(t).replace(/'/g, "\\'")}')">${esc(t)}</button>`).join('')}${tipos.length > 8 ? `<button type="button" class="pl-mas" onclick="PL.verTodas=!PL.verTodas;pintarPL159()">${PL.verTodas ? 'Ver menos' : 'Ver todas (' + tipos.length + ')'}</button>` : ''}</div>
+        <small class="pl-l">Lote al que se carga</small><div class="pl-lotes">${ls.map(l => `<button type="button" class="${PL.loteId === l.id ? 'on' : ''}" onclick="setPL159('loteId','${l.id}')"><b>${esc(corto152(l))}</b><span>${esc(variedadesTxt159(l) || '')}${n0(l.hectareas) ? ' · ' + nf145(n0(l.hectareas), 2) + ' ha' : ''}</span></button>`).join('')}<button type="button" class="${!PL.loteId ? 'on' : ''}" onclick="setPL159('loteId','')"><b>General</b><span>de toda la finca</span></button></div></section>
+      <section class="pl-s"><h3><i>02</i>Horario y pausas<small>La cuadrilla entra y sale a la misma hora; si alguien no, se ajusta en su fila. Cada pausa marcada se descuenta de las horas.</small></h3>
+        <div class="pl-vivo">${PL.enCurso ? `<span class="pl-dot"></span><b>Jornada en curso</b><span>desde las ${esc(txtHora159(PL.hIni))}</span>${PL.enCurso.pausa ? `<button type="button" class="btn primary small" onclick="finPausaPL159()">Terminar la pausa</button>` : `<button type="button" class="btn ghost small" onclick="pausaYaPL159()">Pausa ahora</button>`}<button type="button" class="btn primary small" onclick="terminarPL159()">Terminar ahora</button>` : `<button type="button" class="btn primary small" onclick="empezarPL159()">Empezar la jornada ahora</button><span>o escriba las horas</span>`}</div>
+        <div class="pl-f2"><label class="f">Hora inicial<input type="time" value="${esc(PL.hIni)}" onchange="setPL159('hIni',this.value)"></label><label class="f">Hora final<input type="time" value="${esc(PL.hFin)}" onchange="setPL159('hFin',this.value)"></label></div>
+        ${lineaPL159()}
+        <div class="pl-pz">${(PL.pausas || []).map(p => `<div class="pl-pzi"><select onchange="pausaPL159('${p.id}','t',this.value)">${['Media mañana', 'Almuerzo', 'Media tarde', 'Hidratación', 'Lluvia', 'Otra'].map(t => `<option ${p.t === t ? 'selected' : ''}>${t}</option>`).join('')}</select><input type="time" value="${esc(p.ini || '')}" onchange="pausaPL159('${p.id}','ini',this.value)"><span>a</span><input type="time" value="${esc(p.fin || '')}" onchange="pausaPL159('${p.id}','fin',this.value)"><b>${durTxt159(Math.max(0, (mins159(p.fin) || 0) - (mins159(p.ini) || 0)))}</b><button type="button" class="pl-x" onclick="PL.pausas=PL.pausas.filter(x=>x.id!=='${p.id}');guardarBorr159();pintarPL159()" aria-label="Quitar la pausa">×</button></div>`).join('')}
+          <div class="pl-chips">${PAUSAS159.filter(([t]) => !PL.pausas.some(p => p.t === t)).map(([t, a2, b2]) => `<button type="button" onclick="PL.pausas.push({id:uid('pz'),t:'${t}',ini:'${a2}',fin:'${b2}'});guardarBorr159();pintarPL159()">+ ${t}</button>`).join('')}<button type="button" onclick="PL.pausas.push({id:uid('pz'),t:'Otra',ini:'10:00',fin:'10:15'});guardarBorr159();pintarPL159()">+ Otra pausa</button></div></div>
+        <div class="pl-dl"><div><small>Jornada</small><b>${durTxt159(span)}</b></div><div><small>Pausas</small><b>${durTxt159(pz)}</b></div><div><small>Trabajo efectivo</small><b>${span != null ? durTxt159(span - pz) : '—'}</b></div><div><small>Un jornal</small><b>${num(c.horasJornal)} h</b></div></div></section>
+      <section class="pl-s"><h3><i>03</i>Cómo se paga<small>Entra a la liquidación de cada persona y a los costos del lote.</small></h3>
+        <div class="pl-seg pl-seg-l">${[['jornal', 'Por jornal'], ['horas', 'Por horas trabajadas'], ['contrato', 'Por contrato']].map(([k, t]) => `<button type="button" class="${PL.forma === k ? 'on' : ''}" onclick="PL.forma='${k}';PL.personas.forEach(p=>p.cant='${k}'==='contrato'?0:1);guardarBorr159();pintarPL159()">${t}</button>`).join('')}</div>
+        <div class="pl-f2">${PL.forma === 'contrato' ? `<label class="f">Unidad<select onchange="setPL159('unidad',this.value)">${UNIDADES109.filter(u => u !== 'jornal').map(u => `<option ${PL.unidad === u ? 'selected' : ''}>${u}</option>`).join('')}</select></label><label class="f">Valor por ${esc(PL.unidad)} ($)<input type="text" inputmode="numeric" value="${PL.valorUnit || ''}" oninput="PL.valorUnit=n0(this.value.replace(/\\D/g,''));guardarBorr159();totPL159()"></label>` : `<label class="f">Valor del jornal ($)<input type="text" inputmode="numeric" value="${PL.valorJornal || ''}" oninput="PL.valorJornal=n0(this.value.replace(/\\D/g,''));guardarBorr159();totPL159()"></label><div class="f pl-ref"><small>${PL.forma === 'horas' ? 'Valor de la hora' : 'Jornal de la finca'}</small><b>${PL.forma === 'horas' ? fmt(n0(PL.valorJornal) / c.horasJornal) : fmt(c.valorJornal)}</b><span>${PL.forma === 'horas' ? 'jornal ÷ ' + num(c.horasJornal) + ' h' : 'en Parámetros de cosecha'}</span></div>`}</div></section>
+      <section class="pl-s"><h3><i>04</i>Cuadrilla<small>${PL.personas.length} ${PL.personas.length === 1 ? 'persona' : 'personas'} · toque para agregar; puede agregar varias de una vez.</small></h3>
+        <div class="pl-ps">${PL.personas.map(fila).join('')}</div>
+        <div class="pl-pick"><input type="search" placeholder="Buscar persona" value="${esc(PL.filtro || '')}" oninput="PL.filtro=this.value;pintarPL159()"><button type="button" class="btn ghost small" onclick="disp159().forEach(x=>agregarPL159(x.pid,true));guardarBorr159();pintarPL159()" ${disp.length ? '' : 'disabled'}>Agregar a todos (${disp.length})</button><button type="button" class="btn ghost small" onclick="personaNueva159('pl')">+ Persona nueva</button></div>
+        <div class="pl-people">${disp.map(x => `<button type="button" onclick="agregarPL159('${x.pid}')">${typeof avatar32 === 'function' ? avatar32({ nombre: x.nombre, fotoId: x.t && x.t.fotoId }) : ''}<span>${esc(x.nombre)}</span>${x.nomina ? '<em>Nómina</em>' : ''}</button>`).join('') || '<span class="hint">Ya están todos en la cuadrilla.</span>'}</div></section>
+      <section class="pl-s"><h3><i>05</i>Insumos y notas<small>Lo que se aplicó, cuánto costó y la carencia, si la tiene.</small></h3>
+        ${PL.insumos.map((i, k) => `<div class="pl-ins"><input placeholder="Producto" value="${esc(i.nombre || '')}" oninput="PL.insumos[${k}].nombre=this.value;guardarBorr159()"><input placeholder="Cantidad, ej. 2 L" value="${esc(i.cantidad || '')}" oninput="PL.insumos[${k}].cantidad=this.value;guardarBorr159()"><input inputmode="numeric" placeholder="Costo $" value="${i.costo || ''}" oninput="PL.insumos[${k}].costo=n0(this.value.replace(/\\D/g,''));guardarBorr159();totPL159()"><button type="button" class="pl-x" onclick="PL.insumos.splice(${k},1);guardarBorr159();pintarPL159()" aria-label="Quitar el insumo">×</button></div>`).join('')}
+        <div class="pl-chips"><button type="button" onclick="PL.insumos.push({nombre:'',cantidad:'',costo:0});guardarBorr159();pintarPL159()">+ Insumo</button></div>
+        <div class="pl-f2"><label class="f">Carencia del producto (días)<input type="text" inputmode="numeric" value="${esc(PL.carencia || '')}" oninput="PL.carencia=this.value;guardarBorr159()"></label><label class="f">Nota del día<input value="${esc(PL.nota || '')}" placeholder="Ej. calles 1 a 40" oninput="PL.nota=this.value;guardarBorr159()"></label></div></section>
+      <section class="pl-s pl-res" id="pl-res">${resumenPL159(T)}</section>
+    </div>
+    <footer class="pl-f"><div><b id="pl-tot">${fmt(T.total)}</b><span id="pl-sub">${PL.personas.length} pers. · ${durTxt159(T.hs * 60)} de trabajo${T.porHa ? ' · ' + fmt(T.porHa) + '/ha' : ''}</span>${A.length ? `<em>${esc(A[0])}</em>` : ''}</div><button type="button" class="btn primary" onclick="guardarPL159()" ${A.length ? 'disabled' : ''}>Guardar</button></footer></div>`;
+  const nb = w.querySelector('.pl-b'); if (nb) nb.scrollTop = sc; try { realzar159(); } catch (e) {} }
+function tiposVis159(tipos) { const c = {}; labores.forEach(l => { if (l.tipo) c[l.tipo] = (c[l.tipo] || 0) + 1; }); const o = tipos.slice().sort((a, b) => (c[b] || 0) - (c[a] || 0)); if (PL.verTodas) return o; const v = o.slice(0, 8); if (PL.tipo && !v.includes(PL.tipo)) v.push(PL.tipo); return v; }
+function disp159() { const ya = new Set(PL.personas.map(p => p.pid)); return personasCosecha().filter(x => !ya.has(x.pid)); }
+function resumenPL159(T) { const prev = labores.filter(l => l.tipo === PL.tipo && (l.loteId || '') === (PL.loteId || '') && l.fecha < PL.fecha).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0];
+  return `<h3><i>·</i>Resumen en vivo</h3><div class="pl-rk"><div><small>Mano de obra</small><b>${fmt(T.mo)}</b></div><div><small>Insumos</small><b>${fmt(T.ins)}</b></div><div><small>Horas-persona</small><b>${num(redondear(T.hs, 1))}</b></div><div><small>Costo por hectárea</small><b>${T.porHa ? fmt(T.porHa) : '—'}</b></div></div>
+    <p class="pl-nota">${prev ? `La vez anterior en este lote fue el ${esc(fechaCorta(prev.fecha))} y costó ${fmt(prev.costo)}.` : 'Es la primera vez que se registra esta labor en este lote.'} Se guardará una labor por persona, con su horario y su pago; ${PL.loteId ? 'todo queda cargado al lote ' + esc(corto152(T.lt)) : 'queda como gasto general de la finca'}.</p>`; }
+function totPL159() { const T = totalesPL159(); const t = document.getElementById('pl-tot'); if (t) t.textContent = fmt(T.total); const s = document.getElementById('pl-sub'); if (s) s.textContent = PL.personas.length + ' pers. · ' + durTxt159(T.hs * 60) + ' de trabajo' + (T.porHa ? ' · ' + fmt(T.porHa) + '/ha' : ''); T.T.forEach(x => { const e = document.querySelector('[data-pl="' + x.p.id + '"]'); if (e) e.textContent = fmt(x.c.costo); }); const r = document.getElementById('pl-res'); if (r) r.innerHTML = resumenPL159(T); const g = document.querySelector('#pl159 .pl-f .btn.primary'); if (g) g.disabled = !!alertasPL159().length; }
+function pausaPL159(id, k, v) { const p = PL.pausas.find(x => x.id === id); if (!p) return; p[k] = v; guardarBorr159(); pintarPL159(); }
+function empezarPL159() { PL.hIni = ahora159(); PL.fecha = hoyLocal(); PL.enCurso = { desde: Date.now() }; PL.hFin = hm159(mins159(PL.hIni) + 8.5 * 60); guardarBorr159(); pintarPL159(); toast('Jornada empezada a las ' + txtHora159(PL.hIni) + '. La planilla queda guardada en este celular.', 'ok'); }
+function pausaYaPL159() { const p = { id: uid('pz'), t: mins159(ahora159()) >= 11 * 60 && mins159(ahora159()) <= 14 * 60 ? 'Almuerzo' : 'Otra', ini: ahora159(), fin: ahora159() }; PL.pausas.push(p); PL.enCurso.pausa = p.id; guardarBorr159(); pintarPL159(); }
+function finPausaPL159() { const p = PL.pausas.find(x => x.id === PL.enCurso.pausa); if (p) p.fin = ahora159(); PL.enCurso.pausa = null; guardarBorr159(); pintarPL159(); }
+function terminarPL159() { if (PL.enCurso && PL.enCurso.pausa) finPausaPL159(); PL.hFin = ahora159(); PL.enCurso = null; guardarBorr159(); pintarPL159(); }
+function personaNueva159(donde) { const n = prompt('Nombre de la persona nueva'); if (!n || !n.trim()) return; const nom = n.trim().replace(/\s+/g, ' '); let t = trabajadores.find(x => normalizar(x.nombre) === normalizar(nom));
+  if (!t) { t = { id: uid('t'), nombre: nom, tarifaPorKg: n0(cfgCosecha().tarifaKg), creado: ahoraISO() }; trabajadores.push(t); try { registrarCambio('recolector', t.id, t.nombre, 'Creación', 'Desde la planilla del día'); } catch (e) {} try { asegurarCodigos(); } catch (e) {} }
+  if (donde === 'pl') agregarPL159(t.id); else { agregarPersona44(t.id); } toast(t.nombre + ' quedó registrada' + (t.codigo ? ' con el código ' + t.codigo : '') + '.', 'ok'); }
+function guardarPL159() { const A = alertasPL159(); if (A.length) { toast(A[0], 'err'); return; } const jid = uid('jl'); const ahora = ahoraISO(); const ids = []; const c = cfgL159();
+  PL.personas.forEach(p => { const t = trabajadorDePersona(p.pid); if (!t) return; const k = costoPers159(p); const ini = p.ent || PL.hIni, fin = p.sal || PL.hFin; const pzm = pausaDentro159(PL.pausas, ini, fin);
+    const lb = { id: uid('lb'), jornadaLaborId: jid, porPersona: true, trabajadorId: t.id, responsable: t.nombre, fecha: PL.fecha, tipo: PL.tipo, loteId: PL.loteId || null, forma: PL.forma === 'contrato' ? 'contrato' : 'jornal', formaPago159: PL.forma, unidad: PL.forma === 'contrato' ? PL.unidad : 'jornal', cantidad: redondear(k.cant, 3), valorUnit: k.vu, costo: k.costo, manoObra: k.costo,
+      horaInicio: ini, horaFin: fin, pausas: (PL.pausas || []).map(x => ({ t: x.t, ini: x.ini, fin: x.fin })), pausaMin: Math.round(pzm), horas: k.h != null ? redondear(k.h, 2) : null, insumo: '', nota: (p.obs || '').trim(), notaDia: (PL.nota || '').trim(), supervisor: PL.resp || '', creado: ahora };
+    labores.push(lb); ids.push(lb); });
+  const ins = PL.insumos.filter(i => (i.nombre || '').trim() || n0(i.costo)); if (ins.length) { const lb = { id: uid('lb'), jornadaLaborId: jid, fecha: PL.fecha, tipo: PL.tipo, loteId: PL.loteId || null, insumo: ins.map(i => i.nombre.trim()).filter(Boolean).join(', '), cantidad: ins.map(i => (i.cantidad || '').trim()).filter(Boolean).join(', '), insumos159: ins.map(i => ({ nombre: (i.nombre || '').trim(), cantidad: (i.cantidad || '').trim(), costo: n0(i.costo) })), insumosCosto: Math.round(ins.reduce((s, i) => s + n0(i.costo), 0)), costo: Math.round(ins.reduce((s, i) => s + n0(i.costo), 0)), carencia: n0(PL.carencia) || null, responsable: PL.resp || '', nota: (PL.nota || '').trim(), creado: ahora }; labores.push(lb); ids.push(lb); }
+  if (!ids.length) { toast('No se pudo guardar ninguna labor.', 'err'); return; } const T = totalesPL159();
+  try { ids.forEach(lb => registrarCambio('labor', lb.id, lb.tipo + ' · ' + (lb.porPersona ? lb.responsable : 'insumos') + ' · ' + nombreLote(lb.loteId), 'Creación', (lb.porPersona ? (lb.horaInicio + '–' + lb.horaFin + ' (' + num(lb.horas || 0) + ' h, pausas ' + lb.pausaMin + ' min) · ') : '') + fmt(lb.costo), { loteId: lb.loteId })); } catch (e) {}
+  try { localStorage.removeItem(PL159_BORR); } catch (e) {} guardarEstado(); cerrarPL159(); try { renderTodo(); } catch (e) {} toast(PL.tipo + ' guardada: ' + PL.personas.length + ' personas, ' + fmt(T.total) + (PL.loteId ? ' en ' + corto152(T.lt) : ''), 'ok'); PL = null; }
+/* La planilla nueva reemplaza el formulario corto de «Registrar labor» y el de «Labor de una persona» (editar una labor guardada sigue igual) */
+(function () { try { nuevaLabor70 = function (tipo) { abrirPlanillaLabor159(tipo ? { tipo } : null); }; } catch (e) {}
+  try { const _f = formLabor109; formLabor109 = function (id) { if (id) return _f.apply(this, arguments); const ref = typeof LQ109 !== 'undefined' && LQ109.corte === 'definitiva' ? LQ109.ref : null; abrirPlanillaLabor159(ref ? { persona: ref } : null); }; } catch (e) {}
+  try { const _a = abrirLabor23; abrirLabor23 = function () { abrirPlanillaLabor159(); }; } catch (e) {}
+  try { registrarTipo70 = function (t) { abrirPlanillaLabor159(t ? { tipo: t } : null); }; } catch (e) {} })();
+
+/* ================= v159 · Planilla de cosecha: varias personas de una vez, persona nueva y pausas marcadas =================
+   Omar (30 dic): en una pasada pueden ir 4, 5, 6 o 7 personas el mismo día; quiere registrar la hora inicial y la final y marcar las
+   pausas (almuerzo, media mañana u otra) para medir las horas exactas. La planilla ya aceptaba varias personas, una por una; ahora se
+   agregan todas de una vez o se crea una persona nueva sin salir, y las pausas se marcan con su hora (o en vivo, al momento). */
+function pausasJ159() { if (!J) return []; if (!Array.isArray(J.pausas159)) J.pausas159 = []; return J.pausas159; }
+function sincPausaJ159() { const P = pausasJ159(); if (!P.length) return; const m = Math.round(pausaDentro159(P, J.hIni, J.hFin)); J.pausa = m; }
+function pausaJ159(id, k, v) { const p = pausasJ159().find(x => x.id === id); if (!p) return; p[k] = v; sincPausaJ159(); guardarBorrador44(); pintarJ44(); }
+function masPausaJ159(t, a, b) { pausasJ159().push({ id: uid('pz'), t, ini: a, fin: b }); sincPausaJ159(); guardarBorrador44(); pintarJ44(); }
+function quitarPausaJ159(id) { J.pausas159 = pausasJ159().filter(x => x.id !== id); if (!J.pausas159.length) J.pausa = 0; else sincPausaJ159(); guardarBorrador44(); pintarJ44(); }
+function vivoJ159(acc) { const ahora = ahora159(); if (acc === 'ini') { J.fecha = hoyLocal(); J.hIni = ahora; J.enCurso159 = { desde: Date.now() }; if (mins159(J.hFin) == null || mins159(J.hFin) <= mins159(ahora)) J.hFin = hm159(mins159(ahora) + 8.5 * 60); toast('Jornada empezada a las ' + txtHora159(ahora) + '.', 'ok'); }
+  if (acc === 'pz') { const p = { id: uid('pz'), t: mins159(ahora) >= 660 && mins159(ahora) <= 840 ? 'Almuerzo' : 'Otra', ini: ahora, fin: ahora }; pausasJ159().push(p); J.enCurso159 = Object.assign(J.enCurso159 || {}, { pausa: p.id }); }
+  if (acc === 'fpz') { const p = pausasJ159().find(x => x.id === (J.enCurso159 || {}).pausa); if (p) p.fin = ahora; if (J.enCurso159) J.enCurso159.pausa = null; }
+  if (acc === 'fin') { if (J.enCurso159 && J.enCurso159.pausa) vivoJ159('fpz'); J.hFin = ahora; J.enCurso159 = null; }
+  sincPausaJ159(); guardarBorrador44(); pintarJ44(); }
+function realzarJ159() { const o = document.getElementById('j44'); if (!o || !J) return;
+  // pausas marcadas y jornada en vivo, debajo de los botones de pausa
+  try { const l = [...o.querySelectorAll('.j44-l')].find(x => /Pausas/.test(x.textContent)); const f0 = l && l.parentElement; const f = f0 && (f0.closest('.j44-g4, .j44-g3, .j44-g2') || f0); if (f && !o.querySelector('.pz159')) { const P = pausasJ159(); const e = J.enCurso159;
+      f.insertAdjacentHTML('afterend', `<div class="pz159"><div class="pl-vivo">${e ? `<span class="pl-dot"></span><b>Jornada en curso</b><span>desde las ${esc(txtHora159(J.hIni))}</span>${e.pausa ? `<button type="button" class="btn primary small" onclick="vivoJ159('fpz')">Terminar la pausa</button>` : `<button type="button" class="btn ghost small" onclick="vivoJ159('pz')">Pausa ahora</button>`}<button type="button" class="btn primary small" onclick="vivoJ159('fin')">Terminar ahora</button>` : `<button type="button" class="btn primary small" onclick="vivoJ159('ini')">Empezar la jornada ahora</button><span>${P.length ? 'Las pausas marcadas se descuentan de las horas de cada persona.' : 'o marque las pausas con su hora:'}</span>`}</div>
+        <div class="pl-pz">${P.map(p => `<div class="pl-pzi"><select onchange="pausaJ159('${p.id}','t',this.value)">${['Media mañana', 'Almuerzo', 'Media tarde', 'Hidratación', 'Lluvia', 'Otra'].map(t => `<option ${p.t === t ? 'selected' : ''}>${t}</option>`).join('')}</select><input type="time" value="${esc(p.ini || '')}" onchange="pausaJ159('${p.id}','ini',this.value)"><span>a</span><input type="time" value="${esc(p.fin || '')}" onchange="pausaJ159('${p.id}','fin',this.value)"><b>${durTxt159(Math.max(0, (mins159(p.fin) || 0) - (mins159(p.ini) || 0)))}</b><button type="button" class="pl-x" onclick="quitarPausaJ159('${p.id}')" aria-label="Quitar la pausa">×</button></div>`).join('')}
+        <div class="pl-chips">${PAUSAS159.filter(([t]) => !P.some(p => p.t === t)).map(([t, a, b]) => `<button type="button" onclick="masPausaJ159('${t}','${a}','${b}')">+ ${t}</button>`).join('')}<button type="button" onclick="masPausaJ159('Otra','10:00','10:15')">+ Otra pausa</button></div></div></div>`); } } catch (e) {}
+  // varias personas de una vez y persona nueva
+  try { const pk = o.querySelector('.j44-pick'); if (pk && !pk.querySelector('.mp159')) { const ya = new Set(J.personas.map(p => p.pid)); const d = personasCosecha().filter(x => !ya.has(x.pid));
+      pk.insertAdjacentHTML('afterbegin', `<div class="mp159"><button type="button" class="btn ghost small" ${d.length ? '' : 'disabled'} onclick="personasCosecha().filter(x=>!J.personas.some(p=>p.pid===x.pid)).forEach(x=>agregarPersona44(x.pid,true));guardarBorrador44();pintarJ44()">Agregar a todos (${d.length})</button><button type="button" class="btn ghost small" onclick="personaNueva159('j')">+ Persona nueva</button></div>`); } } catch (e) {} }
+(function () { try { const _p = pintarJ44; pintarJ44 = function () { const r = _p.apply(this, arguments); try { realzarJ159(); } catch (e) {} try { realzar159(); pausas159(); } catch (e) {} return r; }; } catch (e) {}
+  // si hay pausas marcadas, los botones fijos de minutos las reemplazan
+  try { const _s = setJ44; setJ44 = function (k, v) { if (k === 'pausa' && J && Array.isArray(J.pausas159) && J.pausas159.length && !setJ44._int) { J.pausas159 = []; } return _s.apply(this, arguments); }; } catch (e) {}
+  try { const _g = guardarJ44; guardarJ44 = async function () { const P = J ? pausasJ159().map(p => ({ t: p.t, ini: p.ini, fin: p.fin })) : []; const antes = new Set(registros.map(r => r.id)); const r = await _g.apply(this, arguments);
+      try { if (P.length) { const nuevos = registros.filter(x => !antes.has(x.id)); nuevos.forEach(x => { x.pausas = P; x.pausaMin = Math.round(pausaDentro159(P, x.horaInicio, x.horaFin)); }); if (nuevos.length) guardarEstado(); } } catch (e) {} return r; }; } catch (e) {} })();
+/* Con pausas marcadas, cada persona descuenta solo las pausas que caen dentro de su propio horario, y la línea del día las dibuja donde ocurrieron */
+(function () { try { const _m = minutosPersona44; minutosPersona44 = function (p) { const P = J && Array.isArray(J.pausas159) ? J.pausas159 : []; if (!P.length) return _m.apply(this, arguments); const ini = p.ent || J.hIni, fin = p.sal || J.hFin; const a = mins159(ini), b = mins159(fin); if (a == null || b == null || b <= a) return 0; return Math.max(0, b - a - (p.sinPausa ? 0 : pausaDentro159(P, ini, fin))); }; } catch (e) {}
+  try { const _l = linea44; linea44 = function () { const h = _l.apply(this, arguments); const P = J && Array.isArray(J.pausas159) ? J.pausas159 : []; if (!P.length) return h; const L0 = 300, W = 840; const x = m => Math.max(0, Math.min(100, (m - L0) / W * 100));
+      const bl = P.map(p => { const s = mins159(p.ini), e = mins159(p.fin); return s != null && e != null && e > s ? `<b class="j44-tlp" style="left:${x(s)}%;width:${Math.max(.8, x(e) - x(s))}%" title="${esc(p.t)}"></b>` : ''; }).join(''); return h.replace(/<b class="j44-tlp"[^>]*><\/b>/, '').replace(/<\/div><\/div>$/, bl + '</div></div>'); }; } catch (e) {} })();
+
+/* ================= v159 · Ventas por valor del kilo =================
+   Omar (30 dic): en las ventas «normalmente se maneja así, valor carga y valor kilo. Con el valor kilo se multiplica por la cantidad».
+   La venta ya se guardaba por kilo (el valor de la carga se dividía entre 125), así que las ventas guardadas no cambian: ahora se
+   escribe el valor del kilo, la carga se calcula sola (y se puede escribir cualquiera de los dos) y el total dice kilos × valor del kilo. */
+(function () { try { const _a = abrirVenta; abrirVenta = function (id) { const r = _a.apply(this, arguments); try { kiloVenta159(); } catch (e) {} return r; }; } catch (e) {}
+  try { const _t = totVenta; totVenta = function () { const r = _t.apply(this, arguments); try { const v = leerVenta(); let h = document.getElementById('vt-k159'); const tot = document.getElementById('vt-tot'); if (tot && !h) { tot.insertAdjacentHTML('beforebegin', '<p class="vt-k159" id="vt-k159"></p>'); h = document.getElementById('vt-k159'); }
+      if (h) h.innerHTML = v.kg && v.precio ? `<b>${num(redondear(v.kg, 1))} kg</b> × <b>${fmt(Math.round(v.precio))}</b> el kilo = <b>${fmt(Math.round(v.kg * v.precio))}</b> · ${num(redondear(v.kg / CARGA, 2))} cargas a ${fmt(Math.round(v.precio * CARGA))}` : 'Escriba los kilos y el valor del kilo.'; } catch (e) {} return r; }; } catch (e) {} })();
+function kiloVenta159() { const pc = document.getElementById('vt-pc'); if (!pc || document.getElementById('vt-kv159')) return; const lab = pc.closest('label'); if (lab && lab.firstChild && lab.firstChild.nodeType === 3) lab.firstChild.textContent = 'Valor de la carga de 125 kg ($)';
+  const v0 = n0(pc.value) ? Math.round(n0(pc.value) / CARGA) : ''; lab.insertAdjacentHTML('beforebegin', `<label class="f vt-kv">Valor del kilo ($)<input id="vt-kv159" type="text" inputmode="numeric" value="${v0}" placeholder="Ej. 17.000"></label>`);
+  const kv = document.getElementById('vt-kv159'); const limpio = s => n0(String(s).replace(/[^\d,]/g, '').replace(',', '.'));
+  kv.addEventListener('input', () => { const k = limpio(kv.value); pc.value = k ? Math.round(k * CARGA) : ''; pc.dispatchEvent(new Event('input', { bubbles: true })); try { totVenta(); } catch (e) {} });
+  pc.addEventListener('input', e => { if (e.isTrusted) { const c = n0(pc.value); kv.value = c ? Math.round(c / CARGA) : ''; } }); try { totVenta(); } catch (e) {} }
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
