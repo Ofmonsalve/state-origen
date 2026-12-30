@@ -7639,6 +7639,74 @@ body:not(#_):not(#__):not(#___):not(#____) .mi152-t .k > span, body:not(#_):not(
 :root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) .sidebar { background:linear-gradient(rgba(92,225,198,.022) 1px, transparent 1px) 0 0/28px 28px, #090C10 !important; border-right:1px solid var(--g-ln) !important; }
 :root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) .sidebar :is(a, button).active, :root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) .sidebar :is(a, button).on { background:rgba(92,225,198,.07) !important; box-shadow:inset 2px 0 0 var(--g-menta) !important; color:var(--g-tx) !important; }
 
+/* ================= v153 · Menús al nivel de Hoy ================= */
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 > header { position:relative; display:grid !important; grid-template-columns:1fr auto; align-items:end; row-gap:2px; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u153-ey { grid-column:1; font-family:'Geist Mono', ui-monospace, monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--g-oro, #A87420); }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 > header h2 { grid-column:1; margin:0 !important; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 > header .u117-x { grid-column:2; grid-row:1 / span 2; }
+/* Panel de instrumentos de cada menú */
+body:not(#_):not(#__):not(#___):not(#____) .u153-hero { position:relative; margin:12px 0 6px; padding:14px 14px 12px; border-radius:18px; cursor:pointer; overflow:hidden; color:var(--g-tx, #EAF0F3);
+  background:linear-gradient(rgba(92,225,198,.055) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(90deg, rgba(92,225,198,.055) 1px, transparent 1px) 0 0/22px 22px, radial-gradient(120% 90% at 100% 0%, rgba(233,199,126,.10), transparent 55%), var(--g-p, #0D1116);
+  border:1px solid rgba(92,225,198,.24); box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 0 34px -20px rgba(92,225,198,.7); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-hero header { display:flex; align-items:center; gap:8px; justify-content:space-between; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-hero header small { font-family:'Geist Mono', ui-monospace, monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--g-tx3, #66727D); margin-right:auto; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-hero header em { font-style:normal; font-family:'Geist Mono', ui-monospace, monospace; font-size:12px; } body:not(#_):not(#__):not(#___):not(#____) .u153-hero em.up { color:var(--g-menta, #5CE1C6); } body:not(#_):not(#__):not(#___):not(#____) .u153-hero em.dn { color:var(--g-coral, #F2766B); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-hero .u153-tt { margin:6px 0 0; font-family:'Instrument Serif', Georgia, serif; font-weight:400; font-size:34px; line-height:1; letter-spacing:0; text-transform:none; color:var(--g-tx, #EAF0F3); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-hero > p { margin:4px 0 0; font-size:13px; color:var(--g-tx2, #9CA9B4); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-big { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-top:6px; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-big b { font-family:'Geist Mono', ui-monospace, monospace; font-weight:500; font-size:34px; letter-spacing:-.04em; line-height:1; color:var(--g-tx, #EAF0F3); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-big i { font-style:normal; font-size:12.5px; color:var(--g-tx2, #9CA9B4); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-hk { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-top:12px; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-hk > div { padding:8px 9px; border-radius:11px; background:rgba(7,9,12,.55); border:1px solid var(--g-ln, rgba(190,215,235,.09)); min-width:0; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-hk small { display:block; line-height:1.3; font-family:'Geist Mono', ui-monospace, monospace; font-size:8.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--g-tx3, #66727D); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-hk b { display:block; margin-top:4px; font-family:'Geist Mono', ui-monospace, monospace; font-weight:500; font-size:16px; letter-spacing:-.035em; color:var(--g-tx, #EAF0F3); white-space:nowrap; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-hk b i { font-style:normal; font-size:10px; margin-left:2px; color:var(--g-tx2, #9CA9B4); letter-spacing:0; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-hk span { display:block; margin-top:2px; font-size:10.5px; line-height:1.3; color:var(--g-tx2, #9CA9B4); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-cv { position:relative; margin-top:10px; height:64px; } body:not(#_):not(#__):not(#___):not(#____) .u153-cv svg { width:100%; height:64px; display:block; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-cv .mx, body:not(#_):not(#__):not(#___):not(#____) .u153-cv .mn { position:absolute; right:0; font-family:'Geist Mono', ui-monospace, monospace; font-size:9.5px; color:var(--g-tx3, #66727D); } body:not(#_):not(#__):not(#___):not(#____) .u153-cv .mx { top:-2px; } body:not(#_):not(#__):not(#___):not(#____) .u153-cv .mn { bottom:-2px; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-cal { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:2px; width:100%; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-cal > span { display:grid; gap:3px; justify-items:center; } body:not(#_):not(#__):not(#___):not(#____) .u153-cal > span i { display:block; width:100%; height:10px; border-radius:2.5px; background:rgba(255,255,255,.06); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-cal.g { margin-top:12px; gap:3px; } body:not(#_):not(#__):not(#___):not(#____) .u153-cal.g > span i { height:30px; border-radius:5px; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-cal > span em { font-style:normal; font-family:'Geist Mono', ui-monospace, monospace; font-size:9.5px; color:var(--g-tx3, #66727D); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-cal > span.pr i { background:linear-gradient(180deg, rgba(233,199,126,.95), rgba(201,154,69,.35)); } body:not(#_):not(#__):not(#___):not(#____) .u153-cal > span.mi i { background:linear-gradient(180deg, rgba(92,225,198,.85), rgba(92,225,198,.18)); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-cal > span.hoy i { box-shadow:0 0 0 1.5px var(--g-tx, #EAF0F3); } body:not(#_):not(#__):not(#___):not(#____) .u153-cal > span.hoy em { color:var(--g-tx, #EAF0F3); }
+/* Cada destino es un instrumento */
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u117-list { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:8px !important; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u117-list > .u153-ancho { grid-column:1 / -1; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u151-t { min-height:128px !important; display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:9px !important; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u151-t > .u151-ic { align-self:flex-start; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u151-t .u117-rt { width:100% !important; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u151-t .u117-rt { display:flex !important; flex-direction:column !important; flex:1; gap:4px !important; min-width:0; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u151-t .u117-rt > b { order:0; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u151-t .u151-f { order:1; display:flex; align-items:baseline; gap:5px; flex-wrap:wrap; margin-top:auto; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u151-t .u151-f.vac i { font-family:'Geist Mono', ui-monospace, monospace; font-size:10px !important; letter-spacing:.1em; text-transform:uppercase; color:var(--g-tx3, #66727D) !important; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u151-t .u153-z { order:2; display:block; min-height:12px; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u153-ancho .u117-rt > small { display:block !important; font-size:11.5px !important; color:var(--g-tx2, #9CA9B4) !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u153-ancho { min-height:112px !important; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u153-ancho .u117-rt { display:grid !important; grid-template-columns:minmax(0, 1fr) 42%; column-gap:14px; row-gap:3px; align-items:end; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u153-ancho .u117-rt > :not(.u153-z) { grid-column:1; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u153-ancho .u153-z { grid-column:2; grid-row:1 / span 3; align-self:end; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-mv { display:block; width:100%; height:28px; } body:not(#_):not(#__):not(#___):not(#____) .u153-mv rect { fill:var(--g-menta, #5CE1C6); opacity:.85; } body:not(#_):not(#__):not(#___):not(#____) .u153-mv.oro rect { fill:var(--g-oro, #E9C77E); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-mv.vacio line { stroke:rgba(255,255,255,.14); stroke-dasharray:3 3; stroke-width:1; vector-effect:non-scaling-stroke; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-mv.curva .l { fill:none; stroke:var(--g-menta, #5CE1C6); stroke-width:1.8; vector-effect:non-scaling-stroke; stroke-linejoin:round; } body:not(#_):not(#__):not(#___):not(#____) .u153-mv.curva .a { fill:rgba(92,225,198,.14); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-cv .u153-mv { height:64px; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-pb { display:block; height:5px; border-radius:3px; background:rgba(255,255,255,.07); overflow:hidden; } body:not(#_):not(#__):not(#___):not(#____) .u153-pb > i { display:block; height:100%; border-radius:3px; background:var(--g-menta, #5CE1C6); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-pb.med > i { background:var(--g-ambar, #F2B450); } body:not(#_):not(#__):not(#___):not(#____) .u153-pb.mal > i { background:var(--g-coral, #F2766B); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-split { display:flex; gap:2px; height:7px; border-radius:4px; overflow:hidden; } body:not(#_):not(#__):not(#___):not(#____) .u153-split > i.c0 { background:var(--g-menta, #5CE1C6); } body:not(#_):not(#__):not(#___):not(#____) .u153-split > i.c1 { background:var(--g-oro, #E9C77E); } body:not(#_):not(#__):not(#___):not(#____) .u153-split > i.c2 { background:#8FB8E8; }
+body:not(#_):not(#__):not(#___):not(#____) .u153-chips { display:flex; flex-wrap:wrap; gap:4px; } body:not(#_):not(#__):not(#___):not(#____) .u153-chips > i { font-style:normal; font-family:'Geist Mono', ui-monospace, monospace; font-size:10px; padding:3px 6px; border-radius:6px; border:1px solid var(--g-ln2, rgba(190,215,235,.16)); color:var(--g-tx, #EAF0F3); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-chips > i.ok { border-color:rgba(92,225,198,.55); color:var(--g-menta, #5CE1C6); } body:not(#_):not(#__):not(#___):not(#____) .u153-chips > i.med { border-color:rgba(242,180,80,.55); color:var(--g-ambar, #F2B450); } body:not(#_):not(#__):not(#___):not(#____) .u153-chips > i.mal { border-color:rgba(242,118,107,.55); color:var(--g-coral, #F2766B); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-eq { display:flex; gap:3px; } body:not(#_):not(#__):not(#___):not(#____) .u153-eq > i { font-style:normal; width:22px; height:22px; border-radius:6px; display:grid; place-items:center; font-family:'Geist Mono', ui-monospace, monospace; font-size:8.5px; background:var(--g-p3, #19212A); border:1px solid var(--g-ln, rgba(190,215,235,.09)); color:var(--g-tx, #EAF0F3); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-eq > i.f { border-color:rgba(92,225,198,.6); color:var(--g-menta, #5CE1C6); } body:not(#_):not(#__):not(#___):not(#____) .u153-eq > i.mas { color:var(--g-tx2, #9CA9B4); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-flujo { display:flex; align-items:center; gap:3px; } body:not(#_):not(#__):not(#___):not(#____) .u153-flujo > i { font-style:normal; min-width:20px; height:20px; padding:0 4px; border-radius:6px; display:grid; place-items:center; font-family:'Geist Mono', ui-monospace, monospace; font-size:10px; border:1px solid var(--g-ln2, rgba(190,215,235,.16)); color:var(--g-tx2, #9CA9B4); }
+body:not(#_):not(#__):not(#___):not(#____) .u153-flujo > i.on { border-color:rgba(92,225,198,.6); color:var(--g-menta, #5CE1C6); } body:not(#_):not(#__):not(#___):not(#____) .u153-flujo > b { flex:1; height:1px; background:var(--g-ln2, rgba(190,215,235,.16)); }
+body:not(#_):not(#__):not(#___):not(#____) .u153 .u153-led, body:not(#_):not(#__):not(#___):not(#____) .u153-hero .u153-led { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--g-menta, #5CE1C6); box-shadow:0 0 9px var(--g-menta, #5CE1C6); } body:not(#_):not(#__):not(#___):not(#____) .u153-led.med { background:var(--g-ambar, #F2B450); box-shadow:0 0 9px var(--g-ambar, #F2B450); }
+:root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 section > h3 { display:flex; align-items:center; gap:8px; margin:16px 0 8px !important; }
+:root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 section > h3::after { content:''; flex:1; height:1px; background:var(--g-ln2); order:2; }
+:root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 section > h3 > i { order:3; font-style:normal; color:var(--g-tx3); }
+:root[data-tef="dark"] body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153-fin .vf148 { margin-top:10px; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u117-list:has(> :nth-child(3n):last-child) { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
+body:not(#_):not(#__):not(#___):not(#____) #u117-ind .u153 .u153-sinfig .u117-rt > small { display:-webkit-box !important; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:11.5px !important; line-height:1.35 !important; color:var(--g-tx2, #9CA9B4) !important; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -8329,7 +8397,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '152';
+const APP_VERSION = '153';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -44849,6 +44917,74 @@ function pintarHoy152() { try { const f = finca145(); const cv = document.getEle
   try { const _a = alCargarDatos; alCargarDatos = function () { const r = _a.apply(this, arguments); setTimeout(go, 500); setTimeout(go, 1600); return r; }; } catch (e) {}
   window.addEventListener('resize', () => { clearTimeout(window.__mi152r); window.__mi152r = setTimeout(() => { try { if (vistaActual === 'hoy') pintarHoy152(); } catch (e) {} }, 200); });
 })();
+
+/* ================= v153 · Menús de la barra de abajo al nivel de Hoy (Mirador) =================
+   Pedido de Omar (30 dic): mejorar los menús. Cada menú abre con su propio panel de instrumentos (Hoy con el estado del
+   día, Cosecha con la temporada y el equipo, Finca con la vista aérea, Negocio con el precio de la carga y su curva) y cada
+   destino es un instrumento con su cifra y una gráfica pequeña hecha con los datos de la finca. Sin datos, no se dibuja
+   nada inventado: el instrumento dice que está vacío. Los botones y lo que abren son los mismos. */
+const M153 = { k: '' };
+function svgBarras153(v, cls) { if (!v || !v.length) return ''; const W = 120, H = 30, mx = Math.max(...v), n = v.length, bw = W / n; if (!(mx > 0)) return `<svg class="u153-mv vacio" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${H - 1}" y2="${H - 1}"/></svg>`;
+  return `<svg class="u153-mv ${cls || ''}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${v.map((y, i) => { const h = Math.max(1.5, y / mx * (H - 2)); return `<rect x="${(i * bw + bw * .18).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw * .64).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"/>`; }).join('')}</svg>`; }
+function svgCurva153(v, W, H) { W = W || 120; H = H || 30; if (!v || v.length < 3) return ''; const mn = Math.min(...v), mx = Math.max(...v); const X = i => i * W / (v.length - 1), Y = y => H - 2 - (y - mn) / Math.max(1, mx - mn) * (H - 6);
+  const l = v.map((y, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(y).toFixed(1)).join(' '); return `<svg class="u153-mv curva" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="${l} L${W} ${H} L0 ${H} Z"/><path class="l" d="${l}"/></svg>`; }
+function barraPct153(p, tono) { p = Math.max(0, Math.min(100, n0(p))); return `<i class="u153-pb ${tono || ''}"><i style="width:${p.toFixed(0)}%"></i></i>`; }
+function meses153(fn) { const A = anio149(); const v = Array(12).fill(0); fn(A, v); return v; }
+function celdas153(grande) { let C = { principal: [9, 10, 11, 12], mitaca: [4, 5] }; try { const c = (climaConfig || {}).cosecha; if (c) C = Object.assign({}, C, c); } catch (e) {} const mes = +String(hoyLocal()).slice(5, 7);
+  return `<span class="u153-cal${grande ? ' g' : ''}">${P149.MES.map((m, i) => { const k = i + 1; const t = C.principal.includes(k) ? 'pr' : C.mitaca.includes(k) ? 'mi' : ''; return `<span class="${t} ${k === mes ? 'hoy' : ''}"><i></i>${grande ? `<em>${m}</em>` : ''}</span>`; }).join('')}</span>`; }
+function iniciales153(n) { return String(n || '?').trim().split(/\s+/).map(s => s[0]).slice(0, 2).join('').toUpperCase(); }
+function ph153(x) { const v = n0(x); return v < 5 ? 'mal' : v < 5.5 ? 'med' : 'ok'; }
+function viz153(v) { const A = anio149(); const ano = x => String(x.fecha || '').startsWith(A); try {
+  switch (v) {
+    case 'panel': { const D = kgDia117(14).map(x => x[1]); return D.some(x => x > 0) ? svgBarras153(D, 'oro') : celdas153(); }
+    case 'personal': { const T = (empleados || []).map(e => [e, 1]).concat((trabajadores || []).map(t => [t, 0])); if (!T.length) return ''; return `<span class="u153-eq">${T.slice(0, 6).map(([p, f]) => `<i class="${f ? 'f' : ''}">${esc(iniciales153(p.nombre))}</i>`).join('')}${T.length > 6 ? `<i class="mas">+${T.length - 6}</i>` : ''}</span>`; }
+    case 'vivo': { const f = finca145(); const P = f ? plantas145(f) : null; return P && P.diseno ? barraPct153(P.vivas / P.diseno * 100) : ''; }
+    case 'mapa': case 'gestion': { const L = haLotes150(); const t = L.reduce((s, x) => s + x[1], 0); if (!t) return ''; return `<i class="u153-split">${L.map((x, i) => `<i style="flex:${x[1].toFixed(3)}" class="c${i % 3}"></i>`).join('')}</i>`; }
+    case 'lote': { const L = haLotes150(); return L.length ? `<span class="u153-chips">${L.slice(0, 4).map(x => `<i>${esc(corto152(x[0]))}</i>`).join('')}</span>` : ''; }
+    case 'campo': { const f = finca145(); const S = f ? saludFinca145(f) : null; return S ? barraPct153(S.s, S.s >= 80 ? '' : S.s >= 60 ? 'med' : 'mal') : `<span class="u153-led med"></span>`; }
+    case 'agronomia': return svgBarras153(meses153((A, m) => (planesAgro || []).filter(p => +p.anio === +A).forEach(p => { const i = +p.mes - 1; if (i >= 0 && i < 12) m[i]++; })), 'menta');
+    case 'suelo': { const u = {}; (suelos || []).slice().sort((a, b) => String(a.fecha).localeCompare(String(b.fecha))).forEach(s => { u[s.loteId] = s; }); const L = Object.values(u); if (!L.length) return '';
+      return `<span class="u153-chips">${L.slice(0, 3).map(s => { const l = (lotes || []).find(x => x.id === s.loteId); return `<i class="${ph153(s.pH)}">${esc(corto152(l))} ${num(n0(s.pH))}</i>`; }).join('')}</span>`; }
+    case 'disenos': { const v = (disenos || []).map(d => n0(d.plantasSitio || 1) * 10000 / Math.max(.1, n0(d.distSurcos) * n0(d.distPlantas))).filter(x => isFinite(x) && x > 0); return v.length ? svgBarras153(v, 'menta') : ''; }
+    case 'poscosecha': return svgBarras153(meses153((A, m) => (beneficios || []).filter(ano).forEach(b => { m[+String(b.fecha).slice(5, 7) - 1]++; })), 'oro');
+    case 'inventario': { const Ac = activos || []; if (!Ac.length) return ''; const hoy = new Date(hoyLocal()); let c = 0, l = 0; Ac.forEach(a => { const co = n0(a.costo), r = n0(a.valorResidual), vu = Math.max(1, n0(a.vidaUtil) || 10); const an = Math.max(0, (hoy - new Date(a.fecha || hoy)) / (365.25 * 864e5)); c += co; l += Math.max(r, co - (co - r) * Math.min(1, an / vu)); }); return c ? barraPct153(l / c * 100) : ''; }
+    case 'planeacion': { const O = ordenes || []; const est = ['Programada', 'Emitida', 'En ejecución', 'Cerrada']; return `<span class="u153-flujo">${est.map(e => { const n = O.filter(o => o.estado === e).length; return `<i class="${n ? 'on' : ''}">${n}</i>`; }).join('<b></b>')}</span>`; }
+    case 'operacion': return svgBarras153(meses153((A, m) => (labores || []).filter(ano).forEach(l => { m[+String(l.fecha).slice(5, 7) - 1] += n0(l.costo); })), 'oro');
+    case 'comercial': return svgBarras153(meses153((A, m) => (ventas || []).filter(ano).forEach(x => { m[+String(x.fecha).slice(5, 7) - 1] += n0(x.kg) * n0(x.precio); })), 'menta');
+    case 'finanzas': { const Pr = ((typeof presupuestos !== 'undefined' && presupuestos) || {})[A]; if (!Pr) return ''; const ti = ['ventas', 'otrosIng'].reduce((s, k) => s + (Pr[k] || []).reduce((a, b) => a + n0(b), 0), 0); const te = Object.keys(Pr).filter(k => !['ventas', 'otrosIng'].includes(k) && Array.isArray(Pr[k])).reduce((s, k) => s + Pr[k].reduce((a, b) => a + n0(b), 0), 0); if (!ti) return '';
+      return `<i class="u153-split"><i class="c1" style="flex:${Math.max(1, te)}"></i><i class="c0" style="flex:${Math.max(0, ti - te)}"></i></i>`; }
+    case 'analisis': { let S = { P: [] }; try { S = serieFNC114(); } catch (e) {} return svgCurva153(S.P.slice(-30).map(p => p[1])); }
+    case 'hoy': { const n = (typeof acc117 !== 'undefined' && acc117.length) || 0; return `<span class="u153-led ${n ? 'med' : ''}"></span>`; }
+    default: return ''; } } catch (e) { return ''; } }
+function figExtra153(v) { try { switch (v) {
+  case 'hoy': { const n = (typeof acc117 !== 'undefined' && acc117.length) || 0; return n ? [String(n), n === 1 ? 'asunto pendiente' : 'asuntos pendientes'] : ['Al día', 'sin pendientes']; }
+  case 'tablero': { const n = (lotes || []).length; return [String(n), n === 1 ? 'lote en el tablero' : 'lotes en el tablero']; }
+  case 'analisis': { const M = mercado67() || {}; return M.v ? ['$' + num(Math.round(M.v / 1e3)) + ' mil', 'carga FNC'] : null; }
+  case 'campo': return null;
+  default: return null; } } catch (e) { return null; } }
+function heroMenu153(k) { const hoyF = hoyLocal(); const d = new Date(hoyF + 'T12:00:00'); const fecha = d.getDate() + ' ' + M152.MES[d.getMonth()] + ' ' + d.getFullYear(); let C = {}, M = {}; try { C = cifrasHoy46() || {}; } catch (e) {} try { M = mercado67() || {}; } catch (e) {}
+  const H = (M.historial || []).map(h => n0(h.v)).filter(x => x > 0); const dP = H.length > 1 ? H[H.length - 1] - H[H.length - 2] : 0; const A = anio149();
+  const mini = (k1, v1, s1) => `<div><small>${k1}</small><b>${v1}</b>${s1 ? `<span>${s1}</span>` : ''}</div>`;
+  if (k === 'hoy') { const D = kgDia117(14); const kHoy = D.length && D[D.length - 1][0] === hoyF ? D[D.length - 1][1] : 0; const n = (typeof acc117 !== 'undefined' && acc117.length) || 0;
+    return `<section class="u153-hero" onclick="cerrar117();ir('hoy')"><header><span class="u153-led ${n ? 'med' : ''}"></span><small>${esc(fecha)}</small></header><div class="u153-tt">${esc(saludo())}</div><p>${n ? n + (n === 1 ? ' asunto necesita' : ' asuntos necesitan') + ' su atención' : 'Todo al día en la finca'}</p>
+      <div class="u153-hk">${mini('Cereza hoy', num(Math.round(kHoy)) + '<i>kg</i>', '')}${mini('Por pagar', n0(C.rec) ? '$' + num(Math.round(n0(C.rec))) : '$0', '')}${mini('Carga FNC', M.v ? '$' + num(Math.round(M.v / 1e3)) + '<i>mil</i>' : '—', '')}</div></section>`; }
+  if (k === 'cos') { const kg = (registros || []).filter(r => String(r.fecha || '').startsWith(A)).reduce((s, r) => s + n0(r.kg), 0); const n = (trabajadores || []).length + (empleados || []).length;
+    return `<section class="u153-hero" onclick="cerrar117();ir('panel')"><header><small>${esc(temporada152())} · ${A}</small></header><div class="u153-big"><b>${num(Math.round(kg))}</b><i>kg de cereza en ${A}</i></div>${celdas153(true)}
+      <div class="u153-hk">${mini('Equipo', String(n), n === 1 ? 'persona' : 'personas')}${mini('Por pagar', n0(C.rec) ? '$' + num(Math.round(n0(C.rec))) : '$0', n0(C.nRec) ? C.nRec + ' por liquidar' : 'al día')}${mini('Esta semana', num(Math.round(n0(C.kSem))) + '<i>kg</i>', '')}</div></section>`; }
+  if (k === 'neg') { if (!M.v) return ''; let S = { P: [] }; try { S = serieFNC114(); } catch (e) {} const P = S.P.slice(-60); const v = P.map(p => p[1]); const mn = v.length ? Math.min(...v) : 0, mx = v.length ? Math.max(...v) : 0;
+    return `<section class="u153-hero neg" onclick="cerrar117();ir('hoy');setTimeout(()=>{const m=document.getElementById('m67');m&&m.scrollIntoView({behavior:'smooth'})},120)"><header><small>Precio FNC · carga</small>${dP ? `<em class="${dP >= 0 ? 'up' : 'dn'}">${dP >= 0 ? '▲' : '▼'} $${num(Math.round(Math.abs(dP)))}</em>` : ''}</header>
+      <div class="u153-big"><b>$${num(Math.round(M.v))}</b><i>${M.fecha ? 'precio del ' + esc(fechaCorta(String(M.fecha).slice(0, 10))) : ''}</i></div>${v.length > 2 ? `<div class="u153-cv">${svgCurva153(v, 320, 64)}<span class="mx">$${num(Math.round(mx / 1e3))} mil</span><span class="mn">$${num(Math.round(mn / 1e3))} mil</span></div>` : ''}
+      <div class="u153-hk">${mini('Kilo de pergamino', '$' + num(Math.round(M.v / 125)), 'carga entre 125 kg')}${mini('Registros', String(P.length), 'precios guardados')}${mini('Rango', v.length ? '$' + num(Math.round((mx - mn) / 1e3)) + '<i>mil</i>' : '—', 'del más bajo al más alto')}</div></section>`; }
+  return ''; }
+function menus153(k) { const s = document.querySelector('#u117-ind .u117-sheet'); if (!s || s.classList.contains('u153')) return; s.classList.add('u153', 'u153-' + k);
+  const rows = [...s.querySelectorAll('.u117-row')]; const h2 = s.querySelector(':scope > header h2'); if (h2) h2.insertAdjacentHTML('beforebegin', `<small class="u153-ey">Menú · ${rows.length} ${rows.length === 1 ? 'destino' : 'destinos'}</small>`);
+  const hd = s.querySelector(':scope > header'); const pr = s.querySelector(':scope > .u117-precio'); const h = heroMenu153(k);
+  if (h) { if (pr) pr.outerHTML = h; else if (hd) hd.insertAdjacentHTML('afterend', h); }
+  rows.forEach(b => { const m = String(b.getAttribute('onclick') || '').match(/ir\('([a-z0-9]+)'\)/); if (!m) return; const v = m[1]; b.dataset.v153 = v; const rt = b.querySelector('.u117-rt'); if (!rt) return;
+    if (!rt.querySelector('.u151-f')) { const F = figExtra153(v); rt.insertAdjacentHTML('beforeend', F ? `<span class="u151-f"><em>${esc(F[0])}</em><i>${esc(F[1])}</i></span>` : `<span class="u151-f vac"><i>Abrir</i></span>`); if (!F) b.classList.add('u153-sinfig'); }
+    const z = viz153(v); if (z) rt.insertAdjacentHTML('beforeend', `<span class="u153-z">${z}</span>`); });
+  s.querySelectorAll('.u117-list').forEach(l => { const n = l.children.length; l.dataset.n153 = n; if (n % 2 === 1) l.firstElementChild && l.firstElementChild.classList.add('u153-ancho'); const sec = l.closest('section'); const h3 = sec && sec.querySelector(':scope > h3'); if (h3 && !h3.querySelector('i')) h3.insertAdjacentHTML('beforeend', `<i>${n}</i>`); }); }
+(function () { try { const _i = indice117; indice117 = function (k) { M153.k = k; const r = _i.apply(this, arguments); try { menus153(k); } catch (e) { try { dlog('✗ menús 153: ' + e.message, 'err'); } catch (x) {} } return r; }; } catch (e) {} })();
 
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
