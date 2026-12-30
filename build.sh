@@ -9,5 +9,7 @@ python3 merge157map.py
 python3 inyectar_clima.py state-origen-v157map.html
 # la app completa: v155 + mapa 3D + clima automático
 python3 version158.py state-origen-v157map.html
+# v159: Procesamiento y trazabilidad rehechos
+python3 merge159.py state-origen-v157map.html
 cp state-origen-v157map.html ../index.html
 echo "Listo: index.html"
