@@ -1,0 +1,148 @@
+/* ================= v156 · Mapa 3D en cuatro escalas ================= */
+html.mp156-on, html.mp156-on body { overflow:hidden !important; }
+#mp156.mp156 { position:fixed; inset:0; z-index:1400; background:#07090C; color:#EEF0E8; font-family:'Geist', system-ui, sans-serif; opacity:0; transition:opacity .32s ease; -webkit-font-smoothing:antialiased; overscroll-behavior:contain; }
+#mp156.mp156.open { opacity:1; }
+#mp156.mp156[hidden] { display:none; }
+#mp156 .m156-gl { position:absolute; inset:0; overflow:hidden; }
+#mp156 .m156-gl canvas.gl { display:block; touch-action:none; }
+#mp156 button { font-family:inherit; -webkit-tap-highlight-color:transparent; }
+#mp156 .tnum { font-variant-numeric:tabular-nums; }
+
+/* velo: oscuro al abrir, nube al volar entre escalas */
+#mp156 .m156-veil { position:absolute; inset:0; z-index:30; display:grid; place-items:center; opacity:0; pointer-events:none; transition:opacity .55s ease, background-color .4s ease; }
+#mp156 .m156-veil.on { opacity:1; pointer-events:auto; }
+#mp156 .m156-veil.oscuro { background:radial-gradient(120% 80% at 50% 38%, #10161C 0%, #07090C 62%); }
+#mp156 .m156-veil.nube { background:radial-gradient(90% 70% at 50% 50%, rgba(236,240,240,.97) 0%, rgba(214,224,228,.98) 55%, rgba(190,204,212,.99) 100%); }
+#mp156 .m156-ld { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:0 28px; transform:translateY(6px); transition:transform .6s ease; }
+#mp156 .m156-veil.on .m156-ld { transform:none; }
+#mp156 .m156-ld-e { font:500 10.5px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.22em; text-transform:uppercase; color:#E9C77E; }
+#mp156 .m156-ld b { font:400 30px/1.12 'Instrument Serif', Georgia, serif; letter-spacing:.005em; color:#F4F1E8; max-width:520px; }
+#mp156 .m156-ld small { font:400 13px/1.4 'Geist', system-ui, sans-serif; color:rgba(238,240,232,.6); }
+#mp156 .m156-veil.nube .m156-ld b { color:#17211D; } #mp156 .m156-veil.nube .m156-ld small { color:rgba(23,33,29,.62); } #mp156 .m156-veil.nube .m156-ld-e { color:#8A6A2A; }
+#mp156 .m156-bar { width:180px; height:2px; margin-top:10px; border-radius:2px; background:rgba(255,255,255,.1); overflow:hidden; }
+#mp156 .m156-veil.nube .m156-bar { background:rgba(23,33,29,.12); }
+#mp156 .m156-bar i { display:block; height:100%; width:6%; background:linear-gradient(90deg, #B8934A, #F3D58F); transition:width .4s ease; }
+
+/* cabecera */
+#mp156 .m156-top { position:absolute; left:0; right:0; top:0; z-index:20; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:calc(env(safe-area-inset-top, 0px) + 22px) 28px 46px; background:linear-gradient(180deg, rgba(7,9,12,.72) 0%, rgba(7,9,12,.34) 58%, rgba(7,9,12,0) 100%); pointer-events:none; }
+#mp156 .m156-id { min-width:0; pointer-events:auto; }
+#mp156 .m156-eye { display:inline-flex; align-items:center; gap:8px; font:500 10.5px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.2em; text-transform:uppercase; color:#E9C77E; }
+#mp156 .m156-eye i { width:6px; height:6px; border-radius:50%; background:#E9C77E; box-shadow:0 0 0 4px rgba(233,199,126,.16); }
+#mp156 .m156-eye em { font-style:normal; color:rgba(238,240,232,.55); letter-spacing:.16em; }
+#mp156 .m156-top h2 { margin:10px 0 0 !important; font:400 42px/1.02 'Instrument Serif', Georgia, serif !important; letter-spacing:.002em !important; color:#F6F2E6 !important; text-shadow:0 2px 24px rgba(0,0,0,.35); text-wrap:balance; }
+#mp156 .m156-top p { margin:8px 0 0; font:400 13.5px/1.4 'Geist', system-ui, sans-serif; color:rgba(238,240,232,.72); text-shadow:0 1px 10px rgba(0,0,0,.45); }
+#mp156 .m156-x { pointer-events:auto; flex:0 0 auto; width:46px; height:46px; display:grid; place-items:center; border:0; border-radius:50%; color:#F4F1E8; cursor:pointer;
+  background:rgba(12,16,20,.55); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.28); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); transition:background-color .2s, transform .2s; }
+#mp156 .m156-x:hover { background:rgba(24,30,36,.75); } #mp156 .m156-x:active { transform:scale(.96); }
+
+/* riel de cámara */
+#mp156 .m156-rail { position:absolute; right:22px; top:50%; transform:translateY(-50%); z-index:20; display:flex; flex-direction:column; padding:5px; gap:2px; border-radius:18px;
+  background:rgba(12,16,20,.52); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 14px 40px rgba(0,0,0,.25); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); }
+#mp156 .m156-rail button { width:40px; height:40px; display:grid; place-items:center; border:0; border-radius:13px; background:transparent; color:rgba(244,241,232,.86); cursor:pointer; transition:background-color .2s, color .2s; }
+#mp156 .m156-rail button:hover { background:rgba(255,255,255,.07); color:#fff; }
+#mp156 .m156-rail button + button { box-shadow:0 -1px 0 rgba(255,255,255,.06); }
+#mp156 .m156-rail svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+#mp156 .m156-rail #m156-pin { color:#E9C77E; }
+#mp156 #m156-comp { transition:transform .1s linear; }
+
+/* pie: selector de escala */
+#mp156 .m156-bot { position:absolute; left:0; right:0; bottom:0; z-index:20; display:flex; flex-direction:column; align-items:center; gap:10px; padding:60px 20px calc(env(safe-area-inset-bottom, 0px) + 18px);
+  background:linear-gradient(0deg, rgba(7,9,12,.78) 0%, rgba(7,9,12,.4) 52%, rgba(7,9,12,0) 100%); pointer-events:none; }
+#mp156 .m156-hint { margin:0; font:400 12px/1.4 'Geist', system-ui, sans-serif; color:rgba(238,240,232,.64); text-align:center; text-shadow:0 1px 8px rgba(0,0,0,.5); }
+#mp156 .m156-src { margin:0; font:400 10.5px/1.4 'Geist Mono', ui-monospace, monospace; letter-spacing:.02em; color:rgba(238,240,232,.42); text-align:center; max-width:760px; }
+#mp156 .m156-sel { position:relative; pointer-events:auto; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); width:min(720px, 100%); padding:6px; border-radius:22px;
+  background:rgba(12,16,20,.6); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 18px 50px rgba(0,0,0,.34); backdrop-filter:blur(20px) saturate(150%); -webkit-backdrop-filter:blur(20px) saturate(150%); }
+#mp156 .m156-sel button { position:relative; z-index:1; display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; column-gap:10px; row-gap:3px; align-items:baseline; text-align:left; padding:11px 14px 12px; border:0; border-radius:16px; background:transparent; color:rgba(238,240,232,.7); cursor:pointer; transition:color .3s; min-width:0; }
+#mp156 .m156-sel button i { grid-row:span 2; font:500 10px/1 'Geist Mono', ui-monospace, monospace; font-style:normal; letter-spacing:.08em; color:rgba(233,199,126,.55); padding-top:3px; }
+#mp156 .m156-sel button b { font:600 14.5px/1.15 'Geist', system-ui, sans-serif; letter-spacing:-.005em; color:inherit; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#mp156 .m156-sel button small { font:400 10.5px/1.2 'Geist Mono', ui-monospace, monospace; color:rgba(238,240,232,.42); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#mp156 .m156-sel button:hover { color:#F4F1E8; }
+#mp156 .m156-sel button[aria-selected="true"] { color:#F6E3B4; }
+#mp156 .m156-sel button[aria-selected="true"] i { color:#E9C77E; }
+#mp156 .m156-sel button[aria-selected="true"] small { color:rgba(246,227,180,.6); }
+#mp156 .m156-glide { position:absolute; z-index:0; left:0; top:6px; bottom:6px; width:0; border-radius:16px; background:linear-gradient(180deg, rgba(233,199,126,.16), rgba(233,199,126,.07)); box-shadow:inset 0 0 0 1px rgba(233,199,126,.34), 0 0 24px rgba(233,199,126,.08); transition:transform .55s cubic-bezier(.2,.8,.2,1), width .55s cubic-bezier(.2,.8,.2,1); }
+#mp156 .m156-cur { position:absolute; left:28px; bottom:calc(env(safe-area-inset-bottom, 0px) + 30px); z-index:21; font:400 11px/1 'Geist Mono', ui-monospace, monospace; color:rgba(238,240,232,.5); pointer-events:none; }
+#mp156 .m156-cur:empty { display:none; }
+
+/* tarjeta del lote */
+#mp156 .m156-card { position:absolute; left:28px; bottom:150px; z-index:22; width:290px; padding:16px 16px 14px; border-radius:20px; background:rgba(12,16,20,.7); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 20px 50px rgba(0,0,0,.35); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); }
+#mp156 .m156-card[hidden] { display:none; }
+#mp156 .m156-card header { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+#mp156 .m156-card header b { font:400 24px/1.05 'Instrument Serif', Georgia, serif; color:#F6F2E6; }
+#mp156 .m156-cx { width:30px; height:30px; display:grid; place-items:center; border:0; border-radius:50%; background:rgba(255,255,255,.07); color:#EEF0E8; cursor:pointer; }
+#mp156 .m156-card dl { margin:0; display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; }
+#mp156 .m156-card dt { font:500 9.5px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.14em; text-transform:uppercase; color:rgba(238,240,232,.45); margin-bottom:4px; }
+#mp156 .m156-card dd { margin:0; font:500 14px/1.2 'Geist', system-ui, sans-serif; color:#F4F1E8; }
+#mp156 .m156-go { margin-top:14px; width:100%; padding:11px 14px; border:0; border-radius:13px; background:linear-gradient(180deg, #F0D28E, #D9B061); color:#1A1508; font:600 13.5px/1 'Geist', system-ui, sans-serif; cursor:pointer; }
+
+/* rótulos del atlas */
+#mp156 .gl-labels { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:5; }
+#mp156 .at156-r { position:absolute; left:0; top:0; width:0; height:0; opacity:0; transition:opacity .35s ease; will-change:transform; }
+#mp156 .at156-r.on { opacity:1; }
+#mp156 .at156-r .in { position:absolute; left:0; top:0; white-space:nowrap; transform:translate(-5px, -50%); display:flex; align-items:baseline; gap:6px; }
+#mp156 .at156-r b { font-weight:inherit; }
+#mp156 .k-ciudad .in, #mp156 .k-pueblo .in, #mp156 .k-mun .in { font:600 12.5px/1 'Geist', system-ui, sans-serif; color:#FBF8EF; text-shadow:0 1px 2px rgba(0,0,0,.75), 0 0 14px rgba(0,0,0,.45); }
+#mp156 .k-ciudad .in::before, #mp156 .k-pueblo .in::before, #mp156 .k-mun .in::before { content:''; flex:0 0 auto; align-self:center; width:6px; height:6px; border-radius:50%; background:#FBF8EF; box-shadow:0 0 0 2px rgba(10,14,18,.55); }
+#mp156 .k-pueblo .in { font-size:12px; font-weight:500; }
+#mp156 .k-mun .in { font-size:13.5px; color:#F6E3B4; }
+#mp156 .k-mun .in::before { width:8px; height:8px; background:#E9C77E; box-shadow:0 0 0 2px rgba(10,14,18,.6), 0 0 0 6px rgba(233,199,126,.18); }
+#mp156 .k-dep .in, #mp156 .k-mar .in, #mp156 .k-acc .in, #mp156 .k-vec .in { transform:translate(-50%, -50%); }
+#mp156 .k-dep .in { font:400 34px/1 'Instrument Serif', Georgia, serif; letter-spacing:.34em; text-transform:uppercase; color:rgba(255,246,222,.94); text-shadow:0 2px 18px rgba(0,0,0,.4), 0 0 2px rgba(0,0,0,.4); padding-left:.34em; }
+#mp156 .k-mar .in { font:italic 400 21px/1 'Instrument Serif', Georgia, serif; letter-spacing:.14em; color:rgba(220,236,244,.78); text-shadow:0 1px 12px rgba(0,20,40,.55); }
+#mp156 .k-acc .in { font:italic 400 16px/1 'Instrument Serif', Georgia, serif; letter-spacing:.04em; color:rgba(250,246,234,.86); text-shadow:0 1px 3px rgba(0,0,0,.7), 0 0 16px rgba(0,0,0,.4); }
+#mp156 .k-vec .in { font:500 9.5px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.26em; text-transform:uppercase; color:rgba(250,246,234,.58); text-shadow:0 1px 3px rgba(0,0,0,.75); }
+#mp156 .k-cima .in { flex-direction:column; align-items:flex-start; gap:3px; transform:translate(-5px, -100%); padding-left:12px; border-left:1px solid rgba(250,246,234,.55); padding-bottom:2px; }
+#mp156 .k-cima b { font:500 9.5px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.18em; text-transform:uppercase; color:rgba(250,246,234,.7); text-shadow:0 1px 3px rgba(0,0,0,.8); }
+#mp156 .k-cima span { font:500 12.5px/1 'Geist', system-ui, sans-serif; color:#FBF8EF; text-shadow:0 1px 3px rgba(0,0,0,.8); }
+/* la finca: rótulo dorado con su línea guía; si queda fuera de la pantalla, se pega al borde */
+#mp156 .at156-pin { position:absolute; left:0; top:0; width:0; height:0; pointer-events:auto; cursor:pointer; z-index:3; }
+#mp156 .at156-pin i { position:absolute; left:-.5px; bottom:0; width:1px; height:44px; background:linear-gradient(0deg, rgba(243,213,143,.95), rgba(243,213,143,0)); }
+#mp156 .at156-pin b, #mp156 .at156-pin span { position:absolute; left:10px; white-space:nowrap; }
+#mp156 .at156-pin b { bottom:52px; transform:translateX(-50%); left:0; padding:7px 13px 8px; border-radius:12px; font:400 18px/1 'Instrument Serif', Georgia, serif; color:#1A1508; background:linear-gradient(180deg, #F6DFA4, #E2BC6C); box-shadow:0 8px 28px rgba(0,0,0,.35), 0 0 0 1px rgba(255,240,200,.5); }
+#mp156 .at156-pin span { bottom:36px; left:0; transform:translateX(-50%); font:500 10px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.08em; color:#FBF3DC; text-shadow:0 1px 3px rgba(0,0,0,.85); }
+#mp156 .at156-pin span:empty { display:none; }
+#mp156 .at156-pin.fuera i { display:none; }
+#mp156 .at156-pin.fuera b { bottom:-14px; font-size:14px; padding:6px 10px 7px; }
+#mp156 .at156-pin.fuera span { display:none; }
+/* rótulos de lotes en la escala de la finca (los mismos de la vista 3D de la finca) */
+#mp156 .gl-lbl { position:absolute; left:0; top:0; pointer-events:auto; cursor:pointer; margin:-46px 0 0 10px; padding:6px 11px 7px; border-radius:11px; background:rgba(12,16,20,.7); color:#F4F1E8; border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'Geist', system-ui, sans-serif; text-align:left; white-space:nowrap; }
+#mp156 .gl-lbl b { display:block; font-weight:600; font-size:13px; } #mp156 .gl-lbl span { display:block; opacity:.7; font-size:11px; margin-top:2px; font-family:'Geist Mono', ui-monospace, monospace; }
+#mp156 .gl-lbl.lot { margin:-24px 0 0 -42px; } #mp156 .gl-lbl.sel { background:linear-gradient(180deg, #F0D28E, #D9B061); color:#1A1508; border-color:transparent; }
+#mp156 .gl-lbl.home { margin:-20px 0 0 8px; background:rgba(250,246,234,.92); color:#16201b; pointer-events:none; }
+
+/* la puerta: Finca en vivo y el menú Finca */
+.m156-door { display:inline-flex; align-items:center; gap:11px; padding:7px 16px 7px 7px; border:0; border-radius:16px; cursor:pointer; text-align:left; color:#F4F1E8;
+  background:linear-gradient(135deg, rgba(233,199,126,.14), rgba(92,225,198,.05) 70%), rgba(12,16,20,.6); box-shadow:inset 0 0 0 1px rgba(233,199,126,.32), 0 10px 28px rgba(0,0,0,.22); transition:transform .2s, box-shadow .2s; font-family:'Geist', system-ui, sans-serif; }
+.m156-door:hover { box-shadow:inset 0 0 0 1px rgba(233,199,126,.55), 0 12px 32px rgba(0,0,0,.28); } .m156-door:active { transform:scale(.98); }
+.m156-door-ic { width:36px; height:36px; flex:0 0 auto; display:grid; place-items:center; border-radius:11px; background:radial-gradient(120% 120% at 30% 20%, #F3D58F, #B8893D); box-shadow:inset 0 1px 0 rgba(255,255,255,.4); }
+.m156-door-ic svg { width:20px; height:20px; fill:none; stroke:#1A1508; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.m156-door-tx { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.m156-door-tx b { font:600 14px/1.1 'Geist', system-ui, sans-serif; color:#F6F2E6; }
+.m156-door-tx small { font:400 10.5px/1.2 'Geist Mono', ui-monospace, monospace; color:rgba(238,240,232,.55); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#view-vivo .vv-top .m156-door { flex:0 0 auto; }
+.m156-door.m156-door-m { display:flex; width:100%; margin:12px 0 4px; padding:9px 16px 9px 9px; }
+
+@media (max-width: 760px) {
+  #mp156 .m156-top { padding:calc(env(safe-area-inset-top, 0px) + 16px) 16px 36px; }
+  #mp156 .m156-top h2 { font-size:31px !important; margin-top:8px !important; }
+  #mp156 .m156-top p { font-size:12.5px; margin-top:6px; }
+  #mp156 .m156-x { width:42px; height:42px; }
+  #mp156 .m156-rail { right:12px; top:auto; bottom:calc(env(safe-area-inset-bottom, 0px) + 168px); transform:none; padding:4px; border-radius:16px; }
+  #mp156 .m156-rail button { width:38px; height:38px; }
+  #mp156 .m156-bot { padding:46px 10px calc(env(safe-area-inset-bottom, 0px) + 12px); gap:8px; }
+  #mp156 .m156-sel { padding:5px; border-radius:20px; }
+  #mp156 .m156-sel button { display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:9px 4px 10px; }
+  #mp156 .m156-sel button i { padding:0; font-size:9px; }
+  #mp156 .m156-sel button b { font-size:13px; max-width:100%; }
+  #mp156 .m156-sel button small { font-size:9px; max-width:100%; }
+  #mp156 .m156-hint { font-size:11px; padding:0 54px 0 8px; }
+  #mp156 .m156-src { font-size:9.5px; padding:0 8px; }
+  #mp156 .m156-cur { display:none; }
+  #mp156 .m156-card { left:12px; right:12px; width:auto; bottom:176px; }
+  #mp156 .k-dep .in { font-size:24px; letter-spacing:.28em; }
+  #mp156 .k-mar .in { font-size:16px; }
+  #mp156 .k-acc .in { font-size:14px; }
+  .m156-door { width:100%; }
+}
+@media (hover: none) { #mp156 .m156-cur { display:none; } }
+@media (prefers-reduced-motion: reduce) { #mp156 .m156-glide, #mp156 .m156-veil, #mp156.mp156 { transition-duration:.01s; } }

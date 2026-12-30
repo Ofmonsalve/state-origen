@@ -7946,87 +7946,166 @@ body:not(#_):not(#__):not(#___):not(#____) .a154-acc > button.cd-ent { flex-basi
 @media (min-width: 1700px) { body:not(#_):not(#__):not(#___):not(#____) .content .t42-kpis:not(.m68-k) { grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)) !important; } }
 @media (min-width: 1600px) { body:not(#_):not(#__):not(#___):not(#____) .content { max-width:min(1720px, 100%) !important; } body:not(#_):not(#__):not(#___):not(#____) .t42-box { max-width:1720px !important; width:min(1720px, calc(100vw - 32px)) !important; } }
 
-/* ================= Clima automático (estación virtual) ================= */
-.ca { display: block; margin: 0 0 18px; }
-.ca .ca-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 18px 18px 14px; border-radius: 18px 18px 0 0;
-  background: radial-gradient(120% 140% at 100% 0%, rgba(233,199,126,.16), transparent 55%), radial-gradient(90% 120% at 0% 100%, rgba(92,225,198,.12), transparent 60%), var(--surface-2, #11161B);
-  border: 1px solid var(--line, rgba(255,255,255,.08)); border-bottom: 0; }
-.ca .ca-cab h3 { margin: 4px 0 2px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(26px, 6vw, 36px); letter-spacing: -.01em; line-height: 1.05; }
-.ca .ca-cab p { margin: 0; color: var(--text-soft, #9AA4AE); font-size: 13px; }
-.ca .ca-t { font-family: 'Geist Mono', ui-monospace, monospace; font-size: .62em; color: #E9C77E; margin-left: 6px; letter-spacing: 0; }
-.ca .ca-ojo { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #5CE1C6; font-weight: 600; }
-.ca .ca-pulso { width: 8px; height: 8px; border-radius: 50%; background: #5CE1C6; box-shadow: 0 0 0 0 rgba(92,225,198,.6); animation: caPulso 2.4s infinite; }
-@keyframes caPulso { 0% { box-shadow: 0 0 0 0 rgba(92,225,198,.55); } 70% { box-shadow: 0 0 0 9px rgba(92,225,198,0); } 100% { box-shadow: 0 0 0 0 rgba(92,225,198,0); } }
-@media (prefers-reduced-motion: reduce) { .ca .ca-pulso { animation: none; } }
-.ca .ca-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 6px; margin: 0 0 14px; border: 1px solid var(--line, rgba(255,255,255,.08)); border-top: 0; border-radius: 0 0 18px 18px; background: var(--surface, #0B0F13); }
-.ca .ca-tabs::-webkit-scrollbar { display: none; }
-.ca .ca-tabs button { flex: 0 0 auto; min-height: 38px; padding: 0 14px; border: 0; border-radius: 12px; background: transparent; color: var(--text-soft, #9AA4AE); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-.ca .ca-tabs button.on { background: rgba(233,199,126,.14); color: #E9C77E; box-shadow: inset 0 0 0 1px rgba(233,199,126,.35); }
-.ca .ca-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; }
-.ca .ca-chips button { min-height: 34px; padding: 0 12px; }
-.ca .ca-k { margin-bottom: 12px; }
-.ca .ca-k .k19-v small { font-size: .5em; color: var(--text-soft, #9AA4AE); font-weight: 500; }
-.ca .ca-tramos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
-.ca .ca-tramos > div, .ca .ca-ext > div { padding: 12px 14px; border-radius: 14px; background: var(--surface-2, #11161B); border: 1px solid var(--line, rgba(255,255,255,.08)); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ca .ca-tramos span, .ca .ca-ext span { font-size: 12px; color: var(--text-soft, #9AA4AE); }
-.ca .ca-tramos span small { color: var(--text-faint, #6B7580); }
-.ca .ca-tramos b, .ca .ca-ext b { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 20px; font-weight: 600; color: var(--text, #EDEFF1); overflow-wrap: anywhere; }
-.ca .ca-tramos small, .ca .ca-ext small { font-size: 11.5px; color: var(--text-faint, #6B7580); }
-.ca .ca-ext { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.ca .ca-fuente { margin: 0 0 10px; }
-.ca .ca-fuente b { font-size: 14.5px; }
-.ca .ca-tb td small.ca-tag, .ca .ca-tag, #sc-cuerpo .ca-tag { display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 600; background: rgba(92,225,198,.12); color: #5CE1C6; vertical-align: 1px; }
-.ca .ca-tb { font-variant-numeric: tabular-nums; }
-.ca .ca-tb td:first-child { white-space: nowrap; }
-.ca .ca-an { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12.5px; padding: 1px 6px; border-radius: 6px; }
-.ca .ca-an.mas { color: #F2B450; background: rgba(242,180,80,.12); }
-.ca .ca-an.menos { color: #6FB1FF; background: rgba(111,177,255,.12); }
-.ca .ca-vivo { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
-.ca .ca-vivo i { width: 7px; height: 7px; border-radius: 50%; background: #5CE1C6; flex: 0 0 auto; }
-.ca .ca-svg text.ca-r { font-size: 11px; font-weight: 600; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: 2.4px; font-family: 'Geist Mono', ui-monospace, monospace; }
-.ca .ca-svg .ca-anillo { fill: none; stroke: var(--line, rgba(255,255,255,.12)); }
-.ca .ca-esc { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-soft, #9AA4AE); margin-top: 6px; }
-.ca .ca-esc i { flex: 1; height: 8px; border-radius: 4px; max-width: 240px; }
-.ca .ca-rosa { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.ca .ca-rosa svg { max-width: 240px; }
-.ca .ca-rosa .g-leg { flex-direction: column; align-items: flex-start; }
-.ca .ca-gdd { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin: 0 0 10px; }
-.ca .ca-gdd .f { min-width: 170px; }
-.ca .ca-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
-.ca .ca-big > b { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 38px; color: #E9C77E; font-weight: 600; letter-spacing: -.02em; }
-.ca .ca-big span { color: var(--text-soft, #9AA4AE); font-size: 13px; }
-.ca .ca-niv { padding: 1px 7px; border-radius: 6px; }
-.ca .ca-niv.bien { color: #5CE1C6; background: rgba(92,225,198,.12); }
-.ca .ca-niv.medio { color: #F2B450; background: rgba(242,180,80,.12); }
-.ca .ca-niv.mal { color: #F2766B; background: rgba(242,118,107,.14); }
-.ca .ca-corr { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.ca .ca-corr span { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; padding: 3px 8px; border-radius: 8px; background: rgba(92,225,198,.08); color: var(--text-soft, #9AA4AE); border: 1px solid rgba(92,225,198,.18); }
-.ca .ca-sep { margin: 22px 0 6px; }
-.ca > .card { border-radius: 18px; }
-:root[data-tef="light"] .ca .ca-cab { background: radial-gradient(120% 140% at 100% 0%, rgba(176,130,40,.14), transparent 55%), radial-gradient(90% 120% at 0% 100%, rgba(20,150,125,.10), transparent 60%), var(--surface-2, #F4F1EA); }
-:root[data-tef="light"] .ca .ca-ojo, :root[data-tef="light"] .ca .ca-tag { color: #0E8A72; }
-:root[data-tef="light"] .ca .ca-t, :root[data-tef="light"] .ca .ca-big b, :root[data-tef="light"] .ca .ca-tabs button.on { color: #9A6B12; }
-@media (max-width: 700px) {
-  .ca .ca-cab { padding: 16px 14px 12px; border-radius: 16px 16px 0 0; }
-  .ca .ca-tabs { border-radius: 0 0 16px 16px; }
-  .ca .ca-tramos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ca .ca-ext { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ca .ca-tramos b, .ca .ca-ext b { font-size: 18px; }
-}
-.ca .ca-cab h3.ca-h { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif !important; font-weight: 400 !important; letter-spacing: -.01em !important; }
-.ca .ca-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -2px; }
-.ca .ca-alto { overflow-y: auto; }
-.ca .ca-alto .ca-tb thead th { position: sticky; top: 0; z-index: 2; }
-.ca table.ca-tb { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-.ca table.ca-tb th { text-align: left; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--text-faint, #6B7580); padding: 8px 10px; border-bottom: 1px solid var(--line, rgba(255,255,255,.1)); background: var(--surface, #0B0F13); white-space: nowrap; }
-.ca table.ca-tb td { padding: 8px 10px; border-bottom: 1px solid var(--line, rgba(255,255,255,.06)); white-space: nowrap; }
-.ca table.ca-tb th.num, .ca table.ca-tb td.num { text-align: right; font-family: 'Geist Mono', ui-monospace, monospace; }
-.ca table.ca-tb td:first-child, .ca table.ca-tb th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface, #0B0F13); }
-.ca table.ca-tb tbody tr:hover td { background: rgba(233,199,126,.05); }
-.ca .ca-mute { color: var(--text-faint, #6B7580); font-size: 11px; }
-@media (max-width: 700px) { .ca table.ca-tb { font-size: 12.5px; } .ca table.ca-tb td, .ca table.ca-tb th { padding: 7px 8px; } }
+</style>
+<style id="css-mapa156">
+/* ================= v156 · Mapa 3D en cuatro escalas ================= */
+html.mp156-on, html.mp156-on body { overflow:hidden !important; }
+#mp156.mp156 { position:fixed; inset:0; z-index:1400; background:#07090C; color:#EEF0E8; font-family:'Geist', system-ui, sans-serif; opacity:0; transition:opacity .32s ease; -webkit-font-smoothing:antialiased; overscroll-behavior:contain; }
+#mp156.mp156.open { opacity:1; }
+#mp156.mp156[hidden] { display:none; }
+#mp156 .m156-gl { position:absolute; inset:0; overflow:hidden; }
+#mp156 .m156-gl canvas.gl { display:block; touch-action:none; }
+#mp156 button { font-family:inherit; -webkit-tap-highlight-color:transparent; }
+#mp156 .tnum { font-variant-numeric:tabular-nums; }
 
-.ca .ca-big b.ca-niv-b.bien { color: #5CE1C6; } .ca .ca-big b.ca-niv-b.medio { color: #F2B450; } .ca .ca-big b.ca-niv-b.mal { color: #F2766B; }
+/* velo: oscuro al abrir, nube al volar entre escalas */
+#mp156 .m156-veil { position:absolute; inset:0; z-index:30; display:grid; place-items:center; opacity:0; pointer-events:none; transition:opacity .55s ease, background-color .4s ease; }
+#mp156 .m156-veil.on { opacity:1; pointer-events:auto; }
+#mp156 .m156-veil.oscuro { background:radial-gradient(120% 80% at 50% 38%, #10161C 0%, #07090C 62%); }
+#mp156 .m156-veil.nube { background:radial-gradient(90% 70% at 50% 50%, rgba(236,240,240,.97) 0%, rgba(214,224,228,.98) 55%, rgba(190,204,212,.99) 100%); }
+#mp156 .m156-ld { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:0 28px; transform:translateY(6px); transition:transform .6s ease; }
+#mp156 .m156-veil.on .m156-ld { transform:none; }
+#mp156 .m156-ld-e { font:500 10.5px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.22em; text-transform:uppercase; color:#E9C77E; }
+#mp156 .m156-ld b { font:400 30px/1.12 'Instrument Serif', Georgia, serif; letter-spacing:.005em; color:#F4F1E8; max-width:520px; }
+#mp156 .m156-ld small { font:400 13px/1.4 'Geist', system-ui, sans-serif; color:rgba(238,240,232,.6); }
+#mp156 .m156-veil.nube .m156-ld b { color:#17211D; } #mp156 .m156-veil.nube .m156-ld small { color:rgba(23,33,29,.62); } #mp156 .m156-veil.nube .m156-ld-e { color:#8A6A2A; }
+#mp156 .m156-bar { width:180px; height:2px; margin-top:10px; border-radius:2px; background:rgba(255,255,255,.1); overflow:hidden; }
+#mp156 .m156-veil.nube .m156-bar { background:rgba(23,33,29,.12); }
+#mp156 .m156-bar i { display:block; height:100%; width:6%; background:linear-gradient(90deg, #B8934A, #F3D58F); transition:width .4s ease; }
+
+/* cabecera */
+#mp156 .m156-top { position:absolute; left:0; right:0; top:0; z-index:20; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:calc(env(safe-area-inset-top, 0px) + 22px) 28px 46px; background:linear-gradient(180deg, rgba(7,9,12,.72) 0%, rgba(7,9,12,.34) 58%, rgba(7,9,12,0) 100%); pointer-events:none; }
+#mp156 .m156-id { min-width:0; pointer-events:auto; }
+#mp156 .m156-eye { display:inline-flex; align-items:center; gap:8px; font:500 10.5px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.2em; text-transform:uppercase; color:#E9C77E; }
+#mp156 .m156-eye i { width:6px; height:6px; border-radius:50%; background:#E9C77E; box-shadow:0 0 0 4px rgba(233,199,126,.16); }
+#mp156 .m156-eye em { font-style:normal; color:rgba(238,240,232,.55); letter-spacing:.16em; }
+#mp156 .m156-top h2 { margin:10px 0 0 !important; font:400 42px/1.02 'Instrument Serif', Georgia, serif !important; letter-spacing:.002em !important; color:#F6F2E6 !important; text-shadow:0 2px 24px rgba(0,0,0,.35); text-wrap:balance; }
+#mp156 .m156-top p { margin:8px 0 0; font:400 13.5px/1.4 'Geist', system-ui, sans-serif; color:rgba(238,240,232,.72); text-shadow:0 1px 10px rgba(0,0,0,.45); }
+#mp156 .m156-x { pointer-events:auto; flex:0 0 auto; width:46px; height:46px; display:grid; place-items:center; border:0; border-radius:50%; color:#F4F1E8; cursor:pointer;
+  background:rgba(12,16,20,.55); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.28); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); transition:background-color .2s, transform .2s; }
+#mp156 .m156-x:hover { background:rgba(24,30,36,.75); } #mp156 .m156-x:active { transform:scale(.96); }
+
+/* riel de cámara */
+#mp156 .m156-rail { position:absolute; right:22px; top:50%; transform:translateY(-50%); z-index:20; display:flex; flex-direction:column; padding:5px; gap:2px; border-radius:18px;
+  background:rgba(12,16,20,.52); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 14px 40px rgba(0,0,0,.25); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); }
+#mp156 .m156-rail button { width:40px; height:40px; display:grid; place-items:center; border:0; border-radius:13px; background:transparent; color:rgba(244,241,232,.86); cursor:pointer; transition:background-color .2s, color .2s; }
+#mp156 .m156-rail button:hover { background:rgba(255,255,255,.07); color:#fff; }
+#mp156 .m156-rail button + button { box-shadow:0 -1px 0 rgba(255,255,255,.06); }
+#mp156 .m156-rail svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+#mp156 .m156-rail #m156-pin { color:#E9C77E; }
+#mp156 #m156-comp { transition:transform .1s linear; }
+
+/* pie: selector de escala */
+#mp156 .m156-bot { position:absolute; left:0; right:0; bottom:0; z-index:20; display:flex; flex-direction:column; align-items:center; gap:10px; padding:60px 20px calc(env(safe-area-inset-bottom, 0px) + 18px);
+  background:linear-gradient(0deg, rgba(7,9,12,.78) 0%, rgba(7,9,12,.4) 52%, rgba(7,9,12,0) 100%); pointer-events:none; }
+#mp156 .m156-hint { margin:0; font:400 12px/1.4 'Geist', system-ui, sans-serif; color:rgba(238,240,232,.64); text-align:center; text-shadow:0 1px 8px rgba(0,0,0,.5); }
+#mp156 .m156-src { margin:0; font:400 10.5px/1.4 'Geist Mono', ui-monospace, monospace; letter-spacing:.02em; color:rgba(238,240,232,.42); text-align:center; max-width:760px; }
+#mp156 .m156-sel { position:relative; pointer-events:auto; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); width:min(720px, 100%); padding:6px; border-radius:22px;
+  background:rgba(12,16,20,.6); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 18px 50px rgba(0,0,0,.34); backdrop-filter:blur(20px) saturate(150%); -webkit-backdrop-filter:blur(20px) saturate(150%); }
+#mp156 .m156-sel button { position:relative; z-index:1; display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; column-gap:10px; row-gap:3px; align-items:baseline; text-align:left; padding:11px 14px 12px; border:0; border-radius:16px; background:transparent; color:rgba(238,240,232,.7); cursor:pointer; transition:color .3s; min-width:0; }
+#mp156 .m156-sel button i { grid-row:span 2; font:500 10px/1 'Geist Mono', ui-monospace, monospace; font-style:normal; letter-spacing:.08em; color:rgba(233,199,126,.55); padding-top:3px; }
+#mp156 .m156-sel button b { font:600 14.5px/1.15 'Geist', system-ui, sans-serif; letter-spacing:-.005em; color:inherit; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#mp156 .m156-sel button small { font:400 10.5px/1.2 'Geist Mono', ui-monospace, monospace; color:rgba(238,240,232,.42); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#mp156 .m156-sel button:hover { color:#F4F1E8; }
+#mp156 .m156-sel button[aria-selected="true"] { color:#F6E3B4; }
+#mp156 .m156-sel button[aria-selected="true"] i { color:#E9C77E; }
+#mp156 .m156-sel button[aria-selected="true"] small { color:rgba(246,227,180,.6); }
+#mp156 .m156-glide { position:absolute; z-index:0; left:0; top:6px; bottom:6px; width:0; border-radius:16px; background:linear-gradient(180deg, rgba(233,199,126,.16), rgba(233,199,126,.07)); box-shadow:inset 0 0 0 1px rgba(233,199,126,.34), 0 0 24px rgba(233,199,126,.08); transition:transform .55s cubic-bezier(.2,.8,.2,1), width .55s cubic-bezier(.2,.8,.2,1); }
+#mp156 .m156-cur { position:absolute; left:28px; bottom:calc(env(safe-area-inset-bottom, 0px) + 30px); z-index:21; font:400 11px/1 'Geist Mono', ui-monospace, monospace; color:rgba(238,240,232,.5); pointer-events:none; }
+#mp156 .m156-cur:empty { display:none; }
+
+/* tarjeta del lote */
+#mp156 .m156-card { position:absolute; left:28px; bottom:150px; z-index:22; width:290px; padding:16px 16px 14px; border-radius:20px; background:rgba(12,16,20,.7); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 20px 50px rgba(0,0,0,.35); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); }
+#mp156 .m156-card[hidden] { display:none; }
+#mp156 .m156-card header { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+#mp156 .m156-card header b { font:400 24px/1.05 'Instrument Serif', Georgia, serif; color:#F6F2E6; }
+#mp156 .m156-cx { width:30px; height:30px; display:grid; place-items:center; border:0; border-radius:50%; background:rgba(255,255,255,.07); color:#EEF0E8; cursor:pointer; }
+#mp156 .m156-card dl { margin:0; display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; }
+#mp156 .m156-card dt { font:500 9.5px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.14em; text-transform:uppercase; color:rgba(238,240,232,.45); margin-bottom:4px; }
+#mp156 .m156-card dd { margin:0; font:500 14px/1.2 'Geist', system-ui, sans-serif; color:#F4F1E8; }
+#mp156 .m156-go { margin-top:14px; width:100%; padding:11px 14px; border:0; border-radius:13px; background:linear-gradient(180deg, #F0D28E, #D9B061); color:#1A1508; font:600 13.5px/1 'Geist', system-ui, sans-serif; cursor:pointer; }
+
+/* rótulos del atlas */
+#mp156 .gl-labels { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:5; }
+#mp156 .at156-r { position:absolute; left:0; top:0; width:0; height:0; opacity:0; transition:opacity .35s ease; will-change:transform; }
+#mp156 .at156-r.on { opacity:1; }
+#mp156 .at156-r .in { position:absolute; left:0; top:0; white-space:nowrap; transform:translate(-5px, -50%); display:flex; align-items:baseline; gap:6px; }
+#mp156 .at156-r b { font-weight:inherit; }
+#mp156 .k-ciudad .in, #mp156 .k-pueblo .in, #mp156 .k-mun .in { font:600 12.5px/1 'Geist', system-ui, sans-serif; color:#FBF8EF; text-shadow:0 1px 2px rgba(0,0,0,.75), 0 0 14px rgba(0,0,0,.45); }
+#mp156 .k-ciudad .in::before, #mp156 .k-pueblo .in::before, #mp156 .k-mun .in::before { content:''; flex:0 0 auto; align-self:center; width:6px; height:6px; border-radius:50%; background:#FBF8EF; box-shadow:0 0 0 2px rgba(10,14,18,.55); }
+#mp156 .k-pueblo .in { font-size:12px; font-weight:500; }
+#mp156 .k-mun .in { font-size:13.5px; color:#F6E3B4; }
+#mp156 .k-mun .in::before { width:8px; height:8px; background:#E9C77E; box-shadow:0 0 0 2px rgba(10,14,18,.6), 0 0 0 6px rgba(233,199,126,.18); }
+#mp156 .k-dep .in, #mp156 .k-mar .in, #mp156 .k-acc .in, #mp156 .k-vec .in { transform:translate(-50%, -50%); }
+#mp156 .k-dep .in { font:400 34px/1 'Instrument Serif', Georgia, serif; letter-spacing:.34em; text-transform:uppercase; color:rgba(255,246,222,.94); text-shadow:0 2px 18px rgba(0,0,0,.4), 0 0 2px rgba(0,0,0,.4); padding-left:.34em; }
+#mp156 .k-mar .in { font:italic 400 21px/1 'Instrument Serif', Georgia, serif; letter-spacing:.14em; color:rgba(220,236,244,.78); text-shadow:0 1px 12px rgba(0,20,40,.55); }
+#mp156 .k-acc .in { font:italic 400 16px/1 'Instrument Serif', Georgia, serif; letter-spacing:.04em; color:rgba(250,246,234,.86); text-shadow:0 1px 3px rgba(0,0,0,.7), 0 0 16px rgba(0,0,0,.4); }
+#mp156 .k-vec .in { font:500 9.5px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.26em; text-transform:uppercase; color:rgba(250,246,234,.58); text-shadow:0 1px 3px rgba(0,0,0,.75); }
+#mp156 .k-cima .in { flex-direction:column; align-items:flex-start; gap:3px; transform:translate(-5px, -100%); padding-left:12px; border-left:1px solid rgba(250,246,234,.55); padding-bottom:2px; }
+#mp156 .k-cima b { font:500 9.5px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.18em; text-transform:uppercase; color:rgba(250,246,234,.7); text-shadow:0 1px 3px rgba(0,0,0,.8); }
+#mp156 .k-cima span { font:500 12.5px/1 'Geist', system-ui, sans-serif; color:#FBF8EF; text-shadow:0 1px 3px rgba(0,0,0,.8); }
+/* la finca: rótulo dorado con su línea guía; si queda fuera de la pantalla, se pega al borde */
+#mp156 .at156-pin { position:absolute; left:0; top:0; width:0; height:0; pointer-events:auto; cursor:pointer; z-index:3; }
+#mp156 .at156-pin i { position:absolute; left:-.5px; bottom:0; width:1px; height:44px; background:linear-gradient(0deg, rgba(243,213,143,.95), rgba(243,213,143,0)); }
+#mp156 .at156-pin b, #mp156 .at156-pin span { position:absolute; left:10px; white-space:nowrap; }
+#mp156 .at156-pin b { bottom:52px; transform:translateX(-50%); left:0; padding:7px 13px 8px; border-radius:12px; font:400 18px/1 'Instrument Serif', Georgia, serif; color:#1A1508; background:linear-gradient(180deg, #F6DFA4, #E2BC6C); box-shadow:0 8px 28px rgba(0,0,0,.35), 0 0 0 1px rgba(255,240,200,.5); }
+#mp156 .at156-pin span { bottom:36px; left:0; transform:translateX(-50%); font:500 10px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.08em; color:#FBF3DC; text-shadow:0 1px 3px rgba(0,0,0,.85); }
+#mp156 .at156-pin span:empty { display:none; }
+#mp156 .at156-pin.fuera i { display:none; }
+#mp156 .at156-pin.fuera b { bottom:-14px; font-size:14px; padding:6px 10px 7px; }
+#mp156 .at156-pin.fuera span { display:none; }
+/* rótulos de lotes en la escala de la finca (los mismos de la vista 3D de la finca) */
+#mp156 .gl-lbl { position:absolute; left:0; top:0; pointer-events:auto; cursor:pointer; margin:-46px 0 0 10px; padding:6px 11px 7px; border-radius:11px; background:rgba(12,16,20,.7); color:#F4F1E8; border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'Geist', system-ui, sans-serif; text-align:left; white-space:nowrap; }
+#mp156 .gl-lbl b { display:block; font-weight:600; font-size:13px; } #mp156 .gl-lbl span { display:block; opacity:.7; font-size:11px; margin-top:2px; font-family:'Geist Mono', ui-monospace, monospace; }
+#mp156 .gl-lbl.lot { margin:-24px 0 0 -42px; } #mp156 .gl-lbl.sel { background:linear-gradient(180deg, #F0D28E, #D9B061); color:#1A1508; border-color:transparent; }
+#mp156 .gl-lbl.home { margin:-20px 0 0 8px; background:rgba(250,246,234,.92); color:#16201b; pointer-events:none; }
+
+/* la puerta: Finca en vivo y el menú Finca */
+.m156-door { display:inline-flex; align-items:center; gap:11px; padding:7px 16px 7px 7px; border:0; border-radius:16px; cursor:pointer; text-align:left; color:#F4F1E8;
+  background:linear-gradient(135deg, rgba(233,199,126,.14), rgba(92,225,198,.05) 70%), rgba(12,16,20,.6); box-shadow:inset 0 0 0 1px rgba(233,199,126,.32), 0 10px 28px rgba(0,0,0,.22); transition:transform .2s, box-shadow .2s; font-family:'Geist', system-ui, sans-serif; }
+.m156-door:hover { box-shadow:inset 0 0 0 1px rgba(233,199,126,.55), 0 12px 32px rgba(0,0,0,.28); } .m156-door:active { transform:scale(.98); }
+.m156-door-ic { width:36px; height:36px; flex:0 0 auto; display:grid; place-items:center; border-radius:11px; background:radial-gradient(120% 120% at 30% 20%, #F3D58F, #B8893D); box-shadow:inset 0 1px 0 rgba(255,255,255,.4); }
+.m156-door-ic svg { width:20px; height:20px; fill:none; stroke:#1A1508; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.m156-door-tx { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.m156-door-tx b { font:600 14px/1.1 'Geist', system-ui, sans-serif; color:#F6F2E6; }
+.m156-door-tx small { font:400 10.5px/1.2 'Geist Mono', ui-monospace, monospace; color:rgba(238,240,232,.55); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#view-vivo .vv-top .m156-door { flex:0 0 auto; }
+.m156-door.m156-door-m { display:flex; width:100%; margin:12px 0 4px; padding:9px 16px 9px 9px; }
+
+@media (max-width: 760px) {
+  #mp156 .m156-top { padding:calc(env(safe-area-inset-top, 0px) + 16px) 16px 36px; }
+  #mp156 .m156-top h2 { font-size:31px !important; margin-top:8px !important; }
+  #mp156 .m156-top p { font-size:12.5px; margin-top:6px; }
+  #mp156 .m156-x { width:42px; height:42px; }
+  #mp156 .m156-rail { right:12px; top:auto; bottom:calc(env(safe-area-inset-bottom, 0px) + 168px); transform:none; padding:4px; border-radius:16px; }
+  #mp156 .m156-rail button { width:38px; height:38px; }
+  #mp156 .m156-bot { padding:46px 10px calc(env(safe-area-inset-bottom, 0px) + 12px); gap:8px; }
+  #mp156 .m156-sel { padding:5px; border-radius:20px; }
+  #mp156 .m156-sel button { display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:9px 4px 10px; }
+  #mp156 .m156-sel button i { padding:0; font-size:9px; }
+  #mp156 .m156-sel button b { font-size:13px; max-width:100%; }
+  #mp156 .m156-sel button small { font-size:9px; max-width:100%; }
+  #mp156 .m156-hint { font-size:11px; padding:0 54px 0 8px; }
+  #mp156 .m156-src { font-size:9.5px; padding:0 8px; }
+  #mp156 .m156-cur { display:none; }
+  #mp156 .m156-card { left:12px; right:12px; width:auto; bottom:176px; }
+  #mp156 .k-dep .in { font-size:24px; letter-spacing:.28em; }
+  #mp156 .k-mar .in { font-size:16px; }
+  #mp156 .k-acc .in { font-size:14px; }
+  .m156-door { width:100%; }
+}
+@media (hover: none) { #mp156 .m156-cur { display:none; } }
+@media (prefers-reduced-motion: reduce) { #mp156 .m156-glide, #mp156 .m156-veil, #mp156.mp156 { transition-duration:.01s; } }
+
+</style>
+<style id="css-mapa157">
+/* v157 · rótulos de los lotes en la escala Finca (se tocan para ver la ficha del lote) */
+#mp156 .at156-r.toca .in { pointer-events:auto; cursor:pointer; }
+#mp156 .k-lote .in { transform:translate(-50%, -50%); flex-direction:column; align-items:flex-start; gap:3px; padding:7px 11px 8px; border-radius:12px;
+  background:rgba(12,16,15,.66); -webkit-backdrop-filter:blur(10px) saturate(1.3); backdrop-filter:blur(10px) saturate(1.3); border:1px solid rgba(233,199,126,.28); box-shadow:0 8px 24px rgba(0,0,0,.32); }
+#mp156 .k-lote b { font:600 13px/1 'Geist', system-ui, sans-serif; color:#FBF8EF; }
+#mp156 .k-lote span { font:500 11px/1 'Geist Mono', ui-monospace, monospace; letter-spacing:.02em; color:rgba(246,227,180,.86); }
+#mp156 .k-lote .in:hover { border-color:rgba(233,199,126,.7); }
 
 </style>
 
@@ -46152,6 +46231,562 @@ function alCargarDatos() {
 }
 
 </script>
+
+<script id="js-mapa156">
+/* ================= v156 · Mapa 3D en cuatro escalas: Colombia, Santander, el entorno y la finca =================
+   Pedido de Omar: un mapa 3D sintético e hiperrealista, al nivel del mapa de Colombia de Neblina, donde pueda elegir
+   el mapa de Colombia, el de Santander, el del entorno de la finca y la finca con su diseño.
+   Colombia usa el relieve de Neblina (neblina3d/height.png y albedo.jpg). Santander y el entorno usan el relieve real
+   SRTM de la NASA (Terrain Tiles, AWS Open Data, gratis y sin clave); si no cargan, el relieve se arma con el modelo
+   nacional ampliado y detalle fractal. La textura se pinta en el teléfono con el relieve: bosque en las pendientes y
+   cañadas, potreros, cafetales y caña en parcelas, páramo, cañones secos y la red de ríos por acumulación de flujo.
+   La finca usa el mismo armado de la vista 3D de la finca (nb113ArmarFinca) con el relieve real.
+   El contorno de Santander es una simplificación hecha a mano (aproximada) y se dice así en la pantalla.
+   Sin WebGL, o si el motor no carga, se abre la maqueta de la finca de siempre. */
+const MP156 = { nivel: null, gl: null, gen: 0, mod: null, cargando: null, cache: {}, abierto: false, ocupado: false, pend: null, hora: 8.3, fuente: {} };
+const NIV156 = [
+  { k: 'colombia', t: 'Colombia', s: 'El país' },
+  { k: 'region', t: 'Santander', s: 'El departamento' },
+  { k: 'entorno', t: 'Entorno', s: '13 km alrededor' },
+  { k: 'finca', t: 'La finca', s: 'Lotes y diseño' }];
+// contorno aproximado de Santander (simplificado a mano: el río Magdalena al occidente, Boyacá al sur, Norte de Santander al oriente)
+const SANT156 = [[-73.97, 7.62], [-73.92, 7.9], [-73.7, 8.08], [-73.52, 8.12], [-73.38, 7.98], [-73.24, 7.8], [-73.1, 7.62], [-72.96, 7.52], [-72.82, 7.42], [-72.7, 7.3], [-72.6, 7.12],
+  [-72.48, 6.95], [-72.44, 6.8], [-72.52, 6.62], [-72.58, 6.45], [-72.7, 6.3], [-72.88, 6.18], [-73.02, 6.05], [-73.18, 5.96], [-73.34, 5.86], [-73.48, 5.74], [-73.62, 5.7], [-73.78, 5.8],
+  [-73.96, 5.98], [-74.15, 6.08], [-74.36, 6.18], [-74.53, 6.28], [-74.44, 6.47], [-74.25, 6.58], [-74.07, 6.68], [-73.93, 6.88], [-73.88, 7.08], [-73.9, 7.32], [-73.95, 7.48]];
+// cabeceras municipales (coordenadas aproximadas de la plaza principal)
+const PUEBLOS156 = [['Bucaramanga', 7.1193, -73.1227, 3], ['Barrancabermeja', 7.0653, -73.8547, 2], ['San Gil', 6.5555, -73.134, 2], ['Socorro', 6.4683, -73.26, 1], ['Barbosa', 5.9319, -73.615, 1],
+  ['Vélez', 6.0128, -73.6733, 1], ['Málaga', 6.6986, -72.7322, 1], ['Barichara', 6.6347, -73.2236, 1], ['Cimitarra', 6.3133, -73.95, 1], ['Zapatoca', 6.8153, -73.2683, 0], ['Mogotes', 6.4756, -72.9708, 0],
+  ['Charalá', 6.2869, -73.1478, 0], ['Ocamonte', 6.3397, -73.1222, 0], ['Coromoro', 6.2947, -73.0408, 0], ['Encino', 6.1372, -73.0981, 0], ['Páramo', 6.4161, -73.1717, 0], ['Oiba', 6.2647, -73.2986, 0],
+  ['Pinchote', 6.5317, -73.1725, 0], ['Curití', 6.6053, -73.0683, 0], ['Piedecuesta', 6.9878, -73.0497, 0], ['Sabana de Torres', 7.3917, -73.4997, 0], ['Puerto Wilches', 7.3478, -73.8983, 0]];
+const sin156 = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+function mp156Puede() { try { return typeof nb113Puede === 'function' ? nb113Puede() : !!document.createElement('canvas').getContext('webgl'); } catch (e) { return false; } }
+function mp156Modulo() {
+  if (MP156.mod) return Promise.resolve(MP156.mod);
+  if (!MP156.cargando) MP156.cargando = import(new URL('neblina3d/motor156.js', document.baseURI).href).then(m => (MP156.mod = m)).catch(e => { MP156.cargando = null; throw e; });
+  return MP156.cargando;
+}
+function mp156Finca() { try { return typeof finca145 === 'function' ? finca145() : (fincas || [])[0]; } catch (e) { return (fincas || [])[0] || null; } }
+function mp156LL(f) { try { return nb113LLFinca(f); } catch (e) { return null; } }
+function mp156EsSantander(f) { const d = sin156(f && f.departamento); return d === 'santander' || (!d && (() => { const ll = mp156LL(f); return ll && ll.lat > 5.6 && ll.lat < 8.2 && ll.lon > -74.6 && ll.lon < -72.4; })()); }
+function mp156Fmt(n) { try { return num(Math.round(n)); } catch (e) { return String(Math.round(n)); } }
+const mp156Movil = () => matchMedia('(max-width: 760px)').matches;
+
+/* ---------- pantalla ---------- */
+function mp156Html() {
+  const sel = NIV156.map((n, i) => `<button type="button" role="tab" data-k="${n.k}" aria-selected="false"><i class="tnum">0${i + 1}</i><b></b><small></small></button>`).join('');
+  return `<div class="m156-gl" id="m156-gl"></div>
+  <div class="m156-veil oscuro" id="m156-veil"><div class="m156-ld"><span class="m156-ld-e" id="m156-ld-e">Mapa 3D</span><b id="m156-ld-t">Levantando la cordillera</b><small id="m156-ld-s">Relieve, neblina y nubes</small><div class="m156-bar"><i id="m156-bar"></i></div></div></div>
+  <header class="m156-top"><div class="m156-id"><span class="m156-eye"><i></i>Mapa 3D <em id="m156-eye2"></em></span><h2 id="m156-tit">Colombia</h2><p id="m156-sub"></p></div>
+    <button type="button" class="m156-x" id="m156-x" aria-label="Cerrar el mapa 3D"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
+  <div class="m156-rail" role="group" aria-label="Cámara">
+    <button type="button" id="m156-in" aria-label="Acercar"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+    <button type="button" id="m156-out" aria-label="Alejar"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+    <button type="button" id="m156-tilt" aria-label="Ver desde arriba o inclinado"><svg viewBox="0 0 24 24"><path d="M4 16l8-4 8 4-8 4z"/><path d="M12 12V4"/></svg></button>
+    <button type="button" id="m156-n" aria-label="Orientar al norte"><svg viewBox="0 0 24 24" id="m156-comp"><path d="M12 3l3.6 9h-7.2z" fill="#E9C77E" stroke="none"/><path d="M12 21l-3.6-9h7.2z" fill="rgba(238,240,232,.35)" stroke="none"/></svg></button>
+    <button type="button" id="m156-pin" aria-label="Ir a la finca"><svg viewBox="0 0 24 24"><circle cx="12" cy="11" r="3"/><path d="M12 21s-6-5.6-6-10a6 6 0 0 1 12 0c0 4.4-6 10-6 10z"/></svg></button>
+  </div>
+  <div class="m156-card" id="m156-card" hidden></div>
+  <footer class="m156-bot">
+    <p class="m156-hint" id="m156-hint"></p>
+    <nav class="m156-sel" id="m156-sel" role="tablist" aria-label="Escala del mapa">${sel}<span class="m156-glide" id="m156-glide" aria-hidden="true"></span></nav>
+    <p class="m156-src" id="m156-src"></p>
+  </footer>
+  <div class="m156-cur tnum" id="m156-cur"></div>`;
+}
+function mp156Abrir(nivel) {
+  if (!mp156Puede()) { try { toast('Este navegador no dibuja 3D: se abre la maqueta de la finca.', 'info'); } catch (e) {} try { mapaSt.modo = 'finca'; NB113.falla = true; ir('mapa'); } catch (e) {} return; }
+  let o = document.getElementById('mp156');
+  if (!o) { o = document.createElement('section'); o.id = 'mp156'; o.className = 'mp156'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Mapa 3D'); o.innerHTML = mp156Html(); document.body.appendChild(o); mp156Enlazar(o); }
+  o.hidden = false; requestAnimationFrame(() => o.classList.add('open')); document.documentElement.classList.add('mp156-on'); MP156.abierto = true;
+  const f = mp156Finca(); MP156.f = f;
+  const reg = NIV156[1]; reg.t = mp156EsSantander(f) ? 'Santander' : (f && f.departamento) || 'La región';
+  o.querySelectorAll('#m156-sel button').forEach(b => { const n = NIV156.find(x => x.k === b.dataset.k); b.querySelector('b').textContent = n.t; b.querySelector('small').textContent = mp156Escala(n.k, f); });
+  MP156.nivel = null; mp156Ir(nivel || MP156.ultimo || 'colombia', true);
+}
+function mp156Escala(k, f) {
+  if (k === 'colombia') return '1,14 M km²'; if (k === 'region') return mp156EsSantander(f) ? '30.500 km²' : '300 km';
+  if (k === 'entorno') return '13 × 13 km';
+  try { const ls = lotesDeFinca(f.id); const ha = ls.reduce((s, l) => s + (typeof haLote145 === 'function' ? haLote145(f, l) : n0(l.hectareas)), 0) || n0(f.areaTotal); return ha ? num(redondear(ha, 2)) + ' ha' : 'Lotes'; } catch (e) { return 'Lotes'; }
+}
+function mp156Cerrar() {
+  const o = document.getElementById('mp156'); MP156.abierto = false; MP156.gen++; MP156.ocupado = false; MP156.pend = null;
+  if (MP156.gl) { try { MP156.gl.dispose(); } catch (e) {} MP156.gl = null; } MP156.nivel = null;
+  document.documentElement.classList.remove('mp156-on'); if (o) { o.classList.remove('open'); setTimeout(() => { if (!MP156.abierto) o.hidden = true; }, 320); }
+}
+function mp156Enlazar(o) {
+  const $q = id => o.querySelector('#' + id);
+  $q('m156-x').onclick = mp156Cerrar;
+  o.querySelectorAll('#m156-sel button').forEach(b => b.onclick = () => mp156Ir(b.dataset.k));
+  $q('m156-in').onclick = () => MP156.gl && MP156.gl.zoom(.6); $q('m156-out').onclick = () => MP156.gl && MP156.gl.zoom(1.65);
+  $q('m156-tilt').onclick = () => MP156.gl && MP156.gl.tilt(); $q('m156-n').onclick = () => MP156.gl && MP156.gl.north();
+  $q('m156-pin').onclick = () => { const g = MP156.gl; if (!g) return; if (g.alPin) g.alPin(); else if (g.home) g.home(); };
+  document.addEventListener('keydown', e => { if (!MP156.abierto) return; if (e.key === 'Escape') { e.preventDefault(); mp156Cerrar(); }
+    const i = NIV156.findIndex(n => n.k === MP156.nivel); if (e.key === 'ArrowDown' && e.altKey && i < 3) mp156Ir(NIV156[i + 1].k); if (e.key === 'ArrowUp' && e.altKey && i > 0) mp156Ir(NIV156[i - 1].k); });
+  window.addEventListener('resize', () => mp156Glide());
+}
+function mp156Glide() {
+  const o = document.getElementById('mp156'); if (!o) return; const b = o.querySelector(`#m156-sel button[data-k="${MP156.destino || MP156.nivel}"]`), g = o.querySelector('#m156-glide'); if (!b || !g) return;
+  g.style.width = b.offsetWidth + 'px'; g.style.transform = `translateX(${b.offsetLeft}px)`;
+}
+function mp156Velo(on, modo, t, s, p) {
+  const v = document.getElementById('m156-veil'); if (!v) return;
+  if (modo) { v.classList.toggle('oscuro', modo === 'oscuro'); v.classList.toggle('nube', modo === 'nube'); }
+  if (t != null) document.getElementById('m156-ld-t').textContent = t; if (s != null) document.getElementById('m156-ld-s').textContent = s;
+  if (p != null) document.getElementById('m156-bar').style.width = Math.max(4, Math.min(100, p)) + '%';
+  v.classList.toggle('on', !!on);
+}
+function mp156Cab(k) {
+  const f = MP156.f || {}, n = NIV156.find(x => x.k === k), lugar = [f.vereda, f.municipio].filter(Boolean).join(', ');
+  document.getElementById('m156-tit').textContent = k === 'finca' ? (f.nombre || 'La finca') : k === 'entorno' ? 'Entorno de ' + (f.nombre || 'la finca').replace(/^Finca\s+/i, '') : n.t;
+  document.getElementById('m156-eye2').textContent = '· ' + n.s;
+  const alt = n0(f.altitud) ? mp156Fmt(n0(f.altitud)) + ' msnm' : '';
+  document.getElementById('m156-sub').textContent = k === 'colombia' ? 'La cordillera, la niebla y su finca sobre el mapa' : k === 'region' ? [f.nombre, f.municipio].filter(Boolean).join(' en ') || 'Su finca en el departamento' : k === 'entorno' ? [lugar, alt].filter(Boolean).join(' · ') : [lugar, alt].filter(Boolean).join(' · ');
+  const tc = matchMedia('(hover: none)').matches;
+  document.getElementById('m156-hint').textContent = k === 'finca' ? (tc ? 'Un dedo gira · dos dedos acercan y mueven' : 'Arrastre para girar · clic derecho para mover · rueda para acercar · clic en un lote')
+    : (tc ? 'Un dedo mueve · dos dedos acercan y giran' : 'Arrastre para mover · clic derecho para girar · rueda para acercar · elija otra escala abajo');
+  document.querySelectorAll('#m156-sel button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k));
+  MP156.destino = k; mp156Glide();
+}
+function mp156Fuente(txt) { const s = document.getElementById('m156-src'); if (s) s.textContent = txt || ''; }
+
+/* ---------- vuelo entre escalas ---------- */
+const ORD156 = k => NIV156.findIndex(n => n.k === k);
+const mp156Esp = ms => new Promise(r => setTimeout(r, ms));
+async function mp156Ir(k, primero) {
+  if (!MP156.abierto) return; if (k === MP156.nivel && MP156.gl && !primero) { MP156.gl.home && MP156.gl.home(); return; }
+  if (MP156.ocupado) { MP156.pend = k; mp156Cab(k); return; }
+  MP156.ocupado = true; const gen = ++MP156.gen, de = MP156.nivel, baja = !de || ORD156(k) > ORD156(de);
+  mp156Cab(k); mp156Tarjeta(null); MP156.ultimo = k;
+  const txt = { colombia: ['Levantando la cordillera', 'Relieve de Colombia, neblina y nubes'], region: ['Bajando a ' + NIV156[1].t, 'Relieve real del satélite, ríos y cañones'], entorno: ['Llegando al entorno de la finca', 'Relieve real alrededor, parcelas y quebradas'], finca: ['Aterrizando en la finca', 'Lotes, surcos, sombrío y construcciones'] }[k];
+  try {
+    if (MP156.gl && de) {
+      mp156Velo(false, 'nube');
+      const sal = MP156.gl.salir ? MP156.gl.salir(baja ? 'abajo' : 'arriba', 1150) : mp156Esp(250);
+      setTimeout(() => { if (gen === MP156.gen) mp156Velo(true, 'nube', txt[0], txt[1], 10); }, MP156.gl.salir ? 520 : 0);
+      await Promise.race([sal, mp156Esp(1300)]); await mp156Esp(MP156.gl.salir ? 260 : 380);
+    } else mp156Velo(true, 'oscuro', txt[0], txt[1], 6);
+    if (gen !== MP156.gen) return;
+    if (MP156.gl) { try { MP156.gl.dispose(); } catch (e) {} MP156.gl = null; }
+    const mod = await mp156Modulo(); if (gen !== MP156.gen) return; mp156Velo(true, null, null, null, 18);
+    const host = document.getElementById('m156-gl'); let gl;
+    if (k === 'finca') gl = await mp156CrearFinca(mod, host, gen);
+    else { const R = await mp156Datos(mod, k, gen); if (gen !== MP156.gen || !R) return; mp156Velo(true, null, null, 'Dibujando la escena', 92);
+      gl = await mod.createRelieve(host, R, { hour: MP156.hora, arriba: mp156Movil() ? 150 : 140, abajo: mp156Movil() ? 170 : 140, onPin: () => { const i = ORD156(k); if (i < 3) mp156Ir(NIV156[i + 1].k); },
+        onCursor: (lo, la, hh) => { const c = document.getElementById('m156-cur'); if (c) c.textContent = num(redondear(la, k === 'colombia' ? 2 : 4)) + '°, ' + num(redondear(lo, k === 'colombia' ? 2 : 4)) + '° · ' + (hh > 0 ? mp156Fmt(hh) + ' msnm' : 'mar'); },
+        onFrame: () => { const c = document.getElementById('m156-comp'); if (c && MP156.gl && MP156.gl.heading) c.style.transform = 'rotate(' + (MP156.gl.heading() * 180 / Math.PI) + 'deg)'; } });
+      mp156Fuente(R.fuente); }
+    if (gen !== MP156.gen) { if (gl) gl.dispose(); return; }
+    MP156.gl = gl; MP156.nivel = k; const host2 = document.getElementById('mp156'); if (host2) host2.dataset.nivel = k;
+    if (gl && gl.entrar) gl.entrar(baja ? 'arriba' : 'abajo', de ? 2100 : 2600);
+    await mp156Esp(de ? 140 : 220); if (gen === MP156.gen) mp156Velo(false);
+  } catch (e) {
+    try { dlog('✗ mapa 3D v156: ' + (e && e.message), 'err'); } catch (e2) {}
+    if (gen !== MP156.gen) return;
+    if (!MP156.mod) { MP156.ocupado = false; mp156Cerrar(); try { NB113.falla = true; mapaSt.modo = 'finca'; ir('mapa'); toast('El mapa 3D no cargó en este navegador: se abre la maqueta de la finca.', 'info'); } catch (e3) {} return; }
+    mp156Velo(true, 'oscuro', 'Esta escala no se pudo dibujar', 'Elija otra escala abajo o vuelva a intentarlo', 100);
+  } finally {
+    if (gen === MP156.gen || !MP156.abierto) MP156.ocupado = false;
+    if (MP156.pend && MP156.abierto) { const p = MP156.pend; MP156.pend = null; if (p !== MP156.nivel) setTimeout(() => mp156Ir(p), 30); }
+  }
+}
+
+/* ---------- datos de cada escala ---------- */
+// el borde occidental de Santander es el río Magdalena: con el relieve real se dibuja sobre el cauce que sale de la red de drenaje
+function mp156Magdalena(acc, w, h, B) {
+  try { const [L0, B0, L1, B1] = B, pts = []; let prev = null;
+    for (let la = 7.9; la >= 6.3; la -= .04) { const j = Math.round((B1 - la) / (B1 - B0) * (h - 1)); let best = -1, bi = -1;
+      const i0 = Math.round((-74.72 - L0) / (L1 - L0) * (w - 1)), i1 = Math.round((-73.55 - L0) / (L1 - L0) * (w - 1));
+      for (let i = Math.max(0, i0); i <= Math.min(w - 1, i1); i++) { const a = acc[j * w + i]; if (a > best) { best = a; bi = i; } }
+      const lo = L0 + (L1 - L0) * bi / (w - 1); if (best < 600 || (prev != null && Math.abs(lo - prev) > .12)) break; prev = lo; pts.push([lo, la]); }
+    MP156.magda = pts.length; if (pts.length < 20) return SANT156;
+    const top = pts[0][1], bot = pts[pts.length - 1][1]; pts.reverse();
+    const resto = SANT156.slice(1, 27).filter(p => !(p[0] < -73.8 && p[1] < top + .06 && p[1] > bot - .02));
+    return pts.concat(resto);
+  } catch (e) { return SANT156; } }
+function mp156Pin(f) {
+  const ll = mp156LL(f); if (!ll) return null; const alt = n0(f.altitud);
+  return { lon: ll.lon, lat: ll.lat, t: (f.nombre || 'La finca').replace(/^Finca\s+/i, ''), s: [f.municipio, alt ? mp156Fmt(alt) + ' msnm' : ''].filter(Boolean).join(' · ') };
+}
+function mp156Prog(p, s) { mp156Velo(true, null, null, s, p); }
+async function mp156Datos(mod, k, gen) {
+  const T0 = performance.now(), tm = (e) => { (MP156.tiempos = MP156.tiempos || []).push(k + ' ' + e + ' ' + Math.round(performance.now() - T0) + ' ms'); };
+  const f = MP156.f || mp156Finca(), ll = mp156LL(f), clave = k + ':' + (f && f.id) + ':' + JSON.stringify(ll) + ':' + (mp156Movil() ? 'm' : 'd');
+  if (MP156.cache[clave]) return MP156.cache[clave];
+  const movil = mp156Movil(), seed = (typeof hashTxt === 'function' ? hashTxt((f && f.id) || 'f') : 7) % 997 + 5;
+  const N = await mod.nacional156((g, t) => mp156Prog(18 + g / t * 30, 'Relieve de Colombia · ' + num(redondear(g / 1048576, 1)) + ' MB'));
+  if (gen !== MP156.gen) return null; await mp156Esp(20);
+  const pin = f ? mp156Pin(f) : null, santa = mp156EsSantander(f);
+  let R;
+  if (k === 'colombia') {
+    const cv = document.createElement('canvas'), sc = movil ? .62 : 1; cv.width = Math.round(N.img.width * sc); cv.height = Math.round(N.img.height * sc); cv.getContext('2d').drawImage(N.img, 0, 0, cv.width, cv.height);
+    if (santa) mod.trazo156(cv, N.bounds, SANT156, { color: 'rgba(243,213,143,.95)', halo: 'rgba(233,199,126,.9)', ancho: 2.4 * sc, relleno: 'rgba(233,199,126,.10)' });
+    const rot = [['Bogotá', 4.711, -74.0721, 3], ['Medellín', 6.2442, -75.5812, 3], ['Cali', 3.4516, -76.532, 3], ['Barranquilla', 10.9685, -74.7813, 2], ['Cartagena', 10.391, -75.4794, 2], ['Bucaramanga', 7.1193, -73.1227, 2]]
+      .map(([t, la, lo, p]) => ({ t, lat: la, lon: lo, k: 'ciudad', pri: p }));
+    rot.push({ t: 'Mar Caribe', lat: 12.05, lon: -76.9, k: 'mar', pri: 1 }, { t: 'Océano Pacífico', lat: 3.4, lon: -78.75, k: 'mar', pri: 1 });
+    if (santa) rot.push({ t: 'Santander', lat: 7.95, lon: -74.45, k: 'dep', pri: 5 });
+    R = { w: N.w, h: N.h, H: N.H, bounds: N.bounds, tex: cv, exag: 9, mar: true, caida: 0, fog: .36, seed: 11, nubes: { m: 4400, op: .6, rep: 2.4 }, nieblas: [{ m: 1600, op: .2, rep: 5.5 }, { m: 2500, op: .12, rep: 3.6 }],
+      borde: santa ? SANT156 : null, cortina: 16, faro: 120, rotulos: rot, pin, minDist: 25, home: { lon: -74.4, lat: 5.2, dist: 1180, polar: 50, az: -.21, distV: 1.7, polarV: 44 },
+      fuente: 'Relieve de Colombia, el mismo de Neblina · contorno de Santander aproximado' };
+    MP156.cache[clave] = R; return R;
+  }
+  if (k === 'region') {
+    const B = santa ? [-74.95, 5.4, -72.05, 8.4] : ll ? [ll.lon - 1.45, ll.lat - 1.5, ll.lon + 1.45, ll.lat + 1.5] : [-74.95, 5.4, -72.05, 8.4];
+    const lat0 = (B[1] + B[3]) / 2, wkm = (B[2] - B[0]) * 111.32 * Math.cos(lat0 * Math.PI / 180), hkm = (B[3] - B[1]) * 110.57;
+    const w = movil ? 352 : 448, h = Math.round(w * hkm / wkm); let H, real = true;
+    mp156Prog(50, 'Relieve real del satélite (SRTM de la NASA)');
+    try { const fn = await mod.terrarium156(B, 9, { max: 40, ms: 14000, onp: (a, b) => mp156Prog(50 + a / b * 22, 'Relieve real del satélite · ' + a + ' de ' + b + ' teselas') }); H = mod.grilla156(fn, B, w, h); }
+    catch (e) { real = false; try { dlog('· Relieve SRTM de la región no disponible: ' + e.message, 'warn'); } catch (e2) {} H = mod.fractal156(mod.grilla156(N.at, B, w, h), w, h, B, seed, { esc: 16, base: 760 }); }
+    tm('relieve'); if (gen !== MP156.gen) return null; mp156Prog(76, 'Pintando bosques, potreros, ríos y cañones'); await mp156Esp(30);
+    const P = mod.pintar156(H, w, h, B, { TW: movil ? 1536 : 2048, modo: 'region', seed, rio: { umbral: real ? 2.55 : 2.6 } });
+    tm('textura'); const borde = santa ? (real ? mp156Magdalena(P.acc, w, h, B) : SANT156) : null;
+    if (santa) { const c = P.cv.getContext('2d'); c.save(); c.beginPath(); c.rect(0, 0, P.cv.width, P.cv.height); borde.forEach(([lo, la], i) => { const x = (lo - B[0]) / (B[2] - B[0]) * P.cv.width, y = (B[3] - la) / (B[3] - B[1]) * P.cv.height; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath();
+      c.fillStyle = 'rgba(28,34,40,.26)'; c.fill('evenodd'); c.restore(); mod.trazo156(P.cv, B, borde, { color: 'rgba(246,222,160,.96)', halo: 'rgba(233,199,126,.85)', ancho: movil ? 2.2 : 2.8 }); }
+    const rot = PUEBLOS156.filter(p => p[1] > B[1] + .05 && p[1] < B[3] - .05 && p[2] > B[0] + .05 && p[2] < B[2] - .05).map(([t, la, lo, p]) => ({ t, lat: la, lon: lo, k: 'ciudad', pri: p + (sin156(t) === sin156(f && f.municipio) ? 4 : 0), max: p >= 2 ? 0 : p === 1 ? 520 : 300 }));
+    const mun = f && f.municipio ? rot.find(r => sin156(r.t) === sin156(f.municipio)) : null; if (mun) { mun.k = 'mun'; mun.max = 0; }
+    if (santa) rot.push({ t: 'Santander', lat: 7.62, lon: -73.42, k: 'dep', pri: 6, min: 150 },
+      { t: 'Río Magdalena', lat: 6.86, lon: -74.02, k: 'acc', pri: 2 }, { t: 'Cañón del Chicamocha', lat: 6.79, lon: -72.98, k: 'acc', pri: 2 }, { t: 'Serranía de los Yariguíes', lat: 6.88, lon: -73.47, k: 'acc', pri: 1, max: 520 },
+      { t: 'Páramo de Santurbán', lat: 7.24, lon: -72.88, k: 'acc', pri: 1, max: 520 }, { t: 'Boyacá', lat: 5.62, lon: -72.95, k: 'vec', pri: 0 }, { t: 'Norte de Santander', lat: 7.98, lon: -72.62, k: 'vec', pri: 0 }, { t: 'Antioquia', lat: 6.75, lon: -74.72, k: 'vec', pri: 0 });
+    const S = Math.max(wkm, hkm);
+    R = { w, h, H, bounds: B, tex: P.cv, exag: 3, caida: .11, fog: .3, turb: 3.8, rayleigh: 2, seed: seed + 2, nubes: { m: 4300, op: .42, rep: 3.4 }, nieblas: [{ m: 650, op: .24, rep: 5 }, { m: 1650, op: .1, rep: 3 }], sombraNubes: .2,
+      borde, cortina: S * .016, faro: S * .07, rotulos: rot, pin, minDist: 4, home: { lon: santa ? -73.36 : (ll ? ll.lon : (B[0] + B[2]) / 2), lat: santa ? 6.78 : (ll ? ll.lat : (B[1] + B[3]) / 2), dist: S * 1.08, polar: 50, az: -.18, distV: 2.05, polarV: 40 },
+      fuente: (real ? 'Relieve real: SRTM de la NASA (Terrain Tiles, AWS Open Data)' : 'Relieve estimado con el modelo nacional y detalle fractal: el satélite no respondió') + (santa ? ' · contorno de Santander aproximado' : '') };
+    MP156.cache[clave] = R; return R;
+  }
+  // entorno: 13 km alrededor de la finca
+  if (!ll) throw new Error('la finca no tiene coordenadas');
+  const dLa = 6.5 / 110.57, dLo = 6.5 / (111.32 * Math.cos(ll.lat * Math.PI / 180)), B = [ll.lon - dLo, ll.lat - dLa, ll.lon + dLo, ll.lat + dLa];
+  const w = movil ? 288 : 384, h = w; let H, real = true;
+  mp156Prog(50, 'Relieve real alrededor de la finca (SRTM de la NASA)');
+  try { const fn = await mod.terrarium156(B, 13, { max: 25, ms: 12000, onp: (a, b) => mp156Prog(50 + a / b * 20, 'Relieve real · ' + a + ' de ' + b + ' teselas') }); H = mod.grilla156(fn, B, w, h); }
+  catch (e) { real = false; try { dlog('· Relieve SRTM del entorno no disponible: ' + e.message, 'warn'); } catch (e2) {}
+    H = mod.fractal156(mod.grilla156(N.at, B, w, h), w, h, B, seed + 9, { esc: 2.6, base: 620, amp: 1 });
+    const alt = n0(f.altitud); if (alt) { const c = H[(h >> 1) * w + (w >> 1)], d = alt - c; for (let i = 0; i < H.length; i++) H[i] += d; } }
+  tm('relieve'); if (gen !== MP156.gen) return null; mp156Prog(74, 'Pintando parcelas, cafetales, bosque y quebradas'); await mp156Esp(30);
+  const pueblos = PUEBLOS156.filter(p => p[1] > B[1] && p[1] < B[3] && p[2] > B[0] && p[2] < B[2]);
+  const P = mod.pintar156(H, w, h, B, { TW: movil ? 1536 : 2048, modo: 'entorno', seed: seed + 4, pueblos: pueblos.map(p => ({ lat: p[1], lon: p[2], r: sin156(p[0]) === sin156(f.municipio) ? 520 : 330 })) });
+  tm('textura');
+  // la finca sobre el entorno: el límite y los lotes en oro
+  try { const ref = nb113RefFinca(f) || ll, dist = distribucionFinca(f.id), polys = []; dist.polys.forEach(o => polys.push(o.poly));
+    if (!polys.length && f.forma && f.forma.pts && f.forma.pts.length >= 3) polys.push(f.forma.pts.map(p => [n0(p[0]), n0(p[1])]));
+    polys.forEach(pl => { const g = pl.map(([x, y]) => { const [la, lo] = desproyectar(x, y, ref); return [lo, la]; }); mod.trazo156(P.cv, B, g, { color: 'rgba(250,228,170,1)', halo: 'rgba(233,199,126,.9)', ancho: movil ? 1.6 : 2, relleno: 'rgba(233,199,126,.30)' }); }); } catch (e) {}
+  let iMax = -1, iMin = -1; for (let j = Math.round(h * .12); j < h * .88; j++) for (let i = Math.round(w * .12); i < w * .88; i++) { const q = j * w + i; if (iMax < 0 || H[q] > H[iMax]) iMax = q; if (iMin < 0 || H[q] < H[iMin]) iMin = q; }
+  const llDe = i => [B[0] + (B[2] - B[0]) * (i % w) / (w - 1), B[3] - (B[3] - B[1]) * Math.floor(i / w) / (h - 1)];
+  const rot = pueblos.map(([t, la, lo]) => ({ t, lat: la, lon: lo, k: sin156(t) === sin156(f.municipio) ? 'mun' : 'pueblo', pri: sin156(t) === sin156(f.municipio) ? 4 : 2 }));
+  const [loM, laM] = llDe(iMax), [lom, lam] = llDe(iMin);
+  rot.push({ t: 'Cumbre', s: mp156Fmt(H[iMax]) + ' msnm', lat: laM, lon: loM, k: 'cima', pri: 1 }, { t: 'Fondo del valle', s: mp156Fmt(H[iMin]) + ' msnm', lat: lam, lon: lom, k: 'cima', pri: 0 });
+  // la cámara mira la ladera de frente, desde abajo
+  const gi = Math.round((ll.lon - B[0]) / (B[2] - B[0]) * (w - 1)), gj = Math.round((B[3] - ll.lat) / (B[3] - B[1]) * (h - 1)), r2 = 10;
+  const at = (i, j) => H[Math.max(0, Math.min(h - 1, j)) * w + Math.max(0, Math.min(w - 1, i))];
+  const gx = at(gi + r2, gj) - at(gi - r2, gj), gn = at(gi, gj - r2) - at(gi, gj + r2); // gx: sube al oriente; gn: sube al norte
+  const az = (Math.hypot(gx, gn) > 4 ? Math.atan2(-gx, gn) : .5) + .35; // en escena: x oriente, z sur
+  let zMin = H[iMin], zMax = H[iMax]; const S = 13;
+  R = { w, h, H, bounds: B, tex: P.cv, exag: 1.35, caida: .075, fog: .34, seed: seed + 6, nubes: { m: Math.max(zMax + 450, 3300), op: .34, rep: 1.5 }, sombraNubes: .26,
+    turb: 3.4, rayleigh: 2.1, nieblas: [{ m: zMin + (zMax - zMin) * .24, op: 1, rep: 1.3 }, { m: zMin + (zMax - zMin) * .52, op: .3, rep: 1 }],
+    rotulos: rot, pin, faro: S * .065, minDist: .18, home: { lon: ll.lon, lat: ll.lat, dist: 9.6, polar: 58, az },
+    fuente: real ? 'Relieve real: SRTM de la NASA (Terrain Tiles, AWS Open Data) · uso del suelo ilustrativo' : 'Relieve estimado (el satélite no respondió), anclado a la altitud de la finca · uso del suelo ilustrativo' };
+  MP156.cache[clave] = R; return R;
+}
+async function mp156CrearFinca(mod, host, gen) {
+  const f = MP156.f || mp156Finca(); if (!f || !lotesDeFinca(f.id).length) { mp156Fuente(''); mp156Velo(true, 'oscuro', 'La finca todavía no tiene lotes dibujados', 'Mida o dibuje un lote y aquí aparece en 3D con sus plantas', 100); return null; }
+  mp156Velo(true, null, null, 'Relieve real, lotes, surcos y sombrío', 40);
+  const movil = mp156Movil(), tx = movil ? 1024 : 1536, prev = NB113.capas.real; NB113.capas.real = true; let D;
+  try { D = await nb113ArmarFinca(f, { tx, movil, capa: (typeof mapaSt !== 'undefined' && mapaSt.capa) || 'ninguna', sel: null }); } finally { NB113.capas.real = prev; }
+  if (gen !== MP156.gen) return null; mp156Velo(true, null, null, 'Dibujando la finca', 86);
+  D.tx = tx; D.movil = movil;
+  const gl = await mod.createFinca(host, D, { hour: MP156.hora, exag: (NB113.exag && NB113.exag.finca) || 1.4, contour: false,
+    onSelect: id => mp156Lote(id, D, gl), onPick: (x, y) => { const l = D.dist.lotes.find(l => activo(l) && D.dist.polys.get(l.id) && dentroPol(x, y, D.dist.polys.get(l.id).poly)); mp156Lote(l ? l.id : null, D, gl); },
+    onCursor: (x, y, z) => { const c = document.getElementById('m156-cur'); if (!c) return; const ref = nb113RefFinca(f); const ll = ref ? desproyectar(x, y, ref) : null; c.textContent = (ll ? num(redondear(ll[0], 5)) + '°, ' + num(redondear(ll[1], 5)) + '° · ' : '') + mp156Fmt(z) + ' msnm'; },
+    onFrame: () => { const c = document.getElementById('m156-comp'); if (c && MP156.gl && MP156.gl.heading) c.style.transform = 'rotate(' + (MP156.gl.heading() * 180 / Math.PI) + 'deg)'; } });
+  ['mist', 'labels'].forEach(k2 => gl.setLayer(k2, true)); MP156.datosFinca = D;
+  const src = { srtm: 'Relieve real: SRTM de la NASA', 'srtm+gps': 'Relieve real: SRTM de la NASA y los puntos medidos con GPS', gps: 'Relieve de los puntos medidos con GPS; alrededor, estimado', estimado: 'Relieve estimado con la pendiente de cada lote', sintetico: 'Relieve sintético alrededor de los lotes' }[D.fuente] || '';
+  mp156Fuente(src + (src ? ' · ' : '') + num(D.plantas ? D.plantas.length : 0) + ' plantas dibujadas');
+  return gl;
+}
+function mp156Lote(id, D, gl) {
+  const l = id && lotes.find(x => x.id === id); if (!l) { mp156Tarjeta(null); gl && gl.select && gl.select(null); return; }
+  gl && gl.select && gl.select(id); const o = D.dist.polys.get(id);
+  if (o && gl && gl.flyTo) { const c = centroidePol(o.poly), b = cajaPts(o.poly); gl.flyTo(c[0], c[1], Math.max(80, Math.hypot(b.x1 - b.x0, b.y1 - b.y0) * (mp156Movil() ? 3.4 : 2.6))); }
+  const g = geomLote(l), f = MP156.f, ha = (g && g.ha) || n0(l.hectareas), v = (typeof variedades !== 'undefined' ? variedades : []).find(x => x.id === l.variedadId), z = o ? D.H(...centroidePol(o.poly)) : null;
+  const filas = [['Variedad', v ? v.nombre : 'Sin variedad'], ['Área', ha ? num(redondear(ha, 2)) + ' ha' : 'Sin medir'], ['Plantas', g ? num(g.total) : 'Sin diseño'], ['Altitud', z != null ? mp156Fmt(z) + ' msnm' : 'Sin dato']];
+  mp156Tarjeta(`<header><b></b><button type="button" class="m156-cx" aria-label="Cerrar" onclick="mp156Tarjeta(null)"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
+    <dl>${filas.map(([a, b]) => `<div><dt>${a}</dt><dd class="tnum">${esc(String(b))}</dd></div>`).join('')}</dl>
+    <button type="button" class="m156-go" onclick="mp156Cerrar();abrirLoteEnMapa('${l.id}')">Abrir el lote y sus plantas</button>`, l.nombre);
+}
+function mp156Tarjeta(html, tit) { const c = document.getElementById('m156-card'); if (!c) return; if (!html) { c.hidden = true; c.innerHTML = ''; return; } c.innerHTML = html; const b = c.querySelector('header b'); if (b) b.textContent = tit || ''; c.hidden = false; }
+
+/* ---------- la puerta de entrada: Finca en vivo y el menú Finca ---------- */
+function puertas156() { try {
+  const top = document.querySelector('#view-vivo .vv-top'); if (top && !top.querySelector('.m156-door')) (top.querySelector('.vv-wx') || top.querySelector('.vv-chips') || top.lastElementChild || top).insertAdjacentHTML(top.querySelector('.vv-wx, .vv-chips') ? 'afterend' : 'beforeend', `<button type="button" class="m156-door" onclick="mp156Abrir()" aria-label="Abrir el mapa 3D: Colombia, Santander, el entorno y la finca"><span class="m156-door-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l5.5-8 3.5 5 2.5-3.5L21 18z"/><path d="M15.5 7.5a1.8 1.8 0 1 0 0-.01"/></svg></span><span class="m156-door-tx"><b>Mapa 3D</b><small>De Colombia a su finca</small></span></button>`);
+  const ls = document.querySelector('#u117-ind .vf148-ls'); if (ls && !ls.parentElement.querySelector('.m156-door-m')) ls.insertAdjacentHTML('beforebegin', `<button type="button" class="m156-door m156-door-m" onclick="try{cerrar117()}catch(e){}mp156Abrir()"><span class="m156-door-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l5.5-8 3.5 5 2.5-3.5L21 18z"/><path d="M15.5 7.5a1.8 1.8 0 1 0 0-.01"/></svg></span><span class="m156-door-tx"><b>Mapa 3D</b><small>De Colombia a su finca, con el relieve real</small></span></button>`);
+} catch (e) {} }
+(function () { let t = 0; const go = () => { clearTimeout(t); t = setTimeout(puertas156, 140); }; try { new MutationObserver(go).observe(document.body, { childList: true, subtree: true }); } catch (e) {} go(); })();
+
+</script>
+<script id="js-mapa157">
+/* ================= v157 · Santander y el entorno de la finca al nivel del mapa de Neblina =================
+   Se monta sobre el mapa 3D en cuatro escalas de la v156 (mapa156.js) y cambia cómo se ven Santander y el entorno:
+   - El paisaje ya no es una imagen pintada en el teléfono: lo dibuja la tarjeta de video (motor156.js, PROC157) con los colores
+     de Neblina (verde vivo en las laderas, crestas claras, cañadas hondas, páramo oliva) y, de cerca, parcelas con cercas vivas,
+     cafetal en surcos con sombrío, potrero, caña, rastrojo, tierra arada, bosque, roca, ríos sacados del propio relieve y pueblos.
+   - En el entorno se siembran árboles 3D justo donde el paisaje pinta bosque, cercas vivas, ribera o sombrío (mismo cálculo).
+   - El límite de Santander es el del mapa de departamentos de Neblina (neblina3d/neblina-geo.json), simplificado, ya no uno a mano.
+   - El relieve sigue siendo el real (SRTM de la NASA, Terrain Tiles de AWS Open Data, gratis y sin clave). */
+const MP157 = { geo: null };
+async function mp157Geo() {
+  if (MP157.geo) return MP157.geo;
+  try { const g = await (await fetch(new URL('neblina3d/neblina-geo.json', document.baseURI).href)).json();
+    const anillo = d => { const c = d.geometry.type === 'Polygon' ? [d.geometry.coordinates] : d.geometry.coordinates; return c.map(p => p[0]).sort((a, b) => b.length - a.length)[0]; };
+    MP157.geo = { deps: g.deps.map(d => ({ n: d.properties.n, pts: anillo(d) })) };
+  } catch (e) { MP157.geo = { deps: [] }; }
+  return MP157.geo;
+}
+function mp157Dep(nombre) { const g = MP157.geo; if (!g) return null; const d = g.deps.find(x => sin156(x.n) === sin156(nombre)); return d ? d.pts : null; }
+function mp157Lienzo(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+// la ubicación de la finca sale de su lindero medido (plano o GPS) cuando lo tiene; si no, de las coordenadas guardadas
+const _ll156 = mp156LL;
+mp156LL = function (f) {
+  try { const ref = nb113RefFinca(f), pts = f && f.forma && f.forma.pts; if (ref && pts && pts.length >= 3) { let x = 0, y = 0; pts.forEach(p => { x += n0(p[0]); y += n0(p[1]); }); const [la, lo] = desproyectar(x / pts.length, y / pts.length, ref); if (isFinite(la) && isFinite(lo)) return { lat: la, lon: lo }; } } catch (e) {}
+  return _ll156.apply(this, arguments);
+};
+const _datos156 = mp156Datos;
+mp156Datos = async function (mod, k, gen) {
+  if (!mod.mascara157) return _datos156.apply(this, arguments);
+  await mp157Geo(); const sant = mp157Dep('Santander');
+  if (sant && sant.length > 20 && !MP157.cambiado) { SANT156.length = 0; sant.forEach(p => SANT156.push(p)); MP157.cambiado = true; }
+  if (k === 'colombia') { const R = await _datos156.apply(this, arguments); if (R && R.fuente) R.fuente = R.fuente.replace('contorno de Santander aproximado', 'límite de Santander simplificado'); return R; }
+  const f = MP156.f || mp156Finca(), ll = mp156LL(f), movil = mp156Movil(), clave = 'v157:' + k + ':' + (f && f.id) + ':' + JSON.stringify(ll) + ':' + (movil ? 'm' : 'd');
+  if (MP156.cache[clave]) return MP156.cache[clave];
+  const N = await mod.nacional156((g, t) => mp156Prog(18 + g / t * 26, 'Colores de Neblina · ' + num(redondear(g / 1048576, 1)) + ' MB'));
+  if (gen !== MP156.gen) return null; await mp156Esp(20);
+  const pin = f ? mp156Pin(f) : null, santa = mp156EsSantander(f), seed = (typeof hashTxt === 'function' ? hashTxt((f && f.id) || 'f') : 7) % 997 + 5;
+  const caja = B => { const lat0 = (B[1] + B[3]) / 2; return [(B[2] - B[0]) * 111.32 * Math.cos(lat0 * Math.PI / 180), (B[3] - B[1]) * 110.57]; };
+  if (k === 'region') {
+    const B = santa ? [-74.75, 5.5, -72.25, 8.35] : ll ? [ll.lon - 1.3, ll.lat - 1.35, ll.lon + 1.3, ll.lat + 1.35] : [-74.75, 5.5, -72.25, 8.35];
+    const [wkm, hkm] = caja(B), w = movil ? 384 : 560, h = Math.round(w * hkm / wkm); let H, real = true;
+    mp156Prog(46, 'Relieve real del satélite (SRTM de la NASA)');
+    try { const fn = await mod.terrarium156(B, movil ? 8 : 9, { max: 40, ms: 16000, onp: (a, b) => mp156Prog(46 + a / b * 26, 'Relieve real del satélite · ' + a + ' de ' + b + ' teselas') }); H = mod.grilla156(fn, B, w, h); }
+    catch (e) { real = false; try { dlog('· Relieve SRTM de la región no disponible: ' + e.message, 'warn'); } catch (e2) {} H = mod.fractal156(mod.grilla156(N.at, B, w, h), w, h, B, seed, { esc: 16, base: 760 }); }
+    if (gen !== MP156.gen) return null; mp156Prog(76, 'Ríos, cañones, bosques y pueblos'); await mp156Esp(30);
+    const TW = movil ? 1536 : 2048, pueblos = PUEBLOS156.filter(p => p[1] > B[1] && p[1] < B[3] && p[2] > B[0] && p[2] < B[2]);
+    const M = mod.mascara157(H, w, h, B, { TW, modo: 'region', pueblos: pueblos.map(p => ({ lat: p[1], lon: p[2], km: [.5, .9, 1.6, 3.2][p[3]] || .5 })) });
+    const over = mp157Lienzo(M.cv.width, M.cv.height);
+    if (santa) { const c = over.getContext('2d'); c.save(); c.beginPath(); c.rect(0, 0, over.width, over.height); SANT156.forEach(([lo, la], i) => { const x = (lo - B[0]) / (B[2] - B[0]) * over.width, y = (B[3] - la) / (B[3] - B[1]) * over.height; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath();
+      c.fillStyle = 'rgba(30,38,44,.30)'; c.fill('evenodd'); c.restore();
+      (MP157.geo.deps || []).filter(d => d.n !== 'Santander').forEach(d => mod.trazo156(over, B, d.pts, { color: 'rgba(255,255,255,.28)', ancho: movil ? 1 : 1.3 }));
+      mod.trazo156(over, B, SANT156, { color: 'rgba(250,228,170,.98)', halo: 'rgba(233,199,126,.85)', ancho: movil ? 2.4 : 3 }); }
+    const rot = pueblos.map(([t, la, lo, p]) => ({ t, lat: la, lon: lo, k: 'ciudad', pri: p + (sin156(t) === sin156(f && f.municipio) ? 4 : 0), max: p >= 2 ? 0 : p === 1 ? 520 : 300 }));
+    const mun = f && f.municipio ? rot.find(r => sin156(r.t) === sin156(f.municipio)) : null; if (mun) { mun.k = 'mun'; mun.max = 0; }
+    if (santa) rot.push({ t: 'Santander', lat: 7.62, lon: -73.42, k: 'dep', pri: 6, min: 150 }, { t: 'Río Magdalena', lat: 6.86, lon: -74.02, k: 'acc', pri: 2 }, { t: 'Cañón del Chicamocha', lat: 6.79, lon: -72.98, k: 'acc', pri: 2 },
+      { t: 'Serranía de los Yariguíes', lat: 6.88, lon: -73.47, k: 'acc', pri: 1, max: 520 }, { t: 'Páramo de Santurbán', lat: 7.24, lon: -72.88, k: 'acc', pri: 1, max: 520 },
+      { t: 'Boyacá', lat: 5.66, lon: -72.95, k: 'vec', pri: 0 }, { t: 'Norte de Santander', lat: 7.98, lon: -72.62, k: 'vec', pri: 0 }, { t: 'Antioquia', lat: 6.75, lon: -74.62, k: 'vec', pri: 0 });
+    const S = Math.max(wkm, hkm);
+    const R = { w, h, H, bounds: B, tex: mod.base157(N, B, movil ? 512 : 1024), exag: 4, caida: .08, fog: .3, turb: 3.6, rayleigh: 2, seed: seed + 2, nubes: { m: 4300, op: .4, rep: 3.4 }, nieblas: [{ m: 1700, op: .18, rep: 5 }, { m: 2600, op: .1, rep: 3 }], sombraNubes: .2,
+      proc: { mask: M.cv, over, radio: 3, curva: 120, paso: 500 }, borde: santa ? SANT156 : null, cortina: S * .014, faro: S * .07, rotulos: rot, pin, minDist: 4,
+      home: { lon: santa ? -73.3 : (ll ? ll.lon : (B[0] + B[2]) / 2), lat: santa ? 6.7 : (ll ? ll.lat : (B[1] + B[3]) / 2), dist: S * .95, polar: 56, az: -.18, distV: 1.75, polarV: 46 },
+      fuente: (real ? 'Relieve real: SRTM de la NASA (Terrain Tiles, AWS Open Data)' : 'Relieve estimado con el modelo nacional: el satélite no respondió') + (santa ? ' · límite de Santander simplificado' : '') + ' · paisaje sintético' };
+    MP156.cache[clave] = R; return R;
+  }
+  // entorno: 13 km alrededor de la finca, con parcelas, cercas vivas, bosque y árboles 3D cerca de la finca
+  if (!ll) throw new Error('la finca no tiene coordenadas');
+  const dLa = 7 / 110.57, dLo = 7 / (111.32 * Math.cos(ll.lat * Math.PI / 180)), B = [ll.lon - dLo, ll.lat - dLa, ll.lon + dLo, ll.lat + dLa];
+  const w = movil ? 320 : 448, h = w; let H, real = true;
+  mp156Prog(46, 'Relieve real alrededor de la finca (SRTM de la NASA)');
+  try { const fn = await mod.terrarium156(B, 13, { max: 25, ms: 14000, onp: (a, b) => mp156Prog(46 + a / b * 22, 'Relieve real · ' + a + ' de ' + b + ' teselas') }); H = mod.grilla156(fn, B, w, h); }
+  catch (e) { real = false; try { dlog('· Relieve SRTM del entorno no disponible: ' + e.message, 'warn'); } catch (e2) {}
+    H = mod.fractal156(mod.grilla156(N.at, B, w, h), w, h, B, seed + 9, { esc: 2.6, base: 620, amp: 1 });
+    const alt = n0(f.altitud); if (alt) { const c = H[(h >> 1) * w + (w >> 1)], d = alt - c; for (let i = 0; i < H.length; i++) H[i] += d; } }
+  if (gen !== MP156.gen) return null; mp156Prog(72, 'Parcelas, cercas vivas, quebradas y bosque'); await mp156Esp(30);
+  const pueblos = PUEBLOS156.filter(p => p[1] > B[1] && p[1] < B[3] && p[2] > B[0] && p[2] < B[2]);
+  const TW = movil ? 2048 : 4096, M = mod.mascara157(H, w, h, B, { TW, modo: 'entorno', pueblos: pueblos.map(p => ({ lat: p[1], lon: p[2], km: sin156(p[0]) === sin156(f.municipio) ? .55 : .35 })) });
+  const over = mp157Lienzo(M.cv.width, M.cv.height), fuera = []; let calco = null;
+  try { calco = mp157Calco(f, ll); if (calco) fuera.push(...calco.bordes); } catch (e) { try { dlog('· calco de la finca: ' + e.message, 'warn'); } catch (e2) {} }
+  mp156Prog(84, 'Sembrando los árboles alrededor de la finca'); await mp156Esp(20);
+  const arboles = mod.arboles157(H, w, h, B, M.cv, { foco: ll, radioKm: movil ? 1.0 : 1.4, tope: movil ? 12000 : 26000, seed: seed + 3, fuera });
+  let iMax = -1, iMin = -1; for (let j = Math.round(h * .12); j < h * .88; j++) for (let i = Math.round(w * .12); i < w * .88; i++) { const q = j * w + i; if (iMax < 0 || H[q] > H[iMax]) iMax = q; if (iMin < 0 || H[q] < H[iMin]) iMin = q; }
+  const llDe = i => [B[0] + (B[2] - B[0]) * (i % w) / (w - 1), B[3] - (B[3] - B[1]) * Math.floor(i / w) / (h - 1)];
+  const rot = pueblos.map(([t, la, lo]) => ({ t, lat: la, lon: lo, k: sin156(t) === sin156(f.municipio) ? 'mun' : 'pueblo', pri: sin156(t) === sin156(f.municipio) ? 4 : 2 }));
+  const [loM, laM] = llDe(iMax), [lom, lam] = llDe(iMin);
+  rot.push({ t: 'Cumbre', s: mp156Fmt(H[iMax]) + ' msnm', lat: laM, lon: loM, k: 'cima', pri: 1 }, { t: 'Fondo del valle', s: mp156Fmt(H[iMin]) + ' msnm', lat: lam, lon: lom, k: 'cima', pri: 0 });
+  const gi = Math.round((ll.lon - B[0]) / (B[2] - B[0]) * (w - 1)), gj = Math.round((B[3] - ll.lat) / (B[3] - B[1]) * (h - 1)), r2 = 8;
+  const at = (i, j) => H[Math.max(0, Math.min(h - 1, j)) * w + Math.max(0, Math.min(w - 1, i))];
+  const gx = at(gi + r2, gj) - at(gi - r2, gj), gn = at(gi, gj - r2) - at(gi, gj + r2);
+  const az = (Math.hypot(gx, gn) > 4 ? Math.atan2(-gx, gn) : .5) + .35, zMin = H[iMin], zMax = H[iMax];
+  const R = { w, h, H, bounds: B, tex: mod.base157(N, B, 512), exag: 1.3, caida: .07, fog: .36, seed: seed + 6, nubes: { m: Math.max(zMax + 450, 3300), op: .3, rep: 1.5 }, sombraNubes: .24,
+    turb: 3.2, rayleigh: 2.1, nieblas: [{ m: zMin + (zMax - zMin) * .24, op: .9, rep: 1.3 }, { m: zMin + (zMax - zMin) * .52, op: .26, rep: 1 }],
+    proc: { mask: M.cv, over, radio: 4, curva: 9, paso: 50, arboles, calco }, rotulos: rot, pin, faro: .22, anillo: .12, minDist: .08,
+    home: { lon: ll.lon, lat: ll.lat, dist: 5.2, polar: 62, az, distV: 1.35 },
+    fuente: (real ? 'Relieve real: SRTM de la NASA (Terrain Tiles, AWS Open Data)' : 'Relieve estimado (el satélite no respondió), anclado a la altitud de la finca') + ' · paisaje sintético · ' + num(arboles.length) + ' árboles' };
+  MP156.cache[clave] = R; return R;
+};
+
+// la finca vista desde el entorno: lindero en oro, lotes con su cafetal en surcos y sus divisiones, a 30 cm por píxel
+function mp157Calco(f, ll) {
+  const ref = nb113RefFinca(f) || ll, dist = distribucionFinca(f.id), aLL = pl => pl.map(([x, y]) => { const [la, lo] = desproyectar(x, y, ref); return [lo, la]; });
+  const forma = f.forma && f.forma.pts && f.forma.pts.length >= 3 ? f.forma.pts.map(p => [n0(p[0]), n0(p[1])]) : null;
+  const polys = []; dist.polys.forEach((o, id) => polys.push({ id, pl: o.poly }));
+  const todo = (forma ? [forma] : []).concat(polys.map(p => p.pl)); if (!todo.length) return null;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; todo.forEach(pl => pl.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }));
+  const m = Math.max(30, Math.max(x1 - x0, y1 - y0) * .35); x0 -= m; y0 -= m; x1 += m; y1 += m;
+  const [laS, loW] = desproyectar(x0, y0, ref), [laN, loE] = desproyectar(x1, y1, ref), caja = [loW, laS, loE, laN];
+  const N = 1024, cv = mp157Lienzo(N, Math.round(N * (y1 - y0) / (x1 - x0))), c = cv.getContext('2d'), sx = N / (x1 - x0), P = ([x, y]) => [(x - x0) * sx, (y1 - y) * sx];
+  const ruta = pl => { c.beginPath(); pl.forEach((p, k) => { const q = P(p); k ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.closePath(); };
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  if (forma) { ruta(forma); c.fillStyle = 'rgba(70,98,46,.55)'; c.fill(); }
+  polys.forEach(({ id, pl }) => { const l = lotes.find(x => x.id === id); ruta(pl); c.fillStyle = 'rgba(38,70,30,.92)'; c.fill();
+    try { const g = l && geomLote(l); if (g && g.surcos) { c.save(); ruta(pl); c.clip(); c.strokeStyle = 'rgba(20,44,18,.9)'; c.lineWidth = Math.max(1, .9 * sx);
+      g.surcos.forEach(s2 => { c.beginPath(); s2.linea.forEach((p, k) => { const q = P(p); k ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.stroke(); });
+      c.strokeStyle = 'rgba(96,126,58,.55)'; c.lineWidth = Math.max(.6, .35 * sx); g.surcos.forEach(s2 => { c.beginPath(); s2.linea.forEach((p, k) => { const q = P([p[0] + .5, p[1] + .5]); k ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.stroke(); }); c.restore(); } } catch (e) {} });
+  polys.forEach(({ pl }) => { ruta(pl); c.setLineDash([6, 5]); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.6; c.stroke(); c.setLineDash([]); });
+  if (forma) { ruta(forma); c.strokeStyle = 'rgba(233,199,126,.45)'; c.lineWidth = 7; c.stroke(); c.strokeStyle = 'rgba(250,228,170,1)'; c.lineWidth = 2.6; c.stroke(); }
+  return { cv, caja, bordes: [forma ? aLL(forma) : null].concat(polys.map(p => aLL(p.pl))).filter(Boolean) };
+}
+
+/* ---------- la finca a escala real: el mismo paisaje del entorno, de cerca, con cada cafeto en 3D ----------
+   Antes la escala Finca usaba la maqueta de diseño, que a esta escala se veía desproporcionada (árboles enormes, neblina en
+   placas). Ahora es el relieve real a 1,6 km alrededor, con el lindero en oro, los lotes con sus surcos, cada cafeto como una
+   mata 3D, el sombrío y el bosque alrededor y las construcciones. El diseño detallado de cada lote sigue en "Abrir el lote". */
+const _crearFinca156 = mp156CrearFinca;
+mp156CrearFinca = async function (mod, host, gen) {
+  const f = MP156.f || mp156Finca(), ll = mp156LL(f);
+  if (!mod.mascara157 || !ll) return _crearFinca156.apply(this, arguments);
+  if (!f || !lotesDeFinca(f.id).length) { mp156Fuente(''); mp156Velo(true, 'oscuro', 'La finca todavía no tiene lotes dibujados', 'Mida o dibuje un lote y aquí aparece en 3D con sus plantas', 100); return null; }
+  const movil = mp156Movil(), clave = 'v157:finca:' + f.id + ':' + JSON.stringify(ll) + ':' + (movil ? 'm' : 'd') + ':' + (typeof hashTxt === 'function' ? hashTxt(JSON.stringify([f.forma, lotesDeFinca(f.id).map(l => [l.id, l.forma, l.diseno, l.estado, l.variedadId])])) : '');
+  let R = MP156.cache[clave];
+  if (!R) {
+    const N = await mod.nacional156(() => {}); if (gen !== MP156.gen) return null;
+    const dLa = .8 / 110.57, dLo = .8 / (111.32 * Math.cos(ll.lat * Math.PI / 180)), B = [ll.lon - dLo, ll.lat - dLa, ll.lon + dLo, ll.lat + dLa];
+    const w = movil ? 300 : 420, h = w; let H, real = true;
+    mp156Velo(true, null, null, 'Relieve real de la finca (SRTM de la NASA)', 36);
+    try { const fn = await mod.terrarium156(B, 15, { max: 16, ms: 14000 }); H = mod.grilla156(fn, B, w, h); }
+    catch (e) { real = false; H = mod.fractal156(mod.grilla156(N.at, B, w, h), w, h, B, 31, { esc: .5, base: 120, amp: .6 }); const alt = n0(f.altitud); if (alt) { const c = H[(h >> 1) * w + (w >> 1)], d = alt - c; for (let i = 0; i < H.length; i++) H[i] += d; } }
+    if (gen !== MP156.gen) return null; mp156Velo(true, null, null, 'Lotes, surcos, cafetos y sombrío', 60); await mp156Esp(20);
+    const M = mod.mascara157(H, w, h, B, { TW: movil ? 2048 : 4096, modo: 'entorno', umbral: .05 }), calco = mp157Calco(f, ll), ref = nb113RefFinca(f) || ll;
+    const aLL = (x, y) => { const [la, lo] = desproyectar(x, y, ref); return [lo, la]; };
+    const rF = calco ? Math.max(...calco.bordes[0].map(([lo, la]) => Math.hypot((lo - ll.lon) * 111320 * Math.cos(ll.lat * Math.PI / 180), (la - ll.lat) * 110570))) : 60;
+    const arboles = mod.arboles157(H, w, h, B, M.cv, { foco: ll, radioKm: .75, tope: movil ? 7000 : 14000, seed: 17, fuera: calco ? calco.bordes : [], claro: { lon: ll.lon, lat: ll.lat, r: rF + 22 } });
+    // cada cafeto en 3D, del diseño de sus lotes
+    let nCafe = 0; try { const dist = distribucionFinca(f.id), ps = nb113Plantas(dist, movil), hAt = (lo, la) => { const fx = (lo - B[0]) / (B[2] - B[0]) * (w - 1), fy = (B[3] - la) / (B[3] - B[1]) * (h - 1), i = Math.max(0, Math.min(w - 1, Math.round(fx))), j = Math.max(0, Math.min(h - 1, Math.round(fy))); return H[j * w + i]; };
+      ps.forEach(p => { const [lo, la] = aLL(p.x, p.y), t = (hashTxt(p.cod) % 1000) / 1000; arboles.push({ lon: lo, lat: la, hm: hAt(lo, la), alto: (p.h || 1.6) * 1.05, ancho: (p.r || .6) * 2.1, t, clase: 'cafe' }); nCafe++; }); } catch (e) {}
+    // sombrío registrado y construcciones
+    try { (f.sombrio || []).forEach(t => { const [lo, la] = aLL(n0(t.x), n0(t.y)); arboles.push({ lon: lo, lat: la, hm: H[(h >> 1) * w + (w >> 1)], alto: t.tipo === 'platano' ? 4 : 10, ancho: Math.max(3, (n0(t.r) || 4) * 2), t: .5, clase: 'sombrio' }); }); } catch (e) {}
+    const casas = []; try { (f.puntos || []).forEach(p => { const t = String(p.tipo || p.nombre || '').toLowerCase(), tipo = /casa|vivienda/.test(t) ? 'casa' : /benefici/.test(t) ? 'beneficio' : /marquesina|secad|elba|paseras/.test(t) ? 'marquesina' : null; if (!tipo) return; const [lo, la] = aLL(n0(p.x), n0(p.y)); casas.push({ lon: lo, lat: la, tipo, rot: n0(p.rot) || 0 }); }); } catch (e) {}
+    const varN = id => { const v = (typeof variedades !== 'undefined' ? variedades : []).find(x => x.id === id); return v ? v.nombre : ''; };
+    const rot = []; try { const dist = distribucionFinca(f.id); dist.lotes.filter(l => activo(l) && dist.polys.get(l.id)).forEach(l => { const c = centroidePol(dist.polys.get(l.id).poly), g = geomLote(l), ha = (g && g.ha) || n0(l.hectareas), [lo, la] = aLL(c[0], c[1]);
+      rot.push({ t: l.nombre, s: [varN(l.variedadId), ha ? num(redondear(ha, 2)) + ' ha' : ''].filter(Boolean).join(' · '), lat: la, lon: lo, k: 'lote', pri: 5, lid: l.id }); }); } catch (e) {}
+    const gi = w >> 1, gj = h >> 1, at = (i, j) => H[Math.max(0, Math.min(h - 1, j)) * w + Math.max(0, Math.min(w - 1, i))], gx = at(gi + 6, gj) - at(gi - 6, gj), gn = at(gi, gj - 6) - at(gi, gj + 6);
+    // la cámara mira la finca desde el lado con menos árboles por delante (de 8 direcciones, la más despejada; empate: ladera abajo)
+    const az0 = (Math.hypot(gx, gn) > 1 ? Math.atan2(-gx, gn) : .5) + .3, KLm = 111320 * Math.cos(ll.lat * Math.PI / 180);
+    let az = az0, mejor = Infinity; for (let k = 0; k < 8; k++) { const a = az0 + k * Math.PI / 4, ex = Math.sin(a), sz = Math.cos(a); let n = 0;
+      arboles.forEach(t => { if (t.clase === 'cafe') return; const dx = (t.lon - ll.lon) * KLm, dz = -(t.lat - ll.lat) * 110570, d = dx * ex + dz * sz, lat2 = Math.abs(dx * sz - dz * ex); if (d > 30 && d < 260 && lat2 < 70 + d * .35) n++; });
+      const pen = n + (k ? 6 : 0); if (pen < mejor) { mejor = pen; az = a; } }
+    R = { w, h, H, bounds: B, tex: mod.base157(N, B, 256), exag: 1.15, caida: .09, fog: .3, seed: 41, nubes: { m: H[gj * w + gi] + 900, op: .25, rep: .8 }, sombraNubes: .2, turb: 3.2, rayleigh: 2.1,
+      nieblas: [{ m: H[gj * w + gi] - 120, op: .5, rep: .9 }], proc: { mask: M.cv, over: mp157Lienzo(8, 8), radio: 5, curva: 4, paso: 10, arboles, calco, casas, baseMix: .12 }, rotulos: rot, pin: null, minDist: .025,
+      home: { lon: ll.lon, lat: ll.lat, dist: .3, polar: 53, az, distV: 1.45 },
+      fuente: (real ? 'Relieve real: SRTM de la NASA' : 'Relieve estimado') + ' · lindero del plano · ' + num(nCafe) + ' cafetos en 3D · paisaje sintético' };
+    MP156.cache[clave] = R;
+  }
+  R.rotulos.forEach(r => { if (r.lid) r.on = () => mp157Lote(r.lid); });
+  mp156Velo(true, null, null, 'Dibujando la finca', 88);
+  const gl = await mod.createRelieve(host, R, { hour: MP156.hora, arriba: movil ? 150 : 140, abajo: movil ? 170 : 140,
+    onCursor: (lo, la, hh) => { const c = document.getElementById('m156-cur'); if (c) c.textContent = num(redondear(la, 5)) + '°, ' + num(redondear(lo, 5)) + '° · ' + mp156Fmt(hh) + ' msnm'; },
+    onFrame: () => { const c = document.getElementById('m156-comp'); if (c && MP156.gl && MP156.gl.heading) c.style.transform = 'rotate(' + (MP156.gl.heading() * 180 / Math.PI) + 'deg)'; } });
+  mp156Fuente(R.fuente); return gl;
+};
+function mp157Lote(id) {
+  const l = id && lotes.find(x => x.id === id); if (!l) { mp156Tarjeta(null); return; }
+  const g = geomLote(l), ha = (g && g.ha) || n0(l.hectareas), v = (typeof variedades !== 'undefined' ? variedades : []).find(x => x.id === l.variedadId);
+  const filas = [['Variedad', v ? v.nombre : 'Sin variedad'], ['Área', ha ? num(redondear(ha, 2)) + ' ha' : 'Sin medir'], ['Plantas', g ? num(g.total) : 'Sin diseño'], ['Estado', l.estado || 'En producción']];
+  mp156Tarjeta(`<header><b></b><button type="button" class="m156-cx" aria-label="Cerrar" onclick="mp156Tarjeta(null)"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
+    <dl>${filas.map(([a, b]) => `<div><dt>${a}</dt><dd class="tnum">${esc(String(b))}</dd></div>`).join('')}</dl>
+    <button type="button" class="m156-go" onclick="mp156Cerrar();abrirLoteEnMapa('${l.id}')">Abrir el lote y sus plantas</button>`, l.nombre);
+}
+
+</script>
+<style id="css-clima-auto">
+/* ================= Clima automático (estación virtual) ================= */
+.ca { display: block; margin: 0 0 18px; }
+.ca .ca-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 18px 18px 14px; border-radius: 18px 18px 0 0;
+  background: radial-gradient(120% 140% at 100% 0%, rgba(233,199,126,.16), transparent 55%), radial-gradient(90% 120% at 0% 100%, rgba(92,225,198,.12), transparent 60%), var(--surface-2, #11161B);
+  border: 1px solid var(--line, rgba(255,255,255,.08)); border-bottom: 0; }
+.ca .ca-cab h3 { margin: 4px 0 2px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(26px, 6vw, 36px); letter-spacing: -.01em; line-height: 1.05; }
+.ca .ca-cab p { margin: 0; color: var(--text-soft, #9AA4AE); font-size: 13px; }
+.ca .ca-t { font-family: 'Geist Mono', ui-monospace, monospace; font-size: .62em; color: #E9C77E; margin-left: 6px; letter-spacing: 0; }
+.ca .ca-ojo { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #5CE1C6; font-weight: 600; }
+.ca .ca-pulso { width: 8px; height: 8px; border-radius: 50%; background: #5CE1C6; box-shadow: 0 0 0 0 rgba(92,225,198,.6); animation: caPulso 2.4s infinite; }
+@keyframes caPulso { 0% { box-shadow: 0 0 0 0 rgba(92,225,198,.55); } 70% { box-shadow: 0 0 0 9px rgba(92,225,198,0); } 100% { box-shadow: 0 0 0 0 rgba(92,225,198,0); } }
+@media (prefers-reduced-motion: reduce) { .ca .ca-pulso { animation: none; } }
+.ca .ca-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 6px; margin: 0 0 14px; border: 1px solid var(--line, rgba(255,255,255,.08)); border-top: 0; border-radius: 0 0 18px 18px; background: var(--surface, #0B0F13); }
+.ca .ca-tabs::-webkit-scrollbar { display: none; }
+.ca .ca-tabs button { flex: 0 0 auto; min-height: 38px; padding: 0 14px; border: 0; border-radius: 12px; background: transparent; color: var(--text-soft, #9AA4AE); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ca .ca-tabs button.on { background: rgba(233,199,126,.14); color: #E9C77E; box-shadow: inset 0 0 0 1px rgba(233,199,126,.35); }
+.ca .ca-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; }
+.ca .ca-chips button { min-height: 34px; padding: 0 12px; }
+.ca .ca-k { margin-bottom: 12px; }
+.ca .ca-k .k19-v small { font-size: .5em; color: var(--text-soft, #9AA4AE); font-weight: 500; }
+.ca .ca-tramos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+.ca .ca-tramos > div, .ca .ca-ext > div { padding: 12px 14px; border-radius: 14px; background: var(--surface-2, #11161B); border: 1px solid var(--line, rgba(255,255,255,.08)); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ca .ca-tramos span, .ca .ca-ext span { font-size: 12px; color: var(--text-soft, #9AA4AE); }
+.ca .ca-tramos span small { color: var(--text-faint, #6B7580); }
+.ca .ca-tramos b, .ca .ca-ext b { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 20px; font-weight: 600; color: var(--text, #EDEFF1); overflow-wrap: anywhere; }
+.ca .ca-tramos small, .ca .ca-ext small { font-size: 11.5px; color: var(--text-faint, #6B7580); }
+.ca .ca-ext { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.ca .ca-fuente { margin: 0 0 10px; }
+.ca .ca-fuente b { font-size: 14.5px; }
+.ca .ca-tb td small.ca-tag, .ca .ca-tag, #sc-cuerpo .ca-tag { display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 600; background: rgba(92,225,198,.12); color: #5CE1C6; vertical-align: 1px; }
+.ca .ca-tb { font-variant-numeric: tabular-nums; }
+.ca .ca-tb td:first-child { white-space: nowrap; }
+.ca .ca-an { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12.5px; padding: 1px 6px; border-radius: 6px; }
+.ca .ca-an.mas { color: #F2B450; background: rgba(242,180,80,.12); }
+.ca .ca-an.menos { color: #6FB1FF; background: rgba(111,177,255,.12); }
+.ca .ca-vivo { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.ca .ca-vivo i { width: 7px; height: 7px; border-radius: 50%; background: #5CE1C6; flex: 0 0 auto; }
+.ca .ca-svg text.ca-r { font-size: 11px; font-weight: 600; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: 2.4px; font-family: 'Geist Mono', ui-monospace, monospace; }
+.ca .ca-svg .ca-anillo { fill: none; stroke: var(--line, rgba(255,255,255,.12)); }
+.ca .ca-esc { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-soft, #9AA4AE); margin-top: 6px; }
+.ca .ca-esc i { flex: 1; height: 8px; border-radius: 4px; max-width: 240px; }
+.ca .ca-rosa { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.ca .ca-rosa svg { max-width: 240px; }
+.ca .ca-rosa .g-leg { flex-direction: column; align-items: flex-start; }
+.ca .ca-gdd { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin: 0 0 10px; }
+.ca .ca-gdd .f { min-width: 170px; }
+.ca .ca-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
+.ca .ca-big > b { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 38px; color: #E9C77E; font-weight: 600; letter-spacing: -.02em; }
+.ca .ca-big span { color: var(--text-soft, #9AA4AE); font-size: 13px; }
+.ca .ca-niv { padding: 1px 7px; border-radius: 6px; }
+.ca .ca-niv.bien { color: #5CE1C6; background: rgba(92,225,198,.12); }
+.ca .ca-niv.medio { color: #F2B450; background: rgba(242,180,80,.12); }
+.ca .ca-niv.mal { color: #F2766B; background: rgba(242,118,107,.14); }
+.ca .ca-corr { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ca .ca-corr span { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; padding: 3px 8px; border-radius: 8px; background: rgba(92,225,198,.08); color: var(--text-soft, #9AA4AE); border: 1px solid rgba(92,225,198,.18); }
+.ca .ca-sep { margin: 22px 0 6px; }
+.ca > .card { border-radius: 18px; }
+:root[data-tef="light"] .ca .ca-cab { background: radial-gradient(120% 140% at 100% 0%, rgba(176,130,40,.14), transparent 55%), radial-gradient(90% 120% at 0% 100%, rgba(20,150,125,.10), transparent 60%), var(--surface-2, #F4F1EA); }
+:root[data-tef="light"] .ca .ca-ojo, :root[data-tef="light"] .ca .ca-tag { color: #0E8A72; }
+:root[data-tef="light"] .ca .ca-t, :root[data-tef="light"] .ca .ca-big b, :root[data-tef="light"] .ca .ca-tabs button.on { color: #9A6B12; }
+@media (max-width: 700px) {
+  .ca .ca-cab { padding: 16px 14px 12px; border-radius: 16px 16px 0 0; }
+  .ca .ca-tabs { border-radius: 0 0 16px 16px; }
+  .ca .ca-tramos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ca .ca-ext { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ca .ca-tramos b, .ca .ca-ext b { font-size: 18px; }
+}
+.ca .ca-cab h3.ca-h { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif !important; font-weight: 400 !important; letter-spacing: -.01em !important; }
+.ca .ca-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -2px; }
+.ca .ca-alto { overflow-y: auto; }
+.ca .ca-alto .ca-tb thead th { position: sticky; top: 0; z-index: 2; }
+.ca table.ca-tb { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ca table.ca-tb th { text-align: left; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--text-faint, #6B7580); padding: 8px 10px; border-bottom: 1px solid var(--line, rgba(255,255,255,.1)); background: var(--surface, #0B0F13); white-space: nowrap; }
+.ca table.ca-tb td { padding: 8px 10px; border-bottom: 1px solid var(--line, rgba(255,255,255,.06)); white-space: nowrap; }
+.ca table.ca-tb th.num, .ca table.ca-tb td.num { text-align: right; font-family: 'Geist Mono', ui-monospace, monospace; }
+.ca table.ca-tb td:first-child, .ca table.ca-tb th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface, #0B0F13); }
+.ca table.ca-tb tbody tr:hover td { background: rgba(233,199,126,.05); }
+.ca .ca-mute { color: var(--text-faint, #6B7580); font-size: 11px; }
+@media (max-width: 700px) { .ca table.ca-tb { font-size: 12.5px; } .ca table.ca-tb td, .ca table.ca-tb th { padding: 7px 8px; } }
+
+.ca .ca-big b.ca-niv-b.bien { color: #5CE1C6; } .ca .ca-big b.ca-niv-b.medio { color: #F2B450; } .ca .ca-big b.ca-niv-b.mal { color: #F2766B; }
+
+</style>
 <script>
 /* ================= Clima automático: estación virtual de cada finca =================
    Un proceso programado en GitHub (agentes/clima.mjs) trae cada 30 minutos el clima del punto de la finca desde Open-Meteo

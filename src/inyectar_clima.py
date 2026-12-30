@@ -11,9 +11,8 @@ if MARCA in s:
     print('clima automático: ya estaba'); sys.exit(0)
 css = open(os.path.join(B, 'parts', 'clima', 'clima-auto.css'), encoding='utf-8').read()
 js = open(os.path.join(B, 'parts', 'clima', 'clima-auto.js'), encoding='utf-8').read()
-assert s.count('</style>') == 1, s.count('</style>')
 assert '</script>' not in js and '</style>' not in css
-s = s.replace('</style>', css + '\n</style>')
-s = s.rstrip('\n') + '\n<script>\n' + js + '\n</script>\n'
+# Hoja y código propios al final: no dependen de cuántos bloques <style> o <script> traiga la versión
+s = s.rstrip('\n') + '\n<style id="css-clima-auto">\n' + css + '\n</style>\n<script>\n' + js + '\n</script>\n'
 open(ruta, 'w', encoding='utf-8').write(s)
 print('clima automático ok', len(s))
