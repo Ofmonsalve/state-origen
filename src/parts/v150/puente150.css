@@ -1,0 +1,19 @@
+/* v150 · piezas nuevas del panel de mando */
+.p150-cad { display:grid; gap:10px; width:100%; }
+.p150-cad > div { display:grid; grid-template-columns:minmax(110px, 170px) 1fr auto; gap:12px; align-items:center; font-size:13px; }
+.p150-cad span { color:var(--m-tx2, #777); } .p150-cad i { height:12px; border-radius:6px; background:rgba(236,224,196,.07); overflow:hidden; } .p150-cad em { display:block; height:100%; border-radius:6px; background:linear-gradient(90deg, #C99A45, #F0D28E); }
+.p150-cad b { font-variant-numeric:tabular-nums; font-weight:600; min-width:78px; text-align:right; }
+.p150-tab { display:grid; gap:2px; width:100%; font-size:13px; }
+.p150-tab > div { display:grid; grid-template-columns:minmax(120px, 1.4fr) repeat(auto-fit, minmax(60px, 1fr)); gap:8px; padding:7px 10px; border-radius:10px; }
+.p150-tab > div:nth-child(odd):not(.h) { background:rgba(255,255,255,.025); } .p150-tab > .h b { color:var(--m-oro, #A87420); font-size:11.5px; text-transform:uppercase; letter-spacing:.07em; }
+.p150-tab span { color:var(--m-tx2, #777); } .p150-tab b { font-weight:600; font-variant-numeric:tabular-nums; text-align:right; }
+@media (max-width: 760px) { .p150-cad > div { grid-template-columns:110px 1fr auto; gap:8px; font-size:12.5px; } .p150-cad b { min-width:64px; } }
+/* Fichas, ventanas y asistente de registro: mismo acabado */
+:root[data-theme="dark"] body:not(#_):not(#__) .modal .card, :root[data-theme="dark"] body:not(#_):not(#__) .modal .t42-p { background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)), #131B16 !important; border:1px solid var(--m-ln) !important; border-radius:18px !important; }
+:root[data-theme="dark"] body:not(#_):not(#__) .modal .k19 { background:linear-gradient(165deg, rgba(255,255,255,.05), rgba(255,255,255,.012) 55%), #131B16 !important; border:1px solid var(--m-ln) !important; border-radius:16px !important; }
+:root[data-theme="dark"] body:not(#_):not(#__) .modal .k19-grid { gap:10px !important; background:transparent !important; border:0 !important; }
+:root[data-theme="dark"] body:not(#_):not(#__) .modal .cs-tabs, :root[data-theme="dark"] body:not(#_):not(#__) .modal .subnav, :root[data-theme="dark"] body:not(#_):not(#__) .modal .pd135-t { display:flex; gap:2px; padding:4px; border-radius:15px; border:1px solid var(--m-ln); background:rgba(255,255,255,.03); overflow-x:auto; }
+:root[data-theme="dark"] body:not(#_):not(#__) .modal :is(.cs-tabs, .subnav, .pd135-t) > button { border:0 !important; border-radius:11px !important; background:transparent !important; color:var(--text-soft) !important; }
+:root[data-theme="dark"] body:not(#_):not(#__) .modal :is(.cs-tabs, .subnav, .pd135-t) > button.on { background:linear-gradient(180deg, #2A3A2D, #223026) !important; color:#F6F0E2 !important; box-shadow:inset 0 -2px 0 var(--m-oro) !important; }
+:root[data-theme="dark"] body:not(#_):not(#__) .modal .btn.ghost { background:rgba(255,255,255,.04) !important; border:1px solid var(--m-ln2) !important; color:var(--m-tx) !important; }
+:root[data-theme="dark"] body:not(#_):not(#__) .modal table.dtable thead th { text-transform:uppercase; letter-spacing:.07em; font-size:10.5px; color:var(--text-faint) !important; }
