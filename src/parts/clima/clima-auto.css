@@ -35,7 +35,7 @@
 .ca .ca-an.menos { color: #6FB1FF; background: rgba(111,177,255,.12); }
 .ca .ca-vivo { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .ca .ca-vivo i { width: 7px; height: 7px; border-radius: 50%; background: #5CE1C6; flex: 0 0 auto; }
-.ca .ca-svg text.ca-r { font-size: 10px; fill: var(--text, #EDEFF1); }
+.ca .ca-svg text.ca-r { font-size: 11px; font-weight: 600; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: 2.4px; font-family: 'Geist Mono', ui-monospace, monospace; }
 .ca .ca-svg .ca-anillo { fill: none; stroke: var(--line, rgba(255,255,255,.12)); }
 .ca .ca-esc { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-soft, #9AA4AE); margin-top: 6px; }
 .ca .ca-esc i { flex: 1; height: 8px; border-radius: 4px; max-width: 240px; }
@@ -77,3 +77,5 @@
 .ca table.ca-tb tbody tr:hover td { background: rgba(233,199,126,.05); }
 .ca .ca-mute { color: var(--text-faint, #6B7580); font-size: 11px; }
 @media (max-width: 700px) { .ca table.ca-tb { font-size: 12.5px; } .ca table.ca-tb td, .ca table.ca-tb th { padding: 7px 8px; } }
+
+.ca .ca-big b.ca-niv-b.bien { color: #5CE1C6; } .ca .ca-big b.ca-niv-b.medio { color: #F2B450; } .ca .ca-big b.ca-niv-b.mal { color: #F2766B; }

@@ -37,7 +37,7 @@ await espera(300); assert.ok(escritos.includes('climaCfg/fincas') || store['clim
 assert.ok(!escritos.some(p => /^clima(Horas|Diario|Normal|Meta)\//.test(p)), 'la app no escribe lo del proceso');
 // 3. Cada vista
 ev("scSt.fincaId = 'f1'; scSt.tab = 'clima'; ir('suelo')"); await espera(600);
-const esperado = { ahora: ['Temperatura ahora', 'Últimas 48 horas', 'Lecturas de hoy', 'Próximas 48 horas'], diario: ['Temperatura diaria', 'Balance acumulado', 'Día por día'], meses: ['frente a lo normal', 'Mes a mes', 'Año por año', 'Tendencia'], estad: ['Estadística descriptiva', 'Correlación', 'Temperatura por hora y mes', 'Rosa de los vientos'], cultivo: ['Grados día acumulados', 'Condiciones para hongos', 'mes a mes'], datos: ['De dónde salen los datos', 'Cobertura por año', 'Ajuste de la serie larga', 'Descargar'] };
+const esperado = { ahora: ['Temperatura ahora', 'Últimas 48 horas', 'Lecturas de hoy', 'Próximas 48 horas'], diario: ['Temperatura diaria', 'Balance acumulado', 'Día por día'], meses: ['frente a lo normal', 'Mes a mes', 'Año por año', 'Tendencia'], estad: ['Estadística descriptiva', 'Correlación', 'Temperatura por hora y mes', 'Rosa de los vientos'], cultivo: ['Grados día acumulados', 'Condiciones para hongos', 'mes a mes', 'para la época'], datos: ['De dónde salen los datos', 'Cobertura por año', 'Ajuste de la serie larga', 'Descargar'] };
 for (const [tab, textos] of Object.entries(esperado)) {
   ev(`caTab('${tab}')`); await espera(350);
   const t = w.document.getElementById('sc-cuerpo').textContent; const h = w.document.getElementById('sc-cuerpo').innerHTML;

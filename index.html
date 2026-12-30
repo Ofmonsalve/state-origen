@@ -7838,7 +7838,7 @@ body:not(#_):not(#__):not(#___):not(#____) .mi152-id .mi152-meta span { white-sp
 .ca .ca-an.menos { color: #6FB1FF; background: rgba(111,177,255,.12); }
 .ca .ca-vivo { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .ca .ca-vivo i { width: 7px; height: 7px; border-radius: 50%; background: #5CE1C6; flex: 0 0 auto; }
-.ca .ca-svg text.ca-r { font-size: 10px; fill: var(--text, #EDEFF1); }
+.ca .ca-svg text.ca-r { font-size: 11px; font-weight: 600; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: 2.4px; font-family: 'Geist Mono', ui-monospace, monospace; }
 .ca .ca-svg .ca-anillo { fill: none; stroke: var(--line, rgba(255,255,255,.12)); }
 .ca .ca-esc { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-soft, #9AA4AE); margin-top: 6px; }
 .ca .ca-esc i { flex: 1; height: 8px; border-radius: 4px; max-width: 240px; }
@@ -7880,6 +7880,8 @@ body:not(#_):not(#__):not(#___):not(#____) .mi152-id .mi152-meta span { white-sp
 .ca table.ca-tb tbody tr:hover td { background: rgba(233,199,126,.05); }
 .ca .ca-mute { color: var(--text-faint, #6B7580); font-size: 11px; }
 @media (max-width: 700px) { .ca table.ca-tb { font-size: 12.5px; } .ca table.ca-tb td, .ca table.ca-tb th { padding: 7px 8px; } }
+
+.ca .ca-big b.ca-niv-b.bien { color: #5CE1C6; } .ca .ca-big b.ca-niv-b.medio { color: #F2B450; } .ca .ca-big b.ca-niv-b.mal { color: #F2766B; }
 
 </style>
 
@@ -45821,7 +45823,7 @@ function caEstadistica(fid) {
   const CV = [['tmed', 'T media'], ['amp', 'Amplitud'], ['ll', 'Lluvia'], ['rad', 'Radiación'], ['et0', 'ET₀'], ['hr', 'Humedad'], ['vpd', 'DPV'], ['v', 'Viento'], ['nub', 'Nubes']];
   const W = 640, pl = 86, pt = 70, cs = (W - pl - 6) / CV.length; let svg = '';
   CV.forEach(([k, n], i) => { svg += `<text x="${pl - 6}" y="${pt + cs * (i + 0.6)}" class="g-ax" text-anchor="end">${esc(n)}</text><text transform="translate(${pl + cs * (i + 0.5)},${pt - 6}) rotate(-45)" class="g-ax">${esc(n)}</text>`;
-    CV.forEach(([k2, n2], j) => { const r = caPearson(D.map(x => x[k]), D.map(x => x[k2])); svg += `<rect x="${(pl + cs * j).toFixed(1)}" y="${(pt + cs * i).toFixed(1)}" width="${(cs - 2).toFixed(1)}" height="${(cs - 2).toFixed(1)}" rx="3" style="fill:${caEscR(r)}" data-tip="${esc(n)} y ${esc(n2)}: r = ${caF(r, 2)}"/><text x="${(pl + cs * (j + 0.5) - 1).toFixed(1)}" y="${(pt + cs * (i + 0.5) + 3).toFixed(1)}" class="g-ax ca-r" text-anchor="middle">${r == null ? '' : caF(r, 2)}</text>`; }); });
+    CV.forEach(([k2, n2], j) => { const r = caPearson(D.map(x => x[k]), D.map(x => x[k2])); svg += `<rect x="${(pl + cs * j).toFixed(1)}" y="${(pt + cs * i).toFixed(1)}" width="${(cs - 2).toFixed(1)}" height="${(cs - 2).toFixed(1)}" rx="3" style="fill:${caEscR(r)}" data-tip="${esc(n)} y ${esc(n2)}: r = ${caF(r, 2)}"/><text x="${(pl + cs * (j + 0.5) - 1).toFixed(1)}" y="${(pt + cs * (i + 0.5) + 3).toFixed(1)}" class="ca-r" text-anchor="middle">${r == null ? '' : caF(r, 2)}</text>`; }); });
   // Lluvia: rachas y distribución
   let seca = 0, mSeca = 0, finSeca = '', hum = 0, mHum = 0, finHum = ''; D.forEach(d => { if (n0(d.ll) < 1) { seca++; hum = 0; if (seca > mSeca) { mSeca = seca; finSeca = d.fecha; } } else { hum++; seca = 0; if (hum > mHum) { mHum = hum; finHum = d.fecha; } } });
   const lluviosos = D.filter(d => n0(d.ll) >= 1); const cls = [[1, 5], [5, 10], [10, 20], [20, 40], [40, 1e9]]; const hist = cls.map(([a, b]) => lluviosos.filter(d => d.ll >= a && d.ll < b).length);
@@ -45858,22 +45860,28 @@ function caEstadistica(fid) {
 function caCultivo(fid) {
   const todos = caDias(fid); if (!todos.length) return '';
   let flor = []; try { flor = floracionesProbables(fid); } catch (e) {}
-  const def = flor[0] ? flor[0].flor : hoyLocal().slice(0, 4) + '-01-01'; const desde = CA.gddDesde || def;
+  const reciente = flor.find(x => x.flor <= hoyLocal() && x.flor >= sumarDias(hoyLocal(), -300)); const def = reciente ? reciente.flor : hoyLocal().slice(0, 4) + '-01-01'; const desde = CA.gddDesde || def;
   const G = todos.filter(d => d.fecha >= desde); let acc = 0; const cum = G.map(d => { acc += n0(d.gdd); return Math.round(acc); });
   const semanas = []; for (let k = 11; k >= 0; k--) { const fin = sumarDias(hoyLocal(), -7 * k), ini = sumarDias(fin, -6); const S = todos.filter(d => d.fecha >= ini && d.fecha <= fin); semanas.push({ ini, fin, h: caSuma(S.map(d => d.hHongo)) || 0, h90: caSuma(S.map(d => d.h90)) || 0, ll: caSuma(S.map(d => d.ll)) || 0, n: S.length }); }
-  const nivel = h => h >= 50 ? ['alto', 'mal'] : h >= 25 ? ['medio', 'medio'] : ['bajo', 'bien'];
+  // Cada semana se compara con las semanas de la misma época (±30 días) de los años anteriores: percentil
+  const porFecha = new Map(todos.map(d => [d.fecha, d])); const doy = f => Math.floor((Date.parse(f) - Date.parse(f.slice(0, 4) + '-01-01')) / 864e5);
+  const historico = []; for (let i = 6; i < todos.length; i += 3) { const d = todos[i]; if (d.fecha >= sumarDias(hoyLocal(), -120)) break; let h = 0, n = 0; for (let j = 0; j < 7; j++) { const x = porFecha.get(sumarDias(d.fecha, -j)); if (x && caOk(x.hHongo)) { h += x.hHongo; n++; } } if (n === 7) historico.push([doy(d.fecha), h]); }
+  const pctl = s => { const dd = doy(s.fin); const ref = historico.filter(([x]) => Math.min(Math.abs(x - dd), 365 - Math.abs(x - dd)) <= 30).map(q => q[1]); return ref.length >= 20 ? ref.filter(v => v < s.h).length / ref.length * 100 + ref.filter(v => v === s.h).length / ref.length * 50 : null; };
+  semanas.forEach(s => { s.p = pctl(s); });
+  const nivel = s => s.p == null ? (s.h >= 40 ? ['alto', 'mal'] : s.h >= 20 ? ['medio', 'medio'] : ['bajo', 'bien']) : s.p >= 75 ? ['alto para la época', 'mal'] : s.p >= 40 ? ['normal para la época', 'medio'] : ['bajo para la época', 'bien'];
   const anio = hoyLocal().slice(0, 4); const Mn = caMesesCorto();
   const M = Array.from({ length: 12 }, (_, m) => { const D = todos.filter(d => d.fecha.slice(0, 4) === anio && +d.fecha.slice(5, 7) === m + 1); const hs = caSuma(D.map(d => d.n)); return D.length ? [Mn[m], caF(caSuma(D.map(d => d.hOpt)) / hs * 100, 0) + ' %', caSuma(D.map(d => d.hCal)), caSuma(D.map(d => d.hFrio)), caSuma(D.map(d => d.h90)), caSuma(D.map(d => d.hHongo)), caF(caSuma(D.map(d => d.gdd)), 0), caF(caSuma(D.map(d => d.bal)), 0) + ' mm'] : null; }).filter(Boolean);
   return `<div class="grid g2">
       <div class="card"><div class="title">Grados día acumulados <span class="sub">base 10 °C · desde el ${fechaCorta(desde)} ${desde.slice(0, 4)}</span></div>
         <div class="ca-gdd"><label class="f">Contar desde<input type="date" value="${desde}" onchange="caGdd(this.value)"></label>${flor[0] ? `<button class="btn ghost small" onclick="caGdd('${flor[0].flor}')">Floración probable del ${fechaCorta(flor[0].flor)}</button>` : ''}</div>
         <div class="ca-big"><b>${caF(acc, 0)}</b><span>°C·día en ${G.length} días · ${caF(G.length ? acc / G.length : null, 1)} por día</span></div>
-        ${G.length > 1 ? gCombo({ cats: G.map(d => fechaCorta(d.fecha)), series: [{ nombre: 'Grados día acumulados', tipo: 'area', puntos: false, vals: cum, color: CA_C.tmed, fmtTip: v => caF(v, 0) + ' °C·día' }], fmt: v => caF(v, 0), alto: 200, etiquetaCada: Math.max(1, Math.ceil(G.length / 8)), titulo: 'Grados día acumulados' }) : ''}
+        ${G.length > 1 ? gCombo({ cats: G.map(d => fechaCorta(d.fecha) + (G.length > 300 ? ' ' + d.fecha.slice(2, 4) : '')), series: [{ nombre: 'Grados día acumulados', tipo: 'area', puntos: false, vals: cum, color: CA_C.tmed, fmtTip: v => caF(v, 0) + ' °C·día' }], fmt: v => caF(v, 0), alto: 200, etiquetaCada: Math.max(1, Math.ceil(G.length / 8)), titulo: 'Grados día acumulados' }) : ''}
         <p class="hint">Grado día = temperatura media del día (máxima + mínima ÷ 2) menos 10 °C. Sirve para comparar el avance del fruto entre años y lotes: a más grados día acumulados, más rápido madura.</p>
       </div>
-      <div class="card"><div class="title">Condiciones para hongos, últimas 12 semanas <span class="sub">horas con humedad de 90 % o más entre 18 y 28 °C</span></div>
-        ${gCombo({ cats: semanas.map(s => fechaCorta(s.ini)), series: [{ nombre: 'Horas favorables', vals: semanas.map(s => s.h), color: CA_C.hr, fmtTip: v => v + ' h' }, { nombre: 'Lluvia', tipo: 'linea', eje: 'der', puntos: false, vals: semanas.map(s => Math.round(s.ll)), color: CA_C.ll, fmtTip: v => v + ' mm' }], fmt: v => caF(v, 0), fmt2: v => v + ' mm', alto: 210, titulo: 'Horas favorables a hongos por semana' })}
-        <p class="hint">Esta semana: <b class="ca-niv ${nivel(semanas[11].h)[1]}">${semanas[11].h} h · ${nivel(semanas[11].h)[0]}</b>. Es un indicador de la humedad del aire (posible hoja mojada) con temperatura propicia para roya, ojo de gallo y mancha de hierro; confírmelo con el muestreo de sanidad del lote.</p>
+      <div class="card"><div class="title">Condiciones para hongos, últimas 12 semanas <span class="sub">horas con humedad de 90 % o más entre 15 y 28 °C</span></div>
+        <div class="ca-big"><b class="ca-niv-b ${nivel(semanas[11])[1]}">${semanas[11].h} h</b><span>en los últimos 7 días · <b class="ca-niv ${nivel(semanas[11])[1]}">${nivel(semanas[11])[0]}</b>${semanas[11].p != null ? ' · más que el ' + caF(semanas[11].p, 0) + ' % de las semanas de esta época desde 2017' : ''}</span></div>
+        ${gCombo({ cats: semanas.map(s => fechaCorta(s.ini)), series: [{ nombre: 'Horas favorables', vals: semanas.map(s => s.h), color: CA_C.hr, fmtTip: v => v + ' h' }], fmt: v => caF(v, 0), alto: 200, titulo: 'Horas favorables a hongos por semana' })}
+        <p class="hint">Horas con el aire casi saturado (posible hoja mojada) y la temperatura en que germinan las esporas de roya, ojo de gallo y mancha de hierro. Cada semana se compara con las mismas semanas de los años anteriores; confírmelo con el muestreo de sanidad del lote.</p>
       </div>
     </div>
     <div class="card"><div class="title">El cafetal mes a mes en ${anio} <span class="sub">horas en rango óptimo (18 a 22 °C), calor y frío</span></div>
@@ -45897,7 +45905,7 @@ function caDatos(fid) {
           <div><span>Frecuencia</span><b>cada 30 min</b><small>${M.act ? 'última corrida ' + caHace(M.act) : 'sin corridas todavía'}</small></div>
         </div>
         <p class="hint">${esc(M.fuente || 'Open-Meteo')}. Desde 2017 cada hora viene del modelo ECMWF IFS (9 km), el mismo del pronóstico, así la serie es pareja. Son datos de modelo para el punto de la finca, no de una estación física: si tiene pluviómetro, sus registros manuales mandan ese día y sirven para comparar.</p>
-        ${corr.length ? `<div class="ca-corr">${corr.map(c => `<span>${esc(c.slice(5, 16).replace('T', ' '))}</span>`).join('')}</div><p class="hint">Últimas corridas (hora de Bogotá). GitHub a veces demora unos minutos una corrida; cada una vuelve a pedir los últimos 10 días, así que no quedan huecos.</p>` : ''}
+        ${corr.length ? `<div class="ca-corr">${corr.map(c => `<span>${fechaCorta(c.slice(0, 10))} ${esc(c.slice(11, 16))}</span>`).join('')}</div><p class="hint">Últimas corridas (hora de Bogotá). GitHub a veces demora unos minutos una corrida; cada una vuelve a pedir los últimos 10 días, así que no quedan huecos.</p>` : ''}
       </div>
       <div class="card"><div class="title">Cobertura por año</div>
         ${caTabla(['Año', 'Días con dato', 'Cobertura', 'Días completos (24 h)', 'Del archivo', 'Del registro cada 30 min'], cob.reverse())}

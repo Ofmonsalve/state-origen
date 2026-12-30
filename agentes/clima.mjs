@@ -138,7 +138,7 @@ export function resumirDia(d) {
     nub: r1(prom(g('nub'))), pres: r1(prom(g('pres'))), ts: r1(prom(g('ts'))), hs: r3(prom(g('hs'))),
     gdd: r1(ok(tmax) && ok(tmin) ? Math.max(0, (tmax + tmin) / 2 - 10) : null),
     hOpt: cuenta(t, x => x >= 18 && x <= 22), hCal: cuenta(t, x => x >= 27), hFrio: cuenta(t, x => x < 12),
-    hHongo: t.filter((x, h) => ok(x) && x >= 18 && x <= 28 && ok(hr[h]) && hr[h] >= 90).length,
+    hHongo: t.filter((x, h) => ok(x) && x >= 15 && x <= 28 && ok(hr[h]) && hr[h] >= 90).length, // germinación de la roya: agua libre y 15 a 28 °C
   };
   for (const k of Object.keys(r)) if (r[k] == null) delete r[k];
   return r;
