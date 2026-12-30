@@ -19,3 +19,7 @@ console.log('Documentos:', Object.keys(o).length, '· normal', nor.periodo, nor.
 console.log('Normal mensual T', JSON.stringify(nor.mensual.t), '· lluvia', JSON.stringify(nor.mensual.ll));
 console.log('Anual T', Object.entries(nor.anual).map(([a, x]) => a + ':' + x.t).join(' '));
 console.log('Última lectura', JSON.stringify(meta.ultima));
+// Revisión: horas para hongos y humedad media de nov-dic por año
+for (const a of Object.keys(o).filter(k => k.startsWith('climaDiario/')).sort()) { const d = o[a], c = d.cols; const i0 = C.diaDelAnio(d.anio + '-11-01'), i1 = C.diaDelAnio(d.anio + '-12-22');
+  const sl = k => c[k].slice(i0, i1 + 1).filter(v => v != null); const m = v => v.length ? Math.round(v.reduce((s, x) => s + x, 0) / v.length * 10) / 10 : null;
+  console.log('nov-dic', d.anio, 'hHongo/sem', Math.round(m(sl('hHongo')) * 7), 'h90/sem', Math.round(m(sl('h90')) * 7), 'HR', m(sl('hr')), 'T', m(sl('tmed')), 'll/día', m(sl('ll')), 'fuente', [...new Set(d.src.slice(i0, i1 + 1))].join('')); }
