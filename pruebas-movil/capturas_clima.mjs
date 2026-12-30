@@ -24,7 +24,7 @@ for (const [tn, vp, movil, dpr] of TAM) {
   await p.evaluate(() => { scSt.fincaId = 'f1'; scSt.tab = 'clima'; ir('suelo'); }); await p.waitForTimeout(1500);
   for (const t of (movil ? TABS : ['ahora', 'meses', 'estad'])) {
     await p.evaluate(k => caTab(k), t); await p.waitForTimeout(1200);
-    await p.evaluate(() => document.querySelectorAll('body *').forEach(e => { if (!e.closest('.ca') && getComputedStyle(e).position === 'fixed') e.style.visibility = 'hidden'; }));
+    await p.evaluate(() => document.querySelectorAll('body *').forEach(e => { if (!e.closest('.ca') && /fixed|sticky/.test(getComputedStyle(e).position)) e.style.visibility = 'hidden'; }));
     const el = await p.$('#sc-cuerpo .ca'); const nombre = `${OUT}/${tn}-${TABS.indexOf(t) + 1}-${t}.jpg`;
     await p.evaluate(() => window.scrollTo(0, 0));
     await el.screenshot({ path: nombre, type: 'jpeg', quality: 72 });

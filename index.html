@@ -45635,7 +45635,7 @@ function caLinea(o) {
   const bw = cw / Math.max(1, n - 1); o.cats.forEach((c, k) => { const tip = o.series.map(se => caOk(se.vals[k]) ? se.nombre + ' ' + (o.fmtTip || o.fmt || (v => v))(+se.vals[k]) : '').filter(Boolean).join(' · '); if (tip) s += `<rect x="${(x(k) - bw / 2).toFixed(1)}" y="${pt}" width="${bw.toFixed(1)}" height="${ch}" class="hit" data-tip="${esc(c)} · ${esc(tip)}"/>`; });
   return caSvg(W, H, s, o.titulo);
 }
-function caSvg(w, h, cuerpo, titulo) { return `<svg viewBox="0 0 ${w} ${h}" width="100%" class="ca-svg" role="img" aria-label="${esc(titulo || 'Gráfica')}">${cuerpo}</svg>`; }
+function caSvg(w, h, cuerpo, titulo) { return `<svg viewBox="0 0 ${w} ${h}" width="100%" class="g19 ca-svg" role="img" aria-label="${esc(titulo || 'Gráfica')}">${cuerpo}</svg>`; }
 // Mapa de calor hora × mes
 function caCalor(filas, cols, val, fmt, escala, titulo) {
   const W = 760, pl = 40, pt = 8, cw = (W - pl - 8) / cols.length, ch = 15, H = pt + ch * filas.length + 24; const vs = []; filas.forEach((f, i) => cols.forEach((c, j) => { const v = val(i, j); if (caOk(v)) vs.push(v); }));
@@ -45696,7 +45696,7 @@ function caAhora(fid, f) {
       ${caKpi('Humedad relativa', caF(U.hr, 0) + ' <small>%</small>', 'punto de rocío hoy ' + caF(H.td) + ' °C')}
       ${caKpi('Lluvia hoy', caF(H.ll) + ' <small>mm</small>', 'ayer ' + caF(A.ll) + ' mm · 7 días ' + caF(caSuma(s7.map(d => d.ll))) + ' mm')}
       ${caKpi('Radiación solar', caF(U.rad, 0) + ' <small>W/m²</small>', 'hoy ' + caF(H.rad) + ' MJ/m² · ' + caF(H.sol) + ' h de sol')}
-      ${caKpi('Viento', caF(U.v) + ' <small>km/h ' + caRumbo(U.dir) + '</small>', 'ráfaga ' + caF(U.raf) + ' km/h · nubes ' + caF(U.nub, 0) + ' %')}
+      ${caKpi('Viento', caF(U.v) + ' <small>km/h' + (caRumbo(U.dir) ? ' del ' + caRumbo(U.dir) : '') + '</small>', 'ráfaga ' + caF(U.raf) + ' km/h · nubes ' + caF(U.nub, 0) + ' %')}
       ${caKpi('Evapotranspiración hoy', caF(H.et0) + ' <small>mm</small>', 'balance lluvia − ET₀ ' + (caOk(H.bal) ? (H.bal > 0 ? '+' : '') + caF(H.bal) : '—') + ' mm')}
       ${caKpi('Déficit de presión de vapor', caF(H.vpd, 2) + ' <small>kPa</small>', 'máximo hoy ' + caF(H.vpdMax, 2) + ' kPa')}
       ${caKpi('Suelo (6 cm)', caF(H.ts) + ' <small>°C</small>', 'humedad ' + (caOk(H.hs) ? caF(H.hs * 100, 0) + ' % vol.' : '—'))}
@@ -45783,7 +45783,7 @@ function caMesesAnios(fid) {
   const larga = N && N.anual ? Object.keys(N.anual).sort().map(a => ({ a: +a, t: N.anual[a].t, ll: N.anual[a].completo ? N.anual[a].ll : null })) : [];
   const tT = caTendencia(larga.filter(x => x.a < +hoyLocal().slice(0, 4)).map(x => [x.a, x.t])), tL = caTendencia(larga.filter(x => x.ll != null).map(x => [x.a, x.ll]));
   const pTxt = p => p == null ? '' : p < 0.01 ? 'p < 0,01' : 'p = ' + caF(p, 2);
-  return `${caChips(anios.map(a => [a, a]), CA.anio, 'caAnio')}
+  return `${caChips(anios.slice().reverse().map(a => [a, a]), CA.anio, 'caAnio')}
     <div class="grid g2">
       <div class="card"><div class="title">Lluvia de ${CA.anio} frente a lo normal <span class="sub">${N ? 'normal ' + esc(N.periodo) + ' y rango de 8 de cada 10 años' : 'la normal llega con la historia'}</span></div>
         ${gLeyenda([{ color: CA_C.ll, txt: 'Lluvia del mes' }].concat(N ? [{ color: CA_C.nor, txt: 'Normal (mediana)', linea: true }, { color: CA_C.nor, txt: 'Año seco (10 %) y lluvioso (90 %)', punteada: true }] : []))}
