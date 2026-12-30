@@ -7,5 +7,7 @@ python3 merge155.py
 # mapa 3D en cuatro escalas (v156) con Santander, el entorno y la finca al nivel de Neblina (v157)
 python3 merge157map.py
 python3 inyectar_clima.py state-origen-v157map.html
+# la app completa: v155 + mapa 3D + clima automático
+python3 version158.py state-origen-v157map.html
 cp state-origen-v157map.html ../index.html
 echo "Listo: index.html"
