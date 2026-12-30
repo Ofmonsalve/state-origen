@@ -287,6 +287,15 @@ export async function correrFinca(db, uid, finca, { forzarHistoria = false, ahor
 
 async function main() {
   const seco = process.argv.includes('--seco'), forzar = process.argv.includes('--historia');
+  if (process.argv.includes('--comparar')) {
+    const P = Object.assign(base(PRUEBA), { daily: 'temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum,shortwave_radiation_sum', start_date: '2023-01-01', end_date: '2025-12-31' });
+    const fuentes = [['arch best', URL_ARCH, 'best_match'], ['era5_land', URL_ARCH, 'era5_land'], ['era5', URL_ARCH, 'era5'], ['ecmwf_ifs', URL_ARCH, 'ecmwf_ifs'], ['histfc best', 'https://historical-forecast-api.open-meteo.com/v1/forecast', 'best_match']];
+    for (const [n, u, m] of fuentes) { try { const j = await pedir(u, Object.assign({}, P, { models: m })); const D = j.daily; const mm = {};
+      D.time.forEach((t, i) => { const k = t.slice(5, 7); const o = mm[k] || (mm[k] = { t: [], tx: [], tn: [], ll: [], r: [] }); o.t.push(D.temperature_2m_mean[i]); o.tx.push(D.temperature_2m_max[i]); o.tn.push(D.temperature_2m_min[i]); o.ll.push(D.precipitation_sum[i]); o.r.push(D.shortwave_radiation_sum[i]); });
+      const K = Object.keys(mm).sort(); console.log(n.padEnd(12), 'elev', j.elevation, 'grid', j.latitude, j.longitude, '| T', r1(prom(K.map(k => prom(mm[k].t)))), 'Tx', r1(prom(K.map(k => prom(mm[k].tx)))), 'Tn', r1(prom(K.map(k => prom(mm[k].tn)))), 'll/año', Math.round(suma(D.precipitation_sum) / 3), 'rad', r1(prom(D.shortwave_radiation_sum)));
+      console.log('   T mes', K.map(k => r1(prom(mm[k].t))).join(' '), '| ll mes', K.map(k => Math.round(suma(mm[k].ll) / 3)).join(' ')); } catch (e) { console.log(n, 'falla', e.message); } }
+    return;
+  }
   if (seco) {
     const r = await traerReciente(PRUEBA);
     const dias = Object.keys(r.pasado).sort(); const ayer = dias[dias.length - 2], hoy = dias[dias.length - 1];

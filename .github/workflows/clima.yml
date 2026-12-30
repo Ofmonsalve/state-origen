@@ -41,7 +41,7 @@ jobs:
       - name: Consultar sin escribir
         if: env.ESCRIBE != 'true' || env.HAY_CUENTA != 'true'
         working-directory: agentes
-        run: node clima.mjs --seco
+        run: node clima.mjs --comparar && node clima.mjs --seco
       - name: Consultar y guardar en Firebase
         if: env.ESCRIBE == 'true' && env.HAY_CUENTA == 'true'
         working-directory: agentes
