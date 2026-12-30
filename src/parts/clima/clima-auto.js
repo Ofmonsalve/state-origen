@@ -90,6 +90,22 @@ const caHay = fid => caDias(fid).length > 0;
 })();
 
 /* ---------- Gráficas propias (SVG) ---------- */
+// Líneas con escala ajustada a los datos (las temperaturas no arrancan en 0) y banda opcional entre dos series
+function caLinea(o) {
+  const W = o.ancho || 760, H = o.alto || 240, pl = 44, pr = 12, pt = 14, pb = 28, cw = W - pl - pr, ch = H - pt - pb, n = o.cats.length || 1;
+  const vs = []; o.series.forEach(se => se.vals.forEach(v => caOk(v) && vs.push(+v))); if (o.banda) o.banda.forEach(a => a.forEach(v => caOk(v) && vs.push(+v)));
+  if (!vs.length) return '<p class="hint">Sin datos.</p>'; const mn = Math.min(...vs), mx = Math.max(...vs), pad = Math.max((mx - mn) * 0.08, 0.3);
+  const E = escalaBonita(mn - pad, mx + pad, 5); const y = v => pt + ch - (v - E.a) / ((E.b - E.a) || 1) * ch, x = k => pl + (n === 1 ? cw / 2 : cw * k / (n - 1)); let s = '';
+  E.t.forEach(t => { s += `<line x1="${pl}" x2="${W - pr}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="g-grid"/><text x="${pl - 6}" y="${(y(t) + 3.5).toFixed(1)}" class="g-ax" text-anchor="end">${(o.fmt || (v => v))(t)}</text>`; });
+  const cada = o.etiquetaCada || Math.max(1, Math.ceil(n / Math.max(4, Math.floor(cw / 70))));
+  o.cats.forEach((c, k) => { if (k % cada === 0) s += `<text x="${x(k).toFixed(1)}" y="${H - 9}" class="g-ax" text-anchor="middle">${esc(c)}</text>`; });
+  const camino = vals => { let d = '', on = false; vals.forEach((v, k) => { if (!caOk(v)) { on = false; return; } d += (on ? 'L' : 'M') + x(k).toFixed(1) + ',' + y(+v).toFixed(1); on = true; }); return d; };
+  if (o.banda) { const [a, b] = o.banda; let d = ''; const idx = a.map((v, k) => k).filter(k => caOk(a[k]) && caOk(b[k])); if (idx.length > 1) { d = 'M' + idx.map(k => x(k).toFixed(1) + ',' + y(+b[k]).toFixed(1)).join('L') + 'L' + idx.slice().reverse().map(k => x(k).toFixed(1) + ',' + y(+a[k]).toFixed(1)).join('L') + 'Z'; s += `<path d="${d}" style="fill:${o.bandaColor || '#E9C77E'};opacity:.12"/>`; } }
+  (o.refY || []).forEach(r => { if (r.v >= E.a && r.v <= E.b) s += `<line x1="${pl}" x2="${W - pr}" y1="${y(r.v).toFixed(1)}" y2="${y(r.v).toFixed(1)}" class="g-ref"/><text x="${W - pr - 4}" y="${(y(r.v) - 5).toFixed(1)}" class="g-ax g-reft" text-anchor="end">${esc(r.txt)}</text>`; });
+  o.series.forEach(se => { s += `<path d="${camino(se.vals)}" style="fill:none;stroke:${se.color};stroke-width:${se.grosor || 2};${se.punteada ? 'stroke-dasharray:5 4;' : ''}" stroke-linejoin="round" stroke-linecap="round"/>`; if (se.puntos) se.vals.forEach((v, k) => { if (caOk(v)) s += `<circle cx="${x(k).toFixed(1)}" cy="${y(+v).toFixed(1)}" r="2.6" style="fill:var(--surface,#0B0F13);stroke:${se.color}" stroke-width="1.6"/>`; }); });
+  const bw = cw / Math.max(1, n - 1); o.cats.forEach((c, k) => { const tip = o.series.map(se => caOk(se.vals[k]) ? se.nombre + ' ' + (o.fmtTip || o.fmt || (v => v))(+se.vals[k]) : '').filter(Boolean).join(' · '); if (tip) s += `<rect x="${(x(k) - bw / 2).toFixed(1)}" y="${pt}" width="${bw.toFixed(1)}" height="${ch}" class="hit" data-tip="${esc(c)} · ${esc(tip)}"/>`; });
+  return caSvg(W, H, s, o.titulo);
+}
 function caSvg(w, h, cuerpo, titulo) { return `<svg viewBox="0 0 ${w} ${h}" width="100%" class="ca-svg" role="img" aria-label="${esc(titulo || 'Gráfica')}">${cuerpo}</svg>`; }
 // Mapa de calor hora × mes
 function caCalor(filas, cols, val, fmt, escala, titulo) {
@@ -114,13 +130,14 @@ function caCajas(grupos, etiquetas, fmt, color, titulo) {
 // Rosa de los vientos: frecuencia por rumbo (8) y fuerza
 function caRosa(dias) {
   const R = 92, c = 110, sect = Array.from({ length: 8 }, () => [0, 0, 0]); let n = 0;
-  dias.forEach(d => { if (!caOk(d.dir) || !caOk(d.v)) return; const k = Math.round(((d.dir % 360) + 360) % 360 / 45) % 8; sect[k][d.v < 5 ? 0 : d.v < 10 ? 1 : 2]++; n++; });
+  const vv = dias.map(d => d.v).filter(caOk); const c1 = Math.round((caCuantil(vv, 1 / 3) || 0) * 10) / 10, c2 = Math.round((caCuantil(vv, 2 / 3) || 0) * 10) / 10; const rot = [`menos de ${caF(c1)} km/h`, `${caF(c1)} a ${caF(c2)} km/h`, `${caF(c2)} km/h o más`];
+  dias.forEach(d => { if (!caOk(d.dir) || !caOk(d.v)) return; const k = Math.round(((d.dir % 360) + 360) % 360 / 45) % 8; sect[k][d.v < c1 ? 0 : d.v < c2 ? 1 : 2]++; n++; });
   if (!n) return '<p class="hint">Sin datos de viento en el periodo.</p>'; const mx = Math.max(...sect.map(s => s[0] + s[1] + s[2])) / n; let s = '';
   [0.33, 0.66, 1].forEach(f => { s += `<circle cx="${c}" cy="${c}" r="${(R * f).toFixed(1)}" class="ca-anillo"/>`; });
   ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'].forEach((nom, k) => { const a = k * Math.PI / 4; s += `<text x="${(c + (R + 12) * Math.sin(a)).toFixed(1)}" y="${(c - (R + 12) * Math.cos(a) + 4).toFixed(1)}" class="g-ax" text-anchor="middle">${nom}</text>`;
     let r0 = 0; sect[k].forEach((v, j) => { const r1 = r0 + v / n / mx * R; if (v) { const a0 = a - Math.PI / 9, a1 = a + Math.PI / 9; const P = (r, t) => (c + r * Math.sin(t)).toFixed(1) + ',' + (c - r * Math.cos(t)).toFixed(1);
-      s += `<path d="M${P(r0, a0)}L${P(r1, a0)}A${r1.toFixed(1)},${r1.toFixed(1)} 0 0 1 ${P(r1, a1)}L${P(r0, a1)}A${r0.toFixed(1)},${r0.toFixed(1)} 0 0 0 ${P(r0, a0)}Z" style="fill:${['#3E7F98', '#5CE1C6', '#E9C77E'][j]}" data-tip="${nom} · ${['menos de 5', '5 a 10', '10 o más'][j]} km/h: ${Math.round(v / n * 100)} % de los días"/>`; } r0 = r1; }); });
-  return `<div class="ca-rosa">${caSvg(220, 220, s, 'Rosa de los vientos')}<div class="g-leg"><span><i style="background:#3E7F98"></i>menos de 5 km/h</span><span><i style="background:#5CE1C6"></i>5 a 10 km/h</span><span><i style="background:#E9C77E"></i>10 o más</span></div></div>`;
+      s += `<path d="M${P(r0, a0)}L${P(r1, a0)}A${r1.toFixed(1)},${r1.toFixed(1)} 0 0 1 ${P(r1, a1)}L${P(r0, a1)}A${r0.toFixed(1)},${r0.toFixed(1)} 0 0 0 ${P(r0, a0)}Z" style="fill:${['#3E7F98', '#5CE1C6', '#E9C77E'][j]}" data-tip="${nom} · ${rot[j]}: ${Math.round(v / n * 100)} % de los días"/>`; } r0 = r1; }); });
+  return `<div class="ca-rosa">${caSvg(220, 220, s, 'Rosa de los vientos')}<div class="g-leg">${rot.map((t, j) => `<span><i style="background:${['#3E7F98', '#5CE1C6', '#E9C77E'][j]}"></i>${t}</span>`).join('')}<span class="ca-mute">viento medio de cada día, en tercios</span></div></div>`;
 }
 
 /* ---------- Partes de la vista ---------- */
@@ -132,15 +149,15 @@ function caAnio(k) { CA.anio = String(k); renderSueloClima(); }
 function caMesH(k) { CA.mesHoras = String(k); renderSueloClima(); }
 function caGdd(v) { CA.gddDesde = v; renderSueloClima(); }
 const caMesesCorto = () => MESES.map(m => m.charAt(0).toUpperCase() + m.slice(1));
-const caKpi = (etq, val, sub, tono) => kpi19(esc(etq), val, sub, tono || '', '');
-function caTabla(cab, filas, clase) { return `<div class="tscroll narrow"><table class="dtable ca-tb ${clase || ''}"><thead><tr>${cab.map((c, i) => `<th${i ? ' class="num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map((v, i) => `<td${i ? ' class="num"' : ''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
+const caKpi = (etq, val, sub, tono) => kpi19(esc(etq), val, sub, tono || '', '').replace('<div class="k19', '<div data-m149="1" class="k19');
+function caTabla(cab, filas, clase) { return `<div class="ca-scroll"><table class="ca-tb ${clase || ''}"><thead><tr>${cab.map((c, i) => `<th${i ? ' class="num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map((v, i) => `<td${i ? ' class="num"' : ''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
 const caAnom = (v, d, u) => caOk(v) ? `<span class="ca-an ${v > 0 ? 'mas' : v < 0 ? 'menos' : ''}">${v > 0 ? '+' : ''}${caF(v, d)}${u || ''}</span>` : '—';
 
 function caAhora(fid, f) {
   const M = CA.meta[fid] || {}, U = M.ultima || {}, dias = caDias(fid), hoy = hoyLocal(); const H = dias.find(d => d.fecha === hoy) || {}, A = dias.find(d => d.fecha === sumarDias(hoy, -1)) || {};
   const s7 = dias.filter(d => d.fecha > sumarDias(hoy, -7)); const N = CA.normal[fid]; const m = +hoy.slice(5, 7) - 1;
   const mesAct = hoy.slice(0, 7), mesAnt = sumarDias(mesAct + '-01', -1).slice(0, 7); const h1 = caHoras(fid, mesAct), h0 = caHoras(fid, mesAnt);
-  const serie = []; [[mesAnt, h0], [mesAct, h1]].forEach(([mes, doc]) => { if (!doc || !doc.dias) return; Object.keys(doc.dias).sort().forEach(dd => { const x = doc.dias[dd].h || {}; for (let h = 0; h < 24; h++) if (x.t && caOk(x.t[h])) serie.push({ k: mes + '-' + dd + ' ' + String(h).padStart(2, '0'), t: x.t[h], hr: x.hr ? x.hr[h] : null, ll: x.ll ? x.ll[h] : null, rad: x.rad ? x.rad[h] : null, v: x.v ? x.v[h] : null }); }); });
+  const serie = []; [[mesAnt, h0], [mesAct, h1]].forEach(([mes, doc]) => { if (!doc || !doc.dias) return; Object.keys(doc.dias).sort().forEach(dd => { const x = doc.dias[dd].h || {}; for (let h = 0; h < 24; h++) if (x.t && caOk(x.t[h])) serie.push({ k: mes + '-' + dd + ' ' + String(h).padStart(2, '0'), t: x.t[h], hr: x.hr ? x.hr[h] : null, td: x.td ? x.td[h] : null, ll: x.ll ? x.ll[h] : null, rad: x.rad ? x.rad[h] : null, v: x.v ? x.v[h] : null }); }); });
   const u48 = serie.slice(-48); const lect = h1 && h1.dias && h1.dias[hoy.slice(8)] ? (h1.dias[hoy.slice(8)].lect || []) : [];
   const corr24 = (M.corridas || []).filter(c => Date.parse(c) > Date.now() - 864e5).length; const pron = (M.pron || []).slice(0, 48);
   const tramos = [['Mañana', '6 a 11 h', 'tMan'], ['Tarde', '12 a 17 h', 'tTar'], ['Noche', '18 a 5 h', 'tNoc']];
@@ -156,12 +173,15 @@ function caAhora(fid, f) {
       ${caKpi('Suelo (6 cm)', caF(H.ts) + ' <small>°C</small>', 'humedad ' + (caOk(H.hs) ? caF(H.hs * 100, 0) + ' % vol.' : '—'))}
     </div>
     <div class="ca-tramos">${tramos.map(([n, r, k]) => `<div><span>${n} <small>${r}</small></span><b>${caF(H[k])} °C</b><small>ayer ${caF(A[k])} °C${N && N.mensual && k === 'tMan' ? '' : ''}</small></div>`).join('')}<div><span>Promedio del día</span><b>${caF(H.tmed)} °C</b><small>${N && N.mensual && caOk(N.mensual.t[m]) ? 'normal de ' + MESES[m] + ' ' + caF(N.mensual.t[m]) + ' °C' : 'ayer ' + caF(A.tmed) + ' °C'}</small></div></div>
+    <div class="card"><div class="title">Últimas 48 horas <span class="sub">temperatura y punto de rocío, cada hora</span></div>
+      ${u48.length ? gLeyenda([{ color: CA_C.tmed, txt: 'Temperatura (°C)', linea: true }, { color: CA_C.tmin, txt: 'Punto de rocío (°C)', punteada: true }]) + caLinea({ cats: u48.map(x => x.k.slice(11) + ' h'), series: [{ nombre: 'Temperatura', vals: u48.map(x => x.t), color: CA_C.tmed, grosor: 2.4 }, { nombre: 'Rocío', vals: u48.map(x => x.td), color: CA_C.tmin, punteada: true, grosor: 1.6 }], banda: [u48.map(x => x.td), u48.map(x => x.t)], bandaColor: CA_C.hr, fmt: v => caF(v, 0) + '°', fmtTip: v => caF(v) + ' °C', alto: 230, etiquetaCada: 6, titulo: 'Temperatura de las últimas 48 horas' }) + '<p class="hint">Cuando las dos líneas se juntan, el aire está saturado: rocío, neblina o lluvia.</p>' : '<p class="hint">Cargando las horas…</p>'}
+    </div>
     <div class="grid g2">
-      <div class="card"><div class="title">Últimas 48 horas <span class="sub">temperatura y humedad, cada hora</span></div>
-        ${u48.length ? gLeyenda([{ color: CA_C.tmed, txt: 'Temperatura (°C)', linea: true }, { color: CA_C.hr, txt: 'Humedad (%)', linea: true }]) + gCombo({ cats: u48.map(x => x.k.slice(11) + ' h'), series: [{ nombre: 'Temperatura', tipo: 'linea', puntos: false, vals: u48.map(x => x.t), color: CA_C.tmed, fmtTip: v => caF(v) + ' °C' }, { nombre: 'Humedad', tipo: 'linea', eje: 'der', puntos: false, vals: u48.map(x => x.hr), color: CA_C.hr, fmtTip: v => caF(v, 0) + ' %' }], minY: Math.floor((caMin(u48.map(x => x.t)) || 0) - 1), fmt: v => caF(v, 0) + '°', fmt2: v => v + '%', alto: 230, etiquetaCada: 6, titulo: 'Temperatura y humedad de las últimas 48 horas' }) : '<p class="hint">Cargando las horas…</p>'}
+      <div class="card"><div class="title">Lluvia y sol <span class="sub">últimas 48 horas · mm por hora y W/m²</span></div>
+        ${u48.length ? gLeyenda([{ color: CA_C.ll, txt: 'Lluvia (mm)' }, { color: CA_C.rad, txt: 'Radiación (W/m²)', linea: true }]) + gCombo({ cats: u48.map(x => x.k.slice(11) + ' h'), series: [{ nombre: 'Lluvia', vals: u48.map(x => x.ll), color: CA_C.ll, fmtTip: v => caF(v) + ' mm' }, { nombre: 'Radiación', tipo: 'area', eje: 'der', puntos: false, vals: u48.map(x => x.rad), color: CA_C.rad, fmtTip: v => caF(v, 0) + ' W/m²' }], fmt: v => caF(v, 1), fmt2: v => v, alto: 220, etiquetaCada: 6, titulo: 'Lluvia y radiación de las últimas 48 horas' }) : ''}
       </div>
-      <div class="card"><div class="title">Lluvia y sol de las últimas 48 horas <span class="sub">mm por hora y radiación (W/m²)</span></div>
-        ${u48.length ? gLeyenda([{ color: CA_C.ll, txt: 'Lluvia (mm)' }, { color: CA_C.rad, txt: 'Radiación (W/m²)', linea: true }]) + gCombo({ cats: u48.map(x => x.k.slice(11) + ' h'), series: [{ nombre: 'Lluvia', vals: u48.map(x => x.ll), color: CA_C.ll, fmtTip: v => caF(v) + ' mm' }, { nombre: 'Radiación', tipo: 'area', eje: 'der', puntos: false, vals: u48.map(x => x.rad), color: CA_C.rad, fmtTip: v => caF(v, 0) + ' W/m²' }], fmt: v => caF(v, 1), fmt2: v => v, alto: 230, etiquetaCada: 6, titulo: 'Lluvia y radiación de las últimas 48 horas' }) : '<p class="hint">Cargando las horas…</p>'}
+      <div class="card"><div class="title">Humedad relativa <span class="sub">últimas 48 horas · %</span></div>
+        ${u48.length ? gCombo({ cats: u48.map(x => x.k.slice(11) + ' h'), series: [{ nombre: 'Humedad', tipo: 'area', puntos: false, vals: u48.map(x => x.hr), color: CA_C.hr, fmtTip: v => caF(v, 0) + ' %' }], refY: [{ v: 90, txt: '90 %' }], fmt: v => v + '%', alto: 220, etiquetaCada: 6, titulo: 'Humedad de las últimas 48 horas' }) : ''}
       </div>
     </div>
     <div class="grid g2">
@@ -169,8 +189,8 @@ function caAhora(fid, f) {
         ${pron.length ? gLeyenda([{ color: CA_C.tmed, txt: 'Temperatura (°C)', linea: true }, { color: CA_C.ll, txt: 'Probabilidad de lluvia (%)' }]) + gCombo({ cats: pron.map(x => x.h.slice(11, 13) + ' h'), series: [{ nombre: 'Probabilidad de lluvia', vals: pron.map(x => x.prob), color: CA_C.ll, fmtTip: v => v + ' %' }, { nombre: 'Temperatura', tipo: 'linea', eje: 'der', der0: false, puntos: false, vals: pron.map(x => x.t), color: CA_C.tmed, fmtTip: v => caF(v) + ' °C' }], der0: false, fmt: v => v + '%', fmt2: v => caF(v, 0) + '°', alto: 220, etiquetaCada: 6, titulo: 'Pronóstico de 48 horas' }) + `<p class="hint">Lluvia esperada: ${caF(caSuma(pron.slice(0, 24).map(x => x.ll)))} mm en 24 h y ${caF(caSuma(pron.map(x => x.ll)))} mm en 48 h.</p>` : '<p class="hint">Sin pronóstico todavía.</p>'}
       </div>
       <div class="card"><div class="title">Lecturas de hoy <span class="sub">una por cada corrida, cada 30 minutos</span></div>
-        ${lect.length ? `<div class="tscroll narrow" style="max-height:260px">${caTabla(['Hora', 'Temp.', 'HR', 'Lluvia', 'Viento', 'Radiación'], lect.slice().reverse().map(l => [l.h, caF(l.t) + ' °C', caF(l.hr, 0) + ' %', caF(l.ll) + ' mm', caF(l.v) + ' ' + caRumbo(l.dir), caF(l.rad, 0) + ' W/m²']))}</div>` : '<p class="hint">La primera lectura del día llega con la próxima corrida.</p>'}
-        <p class="hint ca-vivo"><i></i>Registro automático ${corr24 ? 'activo: ' + corr24 + ' corridas en las últimas 24 horas' : 'en espera de la primera corrida'}${M.act ? ', la última ' + caHace(M.act) : ''}.</p>
+        ${lect.length ? `<div class="ca-alto" style="max-height:260px">${caTabla(['Hora', 'Temp.', 'HR', 'Lluvia', 'Viento', 'Radiación'], lect.slice().reverse().map(l => [l.h, caF(l.t) + ' °C', caF(l.hr, 0) + ' %', caF(l.ll) + ' mm', caF(l.v) + ' ' + caRumbo(l.dir), caF(l.rad, 0) + ' W/m²']))}</div>` : '<p class="hint">La primera lectura del día llega con la próxima corrida.</p>'}
+        <p class="hint ca-vivo"><i></i>Registro automático ${corr24 ? 'activo: ' + corr24 + (corr24 === 1 ? ' corrida' : ' corridas') + ' en las últimas 24 horas' : 'en espera de la primera corrida'}${M.act ? ', la última ' + caHace(M.act) : ''}.</p>
       </div>
     </div>`;
 }
@@ -190,7 +210,7 @@ function caDiario(fid) {
     </div>
     <div class="card"><div class="title">Temperatura diaria <span class="sub">mínima, media, máxima y promedio de la mañana</span></div>
       ${gLeyenda([{ color: CA_C.tmax, txt: 'Máxima', linea: true }, { color: CA_C.tmed, txt: 'Media', linea: true }, { color: CA_C.man, txt: 'Mañana (6 a 11 h)', punteada: true }, { color: CA_C.tmin, txt: 'Mínima', linea: true }])}
-      ${gCombo({ cats, series: [{ nombre: 'Máxima', tipo: 'linea', puntos: false, vals: D.map(d => d.tmax), color: CA_C.tmax, grosor: larga ? 1.2 : 2 }, { nombre: 'Media', tipo: 'linea', puntos: false, vals: D.map(d => d.tmed), color: CA_C.tmed, grosor: larga ? 1.4 : 2.4 }, { nombre: 'Mañana', tipo: 'linea', puntos: false, punteada: true, vals: D.map(d => d.tMan), color: CA_C.man, grosor: 1.4 }, { nombre: 'Mínima', tipo: 'linea', puntos: false, vals: D.map(d => d.tmin), color: CA_C.tmin, grosor: larga ? 1.2 : 2 }], minY: Math.floor((caMin(D.map(d => d.tmin)) || 0) - 1), fmt: v => caF(v, 0) + '°', fmtTip: v => caF(v) + ' °C', alto: 250, etiquetaCada: cada, titulo: 'Temperatura diaria' })}
+      ${caLinea({ cats, series: [{ nombre: 'Máxima', vals: D.map(d => d.tmax), color: CA_C.tmax, grosor: larga ? 1.1 : 1.8 }, { nombre: 'Media', vals: D.map(d => d.tmed), color: CA_C.tmed, grosor: larga ? 1.4 : 2.4 }, { nombre: 'Mañana', vals: D.map(d => d.tMan), color: CA_C.man, punteada: true, grosor: 1.4 }, { nombre: 'Mínima', vals: D.map(d => d.tmin), color: CA_C.tmin, grosor: larga ? 1.1 : 1.8 }], banda: [D.map(d => d.tmin), D.map(d => d.tmax)], fmt: v => caF(v, 0) + '°', fmtTip: v => caF(v) + ' °C', alto: 260, etiquetaCada: cada, titulo: 'Temperatura diaria' })}
     </div>
     <div class="grid g2">
       <div class="card"><div class="title">Lluvia y evapotranspiración <span class="sub">mm por día</span></div>
@@ -212,7 +232,7 @@ function caDiario(fid) {
       </div>
     </div>
     <div class="card"><div class="title">Día por día <span class="sub">${D.length} días · ${D.filter(d => d.src === 'archivo').length ? D.filter(d => d.src === 'archivo').length + ' del archivo histórico · ' : ''}del más reciente al más antiguo</span></div>
-      <div class="tscroll narrow" style="max-height:420px">${caTabla(['Fecha', 'Media', 'Mañana', 'Máx.', 'Mín.', 'Lluvia', 'Radiación', 'Sol', 'ET₀', 'HR', 'DPV', 'Viento', 'Ráfaga'],
+      <div class="ca-alto" style="max-height:440px">${caTabla(['Fecha', 'Media', 'Mañana', 'Máx.', 'Mín.', 'Lluvia', 'Radiación', 'Sol', 'ET₀', 'HR', 'DPV', 'Viento', 'Ráfaga'],
         D.slice().reverse().slice(0, 400).map(d => [`${fechaCorta(d.fecha)} ${d.fecha.slice(0, 4)}${d.n < 24 ? ' <small class="ca-tag">' + d.n + ' h</small>' : ''}`, caF(d.tmed) + '°', caF(d.tMan) + '°', caF(d.tmax) + '°', caF(d.tmin) + '°', caF(d.ll) + ' mm', caF(d.rad), caF(d.sol) + ' h', caF(d.et0), caF(d.hr, 0) + ' %', caF(d.vpd, 2), caF(d.v) + ' ' + caRumbo(d.dir), caF(d.raf)]))}</div>
       <div class="mp-btns"><button class="btn ghost small" onclick="caCSVDiario('${fid}')">Exportar todos los días (CSV)</button></div>
     </div>`;
@@ -242,7 +262,7 @@ function caMesesAnios(fid) {
       </div>
       <div class="card"><div class="title">Temperatura de ${CA.anio} frente a lo normal <span class="sub">°C, promedio de cada mes</span></div>
         ${gLeyenda([{ color: CA_C.tmed, txt: 'Media del mes', linea: true }, { color: CA_C.man, txt: 'Mañana', punteada: true }].concat(N ? [{ color: CA_C.nor, txt: 'Normal', punteada: true }] : []))}
-        ${gCombo({ cats: Mn, series: [{ nombre: 'Media', tipo: 'linea', vals: R.map(r => r ? r.t : null), color: CA_C.tmed, fmtTip: v => caF(v) + ' °C' }, { nombre: 'Mañana', tipo: 'linea', punteada: true, vals: R.map(r => r ? r.tMan : null), color: CA_C.man, fmtTip: v => caF(v) + ' °C' }].concat(N ? [{ nombre: 'Normal', tipo: 'linea', punteada: true, puntos: false, vals: nm('t'), color: CA_C.nor, fmtTip: v => caF(v) + ' °C' }] : []), minY: Math.floor(Math.min(...[].concat(R.filter(Boolean).map(r => r.tMan || r.t), nm('t')).filter(caOk)) - 1), fmt: v => caF(v, 0) + '°', alto: 240, titulo: 'Temperatura mensual frente a la normal' })}
+        ${caLinea({ cats: Mn, series: [{ nombre: 'Media', vals: R.map(r => r ? r.t : null), color: CA_C.tmed, puntos: true, grosor: 2.4 }, { nombre: 'Mañana', vals: R.map(r => r ? r.tMan : null), color: CA_C.man, punteada: true, puntos: true }].concat(N ? [{ nombre: 'Normal', vals: nm('t'), color: CA_C.nor, punteada: true }] : []), fmt: v => caF(v, 0) + '°', fmtTip: v => caF(v) + ' °C', alto: 240, etiquetaCada: 1, titulo: 'Temperatura mensual frente a la normal' })}
       </div>
     </div>
     <div class="card"><div class="title">Mes a mes en ${CA.anio} <span class="sub">la diferencia es frente a la normal${N ? ' ' + esc(N.periodo) : ''}</span></div>
@@ -254,7 +274,7 @@ function caMesesAnios(fid) {
     ${larga.length > 8 ? `<div class="grid g2">
       <div class="card"><div class="title">Temperatura media anual desde ${larga[0].a} <span class="sub">con su tendencia</span></div>
         ${gLeyenda([{ color: CA_C.tmed, txt: 'Media del año', linea: true }, { color: CA_C.tmax, txt: 'Tendencia (Theil-Sen)', punteada: true }])}
-        ${gCombo({ cats: larga.map(x => String(x.a)), series: [{ nombre: 'Media anual', tipo: 'linea', vals: larga.map(x => x.t), color: CA_C.tmed, fmtTip: v => caF(v, 2) + ' °C' }].concat(tT ? [{ nombre: 'Tendencia', tipo: 'linea', punteada: true, puntos: false, vals: larga.map(x => Math.round((tT.a + tT.b * x.a) * 100) / 100), color: CA_C.tmax, fmtTip: v => caF(v, 2) + ' °C' }] : []), minY: Math.floor((caMin(larga.map(x => x.t)) || 0) - 0.5), fmt: v => caF(v, 1) + '°', alto: 230, etiquetaCada: 5, titulo: 'Temperatura anual' })}
+        ${caLinea({ cats: larga.map(x => String(x.a)), series: [{ nombre: 'Media anual', vals: larga.map(x => x.t), color: CA_C.tmed, puntos: true, grosor: 2 }].concat(tT ? [{ nombre: 'Tendencia', vals: larga.map(x => Math.round((tT.a + tT.b * x.a) * 100) / 100), color: CA_C.tmax, punteada: true }] : []), refY: N && N.mensual ? [{ v: caProm(N.mensual.t), txt: 'normal ' + caF(caProm(N.mensual.t), 1) + '°' }] : [], fmt: v => caF(v, 1) + '°', fmtTip: v => caF(v, 2) + ' °C', alto: 230, etiquetaCada: 5, titulo: 'Temperatura anual' })}
         ${tT ? `<p class="hint">Tendencia ${tT.b >= 0 ? '+' : ''}${caF(tT.b * 10, 2)} °C por década (${pTxt(tT.p)}, Mann-Kendall; ${tT.p < 0.05 ? 'es significativa' : 'no es significativa'} al 5 %). ${tT.n} años.</p>` : ''}
       </div>
       <div class="card"><div class="title">Lluvia anual desde ${larga[0].a} <span class="sub">años completos</span></div>
@@ -386,7 +406,7 @@ function caPanel(fid) {
   let html = ''; try { html = cuerpo(fid, f); } catch (e) { html = `<div class="card"><p class="hint">No se pudo armar esta parte: ${esc(e.message)}</p></div>`; try { dlog('✗ Clima automático: ' + e.message, 'err'); } catch (x) {} }
   const ult = M && M.ultima; const dias = caDias(fid);
   return `<section class="ca">
-    <div class="ca-cab"><div><span class="ca-ojo"><i class="ca-pulso"></i>Estación automática · cada 30 min</span><h3>${esc(f.nombre)}${ult && caOk(ult.t) ? ` <span class="ca-t">${caF(ult.t)} °C</span>` : ''}</h3>
+    <div class="ca-cab"><div><span class="ca-ojo"><i class="ca-pulso"></i>Estación automática · cada 30 min</span><h3 class="ca-h">${esc(f.nombre)}${ult && caOk(ult.t) ? ` <span class="ca-t">${caF(ult.t)} °C</span>` : ''}</h3>
       <p>${M && M.act ? 'Actualizado ' + caHace(M.act) + ' · ' : ''}${caF(dias.length, 0)} días registrados desde el ${fechaCorta(dias[0].fecha)} de ${dias[0].fecha.slice(0, 4)}</p></div></div>
     <div class="ca-tabs" role="tablist">${tabs.map(([k, t]) => `<button role="tab" class="${CA.tab === k ? 'on' : ''}" onclick="caTab('${k}')">${t}</button>`).join('')}</div>
     <div class="ca-cuerpo">${html}</div>

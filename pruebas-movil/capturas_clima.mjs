@@ -24,11 +24,13 @@ for (const [tn, vp, movil, dpr] of TAM) {
   await p.evaluate(() => { scSt.fincaId = 'f1'; scSt.tab = 'clima'; ir('suelo'); }); await p.waitForTimeout(1500);
   for (const t of (movil ? TABS : ['ahora', 'meses', 'estad'])) {
     await p.evaluate(k => caTab(k), t); await p.waitForTimeout(1200);
+    await p.evaluate(() => document.querySelectorAll('body *').forEach(e => { if (!e.closest('.ca') && getComputedStyle(e).position === 'fixed') e.style.visibility = 'hidden'; }));
     const el = await p.$('#sc-cuerpo .ca'); const nombre = `${OUT}/${tn}-${TABS.indexOf(t) + 1}-${t}.jpg`;
     await p.evaluate(() => window.scrollTo(0, 0));
     await el.screenshot({ path: nombre, type: 'jpeg', quality: 72 });
     console.log('captura', nombre, fs.statSync(nombre).size);
   }
+  await p.evaluate(() => document.querySelectorAll('body *').forEach(e => { if (e.style.visibility === 'hidden') e.style.visibility = ''; }));
   if (movil) { await p.evaluate(() => { const s = document.querySelector('#sc-cuerpo .ca-sep'); s && s.scrollIntoView(); }); await p.waitForTimeout(500); await p.screenshot({ path: `${OUT}/${tn}-7-agua-y-floracion.jpg`, type: 'jpeg', quality: 72 }); }
   console.log(tn, 'errores de página:', JSON.stringify(errs.slice(0, 5)));
   await ctx.close();

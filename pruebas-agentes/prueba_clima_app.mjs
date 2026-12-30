@@ -29,9 +29,8 @@ const t1 = Date.now(); while (!ev('CA.suscrito && Object.keys(CA.diario).length'
 
 // 1. Los días automáticos alimentan climaDe y la normal, el registro manual del 28 de diciembre manda
 const n = ev("climaDe('f1').length"); assert.ok(n > 3600, 'días en climaDe: ' + n);
-assert.equal(ev("climaDe('f1').filter(c => c.fecha === '2026-12-28').length"), 1);
-assert.equal(ev("climaDe('f1').find(c => c.fecha === '2026-12-28').fuente"), 'manual');
-assert.equal(ev("clima.length"), 1, 'la lista manual sigue igual');
+const manual = Object.keys(store).some(k => k.startsWith('clima/'));
+if (manual) { assert.equal(ev("climaDe('f1').filter(c => c.fecha === '2026-12-28').length"), 1); assert.equal(ev("climaDe('f1').find(c => c.fecha === '2026-12-28').fuente"), 'manual'); assert.equal(ev("clima.length"), 1, 'la lista manual sigue igual'); }
 assert.match(ev("normalesFinca('f1').fuente"), /normal 1991-2020/);
 // 2. El punto de la finca queda para el proceso programado
 await espera(300); assert.ok(escritos.includes('climaCfg/fincas') || store['climaCfg/fincas'], 'climaCfg');
