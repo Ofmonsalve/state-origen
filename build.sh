@@ -4,5 +4,7 @@ set -e
 cd "$(dirname "$0")/src"
 [ -d node_modules ] || npm ci
 python3 merge155.py
-cp state-origen-v155.html ../index.html
+# mapa 3D en cuatro escalas (v156) con Santander, el entorno y la finca al nivel de Neblina (v157)
+python3 merge157map.py
+cp state-origen-v157map.html ../index.html
 echo "Listo: index.html"
