@@ -9367,7 +9367,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '162.1';
+const APP_VERSION = '162.2';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -48809,7 +48809,7 @@ setTimeout(() => buscarVersion162(false), 15000);
 
 /* ---------- 2. Lo nuevo ---------- */
 const NOV162 = [
-  { v: '162.1', t: 'Lo nuevo a la vista', d: 'La app dice qué versión tiene y avisa cuando hay una más nueva. El Mapa 3D, corregir la forma de un lote, el zoqueo y los códigos quedaron en el menú del computador y arriba de la Maqueta.', b: [] },
+  { v: '162.2', t: 'Lo nuevo a la vista y códigos nuevos', d: 'Los códigos nuevos de la finca quedan activados: los anteriores siguen guardados en cada registro y puede volver a ellos en Códigos de los lotes. La app dice qué versión tiene y avisa cuando hay una más nueva. El Mapa 3D, corregir la forma de un lote, el zoqueo y los códigos quedaron en el menú del computador y arriba de la Maqueta.', b: [] },
   { v: '161', t: 'Informes «Folio de origen»', d: 'Todos los informes y PDF con portada, lectura ejecutiva, tablas y conclusión de nivel profesional.', b: [['Ver los informes', "ir('reportes')"]] },
   { v: '160', t: 'Procesamiento y trazabilidad', d: 'Mandar café a procesar en tres pasos, canecas y secaderos, y el recorrido de cada bache con su código.', b: [['Abrir Procesamiento', "ir('poscosecha')"]] },
   { v: '159', t: 'Planilla de labores y de cosecha', d: 'Labores con cuadrilla, lote, entrada, salida y pausas. Cosecha con varias personas a la vez. Fechas y horas en su propia hoja. Dos variedades por lote. Ventas y pagos por valor del kilo.', b: [['Nueva planilla de labores', 'nuevaLabor70()'], ['Nueva jornada de cosecha', 'abrirJornada44()']] },
@@ -48876,5 +48876,19 @@ if (typeof renderInfoLote === 'function') { const _ril162 = renderInfoLote; rend
         ponerKV162(host, 'Área en café (forma del lote)', 'Área en café', num(redondear(ha, 2)) + ' ha');
         if (!conD) ponerKV162(host, 'Plantas codificadas', 'Plantas vivas (sin diseño de siembra)', num(pv)); else if (conD < ls.length) ponerKV162(host, 'Plantas codificadas', 'Plantas codificadas (' + conD + ' de ' + ls.length + ' lotes con diseño)', num(ls.reduce((a, l) => { const g = geomLote(l); return a + (g ? g.total : 0); }, 0))); } } } catch (e) {} avisoCodigos162(); return r; }; }
 if (typeof renderPlantaSel === 'function') { const _rps162 = renderPlantaSel; renderPlantaSel = function () { const r = _rps162.apply(this, arguments); try { const m = document.querySelector('#mp-planta .i131-mini'); if (m && mapaSt.modo !== 'lote') { const b = m.querySelector('b'), s = m.querySelector('small'); if (b && n0(String(b.textContent).replace(/\D/g, '')) === 0) { const pv = lotesDeFinca(mapaSt.fincaId).filter(l => activo(l)).reduce((a, l) => a + (plantasL142(l) || 0), 0); if (pv) { b.textContent = num(pv); if (s) s.textContent = 'según densidad y área; falta el diseño de siembra'; } } } } catch (e) {} return r; }; }
+
+/* ---------- v162.2 · códigos nuevos activados ----------
+   Omar (31 dic, 6:28 a. m.): «Activar los códigos». Se activa una sola vez, en el equipo donde él abra la app con su cuenta, cuando
+   sus datos ya bajaron de la nube: usa el mismo paso de «Usar los códigos nuevos» (adoptar155), que guarda en cada registro su
+   código anterior y deja el botón «Volver a los anteriores». Si él ya volvió a los anteriores, no se vuelve a activar. */
+function codigosAuto162() { try {
+    if (typeof datosCargados === 'undefined' || !datosCargados || !dbNS) return false;
+    if (!tieneF162('on155') || on155()) return true;
+    const C = climaConfig && climaConfig.cod155; if (C && C.volvio) return true;
+    const f = fincasActivas()[0] || fincas[0]; if (!f || !lotes.some(l => l.fincaId === f.id)) return true;
+    if (localStorage.getItem('so-cod162')) return true; localStorage.setItem('so-cod162', new Date().toISOString());
+    adoptar155(siglaPropuesta155(f)); setTimeout(() => { try { abrirCodigos155(); } catch (e) {} }, 400); return true;
+  } catch (e) { try { dlog('✗ códigos 162: ' + e.message, 'err'); } catch (x) {} return true; } }
+setTimeout(function esperarCod162(n) { n = n || 0; if (codigosAuto162()) return; if (n < 120) setTimeout(() => esperarCod162(n + 1), 1000); }, 20000);
 
 </script>
