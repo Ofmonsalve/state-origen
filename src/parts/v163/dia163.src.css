@@ -129,3 +129,6 @@ html:root[data-dia="1"] Y .j44 :is(.j44-seg, [class*="seg"]) button:is(.on, .act
 html:root[data-dia="1"] Y .j44 .j44-pase:is(.on, .nuevo, [class*="nuevo"]) { background:#FFF8EA !important; }
 html:root[data-dia="1"] Y .j44-sec h3 { color:#151C18 !important; }
 html:root[data-dia="1"] Y .j44-n { color:#8E6418 !important; border-color:rgba(162,116,38,.42) !important; }
+/* v163 · el mapa de Finca en vivo sigue siendo una foto de noche: sus rótulos van en marfil, no en tinta */
+html:root[data-dia="1"] #view-vivo .vv-map { color:#F2EEE5; }
+html:root[data-dia="1"] #view-vivo .vv-map .vv-ov-tl, html:root[data-dia="1"] #view-vivo .vv-map .vv-maptitle, html:root[data-dia="1"] #view-vivo .vv-map .vv-maptitle * { color:#F2EEE5 !important; text-shadow:0 1px 2px rgba(0,0,0,.55); }
