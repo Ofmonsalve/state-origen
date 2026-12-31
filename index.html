@@ -9367,7 +9367,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '165';
+const APP_VERSION = '165.1';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -48948,6 +48948,7 @@ setTimeout(() => buscarVersion162(false), 15000);
 
 /* ---------- 2. Lo nuevo ---------- */
 const NOV162 = [
+  { v: '165.1', t: 'La comida también en las labores', d: 'El acuerdo de comida de cada persona ahora vale también para los jornales de labores: si se le descuenta o se le paga en dinero, Pagar lo aplica, sin cobrar dos veces el día que también recogió. Se ve al registrar la labor, en el detalle de Pagar y en el comprobante.', b: [['Abrir Pagar', 'abrirPagar164()']] },
   { v: '165', t: 'Ventas con el recibo leído y documento de venta', d: 'Tome una foto o suba el PDF del recibo de la cooperativa o la Federación: la app lee cada dato, rehace las cuentas y le muestra qué cuadra antes de guardar la venta, con la humedad, el factor y el puntaje. Para el comprador particular, cada venta tiene su documento de venta con el diseño de los informes.', b: [['Leer un recibo', "ir('comercial');leerRecibo165()"]] },
   { v: '164.1', t: 'Pagar en pocos toques', d: 'Un solo botón Pagar para la recolección y las labores: todo lo pendiente de cada persona ya viene sumado, con la comida descontada según su acuerdo, los anticipos y la cuota del préstamo. Se paga a todos de una vez y cada uno recibe su comprobante por WhatsApp con un enlace para aceptarlo.', b: [['Abrir Pagar', 'abrirPagar164()']] },
   { v: '162.5', t: 'Todos los informes en Reportes', d: 'Reportes reúne 52 informes y documentos, con la pantalla donde nace cada uno y su botón PDF. La tarjeta de origen y las etiquetas de bolsa ahora salen también desde un lote de la finca, sin bolsas empacadas.', b: [['Ver los informes', "ir('reportes')"]] },
@@ -51656,6 +51657,15 @@ html[data-dia="1"] .pg164 .pg-e { color:#4A564F; background:rgba(32,40,34,.04); 
 html[data-dia="1"] .pg164 .pg-un { color:#A33A2A !important; } html[data-dia="1"] .pg164 .pg-mini a, html[data-dia="1"] .pg164 .pg-mini button { color:#2A332D; text-decoration-color:rgba(32,40,34,.3); } html[data-dia="1"] .pg164 .pg-h.env { border-color:rgba(29,133,88,.24); }
 html[data-dia="1"] .pg164 .pg-tel input { border-color:rgba(32,40,34,.18); background:#FBF9F4; color:#151C18; }
 html[data-dia="1"] .pg164-ent { border-color:rgba(162,116,38,.3); background:linear-gradient(140deg, rgba(162,116,38,.1), rgba(162,116,38,.02) 70%); } html[data-dia="1"] .pg164-ent span { color:#8E6418; }
+/* La comida de una labor: una nota corta donde se registra */
+.pg164-al { margin:8px 0 0; padding:8px 11px; border-radius:10px; border-left:2px solid rgba(233,199,126,.55); background:rgba(233,199,126,.07); color:#B9C3CC; font-size:12px; line-height:1.5; }
+.pl-nota.pg164-al { margin-top:10px; }
+html[data-dia="1"] .pg164-al { border-left-color:rgba(162,116,38,.55); background:rgba(162,116,38,.07); color:#4A4334; }
+.pg164-nw { white-space:nowrap; }
+/* Una persona con varias labores tiene chips largos: la tarjeta no se sale del celular, el chip parte su texto */
+.pg-p { grid-template-columns:minmax(0, 1fr); }
+.pg-cs { min-width:0; }
+.pg-c { max-width:100%; white-space:normal; line-height:1.3; padding-top:3px; padding-bottom:3px; }
 
 </style>
 <script id="js-pago164">
@@ -51690,21 +51700,23 @@ function defPendiente164(hasta) { return { desde: '0000-01-01', hasta, enCorte: 
 /* Lo que hay por pagar en un corte, persona por persona */
 function defPG164() { const P = PG164; if (!P) return null; if (P.corte === 'pendiente') return defPendiente164(P.hasta || hoyLocal());
   const ops = opcionesCorte109(P.corte); if (!ops.some(o => o.v === P.ref)) P.ref = ops.length ? ops[0].v : null; return P.ref ? definicionCorte109(P.corte, P.ref) : null; }
-function comida164(x) { return (x.rp || []).filter(r => r.alimModo === 'descuento').reduce((s, r) => s + alimRegistro(r), 0); }
+function comidaRec164(x) { return (x.rp || []).filter(r => r.alimModo === 'descuento').reduce((s, r) => s + alimRegistro(r), 0); }
+function comida164(x) { return comidaRec164(x) + n0(x.comidaLab164); }
 function esFamPG164(tid) { try { return typeof esFam118 === 'function' && esFam118(tid); } catch (e) { return false; } }
 function listaPG164(D) { if (!D) return []; return personasCorte109(D).map(id => liq109(id, D)).filter(x => x && (x.bruto > 0)).sort((a, b) => nombreTrabajador(a.tid).localeCompare(nombreTrabajador(b.tid))); }
 function marcado164(tid) { const P = PG164; if (P.solo) return P.solo === tid ? !P.quitados[tid] : !!P.puestos[tid]; return !P.quitados[tid]; }
 function netoPG164(x) { return Math.max(0, Math.round(x.neto)); }
 /* Lo que se le muestra a cada persona: de dónde sale su pago */
-function partesPG164(x) { const com = comida164(x); const kilos = x.recolPend + com; const P = [];
+function partesPG164(x) { const com = comida164(x); const kilos = x.recolPend + comidaRec164(x); const alimDin = n0(x.alimDinLab164); const labBruto = x.otrasPend + n0(x.comidaLab164) - alimDin; const P = [];
   const porTar = new Map(); (x.rp || []).forEach(r => { const m = modalidadDe(r); const k = m === 'jornal' ? 'j' : 'k' + tarifaDe(r); const o = porTar.get(k) || { m, kg: 0, v: 0, tar: tarifaDe(r), n: 0, j: 0 }; o.kg += n0(r.kg); o.v += pagoBaseRegistro(r) + (alimEnDinero(r) ? alimRegistro(r) : 0); o.n++; o.j += factorHoras(r); porTar.set(k, o); });
   [...porTar.values()].forEach(o => P.push(o.m === 'jornal' ? { g: 'rec', t: 'Recolección por jornal', d: num(redondear(o.j, 2)) + ' jornal' + (Math.abs(o.j - 1) < 1e-9 ? '' : 'es'), v: o.v } : { g: 'rec', t: 'Recolección', d: num(redondear(o.kg, 1)) + ' kg × ' + fmt(o.tar), v: o.v }));
   const porLab = new Map(); (x.lp || []).forEach(l => { const k = (l.tipo || 'Labor') + '|' + (l.unidad || 'jornal') + '|' + n0(l.valorUnit); const o = porLab.get(k) || { t: l.tipo || 'Labor', u: l.unidad || 'jornal', vu: n0(l.valorUnit), c: 0, v: 0 }; o.c += n0(l.cantidad); o.v += valorLabor109(l); porLab.set(k, o); });
   [...porLab.values()].forEach(o => P.push({ g: 'lab', t: o.t, d: num(redondear(o.c, 2)) + ' ' + plural109(o.u, o.c) + ' × ' + fmt(o.vu), v: o.v }));
+  if (alimDin) { const dd = (x.lp || []).reduce((s, l) => { const a = alimLab164(l); return s + (a && a.modo === 'dinero' ? a.dias : 0); }, 0); const vds = [...new Set((x.lp || []).map(l => alimLab164(l)).filter(a => a && a.modo === 'dinero').map(a => a.valorDia))]; P.push({ g: 'lab', t: 'Alimentación en dinero', d: num(redondear(dd, 2)) + ' ' + (Math.abs(dd - 1) < 1e-9 ? 'día' : 'días') + ' de labor' + (vds.length === 1 ? ' × ' + fmt(vds[0]) : ''), v: alimDin }); }
   const D = []; if (com) D.push({ t: 'Comida que da la finca', d: 'según su acuerdo', v: com }); if (x.ant) D.push({ t: 'Anticipos', d: x.movs.filter(a => tipoMov(a) === 'Anticipo').length + ' sin descontar', v: x.ant }); if (x.des) D.push({ t: 'Descuentos', v: x.des });
   if (x.cuotaMan + x.cuotaSug) D.push({ t: 'Cuota del préstamo', d: 'debe ' + fmt(x.deuda), v: x.cuotaMan + x.cuotaSug });
   const B = x.bon ? [{ t: 'Bonificación', v: x.bon }] : [];
-  return { gana: P, kilos, labores: x.otrasPend, menos: D, mas: B, comida: com }; }
+  return { gana: P, kilos, labores: labBruto, alimDin, menos: D, mas: B, comida: com, comidaLab: n0(x.comidaLab164) }; }
 
 /* ---------- Abrir ---------- */
 function abrirPagar164(o) { o = o || {};
@@ -51757,11 +51769,11 @@ function vistaListaPG164() { const P = PG164; const D = defPG164(); const L = li
 
 function detallePG164(x, pa) { const porDia = new Map(); (x.rp || []).forEach(r => { const o = porDia.get(r.fecha) || { kg: 0, v: 0 }; o.kg += n0(r.kg); o.v += pagoBaseRegistro(r) + (alimEnDinero(r) ? alimRegistro(r) : 0); porDia.set(r.fecha, o); });
   const dias = [...porDia.entries()].sort().map(([f, o]) => `<div class="pg-l"><span>${esc(diaSemana(f) + ' ' + fechaCorta(f))}<small>${num(redondear(o.kg, 1))} kg</small></span><b>${fmt(o.v)}</b></div>`).join('');
-  const labs = (x.lp || []).slice().sort((a, b) => a.fecha.localeCompare(b.fecha)).map(l => `<div class="pg-l"><span>${esc((l.tipo || 'Labor') + ' · ' + diaSemana(l.fecha) + ' ' + fechaCorta(l.fecha))}<small>${num(redondear(n0(l.cantidad), 2))} ${esc(plural109(l.unidad || 'jornal', n0(l.cantidad)))} × ${fmt(l.valorUnit)}${l.loteId ? ' · ' + esc(corto152(lotes.find(y => y.id === l.loteId))) : ''}</small></span><b>${fmt(valorLabor109(l))}</b></div>`).join('');
-  const bruto = pa.kilos + pa.labores;
+  const labs = (x.lp || []).slice().sort((a, b) => a.fecha.localeCompare(b.fecha)).map(l => `<div class="pg-l"><span>${esc((l.tipo || 'Labor') + ' · ' + diaSemana(l.fecha) + ' ' + fechaCorta(l.fecha))}<small>${num(redondear(n0(l.cantidad), 2))} ${esc(plural109(l.unidad || 'jornal', n0(l.cantidad)))} × ${fmt(l.valorUnit)}${l.loteId ? ' · ' + esc(corto152(lotes.find(y => y.id === l.loteId))) : ''}${(a => a && a.v && a.modo === 'descuento' ? ` · <span class="pg164-nw">comida −${fmt(a.v)}</span>` : '')(alimLab164(l))}</small></span><b>${fmt(valorLabor109(l))}</b></div>`).join('');
+  const bruto = pa.kilos + pa.labores + n0(pa.alimDin);
   return `<div class="pg-det">
     ${dias ? `<div class="pg-g"><h5>Recolección<span>${fmt(pa.kilos)}</span></h5>${dias}</div>` : ''}
-    ${labs ? `<div class="pg-g"><h5>Labores<span>${fmt(pa.labores)}</span></h5>${labs}</div>` : ''}
+    ${labs ? `<div class="pg-g"><h5>Labores<span>${fmt(pa.labores + n0(pa.alimDin))}</span></h5>${labs}${pa.alimDin ? `<div class="pg-l"><span>Alimentación en dinero<small>${esc((pa.gana.find(g => g.t === 'Alimentación en dinero') || {}).d || '')} · según su acuerdo</small></span><b>${fmt(pa.alimDin)}</b></div>` : ''}</div>` : ''}
     <div class="pg-g pg-cta"><div class="pg-l"><span>Ganado</span><b>${fmt(bruto)}</b></div>${pa.menos.map(m => `<div class="pg-l menos"><span>${esc(m.t)}${m.d ? `<small>${esc(m.d)}</small>` : ''}</span><b>−${fmt(m.v)}</b></div>`).join('')}${pa.mas.map(m => `<div class="pg-l mas"><span>${esc(m.t)}</span><b>+${fmt(m.v)}</b></div>`).join('')}<div class="pg-l neto"><span>Se le paga</span><b>${fmt(netoPG164(x))}</b></div></div>
     ${x.deuda > 0 ? `<label class="f pg-cuota">Cuota del préstamo en este pago<input type="text" inputmode="numeric" value="${Math.round(x.cuotaSug)}" onchange="cuotaPG164('${x.tid}',this.value)"><small>Debe ${fmt(x.deuda)}. Escriba 0 para no descontar esta vez.</small></label>` : ''}
     <div class="pg-dacc"><button type="button" class="link" onclick="cerrarPG164();abrirMovimiento22('${x.tid}')">+ Anticipo o descuento</button>${typeof estadoCuenta22 === 'function' ? `<button type="button" class="link" onclick="cerrarPG164();estadoCuenta22('${x.tid}')">Estado de cuenta</button>` : ''}</div></div>`; }
@@ -51856,16 +51868,57 @@ try { const a = ACC57.find(x => x.k === 'pago'); if (a) Object.assign(a, { t: 'P
 
 /* «Por pagar» en Hoy cuenta también las labores de las personas, no solo la recolección */
 function laboresPend164() { return labores.filter(l => l.trabajadorId && !l.pagoId && !esFamPG164(l.trabajadorId) && trabajadores.some(t => t.id === l.trabajadorId)); }
-(function () { if (typeof cifrasHoy46 !== 'function') return; const _c = cifrasHoy46; cifrasHoy46 = function () { const C = _c.apply(this, arguments); try { const L = laboresPend164(); if (L.length) { const ids = new Set(trabajadores.filter(t => pendientesPago(t.id).length).map(t => t.id)); C.rec = n0(C.rec) + L.reduce((s, l) => s + valorLabor109(l), 0); L.forEach(l => ids.add(l.trabajadorId)); C.nRec = ids.size; } } catch (e) {} return C; }; })();
-(function () { if (typeof porPagarRecolectores !== 'function') return; const _p = porPagarRecolectores; porPagarRecolectores = function () { const R = _p.apply(this, arguments); try { const v = laboresPend164().reduce((s, l) => s + valorLabor109(l), 0); if (v && R) { R.bruto += v; R.neto += v; R.labores164 = v; } } catch (e) {} return R; }; })();
+(function () { if (typeof cifrasHoy46 !== 'function') return; const _c = cifrasHoy46; cifrasHoy46 = function () { const C = _c.apply(this, arguments); try { const L = laboresPend164(); if (L.length) { const ids = new Set(trabajadores.filter(t => pendientesPago(t.id).length).map(t => t.id)); C.rec = n0(C.rec) + L.reduce((s, l) => s + netoLabor164(l), 0); L.forEach(l => ids.add(l.trabajadorId)); C.nRec = ids.size; } } catch (e) {} return C; }; })();
+(function () { if (typeof porPagarRecolectores !== 'function') return; const _p = porPagarRecolectores; porPagarRecolectores = function () { const R = _p.apply(this, arguments); try { const v = laboresPend164().reduce((s, l) => s + netoLabor164(l), 0); if (v && R) { R.bruto += v; R.neto += v; R.labores164 = v; } } catch (e) {} return R; }; })();
 
 /* Personal › Liquidaciones: arriba, la entrada a Pagar; abajo queda el historial y la definitiva */
 (function () { const _r = renderLiq109; renderLiq109 = function () { const r = _r.apply(this, arguments); try { const host = document.getElementById('perview-liquidaciones'); const sec = host && host.querySelector('.lq109'); if (sec && !sec.querySelector('.pg164-ent') && LQ109.corte !== 'definitiva') { const L = listaPG164(defPendiente164(hoyLocal())); const v = L.reduce((s, x) => s + netoPG164(x), 0);
   const d = document.createElement('div'); d.className = 'pg164-ent'; d.innerHTML = `<div><span>Pagar</span><b>${L.length ? fmt(v) : 'Todo al día'}</b><small>${L.length ? L.length + ' ' + (L.length === 1 ? 'persona tiene' : 'personas tienen') + ' pago pendiente, entre recolección y labores' : 'No hay recolección ni labores pendientes de pago'}</small></div><button type="button" class="btn primary" onclick="abrirPagar164()" ${L.length ? '' : 'disabled'}>${L.length ? 'Pagar a ' + L.length : 'Pagar'}</button>`;
   const cab = sec.querySelector('.lq109-cab'); if (cab) cab.insertAdjacentElement('afterend', d); else sec.prepend(d); } } catch (e) {} return r; }; })();
 
-// La novedad de Pagar va de primera en «Lo nuevo»: otras partes agregan la suya al principio cuando la app arranca
-try { if (typeof NOV162 !== 'undefined') { const i = NOV162.findIndex(n => n.t === 'Pagar en pocos toques'); if (i > 0) NOV162.unshift(NOV162.splice(i, 1)[0]); } } catch (e) {}
+/* ---------- La comida en los jornales de labores (pedido de Omar: el acuerdo de comida vale también para las labores) ----------
+   El acuerdo de pago de cada persona (v120) dice si la comida va incluida, se le paga en dinero o se le descuenta, y cuánto vale el día.
+   Hasta ahora eso solo corría en la recolección; las labores pagadas al jornal no lo tenían en cuenta. Ahora cada labor de una persona
+   lleva su comida según el acuerdo vigente ese día: se descuenta o se suma al pago, proporcional a los jornales, y nunca más de un día
+   de comida por persona y fecha (si ese día también recogió con comida, la comida ya quedó en la recolección). Al pagar, cada labor
+   guarda la comida con que se pagó; si el pago se anula, vuelve a calcularse con el acuerdo. */
+function acuerdoLab164(tid, fecha) { const t = trabajadores.find(x => x.id === tid); const L = ((t && t.acuerdos120) || []).filter(a => (!a.desde || a.desde <= fecha) && (!a.hasta || a.hasta >= fecha));
+  const todoAnio = L.filter(a => !a.ciclo); return todoAnio[todoAnio.length - 1] || L[L.length - 1] || null; }
+function diasLab164(l) { return (l.unidad || 'jornal') === 'jornal' ? Math.max(0, n0(l.cantidad)) : 1; }
+function calcAlimLab164(l) { if (!l || !l.trabajadorId || !l.fecha || esFamPG164(l.trabajadorId)) return null; const a = acuerdoLab164(l.trabajadorId, l.fecha); if (!a || (a.alim !== 'descuento' && a.alim !== 'dinero')) return null;
+  const vd = n0(a.alimValor) || n0(cfgCosecha().alimentacion); if (!vd) return null;
+  const rec = registros.filter(r => r.trabajadorId === l.trabajadorId && r.fecha === l.fecha && r.alim).reduce((s, r) => s + factorHoras(r), 0);
+  let libre = rec > 0 ? 0 : 1; const orden = (p, q) => String(p.creado || p.id).localeCompare(String(q.creado || q.id)) || String(p.id).localeCompare(String(q.id));
+  const otras = labores.filter(y => y !== l && y.id !== l.id && y.trabajadorId === l.trabajadorId && y.fecha === l.fecha && y.porPersona !== false); const mismas = labores.includes(l) ? otras.concat([l]).sort(orden) : otras.sort(orden).concat([l]);
+  for (const y of mismas) { const d = Math.min(libre, diasLab164(y)); if (y.id === l.id) { if (d <= 1e-9) return null; return { modo: a.alim, valorDia: vd, dias: redondear(d, 3), v: Math.round(vd * d), acuerdo: a.id }; } libre -= d; }
+  return null; }
+function alimLab164(l) { if (!l) return null; if (l.alim164) return l.alim164.v ? l.alim164 : null; if (pagoDeLabor109(l)) return null; return calcAlimLab164(l); }
+function ajusteLab164(l) { const a = alimLab164(l); return !a ? 0 : a.modo === 'descuento' ? -a.v : a.v; }
+function netoLabor164(l) { return valorLabor109(l) + ajusteLab164(l); }
+(function () { const _l = liq109; liq109 = function (tid, D) { const x = _l.apply(this, arguments); try { if (!x) return x; const aT = (x.ls || []).reduce((s, l) => s + ajusteLab164(l), 0); const aP = (x.lp || []).reduce((s, l) => s + ajusteLab164(l), 0);
+  x.comidaLab164 = (x.lp || []).reduce((s, l) => { const a = alimLab164(l); return s + (a && a.modo === 'descuento' ? a.v : 0); }, 0); x.alimDinLab164 = (x.lp || []).reduce((s, l) => { const a = alimLab164(l); return s + (a && a.modo === 'dinero' ? a.v : 0); }, 0);
+  if (aT || aP) { x.otras += aT; x.otrasPend += aP; x.pagadoYa += aT - aP; x.bruto += aP; x.neto += aP; } } catch (e) {} return x; }; })();
+/* Al pagar, cada labor guarda la comida con que se pagó; al anular, se suelta */
+(function () { const _a = pagar109; pagar109 = async function (tid) { const lib = laboresPersona109(tid).filter(l => !pagoDeLabor109(l)).map(l => [l, calcAlimLab164(l)]); const p = await _a.apply(this, arguments);
+  try { if (p) lib.forEach(([l, a]) => { if (l.pagoId === p.id) l.alim164 = a ? a : { modo: 'ninguna', v: 0 }; }); } catch (e) {} return p; }; })();
+(function () { const _a = confirmarAnularPago; confirmarAnularPago = function (id) { const ls = labores.filter(l => l.pagoId === id); const r = _a.apply(this, arguments); try { if (!pagos.some(p => p.id === id)) ls.forEach(l => { if (!l.pagoId) delete l.alim164; }); } catch (e) {} return r; }; })();
+/* El comprobante en PDF muestra cada labor con lo que se pagó, igual que la recolección (que ya va neta de comida) */
+(function () { if (typeof comprobante109 !== 'function') return; const _c = comprobante109; comprobante109 = function () { const v = valorLabor109; valorLabor109 = l => v(l) + ajusteLab164(l); try { return _c.apply(this, arguments); } finally { valorLabor109 = v; } }; })();
+/* Donde se registra una labor, se ve la comida que le corresponde */
+function notaAlimLab164(tid, fecha, cant, forma) { if (!tid || !fecha) return ''; const a = calcAlimLab164({ id: '__nueva', trabajadorId: tid, fecha, unidad: forma === 'contrato' ? 'otra' : 'jornal', cantidad: n0(cant) || 1, porPersona: true }); if (!a) return '';
+  return `<p class="pg164-al">${a.modo === 'descuento' ? 'Al pagar se le descuentan ' : 'Al pagar se le suman '}${fmt(a.v)} de comida (${num(a.dias)} ${Math.abs(a.dias - 1) < 1e-9 ? 'día' : 'días'} × ${fmt(a.valorDia)}), según su acuerdo de pago.</p>`; }
+(function () { if (typeof valorLabor109Form !== 'function') return; const _v = valorLabor109Form; valorLabor109Form = function () { const r = _v.apply(this, arguments); try { const e = document.getElementById('lb109-tot'); const g = k => (document.getElementById(k) || {}).value; if (e) e.insertAdjacentHTML('beforeend', notaAlimLab164(g('lb109-p'), g('lb109-f'), g('lb109-c'), g('lb109-fm'))); } catch (x) {} return r; }; })();
+(function () { if (typeof formLabor109 !== 'function') return; const _f = formLabor109; formLabor109 = function () { const r = _f.apply(this, arguments); try { ['lb109-p', 'lb109-f'].forEach(k => { const e = document.getElementById(k); if (e) e.addEventListener('change', () => valorLabor109Form()); }); valorLabor109Form(); } catch (e) {} return r; }; })();
+(function () { if (typeof resumenPL159 !== 'function') return; const _r = resumenPL159; resumenPL159 = function (T) { const h = _r.apply(this, arguments); try { if (!PL || !PL.fecha) return h; let dsc = 0, din = 0, nd = 0, nn = 0;
+  (PL.personas || []).forEach(p => { const t = typeof trabajadorDePersonaSinCrear === 'function' ? trabajadorDePersonaSinCrear(p.pid) : null; if (!t) return; const k = costoPers159(p); const a = calcAlimLab164({ id: '__nueva', trabajadorId: t.id, fecha: PL.fecha, unidad: k.unidad === 'jornal' ? 'jornal' : 'otra', cantidad: k.cant || 1, porPersona: true }); if (!a) return; if (a.modo === 'descuento') { dsc += a.v; nd++; } else { din += a.v; nn++; } });
+  const L = []; if (nd) L.push('a ' + nd + (nd === 1 ? ' persona' : ' personas') + ' se le' + (nd === 1 ? '' : 's') + ' descuentan ' + fmt(dsc) + ' de comida'); if (nn) L.push('a ' + nn + (nn === 1 ? ' persona' : ' personas') + ' se le' + (nn === 1 ? '' : 's') + ' suman ' + fmt(din) + ' de comida en dinero');
+  return L.length ? h + `<p class="pl-nota pg164-al">Al pagar, ${L.join(' y ')}, según su acuerdo.</p>` : h; } catch (e) { return h; } }; })();
+/* El acuerdo de pago dice que la comida vale también para las labores */
+(function () { if (typeof acuerdos120 !== 'function') return; const _a = acuerdos120; acuerdos120 = function () { const r = _a.apply(this, arguments); try { const s = document.querySelector('#modal-box .p120 #a120-a'); const f = s && s.closest('label'); if (f && !document.querySelector('#modal-box .pg164-ah')) f.insertAdjacentHTML('afterend', '<p class="hint pg164-ah">La alimentación vale para la recolección y para los jornales de labores: si se le descuenta o se le paga en dinero, Pagar lo aplica en los dos.</p>'); } catch (e) {} return r; }; })();
+
+// Las novedades de Pagar van de primeras en «Lo nuevo»: otras partes agregan la suya al principio cuando la app arranca
+try { if (typeof NOV162 !== 'undefined') ['Pagar en pocos toques', 'La comida también en las labores'].forEach(t => { const i = NOV162.findIndex(n => n.t === t); if (i > 0) NOV162.unshift(NOV162.splice(i, 1)[0]); }); } catch (e) {}
 
 </script>
 <script id="js-nov165">try { if (typeof NOV162 !== 'undefined') { const i = NOV162.findIndex(n => n.v === '165'); if (i > 0) NOV162.unshift(NOV162.splice(i, 1)[0]); } } catch (e) {}</script>
+<script id="js-nov1651">try { if (typeof NOV162 !== 'undefined') { const i = NOV162.findIndex(n => n.v === '165.1'); if (i > 0) NOV162.unshift(NOV162.splice(i, 1)[0]); } } catch (e) {}</script>

@@ -80,3 +80,12 @@ html[data-dia="1"] .pg164 .pg-e { color:#4A564F; background:rgba(32,40,34,.04); 
 html[data-dia="1"] .pg164 .pg-un { color:#A33A2A !important; } html[data-dia="1"] .pg164 .pg-mini a, html[data-dia="1"] .pg164 .pg-mini button { color:#2A332D; text-decoration-color:rgba(32,40,34,.3); } html[data-dia="1"] .pg164 .pg-h.env { border-color:rgba(29,133,88,.24); }
 html[data-dia="1"] .pg164 .pg-tel input { border-color:rgba(32,40,34,.18); background:#FBF9F4; color:#151C18; }
 html[data-dia="1"] .pg164-ent { border-color:rgba(162,116,38,.3); background:linear-gradient(140deg, rgba(162,116,38,.1), rgba(162,116,38,.02) 70%); } html[data-dia="1"] .pg164-ent span { color:#8E6418; }
+/* La comida de una labor: una nota corta donde se registra */
+.pg164-al { margin:8px 0 0; padding:8px 11px; border-radius:10px; border-left:2px solid rgba(233,199,126,.55); background:rgba(233,199,126,.07); color:#B9C3CC; font-size:12px; line-height:1.5; }
+.pl-nota.pg164-al { margin-top:10px; }
+html[data-dia="1"] .pg164-al { border-left-color:rgba(162,116,38,.55); background:rgba(162,116,38,.07); color:#4A4334; }
+.pg164-nw { white-space:nowrap; }
+/* Una persona con varias labores tiene chips largos: la tarjeta no se sale del celular, el chip parte su texto */
+.pg-p { grid-template-columns:minmax(0, 1fr); }
+.pg-cs { min-width:0; }
+.pg-c { max-width:100%; white-space:normal; line-height:1.3; padding-top:3px; padding-bottom:3px; }
