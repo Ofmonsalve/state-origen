@@ -19,11 +19,15 @@ python3 merge161r.py state-origen-v157map.html
 python3 merge162e.py state-origen-v157map.html
 # v162.5 · todos los informes a la vista en Reportes; tarjeta y etiquetas desde el lote
 python3 version1625r.py state-origen-v157map.html
+# v165 · ventas con el recibo leído y documento de venta (antes del modo día para que tome sus estilos)
+python3 merge165.py state-origen-v157map.html
 # v163 · modo día al nivel de Mirador en toda la app (el Día / Noche de arriba, el Sol de Ajustes y el tema claro)
 python3 tema163.py state-origen-v157map.html
 # v164 · plantillas de labor en Labores: tareas, mano de obra, insumos, herramientas, protección, SST y costo por lote
 python3 labores164.py state-origen-v157map.html
 # v164.1 · Pagar: un solo lugar para pagar la recolección y las labores, en pocos toques, con comprobante por WhatsApp
 python3 merge_pago164.py state-origen-v157map.html
+# v165 · sube la versión y la novedad de ventas
+python3 version165.py state-origen-v157map.html
 cp state-origen-v157map.html ../index.html
 echo "Listo: index.html"
