@@ -308,7 +308,7 @@
   if (typeof pdfTarjetas96 === 'function' && typeof datosTarjeta96 === 'function') pdfTarjetas96 = async function (L, nombre) {
     if (!window.jspdf) { const ok = typeof cargarPDF94 === 'function' ? await cargarPDF94() : false; if (!ok || !window.jspdf) { toast('No se pudo cargar el generador de PDF.', 'err'); return; } }
     const R = new InformePDF({ titulo: 'Tarjeta de origen', codigo: 'TJO', formato: [105, 148], margen: 9 }); const d = R.doc; const W = 105, H = 148, X0 = 9, X1 = W - 9; let primera = true;
-    for (const { lp, n } of L) { const D = datosTarjeta96(lp); const url = await enlace96(D); const CI = filasCiclo96(D, true); const cfg = cfgTarjeta96(); const q = qrL96(url);
+    for (const it of L) { const n = it.n || 1; const D = it.D || datosTarjeta96(it.lp); const lp = D.lp; const url = await enlace96(D); const CI = filasCiclo96(D, true).map(([k, it]) => [k, it.filter(([, v]) => !/\b0 pesadas/.test(String(v)))]).filter(([, it]) => it.length); const cfg = cfgTarjeta96(); const q = qrL96(url);
       for (let k = 0; k < Math.min(n, 60); k++) { if (!primera) d.addPage([105, 148]); primera = false;
         /* Frente: noche con curvas de nivel */
         R.fill(N.fondo); d.rect(0, 0, W, H, 'F'); R.cuadricula161(0, 0, W, H, 6, [92, 225, 198], 0.04); R.curvasNivel(-6, -4, W + 12, 92, { semilla: D.f.nombre, opacidad: 0.22, niveles: 14, cada: 4, nx: 46 });
@@ -316,7 +316,7 @@
         R.draw(N.linea2, 0.22); d.line(X0, 17, X1, 17); R.fill(N.oro); d.rect(X0, 16.8, 14, 0.45, 'F');
         let y = 26; R.serif('normal', 11, N.tx); R.texto(String(D.f.nombre || ''), X0, y); y += 4.2; R.fm('normal', 5, N.tx2); R.rot([D.f.municipio, D.f.departamento, 'Colombia'].filter(Boolean).join(' · ') + (D.altitud ? '  ·  ' + num(D.altitud) + ' msnm' : ''), X0, y, { cs: 0.3 }); y += 10;
         const tit = D.variedad || (D.sku && D.sku.nombre) || 'Café de origen'; R.serif('normal', 24, N.tx); const tz = R.ajustar(tit, X1 - X0, 24, 15); const lt = R.partir(tit, X1 - X0).slice(0, 2); lt.forEach(l => { R.serif('normal', tz, N.tx); R.texto(l, X0, y); y += tz * 0.4; }); y += 0.6;
-        R.serif('italic', 10, N.oro); R.texto(R.partir([D.proceso, D.pf && D.pf.nivel ? 'tueste ' + D.pf.nivel.toLowerCase() : ''].filter(Boolean).join(' · '), X1 - X0)[0] || '', X0, y); y += 8;
+        const l0 = D.Ls && D.Ls[0]; const sub = [D.proceso, D.pf && D.pf.nivel ? 'tueste ' + D.pf.nivel.toLowerCase() : ''].filter(Boolean).join(' · ') || (l0 ? ['café de la finca', n0(l0.hectareas) ? num(redondear(n0(l0.hectareas), 2)) + ' ha' : '', D.siembra ? 'sembrado en ' + String(D.siembra).slice(0, 4) : ''].filter(Boolean).join(' · ') : ''); R.serif('italic', 10, N.oro); R.texto(R.partir(sub, X1 - X0)[0] || '', X0, y); y += 8;
         if (D.sca != null) { const v = num(redondear(D.sca, 2)); R.fm('medium', 26, N.tx); R.texto(v, X0, y + 8); const wS = R.ancho(v); R.fm('medium', 5, N.oro); R.rot('Puntos SCA', X0 + wS + 3.5, y + 2.6, { cs: 0.4 }); R.f('normal', 7, N.tx2); R.texto(String(D.cls || ''), X0 + wS + 3.5, y + 7); y += 14; }
         if (D.c0 && D.c0.notas) { R.serif('italic', 9.5, N.tx); const ls = R.partir('«' + D.c0.notas + '»', X1 - X0).slice(0, 3); R.texto(ls, X0, y); y += ls.length * 4 + 2.5; }
         R.draw(N.linea2, 0.22); d.line(X0, y, X1, y); y += 5;
@@ -335,8 +335,10 @@
         R.draw(C.linea, 0.2); d.line(X0, H - 8.5, X1, H - 8.5); R.f('normal', 5.4, C.tenue); R.texto('Datos tomados del registro de la finca en State Origen · ' + fc96(hoyLocal()), X0, H - 5); } }
     const blob = d.output('blob'); ofrecerDescarga(nombreArchivo(nombre).replace(/\.pdf$/, '') + '.pdf', blob); return blob; };
 
-  if (typeof repEtiquetas28 === 'function') { window.repEtiquetas161 = function (p) { if (typeof TZ === 'undefined' || !TZ.lotesPT.length) { toast('Primero registre lotes empacados en «De la finca a la taza».', 'err'); return; }
-      const lp = TZ.lotesPT.find(x => x.id === p.lotept) || TZ.lotesPT[TZ.lotesPT.length - 1]; const x = infoLotePT(lp), O = origenLote26(lp); const f = O.fincas[0] || fincasActivas()[0] || {};
+  if (typeof repEtiquetas28 === 'function') { window.repEtiquetas161 = function (p) { p = p || {}; const sel = String(p.origen161 || (p.lotept ? 'PT:' + p.lotept : '')); const hayPT = typeof TZ !== 'undefined' && TZ.lotesPT && TZ.lotesPT.length;
+      let lp, x, O, f;
+      if (sel.startsWith('L:') || (!hayPT && !sel.startsWith('PT:'))) { const C = typeof origenCampo161 === 'function' ? origenCampo161(sel.slice(2)) : null; if (!C) { toast('Primero cree un lote en Finca y lotes.', 'err'); throw new Error('sin lotes'); } ({ lp, x, O, f } = C); }
+      else { lp = TZ.lotesPT.find(z => z.id === sel.slice(3)) || TZ.lotesPT[TZ.lotesPT.length - 1]; x = infoLotePT(lp); O = origenLote26(lp); f = O.fincas[0] || fincasActivas()[0] || {}; }
       const R = new InformePDF({ titulo: 'Etiquetas del lote ' + lp.codigo, codigo: 'ETQ', margen: 10 }); R.o.glosario = false; const d = R.doc; const cols = 2, filas = 5, gx = 6, gy = 5; const w = (R.W - 20 - gx) / cols, h = (R.H - 20 - gy * (filas - 1)) / filas;
       const alt = O.lotes.map(l => n0(l.altitud)).filter(Boolean); const altTxt = alt.length ? num(Math.round(alt.reduce((a, b) => a + b, 0) / alt.length)) + ' msnm' : f.altitud ? num(f.altitud) + ' msnm' : ''; const sca = O.cat ? num(redondear(puntajeSCA(O.cat), 2)) : null;
       for (let r = 0; r < filas; r++) for (let c = 0; c < cols; c++) { const x0 = 10 + c * (w + gx), y0 = 10 + r * (h + gy);
@@ -344,7 +346,7 @@
         const bw = 27; R.fill(N.fondo); d.roundedRect(x0 + 2.2, y0 + 2.2, bw, h - 4.4, 1.8, 1.8, 'F'); R.curvasNivel(x0 + 2.2, y0 + 2.2, bw, h - 4.4, { semilla: (f.nombre || '') + r + c, opacidad: 0.3, niveles: 8, nx: 18 });
         R.sello(x0 + 2.2 + bw / 2 - 3.6, y0 + 6.6, N.oro);
         if (sca) { R.fm('medium', 13.5, N.tx); R.texto(sca, x0 + 2.2 + bw / 2, y0 + 27.5, { align: 'center' }); R.fm('medium', 4.4, N.oro); R.rot('Puntos SCA', x0 + 2.2 + bw / 2, y0 + 31.6, { align: 'center', cs: 0.35 }); }
-        R.fm('normal', 5.4, N.tx2); R.texto(num(x.sku.gramos || 0) + ' g', x0 + 2.2 + bw / 2, y0 + h - 6.4, { align: 'center' });
+        R.fm('normal', 5.4, N.tx2); R.texto(n0(x.sku.gramos) ? num(x.sku.gramos) + ' g' : (x.pie || ''), x0 + 2.2 + bw / 2, y0 + h - 6.4, { align: 'center' });
         const xt = x0 + bw + 6, wt = w - bw - 8.6; R.fm('medium', 4.8, C.oro); R.rot(f.nombre || 'Finca', xt, y0 + 7.6, { cs: 0.45 });
         R.serif('normal', 12, C.tinta); const ln = R.partir(x.sku.nombre || 'Café de origen', wt).slice(0, 2); R.texto(ln, xt, y0 + 13.2); let y = y0 + (ln.length > 1 ? 23 : 18.6);
         [['Origen', [f.vereda, f.municipio, f.departamento].filter(Boolean).join(', ')], ['Variedad', O.variedades.join(', ')], ['Proceso', O.metodos.join(', ')], ['Altitud', altTxt], ['Tostado', O.t ? fechaPDF(O.t.fecha) + ((infoTostion(O.t).perfil || {}).nivel ? ' · ' + infoTostion(O.t).perfil.nivel : '') : ''], ['Consumir antes de', x.vence ? fechaPDF(x.vence) : '']].filter(z => z[1]).slice(0, 5).forEach(([a, b]) => { R.fm('normal', 4.4, C.tenue); R.rot(a, xt, y, { cs: 0.25 }); R.f('medium', 6.6, C.tinta); R.texto(R.partir(b, wt - 21)[0], xt + 21, y); y += 3.6; });
