@@ -23,3 +23,15 @@
 .cod162 { margin-top:12px; display:grid; gap:6px; padding:14px 16px; border-radius:14px; border:1px solid rgba(232,184,102,.35); background:rgba(232,184,102,.07); } .cod162 b { font-size:14px; color:#EBC57E; } .cod162 span { font-size:12.5px; line-height:1.45; opacity:.78; } .cod162 .btn { justify-self:start; margin-top:2px; }
 .fl162 { position:absolute; left:18px; right:18px; bottom:18px; display:grid; gap:6px; padding:16px 18px; border-radius:16px; background:rgba(10,14,12,.82); border:1px solid rgba(255,255,255,.1); backdrop-filter:blur(10px); color:#F2EDE2; max-width:560px; }
 .fl162 small { font-family:var(--f-mono, ui-monospace); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#E3BD72; } .fl162 b { font-family:var(--f-display, Georgia, serif); font-weight:400; font-size:22px; } .fl162 span { font-size:13px; line-height:1.5; opacity:.8; } .fl162 > div { display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+/* v162.3 · códigos a la vista */
+.cod163 { display:inline-flex; align-items:center; font-style:normal; font-family:var(--mono, 'Geist Mono', ui-monospace, monospace) !important; font-size:11px !important; font-weight:600; letter-spacing:.04em; line-height:1; padding:3px 6px; margin-left:6px; border-radius:6px; color:#E9C77E !important; background:rgba(216,168,83,.12); box-shadow:inset 0 0 0 1px rgba(216,168,83,.32); white-space:nowrap; vertical-align:middle; }
+button .cod163 { margin-left:auto; }
+.mp-lote-row .cod163 { margin:3px 0 2px; align-self:flex-start; }
+.mp-lote-row > span { display:flex; flex-direction:column; align-items:flex-start; }
+#view-personal .p149-eq > span.eq163 { position:relative; }
+#view-personal .p149-eq > span.eq163::after { content:attr(data-cod163); position:absolute; left:50%; bottom:-15px; transform:translateX(-50%); font-family:var(--mono, 'Geist Mono', ui-monospace, monospace); font-size:9px; font-weight:600; letter-spacing:.03em; color:#E9C77E; white-space:nowrap; }
+#view-personal .p149-eq:has(.eq163) { padding-bottom:16px; row-gap:20px; }
+:root[data-theme="light"] .cod163, :root[data-dia="1"] .cod163 { color:#7E5612 !important; background:rgba(162,116,38,.10); box-shadow:inset 0 0 0 1px rgba(162,116,38,.30); }
+:root[data-theme="light"] #view-personal .p149-eq > span.eq163::after, :root[data-dia="1"] #view-personal .p149-eq > span.eq163::after { color:#7E5612; }
+button[onclick^="elegirLote44("] .cod163 { margin:4px 0 2px; align-self:flex-start; }
+button[onclick^="elegirLote44("] { flex-direction:column; align-items:flex-start; }

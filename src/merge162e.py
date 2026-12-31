@@ -6,7 +6,7 @@ B = os.path.dirname(os.path.abspath(__file__))
 p = os.path.join(B, sys.argv[1] if len(sys.argv) > 1 else 'state-origen-v157map.html')
 s = open(p, encoding='utf-8').read()
 assert s.count("APP_VERSION = '161';") == 1, 'no se encontró la versión 161'
-s = s.replace("APP_VERSION = '161';", "APP_VERSION = '162.2';")
+s = s.replace("APP_VERSION = '161';", "APP_VERSION = '162.3';")
 css = open(os.path.join(B, 'parts', 'v162e', 'entradas162.css'), encoding='utf-8').read()
 js = open(os.path.join(B, 'parts', 'v162e', 'entradas162.js'), encoding='utf-8').read()
 assert 'id="js-entradas162"' not in s

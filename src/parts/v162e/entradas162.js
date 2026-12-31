@@ -36,7 +36,7 @@ setTimeout(() => buscarVersion162(false), 15000);
 
 /* ---------- 2. Lo nuevo ---------- */
 const NOV162 = [
-  { v: '162.2', t: 'Lo nuevo a la vista y códigos nuevos', d: 'Los códigos nuevos de la finca quedan activados: los anteriores siguen guardados en cada registro y puede volver a ellos en Códigos de los lotes. La app dice qué versión tiene y avisa cuando hay una más nueva. El Mapa 3D, corregir la forma de un lote, el zoqueo y los códigos quedaron en el menú del computador y arriba de la Maqueta.', b: [] },
+  { v: '162.3', t: 'Lo nuevo a la vista y códigos nuevos', d: 'Los códigos nuevos de la finca quedan activados y ahora se ven: cada persona lleva su código (R001, E001) en Personal y en las planillas, y cada lote el suyo (TES-L01) en la Maqueta y en las listas de lotes. Los anteriores siguen guardados en cada registro y puede volver a ellos en Códigos de los lotes. La app dice qué versión tiene y avisa cuando hay una más nueva. El Mapa 3D, corregir la forma de un lote, el zoqueo y los códigos quedaron en el menú del computador y arriba de la Maqueta.', b: [] },
   { v: '161', t: 'Informes «Folio de origen»', d: 'Todos los informes y PDF con portada, lectura ejecutiva, tablas y conclusión de nivel profesional.', b: [['Ver los informes', "ir('reportes')"]] },
   { v: '160', t: 'Procesamiento y trazabilidad', d: 'Mandar café a procesar en tres pasos, canecas y secaderos, y el recorrido de cada bache con su código.', b: [['Abrir Procesamiento', "ir('poscosecha')"]] },
   { v: '159', t: 'Planilla de labores y de cosecha', d: 'Labores con cuadrilla, lote, entrada, salida y pausas. Cosecha con varias personas a la vez. Fechas y horas en su propia hoja. Dos variedades por lote. Ventas y pagos por valor del kilo.', b: [['Nueva planilla de labores', 'nuevaLabor70()'], ['Nueva jornada de cosecha', 'abrirJornada44()']] },
@@ -117,3 +117,36 @@ function codigosAuto162() { try {
     adoptar155(siglaPropuesta155(f)); setTimeout(() => { try { abrirCodigos155(); } catch (e) {} }, 400); return true;
   } catch (e) { try { dlog('✗ códigos 162: ' + e.message, 'err'); } catch (x) {} return true; } }
 setTimeout(function esperarCod162(n) { n = n || 0; if (codigosAuto162()) return; if (n < 120) setTimeout(() => esperarCod162(n + 1), 1000); }, 20000);
+
+/* ---------- v162.3 · los códigos nuevos a la vista ----------
+   Omar (31 dic): activó los códigos y no los veía en la app. Quedaban guardados en cada registro, pero las pantallas seguían
+   mostrando iniciales y nombres. Aquí cada persona y cada lote llevan su código donde aparecen: Personal, planillas de labores y
+   de cosecha, la Maqueta y las listas de lotes. Solo se muestra; no cambia ningún dato. */
+function codOn163() { try { return typeof on155 === 'function' && on155(); } catch (e) { return false; } }
+function persona163(id) { try { return (trabajadores || []).concat(typeof empleados !== 'undefined' ? empleados || [] : []).find(x => x && String(x.id) === String(id)); } catch (e) { return null; } }
+function personaNombre163(n) { try { n = String(n || '').trim().toLowerCase(); return (trabajadores || []).concat(typeof empleados !== 'undefined' ? empleados || [] : []).find(x => x && String(x.nombre || '').trim().toLowerCase() === n); } catch (e) { return null; } }
+function loteCod163(l) { if (!l) return ''; const c = l.codigo155 || l.codigo; if (!c) return ''; try { return typeof codTraza116 === 'function' ? codTraza116(l) : c; } catch (e) { return c; } }
+function chip163(c) { return '<i class="cod163" aria-label="código ' + esc(c) + '">' + esc(c) + '</i>'; }
+function codigosVista163() {
+  if (!codOn163()) return;
+  try {
+    // planillas de labores y jornadas de cosecha: botones de cada persona
+    document.querySelectorAll('button[onclick*="agregarPL159("], button[onclick*="agregarPersona44("]').forEach(b => {
+      if (b.querySelector('.cod163')) return; const m = (b.getAttribute('onclick') || '').match(/\(\s*'([^']+)'/); const p = m && persona163(m[1]);
+      if (p && p.codigo) b.insertAdjacentHTML('beforeend', chip163(p.codigo)); });
+    // jornada de cosecha: tarjetas de lote
+    document.querySelectorAll('button[onclick^="elegirLote44("]').forEach(b => { if (b.querySelector('.cod163')) return; const m = (b.getAttribute('onclick') || '').match(/\(\s*'([^']+)'/); const l = m && lotes.find(x => String(x.id) === m[1]); const c = loteCod163(l); const t = b.querySelector('b'); if (c && t) t.insertAdjacentHTML('afterend', chip163(c)); });
+    // personas ya agregadas a la planilla o a la jornada
+    document.querySelectorAll('button[onclick^="quitarPersona44("], button[onclick^="quitarPL159("]').forEach(b => { const box = b.parentElement; if (!box || box.querySelector('.cod163')) return; const m = (b.getAttribute('onclick') || '').match(/\(\s*'([^']+)'/); let p = m && persona163(m[1]); let n = null;
+      [...box.querySelectorAll('b, strong, span, div, h4')].some(e => { if (e.children.length) return false; const q = personaNombre163(e.textContent); if (q) { n = e; p = p && p.codigo ? p : q; return true; } return false; });
+      if (p && p.codigo) { if (n) n.insertAdjacentHTML('afterend', chip163(p.codigo)); else b.insertAdjacentHTML('beforebegin', chip163(p.codigo)); } });
+    // Personal: el equipo en círculos y la lista con el código como etiqueta
+    document.querySelectorAll('#view-personal .p149-eq > span[title]').forEach(s => { if (s.dataset.cod163) return; const p = personaNombre163(s.title); if (p && p.codigo) { s.dataset.cod163 = p.codigo; s.classList.add('eq163'); } });
+    document.querySelectorAll('#view-personal .name > span.mono').forEach(s => { if (/^[RE]\d{3}$/.test(s.textContent.trim())) s.classList.add('cod163'); });
+    // Maqueta: lista de lotes
+    document.querySelectorAll('button.mp-lote-row[onclick*="abrirLoteEnMapa("]').forEach(b => { if (b.querySelector('.cod163')) return; const m = (b.getAttribute('onclick') || '').match(/\(\s*'([^']+)'/); const l = m && lotes.find(x => String(x.id) === m[1]); const c = loteCod163(l); const t = b.querySelector('b'); if (c && t) t.insertAdjacentHTML('afterend', chip163(c)); });
+    // listas desplegables de lotes en toda la app
+    document.querySelectorAll('select option[value]').forEach(o => { if (o.dataset.cod163 === '1' || !o.value) return; const l = lotes.find(x => String(x.id) === o.value); if (!l) return; const c = loteCod163(l); if (!c) return; o.dataset.cod163 = '1'; if (o.textContent.indexOf(c) < 0) o.textContent = c + ' · ' + o.textContent; });
+  } catch (e) { try { dlog('✗ códigos a la vista 163: ' + e.message, 'err'); } catch (x) {} }
+}
+(function () { let t = 0; const go = () => { clearTimeout(t); t = setTimeout(codigosVista163, 120); }; try { new MutationObserver(go).observe(document.body, { childList: true, subtree: true }); } catch (e) {} setTimeout(codigosVista163, 1500); })();
