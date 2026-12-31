@@ -23,5 +23,7 @@ python3 version1625r.py state-origen-v157map.html
 python3 tema163.py state-origen-v157map.html
 # v164 · plantillas de labor en Labores: tareas, mano de obra, insumos, herramientas, protección, SST y costo por lote
 python3 labores164.py state-origen-v157map.html
+# v164.1 · Pagar: un solo lugar para pagar la recolección y las labores, en pocos toques, con comprobante por WhatsApp
+python3 merge_pago164.py state-origen-v157map.html
 cp state-origen-v157map.html ../index.html
 echo "Listo: index.html"
