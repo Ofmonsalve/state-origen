@@ -185,7 +185,18 @@ def procesar(css, contexto=''):
                 dentro = procesar(cuerpo, pre)
                 if dentro: salida.append(pre + ' { ' + dentro + ' }')
             continue
-        if 'data-dia' in pre or EXCLUIR.search(pre): continue
+        if 'data-dia' in pre: continue
+        if EXCLUIR.search(pre):  # v163: se descartan solo los selectores de fotos y mapas, no toda la regla
+            partes = []; buf = ''; par = 0
+            for ch in pre:
+                if ch == '(': par += 1
+                elif ch == ')': par -= 1
+                if ch == ',' and par == 0: partes.append(buf); buf = ''; continue
+                buf += ch
+            partes.append(buf)
+            partes = [x for x in partes if not EXCLUIR.search(x)]
+            if not partes: continue
+            pre = ','.join(partes)
         if 'data-theme' in pre or 'data-tef' in pre or 'data-sol95' in pre:
             partes = []; buf = ''; par = 0
             for ch in pre:
@@ -248,7 +259,7 @@ s = s + bloque
 js = os.path.join(B, 'parts', 'v163', 'dia163.js')
 if os.path.exists(js):
     s = s + '<script>\n' + open(js, encoding='utf-8').read() + '\n</script>\n'
-assert s.count("APP_VERSION = '162.2';") == 1, 'no se encontró la versión 162.2'
-s = s.replace("APP_VERSION = '162.2';", "APP_VERSION = '163';")
+assert s.count("APP_VERSION = '162.4';") == 1, 'no se encontró la versión 162.4'
+s = s.replace("APP_VERSION = '162.4';", "APP_VERSION = '163';")
 open(p, 'w', encoding='utf-8').write(s)
 print('modo día ok', len(css_dia), 'bytes generados')
