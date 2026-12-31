@@ -47383,6 +47383,63 @@ const SERIF161 = {"InstrumentSerif-Regular": "AAEAAAARAQAABAAQR0RFRgtsDKQAAJAgAA
     this.y += 11; return this; };
 })();
 
+/* ---------- Tarjeta de origen (A6, frente y reverso) y etiquetas de las bolsas con el mismo Folio de origen ---------- */
+(function () {
+  if (typeof InformePDF === 'undefined') return;
+  const N = { fondo: [10, 14, 18], panel: [17, 23, 29], linea: [36, 46, 56], linea2: [52, 64, 76], tx: [234, 240, 243], tx2: [158, 170, 180], tx3: [104, 116, 126], oro: [233, 199, 126] };
+  const C = PDFC;
+  function qrDibujar(d, q, x, y, lado, color) { const cell = lado / q.n; d.setFillColor(...(color || [16, 22, 28])); for (let r = 0; r < q.n; r++) for (let c = 0; c < q.n; c++) if (q.d(r, c)) d.rect(x + c * cell, y + r * cell, cell + 0.02, cell + 0.02, 'F'); }
+  function esq(R, x, y, w, h, color, l) { const d = R.doc; R.draw(color, 0.4); [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]].forEach(([a, b, sx, sy]) => { d.line(a, b, a + l * sx, b); d.line(a, b, a, b + l * sy); }); }
+  if (typeof pdfTarjetas96 === 'function' && typeof datosTarjeta96 === 'function') pdfTarjetas96 = async function (L, nombre) {
+    if (!window.jspdf) { const ok = typeof cargarPDF94 === 'function' ? await cargarPDF94() : false; if (!ok || !window.jspdf) { toast('No se pudo cargar el generador de PDF.', 'err'); return; } }
+    const R = new InformePDF({ titulo: 'Tarjeta de origen', codigo: 'TJO', formato: [105, 148], margen: 9 }); const d = R.doc; const W = 105, H = 148, X0 = 9, X1 = W - 9; let primera = true;
+    for (const { lp, n } of L) { const D = datosTarjeta96(lp); const url = await enlace96(D); const CI = filasCiclo96(D, true); const cfg = cfgTarjeta96(); const q = qrL96(url);
+      for (let k = 0; k < Math.min(n, 60); k++) { if (!primera) d.addPage([105, 148]); primera = false;
+        /* Frente: noche con curvas de nivel */
+        R.fill(N.fondo); d.rect(0, 0, W, H, 'F'); R.cuadricula161(0, 0, W, H, 6, [92, 225, 198], 0.04); R.curvasNivel(-6, -4, W + 12, 92, { semilla: D.f.nombre, opacidad: 0.22, niveles: 14, cada: 4, nx: 46 });
+        R.sello(X0, 8, N.oro); R.fm('medium', 5, N.oro); R.rot('State Origen', X0 + 9.4, 11.6, { cs: 0.55 }); R.fm('normal', 4.8, N.tx2); R.rot('Tarjeta de origen', X1, 11.6, { align: 'right', cs: 0.4 });
+        R.draw(N.linea2, 0.22); d.line(X0, 17, X1, 17); R.fill(N.oro); d.rect(X0, 16.8, 14, 0.45, 'F');
+        let y = 26; R.serif('normal', 11, N.tx); R.texto(String(D.f.nombre || ''), X0, y); y += 4.2; R.fm('normal', 5, N.tx2); R.rot([D.f.municipio, D.f.departamento, 'Colombia'].filter(Boolean).join(' · ') + (D.altitud ? '  ·  ' + num(D.altitud) + ' msnm' : ''), X0, y, { cs: 0.3 }); y += 10;
+        const tit = D.variedad || (D.sku && D.sku.nombre) || 'Café de origen'; R.serif('normal', 24, N.tx); const tz = R.ajustar(tit, X1 - X0, 24, 15); const lt = R.partir(tit, X1 - X0).slice(0, 2); lt.forEach(l => { R.serif('normal', tz, N.tx); R.texto(l, X0, y); y += tz * 0.4; }); y += 0.6;
+        R.serif('italic', 10, N.oro); R.texto(R.partir([D.proceso, D.pf && D.pf.nivel ? 'tueste ' + D.pf.nivel.toLowerCase() : ''].filter(Boolean).join(' · '), X1 - X0)[0] || '', X0, y); y += 8;
+        if (D.sca != null) { const v = num(redondear(D.sca, 2)); R.fm('medium', 26, N.tx); R.texto(v, X0, y + 8); const wS = R.ancho(v); R.fm('medium', 5, N.oro); R.rot('Puntos SCA', X0 + wS + 3.5, y + 2.6, { cs: 0.4 }); R.f('normal', 7, N.tx2); R.texto(String(D.cls || ''), X0 + wS + 3.5, y + 7); y += 14; }
+        if (D.c0 && D.c0.notas) { R.serif('italic', 9.5, N.tx); const ls = R.partir('«' + D.c0.notas + '»', X1 - X0).slice(0, 3); R.texto(ls, X0, y); y += ls.length * 4 + 2.5; }
+        R.draw(N.linea2, 0.22); d.line(X0, y, X1, y); y += 5;
+        const datos = [['Finca', D.f.nombre], ['Lote', D.Ls.map(l => l.nombre).join(', ')], ['Variedad', D.variedad], ['Cosecha', D.dRange ? fc96(D.dRange[1]) : ''], ['Proceso', D.proceso], ['Tostión', D.to ? fc96(D.to.fecha) : '']].filter(x => x[1]);
+        datos.forEach((x, i) => { const cx = i % 2 ? W / 2 + 2 : X0, cy = y + Math.floor(i / 2) * 8.6; R.fm('normal', 4.6, N.tx3); R.rot(x[0], cx, cy, { cs: 0.3 }); R.f('medium', 7.2, N.tx); R.ajustar(String(x[1]), W / 2 - 12, 7.2, 5.4); R.texto(R.partir(String(x[1]), W / 2 - 12)[0], cx, cy + 3.7); });
+        const qs = 27, qx = X1 - qs, qy = H - qs - 11; if (q) { R.fill([255, 255, 255]); d.roundedRect(qx - 2, qy - 2, qs + 4, qs + 4, 1.6, 1.6, 'F'); qrDibujar(d, q, qx, qy, qs); esq(R, qx - 3.6, qy - 3.6, qs + 7.2, qs + 7.2, N.oro, 3); }
+        R.f('bold', 7.4, N.tx); R.texto(['Escanee y conozca', 'todo el recorrido'], X0, qy + 3.6); R.f('normal', 6.2, N.tx2); R.texto(R.partir('De la planta a su bolsa: cultivo, cosecha, beneficio, trilla, calidad y tostión.', qx - X0 - 8).slice(0, 3), X0, qy + 11.6);
+        R.fm('normal', 5.6, N.oro); R.texto(lp.codigo, X0, qy + qs - 0.5); if (cfg.mensaje) { R.f('normal', 5.8, N.tx2); R.texto(R.partir(cfg.mensaje, W - 18).slice(0, 2), X0, H - 6.5); }
+        /* Reverso: papel con el ciclo completo */
+        d.addPage([105, 148]); R.fill([255, 255, 255]); d.rect(0, 0, W, H, 'F'); y = 11; R.fm('medium', 4.8, C.oro); R.rot('El ciclo completo de este café', X0, y, { cs: 0.45 }); R.fm('normal', 5, C.tenue); R.texto(lp.codigo, X1, y, { align: 'right' });
+        y += 6.6; R.serif('normal', 15, C.tinta); R.texto(R.partir(D.sku && D.sku.nombre ? D.sku.nombre : tit, X1 - X0)[0], X0, y); y += 3; R.draw(C.tinta, 0.3); d.line(X0, y, X1, y); R.fill(C.oro); d.rect(X0, y - 0.2, 12, 0.45, 'F'); y += 5;
+        const colW = (X1 - X0 - 6) / 2; const alto = it => 4.6 + it.reduce((h, [kk, v]) => h + 2.6 + 2.9 * Math.min(2, R.partir(String(v), colW).length) + 0.9, 0) + 2;
+        const tot = CI.reduce((h, [, it]) => h + alto(it), 0); let acc = 0, corte = CI.length; for (let i = 0; i < CI.length; i++) { if (acc + alto(CI[i][1]) / 2 > tot / 2) { corte = i; break; } acc += alto(CI[i][1]); } if (corte === 0) corte = 1;
+        [CI.slice(0, corte), CI.slice(corte)].forEach((col, ci) => { let yy = y; const cx = X0 + ci * (colW + 6); col.forEach(([sec, it], si) => { if (yy > H - 14) return; R.fm('medium', 5.4, C.oro); R.texto(String((ci ? corte : 0) + si + 1).padStart(2, '0'), cx, yy); R.f('bold', 7.4, C.tinta); R.texto(R.partir(sec, colW - 6)[0], cx + 5.4, yy); yy += 3.8;
+          for (const [kk, v] of it) { if (yy > H - 11) break; R.fm('normal', 4.4, C.tenue); R.rot(String(kk), cx, yy, { cs: 0.25 }); yy += 2.6; R.f('normal', 6.5, C.tinta); const ls = R.partir(String(v), colW).slice(0, 2); R.texto(ls, cx, yy); yy += 2.9 * ls.length + 0.9; } yy += 2; }); });
+        R.draw(C.linea, 0.2); d.line(X0, H - 8.5, X1, H - 8.5); R.f('normal', 5.4, C.tenue); R.texto('Datos tomados del registro de la finca en State Origen · ' + fc96(hoyLocal()), X0, H - 5); } }
+    const blob = d.output('blob'); ofrecerDescarga(nombreArchivo(nombre).replace(/\.pdf$/, '') + '.pdf', blob); return blob; };
+
+  if (typeof repEtiquetas28 === 'function') { window.repEtiquetas161 = function (p) { if (typeof TZ === 'undefined' || !TZ.lotesPT.length) { toast('Primero registre lotes empacados en «De la finca a la taza».', 'err'); return; }
+      const lp = TZ.lotesPT.find(x => x.id === p.lotept) || TZ.lotesPT[TZ.lotesPT.length - 1]; const x = infoLotePT(lp), O = origenLote26(lp); const f = O.fincas[0] || fincasActivas()[0] || {};
+      const R = new InformePDF({ titulo: 'Etiquetas del lote ' + lp.codigo, codigo: 'ETQ', margen: 10 }); R.o.glosario = false; const d = R.doc; const cols = 2, filas = 5, gx = 6, gy = 5; const w = (R.W - 20 - gx) / cols, h = (R.H - 20 - gy * (filas - 1)) / filas;
+      const alt = O.lotes.map(l => n0(l.altitud)).filter(Boolean); const altTxt = alt.length ? num(Math.round(alt.reduce((a, b) => a + b, 0) / alt.length)) + ' msnm' : f.altitud ? num(f.altitud) + ' msnm' : ''; const sca = O.cat ? num(redondear(puntajeSCA(O.cat), 2)) : null;
+      for (let r = 0; r < filas; r++) for (let c = 0; c < cols; c++) { const x0 = 10 + c * (w + gx), y0 = 10 + r * (h + gy);
+        R.draw(C.linea, 0.25); d.setLineDashPattern([1, 1], 0); d.roundedRect(x0, y0, w, h, 2.4, 2.4, 'S'); d.setLineDashPattern([], 0);
+        const bw = 27; R.fill(N.fondo); d.roundedRect(x0 + 2.2, y0 + 2.2, bw, h - 4.4, 1.8, 1.8, 'F'); R.curvasNivel(x0 + 2.2, y0 + 2.2, bw, h - 4.4, { semilla: (f.nombre || '') + r + c, opacidad: 0.3, niveles: 8, nx: 18 });
+        R.sello(x0 + 2.2 + bw / 2 - 3.6, y0 + 6.6, N.oro);
+        if (sca) { R.fm('medium', 13.5, N.tx); R.texto(sca, x0 + 2.2 + bw / 2, y0 + 27.5, { align: 'center' }); R.fm('medium', 4.4, N.oro); R.rot('Puntos SCA', x0 + 2.2 + bw / 2, y0 + 31.6, { align: 'center', cs: 0.35 }); }
+        R.fm('normal', 5.4, N.tx2); R.texto(num(x.sku.gramos || 0) + ' g', x0 + 2.2 + bw / 2, y0 + h - 6.4, { align: 'center' });
+        const xt = x0 + bw + 6, wt = w - bw - 8.6; R.fm('medium', 4.8, C.oro); R.rot(f.nombre || 'Finca', xt, y0 + 7.6, { cs: 0.45 });
+        R.serif('normal', 12, C.tinta); const ln = R.partir(x.sku.nombre || 'Café de origen', wt).slice(0, 2); R.texto(ln, xt, y0 + 13.2); let y = y0 + (ln.length > 1 ? 23 : 18.6);
+        [['Origen', [f.vereda, f.municipio, f.departamento].filter(Boolean).join(', ')], ['Variedad', O.variedades.join(', ')], ['Proceso', O.metodos.join(', ')], ['Altitud', altTxt], ['Tostado', O.t ? fechaPDF(O.t.fecha) + ((infoTostion(O.t).perfil || {}).nivel ? ' · ' + infoTostion(O.t).perfil.nivel : '') : ''], ['Consumir antes de', x.vence ? fechaPDF(x.vence) : '']].filter(z => z[1]).slice(0, 5).forEach(([a, b]) => { R.fm('normal', 4.4, C.tenue); R.rot(a, xt, y, { cs: 0.25 }); R.f('medium', 6.6, C.tinta); R.texto(R.partir(b, wt - 21)[0], xt + 21, y); y += 3.6; });
+        if (O.cat && O.cat.notas) { R.serif('italic', 7.6, C.tinta2); R.texto(R.partir('«' + O.cat.notas + '»', wt).slice(0, 2), xt, y + 1); }
+        R.draw(C.linea, 0.22); d.line(xt, y0 + h - 9.6, xt + wt, y0 + h - 9.6); R.fm('medium', 5.8, C.tinta); R.texto(lp.codigo, xt, y0 + h - 5); R.f('normal', 5.4, C.tenue); R.texto('trazable de la finca a la taza', xt + wt, y0 + h - 5, { align: 'right' }); }
+      const b = R.doc.output('blob'); ofrecerDescarga(nombreArchivo('etiquetas-' + lp.codigo), b); return b; };
+    try { repEtiquetas28 = window.repEtiquetas161; } catch (e) {}
+    try { const r = (typeof REPORTES !== 'undefined' ? REPORTES : []).find(z => z.id === 'etiquetas'); if (r) r.fn = window.repEtiquetas161; } catch (e) {} }
+})();
+
 /* ================= APP SHELL: rutas, títulos, tema, avisos, deshacer ================= */
 const VISTAS = {
   hoy:        { t:'Hoy',            s:'Lo que pasa hoy en la finca' },
