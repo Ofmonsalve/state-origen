@@ -36,7 +36,7 @@ setTimeout(() => buscarVersion162(false), 15000);
 
 /* ---------- 2. Lo nuevo ---------- */
 const NOV162 = [
-  { v: '162.3', t: 'Lo nuevo a la vista y códigos nuevos', d: 'Los códigos nuevos de la finca quedan activados y ahora se ven: cada persona lleva su código (R001, E001) en Personal y en las planillas, y cada lote el suyo (TES-L01) en la Maqueta y en las listas de lotes. Los anteriores siguen guardados en cada registro y puede volver a ellos en Códigos de los lotes. La app dice qué versión tiene y avisa cuando hay una más nueva. El Mapa 3D, corregir la forma de un lote, el zoqueo y los códigos quedaron en el menú del computador y arriba de la Maqueta.', b: [] },
+  { v: '162.4', t: 'Lo nuevo a la vista y códigos nuevos', d: 'Los códigos nuevos de la finca quedan activados y ahora se ven: cada persona lleva su código (R001, E001) en Personal y en las planillas, y cada lote el suyo (TES-L01) en la Maqueta y en las listas de lotes. Los anteriores siguen guardados en cada registro y puede volver a ellos en Códigos de los lotes. La app dice qué versión tiene y avisa cuando hay una más nueva. El Mapa 3D, corregir la forma de un lote, el zoqueo y los códigos quedaron en el menú del computador y arriba de la Maqueta.', b: [] },
   { v: '161', t: 'Informes «Folio de origen»', d: 'Todos los informes y PDF con portada, lectura ejecutiva, tablas y conclusión de nivel profesional.', b: [['Ver los informes', "ir('reportes')"]] },
   { v: '160', t: 'Procesamiento y trazabilidad', d: 'Mandar café a procesar en tres pasos, canecas y secaderos, y el recorrido de cada bache con su código.', b: [['Abrir Procesamiento', "ir('poscosecha')"]] },
   { v: '159', t: 'Planilla de labores y de cosecha', d: 'Labores con cuadrilla, lote, entrada, salida y pausas. Cosecha con varias personas a la vez. Fechas y horas en su propia hoja. Dos variedades por lote. Ventas y pagos por valor del kilo.', b: [['Nueva planilla de labores', 'nuevaLabor70()'], ['Nueva jornada de cosecha', 'abrirJornada44()']] },
@@ -52,7 +52,9 @@ setTimeout(novedadesUnaVez162, 4500);
 /* ---------- 3 y 4. entradas en el menú lateral, la Maqueta y la Lámina ---------- */
 function boton162(t, js, cls) { return `<button type="button" class="nav-item e162 ${cls || ''}" onclick="corre162(${esc(JSON.stringify(js))})">${t}</button>`; }
 function barra162(t, d, js, extra) { return `<div class="e162-bar"><button type="button" class="e162-3d" onclick="corre162(${esc(JSON.stringify(js))})"><span class="e162-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></button>${extra.length ? `<div class="e162-acc">${extra.map(([a, j]) => `<button type="button" class="btn ghost small" onclick="corre162(${esc(JSON.stringify(j))})">${esc(a)}</button>`).join('')}</div>` : ''}</div>`; }
-function puertas162() { try {
+function puertas162() {
+  try { document.querySelectorAll('.f121-3d:not([data-v162])').forEach(b => { b.dataset.v162 = '1'; b.textContent = 'Mapa 3D'; b.setAttribute('onclick', "corre162('mp156Abrir()')"); b.title = 'De Colombia a su finca, con el relieve real'; }); } catch (e) {}
+  try {
     const dis = document.querySelector('.area27-l [data-nav="disenos"]'); const gl = dis && dis.parentElement;
     if (gl && !gl.querySelector('.e162')) gl.insertAdjacentHTML('beforeend', boton162('Mapa 3D', 'mp156Abrir()', 'e162-oro') + boton162('Corregir la forma de un lote', 'abrirEditarLote155()') + boton162('Zoqueo o renovación', 'abrirRZ155()') + boton162('Códigos de los lotes', 'abrirCodigos155()'));
     const lab = document.querySelector('.area27-l [data-nav="operacion"], .area27-l [data-nav="planeacion"]'); const gb = lab && lab.parentElement;
@@ -67,10 +69,11 @@ function puertas162() { try {
     const vo = document.getElementById('view-operacion'); if (vo && !vo.querySelector('.e162-bar')) vo.insertAdjacentHTML('afterbegin', barra162('Planilla de labores', 'La cuadrilla, el lote al que se carga, entrada, salida y pausas de cada persona', 'nuevaLabor70()', [['Plan agronómico', "ir('agronomia')"]]));
     const vc = document.getElementById('view-cosecha'); if (vc && !vc.querySelector('.e162-bar')) vc.insertAdjacentHTML('afterbegin', barra162('Jornada de cosecha', 'Varias personas a la vez, hora inicial y final, y pausas con su hora', 'abrirJornada44()', []));
     const vp = document.getElementById('view-poscosecha'); if (vp && !vp.querySelector('.e162-bar') && tieneF162('abrirTraza160')) vp.insertAdjacentHTML('afterbegin', barra162('Trazabilidad', 'Del árbol a la venta: escriba o lea cualquier código', 'abrirTraza160()', []));
-    document.querySelectorAll('.f121-3d:not([data-v162])').forEach(b => { b.dataset.v162 = '1'; b.textContent = 'Mapa 3D'; b.setAttribute('onclick', "corre162('mp156Abrir()')"); b.title = 'De Colombia a su finca, con el relieve real'; });
     avisoCodigos162();
   } catch (e) {} }
-(function () { let t = 0; const go = () => { clearTimeout(t); t = setTimeout(() => { puertas162(); marcaVersion162(); }, 150); }; try { new MutationObserver(go).observe(document.body, { childList: true, subtree: true }); } catch (e) {} go(); })();
+/* v162.4: corre a lo sumo cada 200 ms y siempre alcanza a correr, aunque la pantalla cambie sin parar (antes esperaba a que dejara de cambiar) */
+function cada162(fn, ms) { let t = 0, ult = 0; return () => { if (t) return; t = setTimeout(() => { t = 0; ult = Date.now(); try { fn(); } catch (e) {} }, Math.max(0, ms - (Date.now() - ult))); }; }
+(function () { const go = cada162(() => { puertas162(); marcaVersion162(); }, 200); try { new MutationObserver(go).observe(document.body, { childList: true, subtree: true }); } catch (e) {} go(); setInterval(go, 3000); })();
 
 /* códigos nuevos sin activar: decirlo donde se ven los nombres de los lotes */
 function avisoCodigos162() { try { if (!tieneF162('on155') || on155()) { document.querySelectorAll('.cod162').forEach(x => x.remove()); return; }
@@ -149,4 +152,4 @@ function codigosVista163() {
     document.querySelectorAll('select option[value]').forEach(o => { if (o.dataset.cod163 === '1' || !o.value) return; const l = lotes.find(x => String(x.id) === o.value); if (!l) return; const c = loteCod163(l); if (!c) return; o.dataset.cod163 = '1'; if (o.textContent.indexOf(c) < 0) o.textContent = c + ' · ' + o.textContent; });
   } catch (e) { try { dlog('✗ códigos a la vista 163: ' + e.message, 'err'); } catch (x) {} }
 }
-(function () { let t = 0; const go = () => { clearTimeout(t); t = setTimeout(codigosVista163, 120); }; try { new MutationObserver(go).observe(document.body, { childList: true, subtree: true }); } catch (e) {} setTimeout(codigosVista163, 1500); })();
+(function () { const go = cada162(codigosVista163, 200); try { new MutationObserver(go).observe(document.body, { childList: true, subtree: true }); } catch (e) {} setTimeout(go, 1500); setInterval(go, 3000); })();
