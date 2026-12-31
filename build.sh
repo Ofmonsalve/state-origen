@@ -17,5 +17,7 @@ python3 merge160.py state-origen-v157map.html
 python3 merge161r.py state-origen-v157map.html
 # v162 · lo nuevo a la vista: versión y aviso de actualización, entradas al Mapa 3D, forma, zoqueo y códigos, ficha sin diseño
 python3 merge162e.py state-origen-v157map.html
+# v163 · modo día al nivel de Mirador en toda la app (el Día / Noche de arriba, el Sol de Ajustes y el tema claro)
+python3 tema163.py state-origen-v157map.html
 cp state-origen-v157map.html ../index.html
 echo "Listo: index.html"
