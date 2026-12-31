@@ -10,7 +10,11 @@
    5. Ficha y Maqueta de un lote sin diseño de siembra: dibuja la forma real del lote y explica qué falta.
    6. Área en café y plantas con lo que sí hay (forma del lote, área registrada, plantas vivas). */
 const FECHA162 = '31 dic 2026';
-function verNum162(v) { return parseInt(String(v || '').replace(/\D/g, ''), 10) || 0; }
+/* La app se ve de noche aunque el teléfono o el computador estén en tema claro. Procesamiento (v160) leía ese tema claro y pintaba
+   una tarjeta blanca con letras que no se leían debajo. Mientras usted no elija «Día», la app queda en noche en todas las pantallas. */
+function tef162() { const r = document.documentElement; if (r.getAttribute('data-theme') !== 'light' && r.getAttribute('data-sol95') !== '1' && r.getAttribute('data-tef') !== 'dark') r.setAttribute('data-tef', 'dark'); }
+tef162(); try { new MutationObserver(tef162).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tef', 'data-theme', 'data-sol95'] }); } catch (e) {}
+function verNum162(v) { return parseFloat(String(v || '').replace(/[^\d.]/g, '')) || 0; }
 function tieneF162(n) { return typeof window[n] === 'function'; }
 function corre162(js) { try { (new Function(js))(); } catch (e) { try { toast('No se pudo abrir: ' + e.message, 'err'); } catch (x) {} } }
 
@@ -21,7 +25,7 @@ function marcaVersion162() { try {
   } catch (e) {} }
 let _ultimaBusqueda162 = 0;
 async function buscarVersion162(manual) { if (!manual && Date.now() - _ultimaBusqueda162 < 120000) return; _ultimaBusqueda162 = Date.now();
-  try { const r = await fetch(location.pathname + '?v162=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); const m = t.match(/APP_VERSION = '(\d+)'/); const nueva = m ? m[1] : null;
+  try { const r = await fetch(location.pathname + '?v162=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); const m = t.match(/APP_VERSION = '([\d.]+)'/); const nueva = m ? m[1] : null;
     if (nueva && verNum162(nueva) > verNum162(APP_VERSION)) avisoVersion162(nueva); else if (manual) toast('Tiene la versión más reciente: ' + APP_VERSION + '.', 'ok');
   } catch (e) { if (manual) toast('No se pudo revisar ahora (sin conexión). Tiene la versión ' + APP_VERSION + '.', 'info'); } }
 function avisoVersion162(v) { if (document.getElementById('upd162')) return; document.body.insertAdjacentHTML('beforeend', `<div id="upd162" class="upd162" role="status"><div><b>Hay una versión nueva de State Origen (${v})</b><span>Usted tiene la ${APP_VERSION}. Actualizar toma un segundo y no borra nada.</span></div><button type="button" class="upd162-go" onclick="location.reload()">Actualizar ahora</button><button type="button" class="upd162-x" aria-label="Más tarde" onclick="this.parentElement.remove()">×</button></div>`); }
@@ -32,7 +36,7 @@ setTimeout(() => buscarVersion162(false), 15000);
 
 /* ---------- 2. Lo nuevo ---------- */
 const NOV162 = [
-  { v: '162', t: 'Lo nuevo a la vista', d: 'La app dice qué versión tiene y avisa cuando hay una más nueva. El Mapa 3D, corregir la forma de un lote, el zoqueo y los códigos quedaron en el menú del computador y arriba de la Maqueta.', b: [] },
+  { v: '162.1', t: 'Lo nuevo a la vista', d: 'La app dice qué versión tiene y avisa cuando hay una más nueva. El Mapa 3D, corregir la forma de un lote, el zoqueo y los códigos quedaron en el menú del computador y arriba de la Maqueta.', b: [] },
   { v: '161', t: 'Informes «Folio de origen»', d: 'Todos los informes y PDF con portada, lectura ejecutiva, tablas y conclusión de nivel profesional.', b: [['Ver los informes', "ir('reportes')"]] },
   { v: '160', t: 'Procesamiento y trazabilidad', d: 'Mandar café a procesar en tres pasos, canecas y secaderos, y el recorrido de cada bache con su código.', b: [['Abrir Procesamiento', "ir('poscosecha')"]] },
   { v: '159', t: 'Planilla de labores y de cosecha', d: 'Labores con cuadrilla, lote, entrada, salida y pausas. Cosecha con varias personas a la vez. Fechas y horas en su propia hoja. Dos variedades por lote. Ventas y pagos por valor del kilo.', b: [['Nueva planilla de labores', 'nuevaLabor70()'], ['Nueva jornada de cosecha', 'abrirJornada44()']] },
@@ -97,5 +101,5 @@ function haLote162(l) { const g = geomLote(l); if (g) return g.ha; return haForm
 function ponerKV162(host, etq, nueva, valor) { host.querySelectorAll('.kv').forEach(k => { const s = k.querySelector('span'), b = k.querySelector('b'); if (s && b && s.textContent.trim() === etq) { if (nueva) s.textContent = nueva; b.textContent = valor; } }); }
 if (typeof renderInfoLote === 'function') { const _ril162 = renderInfoLote; renderInfoLote = function () { const r = _ril162.apply(this, arguments); try { if (mapaSt.modo !== 'lote') { const f = fincaMapa(); const host = document.getElementById('mp-lote-info'); if (f && host) { const ls = lotesDeFinca(f.id); const ha = ls.reduce((a, l) => a + haLote162(l), 0); const conD = ls.filter(l => geomLote(l)).length; const pv = ls.reduce((a, l) => a + (plantasL142(l) || 0), 0);
         ponerKV162(host, 'Área en café (forma del lote)', 'Área en café', num(redondear(ha, 2)) + ' ha');
-        if (conD < ls.length) ponerKV162(host, 'Plantas codificadas', conD ? 'Plantas codificadas (' + conD + ' de ' + ls.length + ' lotes con diseño)' : 'Plantas vivas (sin diseño de siembra)', num(pv)); } } } catch (e) {} avisoCodigos162(); return r; }; }
+        if (!conD) ponerKV162(host, 'Plantas codificadas', 'Plantas vivas (sin diseño de siembra)', num(pv)); else if (conD < ls.length) ponerKV162(host, 'Plantas codificadas', 'Plantas codificadas (' + conD + ' de ' + ls.length + ' lotes con diseño)', num(ls.reduce((a, l) => { const g = geomLote(l); return a + (g ? g.total : 0); }, 0))); } } } catch (e) {} avisoCodigos162(); return r; }; }
 if (typeof renderPlantaSel === 'function') { const _rps162 = renderPlantaSel; renderPlantaSel = function () { const r = _rps162.apply(this, arguments); try { const m = document.querySelector('#mp-planta .i131-mini'); if (m && mapaSt.modo !== 'lote') { const b = m.querySelector('b'), s = m.querySelector('small'); if (b && n0(String(b.textContent).replace(/\D/g, '')) === 0) { const pv = lotesDeFinca(mapaSt.fincaId).filter(l => activo(l)).reduce((a, l) => a + (plantasL142(l) || 0), 0); if (pv) { b.textContent = num(pv); if (s) s.textContent = 'según densidad y área; falta el diseño de siembra'; } } } } catch (e) {} return r; }; }
