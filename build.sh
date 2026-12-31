@@ -21,5 +21,7 @@ python3 merge162e.py state-origen-v157map.html
 python3 version1625r.py state-origen-v157map.html
 # v163 · modo día al nivel de Mirador en toda la app (el Día / Noche de arriba, el Sol de Ajustes y el tema claro)
 python3 tema163.py state-origen-v157map.html
+# v164 · plantillas de labor en Labores: tareas, mano de obra, insumos, herramientas, protección, SST y costo por lote
+python3 labores164.py state-origen-v157map.html
 cp state-origen-v157map.html ../index.html
 echo "Listo: index.html"
