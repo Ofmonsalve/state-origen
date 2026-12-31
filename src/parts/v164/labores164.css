@@ -152,7 +152,7 @@ html[data-dia="1"] .lf164-b1 { color:#FBF9F4; }
 .lb164-n small em { font-style:normal; font-family:var(--l-mono); font-size:10.5px; letter-spacing:.04em; color:var(--l-oro); margin-right:8px; }
 .lb164-r { grid-template-columns:1fr auto; }
 .lf164-kpi { grid-template-columns:1.5fr 1fr 1fr 1fr; }
-@media (max-width:560px) { .lf164-kpi { grid-template-columns:1fr 1fr 1fr; } .lf164-kpi .k1 { grid-column:1 / -1; } .lf164-kpi b { font-size:19px; } .lf164-kpi .k1 b { font-size:28px; } }
+@media (max-width:760px) { .lf164-kpi { grid-template-columns:1fr 1fr 1fr; } .lf164-kpi .k1 { grid-column:1 / -1; } .lf164-kpi b { font-size:19px; } .lf164-kpi .k1 b { font-size:28px; } }
 .lf164-pie button { height:44px; }
 @media (max-width:699px) { .lf164-pie { gap:6px; padding-top:10px; } .lf164-b2 { font-size:13px !important; padding:0 10px !important; } }
 .lf164 h2, .lf164 h4, .lf164 h5, .lb164 h3, .lb164 h4 { text-shadow:none; }
