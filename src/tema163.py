@@ -261,7 +261,7 @@ s = s + bloque
 js = os.path.join(B, 'parts', 'v163', 'dia163.js')
 if os.path.exists(js):
     s = s + '<script>\n' + open(js, encoding='utf-8').read() + '\n</script>\n'
-assert s.count("APP_VERSION = '162.4';") == 1, 'no se encontró la versión 162.4'
-s = s.replace("APP_VERSION = '162.4';", "APP_VERSION = '163';")
+assert s.count("APP_VERSION = '162.5';") == 1, 'no se encontró la versión 162.5'
+s = s.replace("APP_VERSION = '162.5';", "APP_VERSION = '163';")
 open(p, 'w', encoding='utf-8').write(s)
 print('modo día ok', len(css_dia), 'bytes generados')
