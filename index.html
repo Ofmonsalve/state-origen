@@ -47775,10 +47775,13 @@ const PUEBLOS156 = [['Bucaramanga', 7.1193, -73.1227, 3], ['Barrancabermeja', 7.
   ['Pinchote', 6.5317, -73.1725, 0], ['Curití', 6.6053, -73.0683, 0], ['Piedecuesta', 6.9878, -73.0497, 0], ['Sabana de Torres', 7.3917, -73.4997, 0], ['Puerto Wilches', 7.3478, -73.8983, 0]];
 const sin156 = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
-function mp156Puede() { try { return typeof nb113Puede === 'function' ? nb113Puede() : !!document.createElement('canvas').getContext('webgl'); } catch (e) { return false; } }
+// solo pregunta si el navegador dibuja WebGL; un fallo de la maqueta 3D vieja (NB113.falla) ya no apaga este mapa
+function mp156Puede() { try { if (!/^https?:$/.test(location.protocol)) return false; if (MP156._gl == null) { const c = document.createElement('canvas'); MP156._gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } return MP156._gl; } catch (e) { return false; } }
 function mp156Modulo() {
   if (MP156.mod) return Promise.resolve(MP156.mod);
-  if (!MP156.cargando) MP156.cargando = import(new URL('neblina3d/motor156.js', document.baseURI).href).then(m => (MP156.mod = m)).catch(e => { MP156.cargando = null; throw e; });
+  // si la descarga falla (red lenta, caché a medias) se intenta otra vez con una dirección nueva antes de rendirse
+  const url = new URL('neblina3d/motor156.js', document.baseURI).href;
+  if (!MP156.cargando) MP156.cargando = import(url).catch(() => new Promise(r => setTimeout(r, 900)).then(() => import(url + '?r=' + Date.now()))).then(m => (MP156.mod = m)).catch(e => { MP156.cargando = null; throw e; });
   return MP156.cargando;
 }
 function mp156Finca() { try { return typeof finca145 === 'function' ? finca145() : (fincas || [])[0]; } catch (e) { return (fincas || [])[0] || null; } }
@@ -47898,7 +47901,7 @@ async function mp156Ir(k, primero) {
   } catch (e) {
     try { dlog('✗ mapa 3D v156: ' + (e && e.message), 'err'); } catch (e2) {}
     if (gen !== MP156.gen) return;
-    if (!MP156.mod) { MP156.ocupado = false; mp156Cerrar(); try { NB113.falla = true; mapaSt.modo = 'finca'; ir('mapa'); toast('El mapa 3D no cargó en este navegador: se abre la maqueta de la finca.', 'info'); } catch (e3) {} return; }
+    if (!MP156.mod) { mp156Velo(true, 'oscuro', 'El mapa 3D no terminó de descargar', 'Toque una escala abajo para intentarlo de nuevo · ' + String((e && e.message) || e).slice(0, 90), 100); return; }
     mp156Velo(true, 'oscuro', 'Esta escala no se pudo dibujar', 'Elija otra escala abajo o vuelva a intentarlo', 100);
   } finally {
     if (gen === MP156.gen || !MP156.abierto) MP156.ocupado = false;
