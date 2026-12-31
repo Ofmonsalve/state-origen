@@ -51255,4 +51255,7 @@ function laboresPend164() { return labores.filter(l => l.trabajadorId && !l.pago
   const d = document.createElement('div'); d.className = 'pg164-ent'; d.innerHTML = `<div><span>Pagar</span><b>${L.length ? fmt(v) : 'Todo al día'}</b><small>${L.length ? L.length + ' ' + (L.length === 1 ? 'persona tiene' : 'personas tienen') + ' pago pendiente, entre recolección y labores' : 'No hay recolección ni labores pendientes de pago'}</small></div><button type="button" class="btn primary" onclick="abrirPagar164()" ${L.length ? '' : 'disabled'}>${L.length ? 'Pagar a ' + L.length : 'Pagar'}</button>`;
   const cab = sec.querySelector('.lq109-cab'); if (cab) cab.insertAdjacentElement('afterend', d); else sec.prepend(d); } } catch (e) {} return r; }; })();
 
+// La novedad de Pagar va de primera en «Lo nuevo»: otras partes agregan la suya al principio cuando la app arranca
+try { if (typeof NOV162 !== 'undefined') { const i = NOV162.findIndex(n => n.t === 'Pagar en pocos toques'); if (i > 0) NOV162.unshift(NOV162.splice(i, 1)[0]); } } catch (e) {}
+
 </script>
