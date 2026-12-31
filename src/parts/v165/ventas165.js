@@ -429,6 +429,11 @@ Responde solo este JSON:
       const acc = box && box.querySelector('.modal-actions'); if (acc && !acc.querySelector('.r165-gd')) { const g = [...acc.querySelectorAll('button')].find(b => /guardarVenta/.test(b.getAttribute('onclick') || '')); if (g) g.insertAdjacentHTML('beforebegin', `<button class="btn ghost r165-gd" onclick="window.__docAlGuardar165=true;${esc_(g.getAttribute('onclick'))}">Guardar y crear documento</button>`); }
     } catch (e) {}
     return r; };
+  /* La entrada a leer el recibo queda a la vista en Ventas (el menú «⋯» de la barra se lleva los botones secundarios) */
+  function entradaVentas165() { try { const root = document.getElementById('co-root'); if (!root || root.querySelector('.r165-cta')) return; if (typeof coSt !== 'undefined' && coSt.tab && coSt.tab !== 'ventas') return;
+      const fila = root.querySelector('.chip-row'); if (!fila) return; fila.insertAdjacentHTML('afterend', `<button type="button" class="r165-cta r165-cta-v" onclick="leerRecibo165()"><span class="r165-ic"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M8.5 11h7M8.5 14h7M8.5 17h4"/></svg></span><span><b>Cargar una venta con el recibo del comprador</b><i>Foto o PDF de la cooperativa, la Federación o el comprador: la app lo lee y revisa cada dato antes de guardar.</i></span><em>Leer recibo</em></button>`); } catch (e) {} }
+  W.entradaVentas165 = entradaVentas165;
+  if (typeof renderComercial === 'function') { const _rc = renderComercial; W.renderComercial = renderComercial = function () { const r = _rc.apply(this, arguments); entradaVentas165(); return r; }; }
   W.verRecibo165 = async function (id) { const v = ventas.find(x => x.id === id); if (!v || !v.recibo165 || !v.recibo165.imagen) return; let d = IMG32.get(v.recibo165.imagen); if (!d) try { d = await leerImg32(v.recibo165.imagen); } catch (e) {} if (!d) { toast('La foto del recibo no está en este equipo.', 'err'); return; } R165.img = d; zoom165(); };
 
   /* ---------------- 7. Documento de venta (Folio de origen) ---------------- */

@@ -101,3 +101,5 @@ body:not(#_):not(#__):not(#___) #modal-box .r165 .r165-f small { grid-row:3; }
 body:not(#_):not(#__):not(#___) #modal-box .r165 .btn.primary[disabled] { opacity:.38 !important; filter:saturate(.3); cursor:not-allowed; }
 body:not(#_):not(#__):not(#___) #modal-box .r165 .r165-visto input { width:18px !important; height:18px !important; min-height:0 !important; flex:none; }
 @media (max-width: 760px) { body:not(#_):not(#__):not(#___) #modal-box .r165 .r165-foot { gap:10px; } body:not(#_):not(#__):not(#___) #modal-box .r165 .r165-foot .btn { min-height:42px; padding:8px 10px; } }
+
+.r165-cta-v { margin:12px 0 14px; }
