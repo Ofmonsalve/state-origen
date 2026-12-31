@@ -229,8 +229,10 @@ def procesar(css, contexto=''):
             if es_cortina and u == 'fondo':
                 c0 = [leer(t.group(0)) for t in RE_COL.finditer(val)]
                 if c0 and all(x and x[3] < 0.98 and a_oklab(*x[:3])[0] < 0.42 for x in c0):
+                    # v163: la cortina guarda su transparencia (cerrada queda en 0 y no deja un velo gris encima)
                     imp = ' !important' if '!important' in val else ''
-                    nuevas.append(prop.strip() + ':rgba(44,38,26,.30)' + imp); continue
+                    aa = max(x[3] for x in c0); a2 = 0 if aa < 0.01 else min(0.34, max(0.12, aa * 0.62))
+                    nuevas.append(prop.strip() + ':rgba(44,38,26,' + ('%.3f' % a2).rstrip('0').rstrip('.') + ')' + imp); continue
             if es_activo and u == 'fondo':
                 c0 = [leer(t.group(0)) for t in RE_COL.finditer(val)]
                 if len(c0) == 1 and c0[0] and c0[0][3] < 0.55 and a_oklab(*c0[0][:3])[0] > 0.62 and croma(*a_oklab(*c0[0][:3])[1:]) < 0.05:
