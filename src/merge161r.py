@@ -19,6 +19,7 @@ rep("function suav(s) { if (typeof s !== 'string' || s.length < 4 || MIN.test(s)
     "function suav(s) { if (typeof s !== 'string' || s.length < 4 || MIN.test(s) || !/[A-ZÁÉÍÓÚÑÜ]{3}/.test(s) || /\\b[A-Z]{1,4}\\d{1,4}\\b/.test(s)) return s;")
 ancla = P('v160', 'proceso160.js')
 rep(ancla, ancla + '\n/* Instrument Serif (SIL Open Font License) para los títulos de los informes PDF */\nconst SERIF161 = ' + json.dumps(serif) + ';\n' + P('v161r', 'informes161.js'))
+rep("APP_VERSION = '160';", "APP_VERSION = '161';")
 open(p, 'w', encoding='utf-8').write(s)
 print('v161 informes ok', len(s))
 
