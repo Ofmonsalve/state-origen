@@ -9367,7 +9367,7 @@ function dlog(msg, tipo) {
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
-const APP_VERSION = '162.4';
+const APP_VERSION = '162.5';
 let _ultimoError = '', _repeticiones = 0;
 function registrarError(prefijo, err, msg, linea) {
   const pila = err && err.stack ? String(err.stack).split('\n').slice(1, 4).map(l => l.trim().replace(/\(?https?:\/\/[^)]*:(\d+):(\d+)\)?/, 'línea $1')).join(' ← ') : '';
@@ -48943,6 +48943,7 @@ setTimeout(() => buscarVersion162(false), 15000);
 
 /* ---------- 2. Lo nuevo ---------- */
 const NOV162 = [
+  { v: '162.5', t: 'Todos los informes en Reportes', d: 'Reportes reúne 52 informes y documentos, con la pantalla donde nace cada uno y su botón PDF. La tarjeta de origen y las etiquetas de bolsa ahora salen también desde un lote de la finca, sin bolsas empacadas.', b: [['Ver los informes', "ir('reportes')"]] },
   { v: '162.4', t: 'Lo nuevo a la vista y códigos nuevos', d: 'Los códigos nuevos de la finca quedan activados y ahora se ven: cada persona lleva su código (R001, E001) en Personal y en las planillas, y cada lote el suyo (TES-L01) en la Maqueta y en las listas de lotes. Los anteriores siguen guardados en cada registro y puede volver a ellos en Códigos de los lotes. La app dice qué versión tiene y avisa cuando hay una más nueva. El Mapa 3D, corregir la forma de un lote, el zoqueo y los códigos quedaron en el menú del computador y arriba de la Maqueta.', b: [] },
   { v: '161', t: 'Informes «Folio de origen»', d: 'Todos los informes y PDF con portada, lectura ejecutiva, tablas y conclusión de nivel profesional.', b: [['Ver los informes', "ir('reportes')"]] },
   { v: '160', t: 'Procesamiento y trazabilidad', d: 'Mandar café a procesar en tres pasos, canecas y secaderos, y el recorrido de cada bache con su código.', b: [['Abrir Procesamiento', "ir('poscosecha')"]] },
