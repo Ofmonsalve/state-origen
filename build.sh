@@ -35,5 +35,7 @@ python3 comida1651.py state-origen-v157map.html
 python3 labores166.py state-origen-v157map.html
 # v167 · registro de labores rehecho: marcas, bulto, fichas, más labores, aprobación e informe
 python3 labores167.py state-origen-v157map.html
+# v168 · insumos por etapa del cultivo e informe de labor rehecho
+python3 v168.py state-origen-v157map.html
 cp state-origen-v157map.html ../index.html
 echo "Listo: index.html"
