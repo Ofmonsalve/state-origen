@@ -7,7 +7,7 @@ function datosMaqueta3(S, loteId) { const f = finca145(); const F = foto145(f); 
   const cv = document.createElement('canvas'); cv.width = S; cv.height = S; const c = cv.getContext('2d'); const a = T.aP(F.a[0], F.a[1]), b = T.aP(F.b[0], F.b[1]); c.fillStyle = '#2d3a26'; c.fillRect(0, 0, S, S); c.drawImage(F.im, a[0], a[1], b[0] - a[0], b[1] - a[1]);
   let lindero = T.fp.map(p => T.aP(p[0], p[1])); let lotes = (T.polys || []).map(([l, o]) => ({ id: l.id, poly: o.poly.map(p => T.aP(p[0], p[1])) }));
   if (loteId) { const x = lotes.find(l => l.id === loteId); if (!x) return null; lindero = x.poly; lotes = []; }
-  const clave = ['mq4', loteId || '', f.id, (f.forma && f.forma.actualizada) || '', F.im.src.length, lindero.length, lotes.map(l => l.id + l.poly.length).join(',')].join('|');
+  const clave = ['mq5', loteId || '', f.id, (f.forma && f.forma.actualizada) || '', F.im.src.length, lindero.length, lotes.map(l => l.id + l.poly.length).join(',')].join('|');
   return { foto: cv, lindero, lotes, lado: S, clave }; }
 /* devuelve { url, rot } con la imagen de la maqueta y dónde cae cada lote; null si todavía no hay foto o lindero */
 function maqueta3(o) { o = o || {}; const luz = o.luz || 'noche'; const D = (() => { try { return datosMaqueta3(1024, o.lote); } catch (e) { return null; } })(); if (!D) return Promise.resolve(null);
@@ -54,8 +54,8 @@ function precargarMaqueta3() { maqueta3().then(v => { if (v && (!MQ3.img || MQ3.
   const im = MQ3.img; if (!O3.montado || !im || !im.complete || !im.naturalWidth) { try { precargarMaqueta3(); } catch (e) {} return _p.apply(this, arguments); }
   const k = 8, W = Math.round(wmm * k), H = Math.round(hmm * k); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
   const g = c.createRadialGradient(W / 2, H * .25, 10, W / 2, H * .3, W * .75); g.addColorStop(0, '#4a3424'); g.addColorStop(.55, '#1c1511'); g.addColorStop(1, '#0d0b09'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  const nom = nomFinca3(); let fs = Math.min(H * .42, W * .92 / Math.max(3, nom.length * .52)); c.fillStyle = 'rgba(246,239,228,.95)'; c.font = `800 ${fs}px "Funnel Display", Geist, sans-serif`; c.textAlign = 'center'; try { c.letterSpacing = '-' + Math.round(fs * .06) + 'px'; } catch (e) {}
-  c.fillText(nom, W / 2, H * .44);
+  const nom = nomFinca3(); let fs = Math.min(H * .42, W * .92 / Math.max(3, nom.length * .52)); c.fillStyle = 'rgba(246,239,228,.95)'; c.textAlign = 'center'; const fnt = () => { c.font = `800 ${fs}px "Funnel Display", Geist, sans-serif`; try { c.letterSpacing = '-' + Math.round(fs * .06) + 'px'; } catch (e) {} }; fnt(); while (fs > 40 && c.measureText(nom).width > W * .88) { fs *= .95; fnt(); }
+  c.fillText(nom, W / 2, H * .44); try { c.letterSpacing = '0px'; } catch (e) {}
   const s = Math.min(W * 1.02, H * 1.35); c.drawImage(im, (W - s) / 2, H * .2, s, s);
   const sf = c.createLinearGradient(0, H * .8, 0, H); sf.addColorStop(0, 'rgba(13,11,9,0)'); sf.addColorStop(1, 'rgba(13,11,9,1)'); c.fillStyle = sf; c.fillRect(0, H * .8, W, H * .2);
   c.font = `500 ${Math.round(3.2 * k)}px "O3 Mono", ui-monospace, monospace`; c.fillStyle = 'rgba(246,239,228,.72)'; const m = 14 * k; const E = Object.assign({ tl: 'STATE ORIGEN', tr: '' }, (o && o.esquinas) || {});

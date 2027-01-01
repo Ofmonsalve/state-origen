@@ -17,14 +17,16 @@ export function escena(o) {
   Object.assign(sol.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 30 }); E.add(sol);
   const borde = new THREE.DirectionalLight(luz === 'dia' ? 0xffffff : 0xffb38a, luz === 'dia' ? .6 : 1.4); borde.position.set(5, 3, -6); E.add(borde);
   const piso = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: luz === 'dia' ? .22 : .5 })); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; E.add(piso);
-  const k = 1 / (S / 6.15), c0 = S / 2; const V = ([x, y]) => new THREE.Vector2((x - c0) * k, -(y - c0) * k);
+  /* la escala sigue al tamaño del lindero: un lote pequeño se ve tan grande como la finca, sin volverse una columna */
+  const L0 = o.lindero || []; const xs = L0.map(p => p[0]), ys = L0.map(p => p[1]); const ex = Math.max(1, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+  const k = 4.6 / ex, cx0 = (Math.max(...xs) + Math.min(...xs)) / 2, cy0 = (Math.max(...ys) + Math.min(...ys)) / 2; const V = ([x, y]) => new THREE.Vector2((x - cx0) * k, -(y - cy0) * k);
   const P = (o.lindero || []).map(V); if (P.length < 3) return null;
   const sh = new THREE.Shape(P); const alto = .62; const grupo = new THREE.Group(); E.add(grupo);
   [[0, .22, 0x3a281c], [.22, .42, 0x5c3f28], [.42, .56, 0x8a6240], [.56, alto, 0x34402a]].forEach(([z0, z1, col]) => { const g = new THREE.ExtrudeGeometry(sh, { depth: z1 - z0, bevelEnabled: false, curveSegments: 2 }); g.rotateX(-Math.PI / 2); g.translate(0, z0, 0);
     const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: col, roughness: .95 })); m.castShadow = m.receiveShadow = true; grupo.add(m); });
   const tex = new THREE.CanvasTexture(o.foto); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const gT = new THREE.ShapeGeometry(sh, 4); const uv = gT.attributes.uv, pos = gT.attributes.position;
-  for (let i = 0; i < pos.count; i++) { const X = pos.getX(i) / k + c0, Y = -pos.getY(i) / k + c0; uv.setXY(i, X / S, 1 - Y / S); }
+  for (let i = 0; i < pos.count; i++) { const X = pos.getX(i) / k + cx0, Y = -pos.getY(i) / k + cy0; uv.setXY(i, X / S, 1 - Y / S); }
   gT.rotateX(-Math.PI / 2); gT.translate(0, alto + .002, 0); const top = new THREE.Mesh(gT, new THREE.MeshStandardMaterial({ map: tex, roughness: .9 })); top.receiveShadow = true; grupo.add(top);
   /* los linderos de los lotes, en línea fina de pergamino sobre la foto */
   (o.lotes || []).forEach(l => { const q = l.poly.map(V); const pts = q.concat([q[0]]).map(v => new THREE.Vector3(v.x, alto + .01, -v.y));

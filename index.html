@@ -55843,7 +55843,7 @@ function datosMaqueta3(S, loteId) { const f = finca145(); const F = foto145(f); 
   const cv = document.createElement('canvas'); cv.width = S; cv.height = S; const c = cv.getContext('2d'); const a = T.aP(F.a[0], F.a[1]), b = T.aP(F.b[0], F.b[1]); c.fillStyle = '#2d3a26'; c.fillRect(0, 0, S, S); c.drawImage(F.im, a[0], a[1], b[0] - a[0], b[1] - a[1]);
   let lindero = T.fp.map(p => T.aP(p[0], p[1])); let lotes = (T.polys || []).map(([l, o]) => ({ id: l.id, poly: o.poly.map(p => T.aP(p[0], p[1])) }));
   if (loteId) { const x = lotes.find(l => l.id === loteId); if (!x) return null; lindero = x.poly; lotes = []; }
-  const clave = ['mq4', loteId || '', f.id, (f.forma && f.forma.actualizada) || '', F.im.src.length, lindero.length, lotes.map(l => l.id + l.poly.length).join(',')].join('|');
+  const clave = ['mq5', loteId || '', f.id, (f.forma && f.forma.actualizada) || '', F.im.src.length, lindero.length, lotes.map(l => l.id + l.poly.length).join(',')].join('|');
   return { foto: cv, lindero, lotes, lado: S, clave }; }
 /* devuelve { url, rot } con la imagen de la maqueta y dónde cae cada lote; null si todavía no hay foto o lindero */
 function maqueta3(o) { o = o || {}; const luz = o.luz || 'noche'; const D = (() => { try { return datosMaqueta3(1024, o.lote); } catch (e) { return null; } })(); if (!D) return Promise.resolve(null);
@@ -55890,8 +55890,8 @@ function precargarMaqueta3() { maqueta3().then(v => { if (v && (!MQ3.img || MQ3.
   const im = MQ3.img; if (!O3.montado || !im || !im.complete || !im.naturalWidth) { try { precargarMaqueta3(); } catch (e) {} return _p.apply(this, arguments); }
   const k = 8, W = Math.round(wmm * k), H = Math.round(hmm * k); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
   const g = c.createRadialGradient(W / 2, H * .25, 10, W / 2, H * .3, W * .75); g.addColorStop(0, '#4a3424'); g.addColorStop(.55, '#1c1511'); g.addColorStop(1, '#0d0b09'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  const nom = nomFinca3(); let fs = Math.min(H * .42, W * .92 / Math.max(3, nom.length * .52)); c.fillStyle = 'rgba(246,239,228,.95)'; c.font = `800 ${fs}px "Funnel Display", Geist, sans-serif`; c.textAlign = 'center'; try { c.letterSpacing = '-' + Math.round(fs * .06) + 'px'; } catch (e) {}
-  c.fillText(nom, W / 2, H * .44);
+  const nom = nomFinca3(); let fs = Math.min(H * .42, W * .92 / Math.max(3, nom.length * .52)); c.fillStyle = 'rgba(246,239,228,.95)'; c.textAlign = 'center'; const fnt = () => { c.font = `800 ${fs}px "Funnel Display", Geist, sans-serif`; try { c.letterSpacing = '-' + Math.round(fs * .06) + 'px'; } catch (e) {} }; fnt(); while (fs > 40 && c.measureText(nom).width > W * .88) { fs *= .95; fnt(); }
+  c.fillText(nom, W / 2, H * .44); try { c.letterSpacing = '0px'; } catch (e) {}
   const s = Math.min(W * 1.02, H * 1.35); c.drawImage(im, (W - s) / 2, H * .2, s, s);
   const sf = c.createLinearGradient(0, H * .8, 0, H); sf.addColorStop(0, 'rgba(13,11,9,0)'); sf.addColorStop(1, 'rgba(13,11,9,1)'); c.fillStyle = sf; c.fillRect(0, H * .8, W, H * .2);
   c.font = `500 ${Math.round(3.2 * k)}px "O3 Mono", ui-monospace, monospace`; c.fillStyle = 'rgba(246,239,228,.72)'; const m = 14 * k; const E = Object.assign({ tl: 'STATE ORIGEN', tr: '' }, (o && o.esquinas) || {});
@@ -56257,11 +56257,20 @@ function fondo3(wmm, hmm, modo) {
 }
 /* maqueta 3D de la finca para la cabecera de cada hoja */
 function mqMini3(modo) {
-  if (PDF3.mq[modo]) return PDF3.mq[modo]; try { const im = typeof MQ3 !== 'undefined' && MQ3.img; if (!im || !im.complete || !im.naturalWidth) return null;
+  if (PDF3.mq[modo]) return PDF3.mq[modo]; try { let im = typeof MQ3 !== 'undefined' && MQ3.img; if (!im || !im.complete || !im.naturalWidth) im = typeof OBJ3 !== 'undefined' && OBJ3.finca && OBJ3.finca.img; if (!im || !im.complete || !im.naturalWidth) return null;
     const W = 360, H = 200; const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'); const T = PDF3[modo];
     c.fillStyle = `rgb(${T.fondo.join(',')})`; c.fillRect(0, 0, W, H); const s = Math.min(W * 1.04, H * 1.9); c.drawImage(im, (W - s) / 2, (H - s) / 2 + 6, s, s);
     return (PDF3.mq[modo] = cv.toDataURL('image/jpeg', .86)); } catch (e) { return null; } }
 
+function mqGrande3(modo) { const k = 'G' + modo; if (PDF3.mq[k]) return PDF3.mq[k]; try { let im = typeof MQ3 !== 'undefined' && MQ3.img; if (!im || !im.complete || !im.naturalWidth) im = typeof OBJ3 !== 'undefined' && OBJ3.finca && OBJ3.finca.img; if (!im || !im.complete || !im.naturalWidth) return null;
+    const W = 900, H = 504; const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'); const T = PDF3[modo] || PDF3.noche; c.fillStyle = `rgb(${T.fondo.join(',')})`; c.fillRect(0, 0, W, H); const s = Math.min(W * 1.02, H * 1.8); c.drawImage(im, (W - s) / 2, (H - s) / 2 + 10, s, s);
+    return (PDF3.mq[k] = cv.toDataURL('image/jpeg', .86)); } catch (e) { return null; } }
+function portadaSinMaqueta3(wmm, hmm, o) { const k = 8, W = Math.round(wmm * k), H = Math.round(hmm * k); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const g = c.createRadialGradient(W / 2, H * .25, 10, W / 2, H * .3, W * .75); g.addColorStop(0, '#4a3424'); g.addColorStop(.55, '#1c1511'); g.addColorStop(1, '#0d0b09'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const pal = (o && o.portadaPalabra) || (/compra/i.test((o && o.titulo) || '') ? 'Compra' : String((o && o.titulo) || 'Informe').split(' ')[0]); let fs = H * .42; c.fillStyle = 'rgba(246,239,228,.95)'; c.textAlign = 'center'; const fnt = () => { c.font = `800 ${fs}px "Funnel Display", Geist, sans-serif`; try { c.letterSpacing = '-' + Math.round(fs * .06) + 'px'; } catch (e) {} }; fnt(); while (fs > 40 && c.measureText(pal).width > W * .84) { fs *= .94; fnt(); } c.fillText(pal, W / 2, H * .44); try { c.letterSpacing = '0px'; } catch (e) {}
+  const im = OBJ3.im['moneda-marfil']; if (im && im.complete && im.naturalWidth) { const cw = W * .2, ch = cw * im.naturalHeight / im.naturalWidth, paso = ch * .15; [[.36, 9], [.5, 14], [.64, 6]].forEach(([fx, n]) => { for (let i = 0; i < n; i++) c.drawImage(im, W * fx - cw / 2, H * .86 - ch - i * paso, cw, ch); }); }
+  const sf = c.createLinearGradient(0, H * .82, 0, H); sf.addColorStop(0, 'rgba(13,11,9,0)'); sf.addColorStop(1, 'rgba(13,11,9,1)'); c.fillStyle = sf; c.fillRect(0, H * .82, W, H * .18);
+  c.font = `500 ${Math.round(3.2 * k)}px "O3 Mono", ui-monospace, monospace`; c.fillStyle = 'rgba(246,239,228,.72)'; c.textAlign = 'left'; c.fillText('STATE ORIGEN', 14 * k, 14 * k); return cv.toDataURL('image/jpeg', .88); }
 /* ---------- cada documento jsPDF pasa por aquí ---------- */
 function prepararDoc3(d, modo) {
   if (!d || d.__o3) return d; d.__o3 = modo = modo || window.__pdf3modo || 'noche';
@@ -56295,7 +56304,10 @@ function prepararDoc3(d, modo) {
     this.c3('d', this.t3('borde')); d.setLineWidth(.2); d.roundedRect(x, y, w, h, r, r, 'S'); return this; };
 
   /* la portada completa es de la noche: la hoja 1 no se traduce; las portadas compactas (franja) tampoco */
-  const _port = P.portada; P.portada = function () { const d = this.doc; d.__o3libre = n => n === 1; let r; try { r = _port.apply(this, arguments); } finally { if (!this.portadaCompleta) { const yb = this.y; d.__o3libre = null; this._franja3 = yb; } } return r; };
+  const _port = P.portada; P.portada = function () { const d = this.doc; d.__o3libre = n => n === 1; let r; try { r = _port.apply(this, arguments); } finally { if (!this.portadaCompleta) { const yb = this.y; d.__o3libre = null; this._franja3 = yb; } }
+    /* una portada sin la maqueta de la finca (por ejemplo, el estudio de otra finca): luz de estudio, la palabra del documento grande y las fichas de valor delante */
+    try { if (this.portadaCompleta && !this._portada169 && !this.o.horizontal) { const img = portadaSinMaqueta3(this.W, 147, this.o); if (img) { const n = d.internal.getNumberOfPages(); d.setPage(1); d.addImage(img, 'JPEG', 0, 0, this.W, 147, undefined, 'FAST'); d.setPage(n); } } } catch (e) {}
+    return r; };
 
   /* ---------- cabecera de cada hoja ---------- */
   P.cabeceraContinua = function () { const d = this.doc, M = this.M, W = this.W; const T = this.T3 || PDF3.noche;
@@ -56321,11 +56333,24 @@ function prepararDoc3(d, modo) {
 
   /* ---------- cifras: una protagonista por hoja, el resto en vidrio ---------- */
   const tono3 = (T, k) => (k === 'mal' || k === 'alerta') ? T.acc : T.tx;
-  function heroe(k) { const d = this.doc, T = this.T3; const h = 44; this.asegurar(h + 8); const y = this.y;
+  /* cifra protagonista de la hoja, con su objeto 3D al lado: la cereza a escala de los kilos, las fichas de valor para la plata, la maqueta para el área */
+  const numTxt3 = v => { const t = String(v).replace(/\s/g, ''); const neg = /^[−-]/.test(t); let m = t.match(/[\d.,]+/); if (!m) return null; let x = +m[0].replace(/\./g, '').replace(',', '.'); if (/M\b|M$/.test(t)) x *= 1e6; else if (/mil/.test(t)) x *= 1e3; return neg ? -x : x; };
+  P.objeto3 = function (k, x, yb, w, h) { const d = this.doc; const v = String(k.v == null ? '' : k.v); const claro = this.m3 === 'papel';
+    if (/kg\/h/.test(v) || /\bkg\b/.test(v)) { const pn = png3('monton', 620); if (!pn) return false; const kg = Math.abs(numTxt3(v) || 0); const e = /kg\/h/.test(v) ? .5 : Math.max(.42, Math.min(1, Math.sqrt(kg / 2600)));
+      const iw = Math.min(w, h / pn.r) * e, ih = iw * pn.r; try { d.addImage(pn.url, 'PNG', x + (w - iw) / 2, yb - ih, iw, ih, 'o3monton', 'FAST'); } catch (er) { return false; }
+      this.fm('normal', 5); this.c3('t', this.T3.tx3); this.rot(/kg\/h/.test(v) ? 'rendimiento' : 'a escala de los kilos', x + w / 2, yb + 4, { align: 'center', cs: .35 }); return true; }
+    if (/^[−-]?\$/.test(v.trim())) { const a = Math.abs(numTxt3(v) || 0); if (!a) return false; const neg = (numTxt3(v) || 0) < 0 || k.tono === 'mal' || k.tono === 'alerta'; const pn = png3(neg ? 'moneda-cereza' : 'moneda-marfil'); if (!pn) return false;
+      const pilas = a >= 1e7 ? 3 : a >= 1e6 ? 2 : 1; const n = Math.max(2, Math.min(14, Math.round(2.4 * Math.log10(Math.max(1, a) / 1e4) + 3))); const cw = Math.min(26, w / (pilas + .6)); const ch = cw * pn.r, paso = ch * .15;
+      for (let p = 0; p < pilas; p++) { const nn = Math.max(2, Math.round(n * [1, .72, .5][p])); const px = x + w / 2 - (pilas * cw * .9) / 2 + p * cw * .9; const py = yb - ch - p * 1.2; for (let i = 0; i < nn; i++) try { d.addImage(pn.url, 'PNG', px, py - i * paso, cw, ch, 'o3' + pn.k, 'FAST'); } catch (er) {} }
+      return true; }
+    if (/\bha\b/.test(v) || /lote/i.test(String(k.t || ''))) { const mq = mqGrande3(this.m3); if (!mq) return false; const iw = Math.min(w, h / .56), ih = iw * .56; try { d.addImage(mq, 'JPEG', x + (w - iw) / 2, yb - ih, iw, ih, 'mqG' + this.m3, 'FAST'); } catch (er) { return false; } return true; }
+    return false; };
+  function heroe(k) { const d = this.doc, T = this.T3; const h = 50; this.asegurar(h + 8); const y = this.y; const wNum = this.cw * .54;
     this.fm('normal', 5.6); this.c3('t', T.tx3); this.rot(String(k.t || ''), this.x0, y + 3, { cs: .4 }); this.c3('f', tono3(T, k.tono) === T.acc ? T.acc : T.tx); d.circle(this.x0 - 3, y + 2.2, .8, 'F');
-    const v = String(k.v == null ? '—' : k.v); let tam = 52; this.serif('normal', tam); while (tam > 26 && this.ancho(v) > this.cw * .9) { tam -= 2; this.doc.setFontSize(tam); } this.c3('t', tono3(T, k.tono)); this.texto(v, this.x0 - tam * .02, y + 3 + tam * .36);
-    let yy = y + 3 + tam * .36 + 7; if (k.s) { this.f('normal', 8.6); this.c3('t', T.tx2); const ls = this.partir(String(k.s), this.cw * .7).slice(0, 2); this.texto(ls, this.x0, yy); yy += ls.length * 4; }
-    this.y = yy + 6; }
+    const conObj = this.objeto3(k, this.x0 + wNum + 4, y + h - 4, this.cw - wNum - 4, h - 6);
+    const v = String(k.v == null ? '—' : k.v); let tam = 52; const lim = conObj ? wNum : this.cw * .9; this.serif('normal', tam); while (tam > 24 && this.ancho(v) > lim) { tam -= 2; this.doc.setFontSize(tam); } this.c3('t', tono3(T, k.tono)); this.texto(v, this.x0 - tam * .02, y + 3 + tam * .36);
+    let yy = y + 3 + tam * .36 + 7; if (k.s) { this.f('normal', 8.6); this.c3('t', T.tx2); const ls = this.partir(String(k.s), lim * .95).slice(0, 2); this.texto(ls, this.x0, yy); yy += ls.length * 4; }
+    this.y = Math.max(yy, conObj ? y + h + 2 : 0) + 6; }
   function fichas(items, cols) { const d = this.doc, T = this.T3; cols = cols || Math.min(4, items.length); const gap = 4, w = (this.cw - gap * (cols - 1)) / cols, h = 24, r = 4;
     for (let i = 0; i < items.length; i += cols) { this.asegurar(h + 4); const y = this.y;
       items.slice(i, i + cols).forEach((k, j) => { const x = this.x0 + j * (w + gap); this.vidrio3(x, y, w, h, r); const ac = tono3(T, k.tono) === T.acc; const px = x + 4, aw = w - 8;
@@ -56407,6 +56432,31 @@ function prepararDoc3(d, modo) {
   const _p3 = P.portada; P.portada = function (o) { const oo = Object.assign({}, this.o, o || {}); if (oo.alto || oo.formato === 'a5' || this.W < 200 || oo.compacta) { this._txt = this._txt || []; return franja3.call(this, oo); } return _p3.apply(this, arguments); };
   P.asegPortada161 = function () { if (this.pag1 || this.portadaCompleta || this._franja161 || this._sinPortada161) return; try { if (this.doc.getNumberOfPages() === 1 && this.y <= this.M + .01) franja3.call(this, Object.assign({}, this.o)); else this._sinPortada161 = true; } catch (e) { this._sinPortada161 = true; } };
 
+
+  /* ---------- rentabilidad: cada rubro es una columna de fichas 3D (marfil lo que entra, Cereza lo que sale) ---------- */
+  P.cascadaPlana3 = P.cascada; P.cascada = function (items, o) { o = o || {}; const d = this.doc, T = this.T3; const pm = png3('moneda-marfil'), pc = png3('moneda-cereza'); if (!pm || !pc || !items || !items.length) return this.cascadaPlana3 ? this.cascadaPlana3(items, o) : this;
+    const h = this.marcoGrafica(Object.assign({ series: [] }, o, { alto: Math.max(o.alto || 0, 78) })); const x0 = this.x0 + 15, x1 = this.x1 - 2, y0 = this.y + 4; const n = items.length;
+    let acc = 0; const pts = items.map(it => { if (it.total) { acc = it.v; return { a: 0, b: it.v, it }; } const p = { a: acc, b: acc + it.v, it }; acc += it.v; return p; });
+    const vs = pts.flatMap(p => [p.a, p.b]); const E = escalaBonita(Math.min(0, ...vs), Math.max(1, ...vs), 4); const yv = this.ejes(y0, h - 16, x0, x1, E, o.fmt || fmtCorto); const bw = (x1 - x0) / n;
+    pts.forEach((p, i) => { const pos = p.it.total ? p.b >= 0 : p.it.v >= 0; const pn = pos ? pm : pc; const cw = Math.min(bw * .72, 20), ch = cw * pn.r, paso = ch * .15; const x = x0 + bw * i + (bw - cw) / 2;
+      const yTop = yv(Math.max(p.a, p.b)), yBot = yv(Math.min(p.a, p.b)); const alto = Math.max(0, yBot - yTop); const nn = Math.abs(n0(p.it.v)) < 1e-6 && !p.it.total ? 0 : Math.max(1, Math.round(alto / paso));
+      for (let k = 0; k < nn; k++) { const yy = yBot - ch * .72 - k * paso; try { d.addImage(pn.url, 'PNG', x, yy, cw, ch, 'o3' + pn.k, 'FAST'); } catch (e) {} }
+      this.fm('medium', 6); this.c3('t', pos ? T.tx : T.acc); this.texto(fmtCorto(p.it.v), x + cw / 2, yTop - ch * .72 - 1.6, { align: 'center' });
+      this.f('normal', 6); this.c3('t', T.tx2); this.texto(this.partir(p.it.t, bw - 1).slice(0, 2), x + cw / 2, y0 + h - 10.5, { align: 'center' });
+      if (i < n - 1) { this.c3('d', T.borde); d.setLineWidth(.15); d.setLineDashPattern([.8, .8], 0); d.line(x + cw, yv(p.b), x0 + bw * (i + 1) + (bw - cw) / 2, yv(p.b)); d.setLineDashPattern([], 0); } });
+    this.y = y0 + h + 3; return this; };
+
+  /* ---------- quien recogió: cada persona con su montón de cereza a escala de sus kilos, antes de la tabla ---------- */
+  const _tabla3 = P.tabla; P.tabla = function (o) { try { if (o && !this._res33 && Array.isArray(o.cols) && Array.isArray(o.filas) && o.filas.length >= 2 && o.filas.length <= 8 && !this.o.horizontal && /recolector|persona|trabajador/i.test(String(o.cols[0] && o.cols[0].t || ''))) {
+      const ik = o.cols.findIndex(c => /^(cereza|kg|kilos|total kg|kg cereza)/i.test(String(c.t || '').trim()) && !/\/h|hora/i.test(String(c.t))); const pn = png3('monton', 420);
+      if (ik > 0 && pn) { const val = c => { const t = (c && typeof c === 'object') ? c.t : c; return +(String(t == null ? '' : t).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.')) || 0; };
+        const F = o.filas.map(f => ({ n: String((f[0] && typeof f[0] === 'object') ? f[0].t : f[0]).replace(/\s*\(.*\)$/, ''), kg: val(f[ik]) })).filter(x => x.kg > 0); const mx = Math.max(0, ...F.map(x => x.kg));
+        if (F.length >= 2 && mx > 0) { const hz = !!this.o.horizontal; const hF = hz ? 26 : 44; this.asegurar(hF + 40); const d = this.doc, T = this.T3; const w = this.cw / F.length; const y = this.y; const base = hz ? 16 : 30, tope = hz ? 30 : 48;
+          F.forEach((x, i) => { const e = Math.sqrt(x.kg / mx); const iw = Math.min(w * .92, tope) * Math.max(.35, e), ih = iw * pn.r; const cx = hz ? this.x0 + 10 + i * 46 : this.x0 + w * i + w / 2; try { d.addImage(pn.url, 'PNG', cx - iw / 2, y + base - ih, iw, ih, 'o3' + pn.k, 'FAST'); } catch (er) {}
+            if (hz) { this.f('bold', 7.2); this.c3('t', T.tx); this.texto(x.n.split(' ')[0], cx + 12, y + base - 7); this.fm('normal', 6.2); this.c3('t', T.tx2); this.texto(num(Math.round(x.kg)) + ' kg', cx + 12, y + base - 3); }
+            else { this.f('bold', 7.6); this.c3('t', T.tx); this.texto(this.partir(x.n.split(' ')[0], w - 2)[0], cx, y + 36, { align: 'center' }); this.fm('normal', 6.4); this.c3('t', T.tx2); this.texto(num(Math.round(x.kg)) + ' kg', cx, y + 40, { align: 'center' }); } });
+          this.y = y + hF + 2; } } } } catch (e) {} return _tabla3.apply(this, arguments); };
+
   /* la cuadrícula de la portada vieja ya no va: la luz de estudio es el fondo */
   P.cuadricula161 = function () { return this; };
 
@@ -56422,6 +56472,66 @@ function prepararDoc3(d, modo) {
       this.f('bold', 7.8); this.c3('t', T.tx); this.texto(Array.isArray(e) ? e[0] : e, x, this.y + 4.6); if (Array.isArray(e) && e[1]) { this.fm('normal', 5.6); this.c3('t', T.tx3); this.rot(e[1], x, this.y + 8.4, { cs: .3 }); } });
     this.y += 14; return this; };
 } catch (e) { try { dlog('✗ pdf3: ' + e.message, 'err'); } catch (x) {} } })();
+
+/* ---------- objetos 3D de los informes: la cereza, las fichas de valor y la maqueta (de la finca, de cada lote y con el índice pintado) ----------
+   Se preparan en segundo plano al abrir la app y al entrar a Informes; el PDF se arma con lo que ya está listo (si algo falta, usa la versión anterior). */
+const OBJ3 = { im: {}, png: {}, finca: null, lotes: {}, capas: {}, prep: 0 };
+function cargaObj3() { ['monton', 'rama', 'moneda-marfil', 'moneda-cereza'].forEach(n => { if (OBJ3.im[n]) return; const im = new Image(); im.decoding = 'async'; im.src = 'neblina3d/o3/' + n + '.webp'; OBJ3.im[n] = im; }); }
+function png3(n, maxW) { const k = n + '|' + (maxW || 0); if (OBJ3.png[k]) return OBJ3.png[k]; const im = OBJ3.im[n]; if (!im || !im.complete || !im.naturalWidth) return null;
+  const s = Math.min(1, (maxW || im.naturalWidth) / im.naturalWidth); const cv = document.createElement('canvas'); cv.width = Math.round(im.naturalWidth * s); cv.height = Math.round(im.naturalHeight * s); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+  return (OBJ3.png[k] = { url: cv.toDataURL('image/png'), r: cv.height / cv.width, k }); }
+const cargaIm3 = url => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = url; });
+function valorCapaLote3(l, capa) { try { const g = geomLote(l); if (!g) return null; const s = superficieCalor(g, capa === 'faltantes' ? 'faltantes' : capa); if (!s || s.sinDatos || !s.celdas || !s.celdas.length) return null;
+  const vs = s.celdas.map(c => c.v).filter(v => v != null && isFinite(v)); return vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null; } catch (e) { return null; } }
+function rampa3(tMalo) { const a = [214, 202, 187], b = [228, 88, 59]; const t = Math.max(0, Math.min(1, tMalo)); return a.map((v, i) => Math.round(v + (b[i] - v) * t)); }
+function firma3() { try { const f = finca145(); return [f.id, (f.forma && (f.forma.actualizada || (f.forma.pts || []).length)) || '', (lotes145(f) || []).map(l => l.id + ':' + JSON.stringify(l.pts || l.forma || '').length + ':' + l.hectareas).join(',')].join('|'); } catch (e) { return ''; } }
+const vigente3 = o => !!(o && o.img && o.firma === firma3());
+async function preparar3D() { if (OBJ3.prep && Date.now() - OBJ3.prep < 60000) return; OBJ3.prep = Date.now(); cargaObj3();
+  try { if (typeof maqueta3 !== 'function') return; const f = finca145(); const ls = lotes145(f) || [];
+    OBJ3.finca = null; OBJ3.lotes = {}; OBJ3.capas = {}; const firma = firma3(); const v = await maqueta3({ w: 1200 }); if (v) OBJ3.finca = { img: await cargaIm3(v.url), rot: v.rot || [], firma };
+    for (const l of ls) { const w = await maqueta3({ lote: l.id, w: 900, el: .9 }); if (w) OBJ3.lotes[l.id] = { img: await cargaIm3(w.url), firma }; }
+    /* el índice de sanidad pintado sobre el terreno de cada lote */
+    for (const capa of (typeof VARS_SALUD !== 'undefined' ? VARS_SALUD.map(x => x[0]) : ['Sanidad general'])) { const def = (typeof VARS_SALUD !== 'undefined' && VARS_SALUD.find(x => x[0] === capa)) || [capa, capa, 'malo', [1, 5]]; const dom = (typeof dominioVar === 'function' ? dominioVar(capa, []) : def[3]) || [0, 1];
+      const vals = {}; ls.forEach(l => { const x = valorCapaLote3(l, capa); if (x != null) vals[l.id] = x; }); if (!Object.keys(vals).length && capa !== 'Sanidad general') continue;
+      const D = datosMaqueta3(1024); if (!D) continue; const polys = D.lotes || [];
+      const cv = document.createElement('canvas'); cv.width = cv.height = D.lado; const c = cv.getContext('2d'); c.drawImage(D.foto, 0, 0);
+      polys.forEach(p => { const x = vals[p.id]; if (x == null) return; let t = (x - dom[0]) / ((dom[1] - dom[0]) || 1); if (def[2] === 'bueno') t = 1 - t; const col = rampa3(t); c.save(); c.beginPath(); p.poly.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); c.globalAlpha = .62; c.fillStyle = `rgb(${col.join(',')})`; c.fill(); c.restore(); });
+      const m = await import('./neblina3d/diorama3.js'); const r = await m.imagen(Object.assign({}, D, { foto: cv, w: 1200, h: 1200, luz: 'noche', clave: D.clave + '|' + capa + JSON.stringify(vals) }));
+      if (r) OBJ3.capas[capa] = { img: await cargaIm3(r.url), rot: r.rot || [], vals, dom, def, firma }; }
+  } catch (e) { try { dlog('✗ objetos 3D de informes: ' + e.message, 'err'); } catch (x) {} } }
+(function () { try { const t = () => setTimeout(() => { preparar3D(); }, 5000); if (document.readyState === 'complete') t(); else addEventListener('load', t);
+  if (typeof showView === 'function') { const _sv = showView; showView = function (v) { const r = _sv.apply(this, arguments); try { if (v === 'reportes' || v === 'lote') setTimeout(preparar3D, 400); } catch (e) {} return r; }; } } catch (e) {} })();
+
+/* lienzo de estudio para componer la maqueta con sus rótulos y líneas guía */
+function estudio3(W, H) { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'); c.fillStyle = '#15110e'; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(W * .5, H * .05, 10, W * .5, H * .2, Math.max(W, H) * .8); g.addColorStop(0, 'rgba(92,62,42,.55)'); g.addColorStop(1, 'rgba(21,17,14,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); return { cv, c }; }
+function rotulo3(c, x, y, tx, ty, t1, t2, der, k) { c.strokeStyle = 'rgba(246,239,228,.55)'; c.lineWidth = 1.4 * k; c.beginPath(); c.moveTo(tx, ty); c.lineTo(tx, y); c.lineTo(x, y); c.stroke();
+  c.fillStyle = '#F6EFE4'; c.beginPath(); c.arc(x, y, 4 * k, 0, 7); c.fill(); c.textAlign = der ? 'right' : 'left'; c.fillStyle = '#F6EFE4'; c.font = `700 ${22 * k}px "Funnel Display", Geist, sans-serif`; c.fillText(t1, tx, ty - 30 * k);
+  c.fillStyle = 'rgba(246,239,228,.7)'; c.font = `500 ${14 * k}px "O3 Mono", "Geist Mono", ui-monospace, monospace`; c.fillText(t2, tx, ty - 10 * k); }
+(function () { try {
+  function fincaCanvas3(fid, capa, wpx, hpx) { const W = wpx || 1600, H = hpx || 900; const cap = capa || 'estructura';
+    const src = cap === 'estructura' ? OBJ3.finca : OBJ3.capas[cap]; if (!vigente3(src)) return null; const f = finca145(); if (fid && f && f.id !== fid) return null;
+    const { cv, c } = estudio3(W, H); const k = W / 1600; const s = Math.min(W * .78, H * 1.2); const ox = (W - s) / 2, oy = (H - s) / 2 + H * .04; c.drawImage(src.img, ox, oy, s, s);
+    const ls = lotes145(f) || []; (src.rot || []).slice().sort((a, b) => a.x - b.x).forEach((r, i, A) => { const l = ls.find(x => x.id === r.id); if (!l) return; const px = ox + r.x * s, py = oy + r.y * s; const der = i >= A.length / 2; const tx = der ? W - 60 * k : 60 * k, ty = 110 * k + Math.floor(i / 2) * 70 * k;
+      let t2 = [variedad152(l), num169(haLote145(f, l), 2) + ' ha'].filter(Boolean).join(' · '); if (src.vals) { const v = src.vals[l.id]; t2 = v == null ? 'sin muestreo' : 'índice ' + num169(v, 1); } rotulo3(c, px, py, tx, ty, corto152(l), t2, der, k); });
+    if (src.vals) { const x0 = W / 2 - 180 * k, y0 = H - 56 * k, w = 360 * k; const g = c.createLinearGradient(x0, 0, x0 + w, 0); g.addColorStop(0, 'rgb(214,202,187)'); g.addColorStop(1, 'rgb(228,88,59)'); c.fillStyle = g; c.fillRect(x0, y0, w, 8 * k);
+      c.font = `500 ${14 * k}px "O3 Mono", "Geist Mono", monospace`; c.fillStyle = 'rgba(246,239,228,.75)'; c.textAlign = 'left'; c.fillText(src.def && src.def[2] === 'bueno' ? 'más' : 'sano', x0, y0 + 30 * k); c.textAlign = 'right'; c.fillText(src.def && src.def[2] === 'bueno' ? 'menos' : 'muy afectado', x0 + w, y0 + 30 * k); }
+    return cv; }
+  const _fin = imagenMaquetaFinca; imagenMaquetaFinca = function (fid, capa, wpx, hpx) { try { const cv = fincaCanvas3(fid, capa, wpx, hpx); return cv ? cv.toDataURL('image/jpeg', .88) : _fin.apply(this, arguments); } catch (e) { return _fin.apply(this, arguments); } };
+
+  const _lot = imagenMaquetaLote; imagenMaquetaLote = function (l, capa, wpx, hpx) { try { const cap = capa || 'estructura';
+    /* una variable de salud: la finca en 3D con el índice pintado en cada lote y, al lado, el detalle dentro del lote */
+    if (cap !== 'estructura' && l && vigente3(OBJ3.capas[cap])) { const W = wpx || 1600, H = hpx || 1000; const cv = fincaCanvas3(l.fincaId, cap, W, H); if (!cv) return _lot.apply(this, arguments); const c = cv.getContext('2d'); const k = W / 1600;
+      try { const g = geomLote(l); const L = g && lienzoPDF(800, 560); if (L) { dibujarLote(L.ctx, L.W, L.H, l, g, palPDFMaq(), { zoom: 1, panX: 0, panY: 0 }, { capa: cap }); const w = W * .3, h = w * L.H / L.W, x = W - w - 40 * k, y = H - h - 100 * k;
+        c.save(); c.beginPath(); c.roundRect(x, y, w, h, 24 * k); c.clip(); c.drawImage(L.cv, x, y, w, h); c.restore(); c.strokeStyle = 'rgba(246,239,228,.35)'; c.lineWidth = 2 * k; c.beginPath(); c.roundRect(x, y, w, h, 24 * k); c.stroke();
+        c.font = `500 ${14 * k}px "O3 Mono", "Geist Mono", monospace`; c.fillStyle = 'rgba(246,239,228,.75)'; c.textAlign = 'left'; c.fillText('DETALLE DENTRO DE ' + String(corto152(l)).toUpperCase(), x, y - 12 * k); } } catch (e) {}
+      return cv.toDataURL('image/jpeg', .88); }
+    if (cap !== 'estructura' || !l || !vigente3(OBJ3.lotes[l.id])) return _lot.apply(this, arguments);
+    const W = wpx || 1600, H = hpx || 1000; const { cv, c } = estudio3(W, H); const k = W / 1600; const s = Math.min(W * .7, H * 1.25); const ox = (W - s) / 2, oy = (H - s) / 2 + H * .05; c.drawImage(OBJ3.lotes[l.id].img, ox, oy, s, s);
+    const f = finca145(); const dat = [['Variedad', variedad152(l) || '—'], ['Área', num169(haLote145(f, l), 3) + ' ha'], ['Plantas', (() => { let n = n169(l.plantas) || 0; try { if (!n && typeof geomLote === 'function') { const g = geomLote(l); n = g && g.idx ? g.idx.size : 0; } } catch (e) {} return n ? num169(n) : '—'; })()], ['Siembra', l.fechaSiembra ? String(l.fechaSiembra).slice(0, 4) : '—']];
+    const pts = [[.36, .46], [.62, .4], [.4, .6], [.64, .58]]; dat.forEach(([a, b], i) => { const der = i % 2 === 1; const tx = der ? W - 70 * k : 70 * k, ty = (i < 2 ? 130 : H - 120) * k / (W / 1600) ; rotulo3(c, ox + pts[i][0] * s, oy + pts[i][1] * s, tx, i < 2 ? 130 * k : H - 110 * k, b, a.toUpperCase(), der, k); });
+    return cv.toDataURL('image/jpeg', .88); } catch (e) { return _lot.apply(this, arguments); } };
+} catch (e) {} })();
 
 try { if (typeof NOV162 !== 'undefined') { const i = NOV162.findIndex(n => n.v === '169'); if (i > 0) NOV162.unshift(NOV162.splice(i, 1)[0]); } } catch (e) {}
 </script>
