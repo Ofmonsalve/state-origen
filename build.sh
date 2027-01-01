@@ -31,5 +31,7 @@ python3 merge_pago164.py state-origen-v157map.html
 python3 version165.py state-origen-v157map.html
 # v165.1 · la comida del acuerdo de cada persona también en los jornales de labores
 python3 comida1651.py state-origen-v157map.html
+# v166 · registro de labores directo: el procedimiento llena todo, varios lotes con su gente y jornal según las horas
+python3 labores166.py state-origen-v157map.html
 cp state-origen-v157map.html ../index.html
 echo "Listo: index.html"
