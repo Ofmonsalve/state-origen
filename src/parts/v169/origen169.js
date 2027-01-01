@@ -20,7 +20,7 @@ function heroOr169() {
   h.classList.add('or-hero');
   let f = null; try { f = finca145(); } catch (e) {} if (!f) return;
   const nombre = String(f.nombre || 'La finca').replace(/^finca\s+/i, '');
-  let t = v.querySelector('.or-titular'); if (!t) { t = document.createElement('h1'); t.className = 'or-titular'; t.setAttribute('aria-hidden', 'true'); const cv = v.querySelector('#mi152-cv'); cv ? cv.after(t) : v.prepend(t); }
+  let t = v.querySelector('.or-titular'); if (!t) { t = document.createElement('h1'); t.className = 'or-titular'; if (OR169.visto) t.style.animation = 'none'; else setTimeout(() => { OR169.visto = true; }, 1200); t.setAttribute('aria-hidden', 'true'); const cv = v.querySelector('#mi152-cv'); cv ? cv.after(t) : v.prepend(t); }
   t.textContent = nombre;
   let fr = v.querySelector('#or169-cv'); if (!fr) { fr = document.createElement('canvas'); fr.id = 'or169-cv'; fr.setAttribute('aria-hidden', 'true'); t.after(fr); }
   /* selector de lotes reales, en lugar de las capas del mapa */
@@ -38,7 +38,8 @@ function heroOr169() {
 function fondoOr169(ctx, f, T, W, H) {
   ctx.fillStyle = '#0C0B0A'; ctx.fillRect(0, 0, W, H);
   const F = foto145(f); const im = F && F.im; if (!im) { if (T.fp) { ctx.save(); ctx.beginPath(); trazar145(ctx, T, T.fp); ctx.fillStyle = '#1B231D'; ctx.fill(); ctx.restore(); } return; }
-  try { const r = Math.max(W / im.width, H / im.height) * 1.25; ctx.save(); ctx.filter = 'blur(10px) brightness(.55) saturate(.9)'; ctx.drawImage(im, (W - im.width * r) / 2, (H - im.height * r) / 2, im.width * r, im.height * r); ctx.restore(); } catch (e) {}
+  try { const k = W + 'x' + H; if (!OR169.fondo || OR169.fondo.k !== k || OR169.fondo.im !== im) { const o = document.createElement('canvas'); o.width = Math.round(W / 2); o.height = Math.round(H / 2); const g = o.getContext('2d'); const r = Math.max(o.width / im.width, o.height / im.height) * 1.25; g.filter = 'blur(5px) brightness(.55) saturate(.9)'; g.drawImage(im, (o.width - im.width * r) / 2, (o.height - im.height * r) / 2, im.width * r, im.height * r); OR169.fondo = { k, im, cv: o }; }
+    ctx.drawImage(OR169.fondo.cv, 0, 0, W, H); } catch (e) {}
   try { const a = T.aP(F.a[0], F.a[1]), b = T.aP(F.b[0], F.b[1]); const x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), h = Math.abs(b[1] - a[1]);
     const o = document.createElement('canvas'); const dp = ctx.getTransform().a || 1; o.width = Math.max(1, Math.round(W * dp)); o.height = Math.max(1, Math.round(H * dp)); const g = o.getContext('2d'); g.setTransform(dp, 0, 0, dp, 0, 0);
     g.filter = 'brightness(.82) saturate(1.04)'; g.drawImage(im, a[0], a[1], b[0] - a[0], b[1] - a[1]); g.filter = 'none';
@@ -69,13 +70,16 @@ function frenteOr169(f, T, W, H, dpr) {
 }
 (function () {
   try {
-    pintarHoy152 = function () { try {
+    pintarHoy152 = function () { cancelAnimationFrame(OR169.raf || 0); OR169.raf = requestAnimationFrame(pintarOr169); };
+    function pintarOr169() { try {
       const f = finca145(); const cv = document.getElementById('mi152-cv'); if (!f || !cv) return; heroOr169();
       const W = cv.clientWidth || 380, H = cv.clientHeight || 520; const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       const pc = W > 700;
       const pad = pc ? { t: Math.round(H * .34), r: Math.round(W * .1), b: Math.round(H * .16), l: Math.round(W * .3) } : { t: Math.round(H * .36), r: 20, b: Math.round(H * .25), l: 20 };
       const T = escena145(f, W, H, 1, 0, 0, pad); const ctx = cv.getContext && cv.getContext('2d'); if (!T || !ctx) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); fondoOr169(ctx, f, T, W, H);
+      const F0 = foto145(f); const clave = [W, H, dpr, F0 && F0.im ? F0.im.src.length : 0, (f.forma && f.forma.actualizada) || ''].join('|');
+      if (!OR169.cache || OR169.cache.k !== clave) { const b = document.createElement('canvas'); b.width = cv.width; b.height = cv.height; const bx = b.getContext('2d'); bx.setTransform(dpr, 0, 0, dpr, 0, 0); fondoOr169(bx, f, T, W, H); OR169.cache = { k: clave, b, fr: null }; }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(OR169.cache.b, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* titular: tan grande como quepa; su parte de abajo queda detrás del borde de arriba de la finca */
       const t = document.querySelector('.or-hero .or-titular');
       if (t) { const n = (t.textContent || '').length || 8; const fs = Math.max(56, Math.min(pc ? 150 : 124, (pc ? W * .52 : W - 32) / (n * .5)));
@@ -83,9 +87,11 @@ function frenteOr169(f, T, W, H, dpr) {
         if (pts.length) top = Math.min(...pts);
         const h = v => t.parentElement && t.parentElement.style.setProperty(v[0], v[1]);
         h(['--or-tf', fs.toFixed(0) + 'px']); h(['--or-ty', Math.max(44, top - fs * .56).toFixed(0) + 'px']); }
-      frenteOr169(f, T, W, H, dpr);
+      const fr = document.getElementById('or169-cv');
+      if (fr) { if (!OR169.cache.fr) { frenteOr169(f, T, W, H, dpr); const c2 = document.createElement('canvas'); c2.width = fr.width; c2.height = fr.height; c2.getContext('2d').drawImage(fr, 0, 0); OR169.cache.fr = c2; }
+        else { fr.width = OR169.cache.fr.width; fr.height = OR169.cache.fr.height; fr.getContext('2d').drawImage(OR169.cache.fr, 0, 0); } }
       const F = foto145(f); if ((!F || !F.im) && M152.intentos < 12) { M152.intentos++; setTimeout(pintarHoy152, 700); }
-    } catch (e) { try { dlog('✗ portada 169: ' + e.message, 'err'); } catch (x) {} } };
+    } catch (e) { try { dlog('✗ portada 169: ' + e.message, 'err'); } catch (x) {} } }
   } catch (e) {}
   try { const _h = hoy152; hoy152 = function () { const r = _h.apply(this, arguments); try { heroOr169(); ordenHoy169(); } catch (e) {} return r; }; } catch (e) {}
   let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { try { if (document.querySelector('.or-hero')) pintarHoy152(); } catch (e) {} }, 180); });
