@@ -37,5 +37,7 @@ python3 labores166.py state-origen-v157map.html
 python3 labores167.py state-origen-v157map.html
 # v168 · insumos por etapa del cultivo e informe de labor rehecho
 python3 v168.py state-origen-v157map.html
+# v169 · Origen: rediseño completo (paleta Tostado · Cafetal · Cereza, Funnel Display, portada de Hoy en capas, PDF)
+python3 origen169.py state-origen-v157map.html
 cp state-origen-v157map.html ../index.html
 echo "Listo: index.html"
