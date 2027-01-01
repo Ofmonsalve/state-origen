@@ -33,5 +33,7 @@ python3 version165.py state-origen-v157map.html
 python3 comida1651.py state-origen-v157map.html
 # v166 · registro de labores directo: el procedimiento llena todo, varios lotes con su gente y jornal según las horas
 python3 labores166.py state-origen-v157map.html
+# v167 · registro de labores rehecho: marcas, bulto, fichas, más labores, aprobación e informe
+python3 labores167.py state-origen-v157map.html
 cp state-origen-v157map.html ../index.html
 echo "Listo: index.html"

@@ -31,7 +31,7 @@ jobs:
       - name: Armar la app
         run: ./build.sh
       - name: Preparar el sitio
-        run: mkdir _site && cp index.html p.html recibo.html recibo-portada.jpg firebase-config.js _site/ && cp -r neblina3d _site/ && touch _site/.nojekyll
+        run: mkdir _site && cp index.html p.html recibo.html recibo-portada.jpg firebase-config.js _site/ && cp -r neblina3d _site/ && touch _site/.nojekyll && grep -o "APP_VERSION = '[^']*'" index.html | head -1 | sed -E "s/.*'([^']*)'/{\"v\":\"\1\"}/" > _site/version.json && cat _site/version.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
