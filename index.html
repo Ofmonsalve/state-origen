@@ -54994,6 +54994,202 @@ html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #b3 .b3-monton { d
 html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .mq3.ficha3 { width:calc(100% + 48px); margin:-24px -24px 0; aspect-ratio:1.15; }
 html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag .or2-ficha { background:none !important; }
 
+/* ---------- v169 · Formularios de primer nivel: una pregunta, un protagonista ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).fm3-abierto body { overflow:hidden; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).fm3-piloto .modal-overlay { opacity:0 !important; pointer-events:none !important; }
+#fm3 { display:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).fm3-abierto #fm3 { display:flex; flex-direction:column; position:fixed; inset:0; z-index:9300; color:#F6EFE4; font-family:var(--f-t); -webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 70% at 50% -10%, #3A2A20 0%, #1A1310 46%, #0D0B09 100%); overscroll-behavior:contain; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-cab { display:flex; align-items:center; gap:16px; padding:16px 24px 0; padding-top:max(16px, env(safe-area-inset-top)); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-x, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-atras { flex:none; display:grid; place-items:center; width:48px; height:48px; border-radius:24px; border:1px solid rgba(255,246,236,.14); background:linear-gradient(160deg, rgba(255,246,236,.11), rgba(255,246,236,.035)); color:#F6EFE4; cursor:pointer; padding:0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-x svg, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-atras svg { width:24px; height:24px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-ctx { flex:1; min-width:0; display:flex; flex-direction:column; gap:0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-ctx b { font:600 16px/24px var(--f-t); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-ctx span { font:400 13px/16px var(--f-m); color:#A69C8C; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-n { flex:none; font:500 13px/16px var(--f-m); color:#A69C8C; font-variant-numeric:tabular-nums; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-barra { display:flex; gap:8px; padding:16px 24px 0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-barra i { flex:1; height:3px; border-radius:2px; background:rgba(246,239,228,.16); transition:background var(--d-m); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-barra i.lleno { background:#F6EFE4; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-barra i.ahora { background:#E4583B; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-cuerpo { flex:1; overflow-y:auto; padding:32px 24px 160px; -webkit-overflow-scrolling:touch; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3.fm3-adelante .fm3-cuerpo { animation:fm3Ent var(--d-g) cubic-bezier(.2,.8,.2,1) both; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3.fm3-atras .fm3-cuerpo { animation:fm3Sal var(--d-g) cubic-bezier(.2,.8,.2,1) both; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3.fm3-entra .fm3-cuerpo { animation:fm3Sube var(--d-l) cubic-bezier(.2,.8,.2,1) both; }
+@keyframes fm3Ent { from { opacity:0; transform:translateX(32px); } to { opacity:1; transform:none; } }
+@keyframes fm3Sal { from { opacity:0; transform:translateX(-32px); } to { opacity:1; transform:none; } }
+@keyframes fm3Sube { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce) { html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-cuerpo { animation:none !important; } }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-q { margin:0; font:600 32px/40px var(--f-d); letter-spacing:-.02em; color:#F6EFE4; text-wrap:balance; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-ayuda { margin:8px 0 0; font:400 15px/24px var(--f-t); color:#A69C8C; max-width:40ch; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-prot { margin-top:24px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-error { display:flex; align-items:flex-start; gap:8px; margin:16px 0 0; font:500 15px/24px var(--f-t); color:#FF8A63; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-error[hidden] { display:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-error svg { flex:none; width:24px; height:24px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-error.sacude { animation:fm3Sacude .32s ease both; }
+@keyframes fm3Sacude { 0%, 100% { transform:none; } 25% { transform:translateX(-8px); } 75% { transform:translateX(8px); } }
+
+/* cifra grande y teclado propio */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-cifra { display:flex; align-items:baseline; justify-content:center; gap:8px; margin:8px 0 0; min-height:104px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-cifra b { font:600 88px/104px var(--f-d); letter-spacing:-.04em; font-variant-numeric:tabular-nums; color:#F6EFE4; white-space:nowrap; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-cifra.vacia b { color:rgba(246,239,228,.32); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-cifra span { font:500 24px/32px var(--f-t); color:#A69C8C; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-dinero .fm3-cifra b { font-size:64px; line-height:104px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-vista { min-height:24px; margin-top:0; text-align:center; font:500 15px/24px var(--f-m); color:#D4CABB; font-variant-numeric:tabular-nums; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-texto .fm3-vista, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-sino .fm3-vista { text-align:left; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-rap { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-rap button, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-sug button { height:40px; padding:0 16px; border-radius:20px; border:1px solid rgba(255,246,236,.14); background:rgba(255,246,236,.06); color:#F6EFE4; font:500 14px/24px var(--f-t); cursor:pointer; white-space:nowrap; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-rap button.on, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-sug button:active { background:#F6EFE4; color:#1A1310; border-color:#F6EFE4; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-teclas { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:24px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-teclas button { height:64px; border-radius:24px; border:1px solid rgba(255,246,236,.12); background:linear-gradient(160deg, rgba(255,246,236,.12), rgba(255,246,236,.04)); color:#F6EFE4; font:500 28px/32px var(--f-m); cursor:pointer; touch-action:manipulation; -webkit-user-select:none; user-select:none; display:grid; place-items:center; padding:0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-teclas button:active { background:rgba(255,246,236,.22); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-teclas button svg { width:28px; height:28px; }
+
+/* personas */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-busca { display:flex; align-items:center; gap:8px; height:48px; padding:0 16px; margin-bottom:16px; border-radius:24px; border:1px solid rgba(255,246,236,.14); background:rgba(255,246,236,.06); color:#A69C8C; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-busca svg { width:24px; height:24px; flex:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-busca input { flex:1; min-width:0; border:0 !important; background:transparent !important; color:#F6EFE4; font:400 16px/24px var(--f-t); outline:none; box-shadow:none !important; padding:0 !important; height:auto !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-pers { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-per { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:16px; min-height:136px; padding:16px; border-radius:24px; border:1px solid rgba(255,246,236,.14); background:linear-gradient(160deg, rgba(255,246,236,.11), rgba(255,246,236,.035)); color:#F6EFE4; text-align:left; cursor:pointer; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-per i { display:grid; place-items:center; width:48px; height:48px; border-radius:24px; background:linear-gradient(160deg, #4A3427, #2A211B); border:1px solid rgba(255,246,236,.16); font:600 17px/24px var(--f-d); font-style:normal; color:#F6EFE4; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-per span { display:flex; flex-direction:column; min-width:0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-per b { font:600 16px/24px var(--f-t); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-per small { font:400 13px/16px var(--f-t); color:#A69C8C; margin-top:0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-per em, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lote em { position:absolute; top:16px; right:16px; display:grid; place-items:center; width:24px; height:24px; border-radius:12px; background:#E4583B; color:#FFF6EE; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-per em svg, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lote em svg { width:16px; height:16px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-per.on, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lote.on, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-op.on, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-dia.on { border-color:#E4583B; box-shadow:0 0 0 1px #E4583B inset, 0 18px 44px rgba(0,0,0,.42); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-per.on i { background:#E4583B; border-color:#E4583B; color:#FFF6EE; }
+
+/* lotes: la maqueta 3D de cada lote es el botón */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lotes { display:grid; grid-template-columns:1fr; gap:16px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lote { position:relative; display:flex; align-items:center; gap:16px; padding:8px 16px 8px 8px; border-radius:32px; border:1px solid rgba(255,246,236,.14); background:linear-gradient(160deg, rgba(255,246,236,.11), rgba(255,246,236,.035)); color:#F6EFE4; text-align:left; cursor:pointer; min-height:128px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lote .mq3, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lote-gen { flex:none; width:144px; height:112px; border-radius:24px; overflow:hidden; background:radial-gradient(80% 80% at 50% 40%, rgba(255,246,236,.08), transparent 70%); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lote .mq3 canvas, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lote .mq3 img { width:100% !important; height:100% !important; object-fit:contain; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lote-gen { background:repeating-linear-gradient(135deg, rgba(255,246,236,.08) 0 8px, transparent 8px 16px); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lote span { display:flex; flex-direction:column; min-width:0; padding-right:24px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lote b { font:600 32px/40px var(--f-d); letter-spacing:-.02em; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-lote small { font:400 14px/24px var(--f-t); color:#A69C8C; }
+
+/* opciones */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-ops { display:flex; flex-direction:column; gap:8px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-ops.dos { flex-direction:row; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-ops.dos .fm3-op { flex:1; min-height:96px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-op { display:flex; align-items:center; gap:16px; min-height:72px; padding:16px 24px; border-radius:24px; border:1px solid rgba(255,246,236,.14); background:linear-gradient(160deg, rgba(255,246,236,.11), rgba(255,246,236,.035)); color:#F6EFE4; text-align:left; cursor:pointer; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-op span { flex:1; display:flex; flex-direction:column; min-width:0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-op b { font:600 17px/24px var(--f-t); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-op small { font:400 14px/24px var(--f-t); color:#A69C8C; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-op em { flex:none; width:24px; height:24px; border-radius:12px; border:1.5px solid rgba(246,239,228,.4); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-op.on em { border:8px solid #E4583B; background:#FFF6EE; }
+
+/* fechas */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-dias { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-dia { display:flex; flex-direction:column; align-items:flex-start; gap:0; padding:16px; border-radius:24px; border:1px solid rgba(255,246,236,.14); background:linear-gradient(160deg, rgba(255,246,236,.11), rgba(255,246,236,.035)); color:#F6EFE4; cursor:pointer; text-align:left; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-dia small { font:500 13px/16px var(--f-t); color:#A69C8C; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-dia b { font:600 48px/56px var(--f-d); letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-dia span { font:400 13px/16px var(--f-m); color:#A69C8C; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-dia.on small, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-dia.on span { color:#F6EFE4; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-otra { position:relative; display:flex; align-items:center; gap:8px; height:56px; padding:0 24px; margin-top:8px; border-radius:24px; border:1px solid rgba(255,246,236,.14); color:#D4CABB; font:500 15px/24px var(--f-t); cursor:pointer; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-otra.on { border-color:#E4583B; color:#F6EFE4; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-otra svg { width:24px; height:24px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-otra input { position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; }
+
+/* texto */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-campo { width:100%; height:auto !important; padding:8px 0 !important; border:0 !important; border-bottom:1.5px solid rgba(246,239,228,.32) !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; color:#F6EFE4 !important; font:600 28px/40px var(--f-d) !important; letter-spacing:-.01em; outline:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-campo:focus { border-bottom-color:#E4583B !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-campo::placeholder { color:rgba(246,239,228,.32); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-sug { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-texto .fm3-vista { margin-top:16px; }
+
+/* pie */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-pie { position:absolute; left:0; right:0; bottom:0; display:flex; gap:8px; padding:32px 24px 24px; padding-bottom:max(24px, env(safe-area-inset-bottom)); background:linear-gradient(180deg, rgba(13,11,9,0), rgba(13,11,9,.92) 40%); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-pie .fm3-atras { width:64px; height:64px; border-radius:32px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-sig { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; height:64px; padding:0 24px; border-radius:32px; border:0; background:#E4583B; color:#FFF6EE; cursor:pointer; text-align:left; box-shadow:0 18px 44px rgba(228,88,59,.32); transition:opacity var(--d-p), filter var(--d-p); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-sig small { font:500 12px/16px var(--f-m); opacity:.8; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-sig b { font:600 17px/24px var(--f-t); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-sig.apagado { filter:saturate(.2) brightness(.7); box-shadow:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-sig.fm3-omitir { background:linear-gradient(160deg, rgba(255,246,236,.14), rgba(255,246,236,.05)); border:1px solid rgba(255,246,236,.16); box-shadow:none; color:#F6EFE4; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-sig.fm3-guardar, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-sig.fm3-otro + .fm3-sig { align-items:center; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-sig.fm3-otro { align-items:center; background:linear-gradient(160deg, rgba(255,246,236,.14), rgba(255,246,236,.05)); border:1px solid rgba(255,246,236,.16); box-shadow:none; color:#F6EFE4; }
+
+/* revisar */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-res { display:flex; flex-direction:column; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-pre { margin:0; font:500 15px/24px var(--f-t); color:#A69C8C; text-align:center; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-res .fm3-cifra { margin-top:0; flex-wrap:wrap; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-res .fm3-cifra b { font-size:72px; line-height:88px; white-space:normal; text-align:center; overflow-wrap:anywhere; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-res .fm3-cifra.larga b { font-size:56px; line-height:72px; white-space:nowrap; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-res .fm3-cifra.texto b { font-size:48px; line-height:56px; letter-spacing:-.03em; text-wrap:balance; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-frase { margin:8px auto 0; max-width:34ch; font:400 16px/24px var(--f-t); color:#D4CABB; text-align:center; text-wrap:balance; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-mq { width:100%; height:200px; margin:16px 0 0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-mq canvas, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-mq img { width:100% !important; height:100% !important; object-fit:contain; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-filas { margin-top:24px; border-radius:32px; padding:8px 24px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-fila { display:grid; grid-template-columns:1fr auto; grid-template-areas:'l c' 'v c'; align-items:center; column-gap:16px; padding:16px 0; border-bottom:1px solid rgba(246,239,228,.1); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-fila:last-child { border-bottom:0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-fila span { grid-area:l; font:400 13px/16px var(--f-t); color:#A69C8C; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-fila b { grid-area:v; font:500 16px/24px var(--f-t); color:#F6EFE4; min-width:0; overflow-wrap:anywhere; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-fila b.nada { color:#716C60; font-weight:400; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-fila button { grid-area:c; border:0; background:transparent; color:#FF8A63; font:500 15px/24px var(--f-t); cursor:pointer; padding:8px 0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-nota { margin:16px 0 0; font:400 14px/24px var(--f-t); color:#A69C8C; }
+
+/* hecho */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3.fm3-hecho .fm3-fin { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 32px 160px; text-align:center; animation:fm3Sube var(--d-l) cubic-bezier(.2,.8,.2,1) both; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-visto { display:grid; place-items:center; width:96px; height:96px; border-radius:48px; background:#E4583B; color:#FFF6EE; box-shadow:0 24px 64px rgba(228,88,59,.4); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-visto svg { width:48px; height:48px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-fin h2 { margin:32px 0 0; font:600 32px/40px var(--f-d); letter-spacing:-.02em; text-wrap:balance; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3 .fm3-fin p { margin:8px 0 0; max-width:32ch; font:400 16px/24px var(--f-t); color:#D4CABB; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #fm3.fm3-hecho .fm3-pie .fm3-sig { align-items:center; }
+
+/* ---------- los formularios largos que ya iban por pasos (labores, pagar, orden de trabajo, planilla de cosecha)
+   toman la misma gramática: barra fina, pregunta grande, un botón que dice a dónde sigue ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasonav, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pl-w .or2-pasonav { background:transparent !important; border-bottom:0 !important; padding:8px 0 0 !important; margin:0 !important; position:static !important; box-shadow:none !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasotodo { margin-right:0 !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasoseg { display:flex !important; gap:8px; margin:0 0 24px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasoseg button { flex:1; height:3px !important; min-height:0 !important; padding:0 !important; border:0 !important; border-radius:2px !important; background:rgba(246,239,228,.16) !important; box-shadow:none !important; cursor:pointer; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasoseg button.ok { background:#F6EFE4 !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasoseg button.on { background:#E4583B !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasoseg button::before, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasoseg button::after { display:none !important; content:none !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasoles { display:none !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasotxt { display:flex !important; flex-direction:column; gap:8px; margin:0 0 8px !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasotxt span { font:500 13px/16px var(--f-m) !important; color:#A69C8C !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasotxt b { font:600 32px/40px var(--f-d) !important; letter-spacing:-.02em !important; color:#F6EFE4; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasotodo { display:block; margin:0 0 16px auto !important; padding:8px 0 !important; background:none !important; border:0 !important; font:500 13px/16px var(--f-t) !important; color:#A69C8C !important; text-align:right; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasos .pl-s.or2-paso-on > h3 > i, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasos .pl-s.or2-paso-on > h3 { display:none !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasos.or2-pasos-todo .pl-s > h3 { display:block !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasopie .btn.ghost { width:64px; min-width:64px; padding:0 !important; border-radius:32px !important; font-size:0 !important; position:relative; background:linear-gradient(160deg, rgba(255,246,236,.11), rgba(255,246,236,.035)) !important; border:1px solid rgba(255,246,236,.14) !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasopie .btn.ghost::after { content:''; position:absolute; left:50%; top:50%; width:10px; height:10px; border-left:1.75px solid #F6EFE4; border-bottom:1.75px solid #F6EFE4; transform:translate(-30%, -50%) rotate(45deg); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasopie .btn.primary { border-radius:32px !important; box-shadow:0 18px 44px rgba(228,88,59,.32) !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasos:not(.or2-pasos-todo):not(:has(section.or2-paso-on ~ section.or2-paso-off)) .pl-f .btn.primary { display:inline-flex; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasos:not(.or2-pasos-todo):has(section.or2-paso-on ~ section.or2-paso-off) .pl-f .btn.primary { display:none !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .or2-pasos:not(.or2-pasos-todo):has(section.or2-paso-on ~ section.or2-paso-off) .pl-f > div { flex:1; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pl-w > .pl-h .pl-cl { width:48px !important; height:48px !important; border-radius:24px !important; background:linear-gradient(160deg, rgba(255,246,236,.11), rgba(255,246,236,.035)) !important; border:1px solid rgba(255,246,236,.14) !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pl-w > .pl-h .pl-desc { background:none !important; border:0 !important; box-shadow:none !important; color:#A69C8C !important; font:500 14px/24px var(--f-t) !important; padding:8px 0 !important; }
+
+/* ---------- v169 · objeto 3D delante de la cifra en cada pantalla de detalle ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2 { position:relative; isolation:isolate; overflow:visible !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2 .or2-cifra { position:relative; z-index:1; max-width:100%; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2:is(.or2-cos,.or2-pro,.or2-tab,.or2-per,.or2-taza,.or2-lab,.or2-plan,.or2-seg,.or2-sue,.or2-eudr,.or2-ven,.or2-fin,.or2-bod) .or2-cifra { flex-direction:column !important; align-items:flex-start !important; gap:8px !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2:is(.or2-cos,.or2-pro,.or2-tab,.or2-per,.or2-taza,.or2-lab,.or2-plan,.or2-seg,.or2-sue,.or2-eudr,.or2-ven,.or2-fin,.or2-bod) .or2-cifra span { max-width:52% !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2::before { content:'' !important; display:block !important; position:absolute; z-index:2; pointer-events:none; right:-24px; top:16px; width:50%; height:176px; background:var(--o3-obj, none) right center / contain no-repeat; filter:drop-shadow(0 24px 32px rgba(0,0,0,.55)); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2::after { content:'' !important; display:block !important; position:absolute; z-index:0; pointer-events:none; right:-24px; top:0; width:72%; height:232px; background:radial-gradient(50% 50% at 60% 50%, rgba(255,170,120,.14), transparent 70%); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2 > *:not(.or2-cifra):not(.or2-linea) { position:relative; z-index:3; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2:not(.or2-cos):not(.or2-pro):not(.or2-tab):not(.or2-per):not(.or2-taza):not(.or2-lab):not(.or2-plan):not(.or2-seg):not(.or2-sue):not(.or2-eudr):not(.or2-ven):not(.or2-fin):not(.or2-bod)::before, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2:not(.or2-cos):not(.or2-pro):not(.or2-tab):not(.or2-per):not(.or2-taza):not(.or2-lab):not(.or2-plan):not(.or2-seg):not(.or2-sue):not(.or2-eudr):not(.or2-ven):not(.or2-fin):not(.or2-bod)::after { display:none !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-cos, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-pro, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-tab { --o3-obj:url("neblina3d/o3/monton.webp"); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-per, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-taza { --o3-obj:url("neblina3d/o3/rama.webp"); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-lab, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-plan, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-seg, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-sue, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-eudr { --o3-obj:var(--o3-mq, none); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-lab::before, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-plan::before, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-seg::before, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-sue::before, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-eudr::before { width:64%; right:-40px; top:0; height:216px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-ven::before, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-fin::before, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2-bod::before { width:40%; right:8px; top:24px; height:152px;
+  background:url("neblina3d/o3/moneda-cereza.webp") center 100% / 100% auto no-repeat, url("neblina3d/o3/moneda-cereza.webp") center 86% / 100% auto no-repeat, url("neblina3d/o3/moneda-cereza.webp") center 72% / 100% auto no-repeat, url("neblina3d/o3/moneda-cereza.webp") center 58% / 100% auto no-repeat, url("neblina3d/o3/moneda-cereza.webp") center 44% / 100% auto no-repeat; }
+@media (min-width:900px) { html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag section.or2::before { width:36%; height:240px; } }
+/* un solo acento por pantalla: las acciones pequeñas de las pantallas viejas pasan a vidrio, con el texto en el color de la acción */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag .view.active .btn.primary.small:not(.pl167-sv) { background:linear-gradient(160deg, rgba(255,246,236,.12), rgba(255,246,236,.04)) !important; border:1px solid rgba(255,246,236,.16) !important; color:#FF8A63 !important; box-shadow:none !important; }
+/* Ajustes: muestras de paleta */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pal3-f { flex-direction:column; align-items:stretch !important; gap:16px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pal3 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pal3 button { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:16px; border-radius:24px; border:1px solid rgba(255,246,236,.14); background:linear-gradient(160deg, rgba(255,246,236,.11), rgba(255,246,236,.035)); color:#F6EFE4; text-align:left; cursor:pointer; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pal3 button.on { border-color:#E4583B; box-shadow:0 0 0 1px #E4583B inset; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pal3 button i { display:flex; width:100%; height:48px; border-radius:8px; overflow:hidden; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pal3 button i em:nth-child(1) { flex:6; background:var(--f); } html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pal3 button i em:nth-child(2) { flex:3; background:var(--s); } html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pal3 button i em:nth-child(3) { flex:1; background:var(--a); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pal3 button b { font:600 16px/24px var(--f-t); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .pal3 button small { font:400 13px/16px var(--f-t); color:#A69C8C; }
+
 /* ================= Reglas del sistema (de las capturas de Omar) =================
    1 Espacios en múltiplos de 8: --e1 8 · --e2 16 · --e3 24 · --e4 32 · --e6 48 · --e8 64.
    2 Radios concéntricos: radio interior = radio exterior − espacio. Tarjeta 32 con 16 de borde interno → lo de adentro 16.
@@ -56532,6 +56728,364 @@ function rotulo3(c, x, y, tx, ty, t1, t2, der, k) { c.strokeStyle = 'rgba(246,23
     const pts = [[.36, .46], [.62, .4], [.4, .6], [.64, .58]]; dat.forEach(([a, b], i) => { const der = i % 2 === 1; const tx = der ? W - 70 * k : 70 * k, ty = (i < 2 ? 130 : H - 120) * k / (W / 1600) ; rotulo3(c, ox + pts[i][0] * s, oy + pts[i][1] * s, tx, i < 2 ? 130 * k : H - 110 * k, b, a.toUpperCase(), der, k); });
     return cv.toDataURL('image/jpeg', .88); } catch (e) { return _lot.apply(this, arguments); } };
 } catch (e) {} })();
+
+/* ---------- v169 · Formularios de primer nivel ----------
+   Un solo motor para todos los registros de la app. Lo aprendido de los mejores:
+   · Una cosa por paso (GOV.UK, Typeform): una pregunta corta y un protagonista grande.
+   · El control según el dato (Baymard): números con teclado propio de teclas grandes, personas y lotes como tarjetas,
+     fechas como Hoy / Ayer, opciones como filas que se tocan y avanzan solas.
+   · Valores que ya vienen puestos (Stripe, Linear): lo último que usó, la fecha de hoy, la tarifa de siempre.
+   · Validación al terminar el dato y no mientras escribe; el aviso se quita apenas se corrige; un visto cuando está bien.
+   · Revisar antes de guardar (GOV.UK «Check answers», Apple Wallet): la cifra grande, cada respuesta con su «Cambiar»
+     que vuelve al resumen, y un botón que dice lo que va a pasar.
+   · Lo guarda la misma lógica de siempre: el motor llena el formulario de antes, sin que se vea, y lo manda guardar.
+     Así ningún cálculo cambia (liquidación, costos, inventario, trazabilidad). */
+const FM3 = { spec: null, i: 0, v: {}, vuelta: false, intento: false, piloto: false, hechos: {} };
+const fm3e = v => e169(v);
+const fm3Dia = iso => { const d = new Date(iso + 'T12:00:00'); return `${DIAS3[d.getDay()]} ${d.getDate()} ${E169.MES[d.getMonth()]}`; };
+const fm3Iso = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const fm3Pesos = v => '$' + Math.round(Number(v) || 0).toLocaleString('es-CO');
+const fm3Num = (v, d) => (Number(v) || 0).toLocaleString('es-CO', { maximumFractionDigits: d == null ? 1 : d });
+const fm3Ini = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+const FM3IC = {
+  x: '<path d="M6 6l12 12M18 6 6 18"/>', atras: '<path d="M15 18l-6-6 6-6"/>', ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', borrar: '<path d="M9 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-6-6z"/><path d="M12 10l4 4M16 10l-4 4"/>',
+  aviso: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  foto: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', buscar: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>', mas: '<path d="M12 5v14M5 12h14"/>'
+};
+const fm3Ic = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FM3IC[k] || ''}</svg>`;
+function fm3Mem(id) { try { return JSON.parse(localStorage.getItem('so-fm3-' + id) || '{}'); } catch (e) { return {}; } }
+function fm3Recordar(id, v, claves) { try { const m = fm3Mem(id); claves.forEach(k => { if (v[k] != null && v[k] !== '') m[k] = v[k]; }); localStorage.setItem('so-fm3-' + id, JSON.stringify(m)); } catch (e) {} }
+
+/* ---------- abrir y pintar ---------- */
+function abrirFM3(spec, pre) {
+  FM3.spec = spec; FM3.i = 0; FM3.vuelta = false; FM3.intento = false; FM3.v = {}; const mem = fm3Mem(spec.id);
+  spec.pasos.forEach(p => { if (p.def) { try { const d = p.def(FM3.v, mem); if (d !== undefined) FM3.v[p.k] = d; } catch (e) {} } });
+  Object.assign(FM3.v, pre || {});
+  let el = document.getElementById('fm3'); if (!el) { el = document.createElement('div'); el.id = 'fm3'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); }
+  document.documentElement.classList.add('fm3-abierto'); try { cerrarBandeja3(); } catch (e) {} toque3(8);
+  const arr = pasosFM3(); const pr = arr.findIndex(p => !p.saltar || !p.saltar(FM3.v)); FM3.i = Math.max(0, pr); pintarFM3('entra');
+}
+function cerrarFM3() { document.documentElement.classList.remove('fm3-abierto', 'fm3-piloto'); const el = document.getElementById('fm3'); if (el) el.innerHTML = ''; FM3.spec = null; }
+function pasosFM3() { const S = FM3.spec; return S.pasos.filter(p => !p.cuando || p.cuando(FM3.v)); }
+function pasoFM3() { const L = pasosFM3(); return FM3.i >= L.length ? null : L[FM3.i]; }
+function errorFM3(p) { if (!p) return ''; const v = FM3.v[p.k]; if (p.opcional && (v == null || v === '')) return ''; if (!p.opcional && (v == null || v === '' || (p.tipo === 'num' || p.tipo === 'dinero') && !(Number(v) > 0) && !p.cero)) return p.falta || 'Falta este dato.'; if (p.val) { try { return p.val(v, FM3.v) || ''; } catch (e) { return ''; } } return ''; }
+function pintarFM3(anim) {
+  const S = FM3.spec, el = document.getElementById('fm3'); if (!S || !el) return; const L = pasosFM3(); const n = L.length; const p = pasoFM3(); const resumen = !p;
+  const barra = L.map((q, j) => `<i class="${j < FM3.i ? 'lleno' : j === FM3.i ? 'ahora' : ''}"></i>`).join('') + `<i class="${resumen ? 'ahora' : ''}"></i>`;
+  const sig = resumen ? null : (L[FM3.i + 1] || { n: 'Revisar' });
+  const err = resumen ? '' : errorFM3(p); const verErr = err && (FM3.intento || p._tocado);
+  const cuerpo = resumen ? resumenFM3() : `<h2 class="fm3-q">${fm3e(typeof p.q === 'function' ? p.q(FM3.v) : p.q)}</h2>${p.ayuda ? `<p class="fm3-ayuda">${fm3e(typeof p.ayuda === 'function' ? p.ayuda(FM3.v) : p.ayuda)}</p>` : ''}
+    <div class="fm3-prot fm3-${p.tipo}">${controlFM3(p)}</div>
+    <p class="fm3-error" role="alert" ${verErr ? '' : 'hidden'}>${fm3Ic('aviso')}<span>${fm3e(err)}</span></p>`;
+  const pie = resumen ? `<div class="fm3-pie"><button type="button" class="fm3-atras" onclick="atrasFM3()" aria-label="Atrás">${fm3Ic('atras')}</button><button type="button" class="fm3-sig fm3-guardar" onclick="guardarFM3()"><b>${fm3e(S.accion(FM3.v))}</b></button></div>`
+    : `<div class="fm3-pie">${FM3.i > 0 ? `<button type="button" class="fm3-atras" onclick="atrasFM3()" aria-label="Atrás">${fm3Ic('atras')}</button>` : ''}${p.opcional && (FM3.v[p.k] == null || FM3.v[p.k] === '') ? `<button type="button" class="fm3-sig fm3-omitir" onclick="sigFM3()"><small>Sin este dato</small><b>${fm3e(FM3.vuelta ? 'Volver al resumen' : sig.n)}</b></button>` : `<button type="button" class="fm3-sig ${err ? 'apagado' : ''}" onclick="sigFM3()"><small>${FM3.vuelta ? 'Listo' : 'Siguiente'}</small><b>${fm3e(FM3.vuelta ? 'Volver al resumen' : sig.n)}</b></button>`}</div>`;
+  el.className = 'fm3 ' + (anim ? 'fm3-' + anim : '') + (resumen ? ' fm3-esresumen' : '');
+  el.innerHTML = `<div class="fm3-cab"><button type="button" class="fm3-x" onclick="cerrarFM3()" aria-label="Cerrar">${fm3Ic('x')}</button><div class="fm3-ctx"><b>${fm3e(S.titulo)}</b><span>${fm3e(S.contexto ? S.contexto(FM3.v) : nomFinca3())}</span></div><span class="fm3-n">${resumen ? 'Revisar' : (FM3.i + 1) + ' de ' + n}</span></div>
+    <div class="fm3-barra">${barra}</div><div class="fm3-cuerpo">${cuerpo}</div>${pie}`;
+  if (!resumen && p.tipo === 'lote') setTimeout(() => el.querySelectorAll('.fm3-lote .mq3').forEach(m => { try { ponerMaqueta3(m, false, { lote: m.dataset.lote, w: 420, el: .9 }); } catch (e) {} }), 20);
+  if (!resumen && p.tipo === 'texto') setTimeout(() => { const t = el.querySelector('.fm3-texto input'); if (t && !matchMedia('(pointer:coarse)').matches) t.focus(); }, 60);
+  if (resumen && S.lote3D) setTimeout(() => el.querySelectorAll('.fm3-res .mq3').forEach(m => { try { ponerMaqueta3(m, false, { lote: m.dataset.lote, w: 420, el: .9 }); } catch (e) {} }), 20);
+}
+function vivoFM3() { const p = pasoFM3(); if (!p) return; const el = document.getElementById('fm3'); const err = errorFM3(p); const b = el.querySelector('.fm3-pie .fm3-sig'); if (b) b.classList.toggle('apagado', !!err);
+  const e = el.querySelector('.fm3-error'); if (e) { if (!err) e.hidden = true; else if (FM3.intento || p._tocado) { e.hidden = false; e.querySelector('span').textContent = err; } }
+  const v = el.querySelector('.fm3-vista'); if (v && p.vista) v.innerHTML = p.vista(FM3.v) || ''; }
+
+/* ---------- controles ---------- */
+function controlFM3(p) {
+  const v = FM3.v[p.k]; const opts = p.opts ? p.opts(FM3.v) : [];
+  if (p.tipo === 'persona') {
+    const lista = opts.map(o => `<button type="button" class="fm3-per ${o.v === v ? 'on' : ''}" onclick="elegirFM3('${p.k}','${fm3e(o.v)}')"><i>${fm3e(fm3Ini(o.t))}</i><span><b>${fm3e(o.t)}</b>${o.s ? `<small>${fm3e(o.s)}</small>` : ''}</span>${o.v === v ? `<em>${fm3Ic('ok')}</em>` : ''}</button>`).join('');
+    return `${opts.length > 8 ? `<label class="fm3-busca">${fm3Ic('buscar')}<input type="search" placeholder="Buscar por nombre" oninput="filtrarFM3(this.value)"></label>` : ''}<div class="fm3-pers">${lista}</div>`;
+  }
+  if (p.tipo === 'lote') return `<div class="fm3-lotes">${opts.map(o => `<button type="button" class="fm3-lote ${o.v === v ? 'on' : ''}" onclick="elegirFM3('${p.k}','${fm3e(o.v)}')">${o.mq ? `<div class="mq3" data-lote="${fm3e(o.v)}"></div>` : '<div class="fm3-lote-gen"></div>'}<span><b>${fm3e(o.c)}</b><small>${fm3e(o.s || '')}</small></span>${o.v === v ? `<em>${fm3Ic('ok')}</em>` : ''}</button>`).join('')}</div>`;
+  if (p.tipo === 'opcion') return `<div class="fm3-ops">${opts.map(o => `<button type="button" class="fm3-op ${String(o.v) === String(v) ? 'on' : ''}" onclick="elegirFM3('${p.k}','${fm3e(o.v)}')"><span><b>${fm3e(o.t)}</b>${o.s ? `<small>${fm3e(o.s)}</small>` : ''}</span><em></em></button>`).join('')}</div>`;
+  if (p.tipo === 'fecha') {
+    const d = [0, 1, 2].map(n => ({ iso: fm3Iso(n), t: ['Hoy', 'Ayer', 'Anteayer'][n] })); const otra = v && !d.some(x => x.iso === v);
+    return `<div class="fm3-dias">${d.map(x => { const D = new Date(x.iso + 'T12:00:00'); return `<button type="button" class="fm3-dia ${x.iso === v ? 'on' : ''}" onclick="elegirFM3('${p.k}','${x.iso}')"><small>${x.t}</small><b>${D.getDate()}</b><span>${DIAS3[D.getDay()]} · ${E169.MES[D.getMonth()]}</span></button>`; }).join('')}</div>
+      <label class="fm3-otra ${otra ? 'on' : ''}">${fm3Ic('cal')}<span>${otra ? fm3e(fm3Dia(v)) : 'Otra fecha'}</span><input type="date" data-fh159="1" data-f61="1" value="${fm3e(v || '')}" max="${p.futuro ? '' : fm3Iso(0)}" onchange="elegirFM3('${p.k}',this.value,1)"></label>`;
+  }
+  if (p.tipo === 'num' || p.tipo === 'dinero') {
+    const s = FM3.txt != null && FM3.txtK === p.k ? FM3.txt : (v == null || v === '' ? '' : String(v).replace('.', ','));
+    const ver = p.tipo === 'dinero' ? (s ? '$' + Number(s.replace(',', '.')).toLocaleString('es-CO', { maximumFractionDigits: 0 }) : '$0') : (s || '0');
+    const rap = p.rapido ? p.rapido(FM3.v) : [];
+    return `<div class="fm3-cifra ${s ? '' : 'vacia'}"><b>${fm3e(ver)}</b>${p.unidad ? `<span>${fm3e(p.unidad)}</span>` : ''}</div><div class="fm3-vista">${p.vista ? p.vista(FM3.v) || '' : ''}</div>
+      ${rap.length ? `<div class="fm3-rap">${rap.map(r => `<button type="button" onclick="rapidoFM3('${p.k}',${Number(r.v)})" class="${Number(r.v) === Number(v) ? 'on' : ''}">${fm3e(r.t || (p.tipo === 'dinero' ? fm3Pesos(r.v) : fm3Num(r.v)))}</button>`).join('')}</div>` : ''}
+      <div class="fm3-teclas">${['1', '2', '3', '4', '5', '6', '7', '8', '9', p.dec ? ',' : (p.tipo === 'dinero' ? '000' : ''), '0', '⌫'].map(k => k ? `<button type="button" onclick="teclaFM3('${k}')" ${k === '⌫' ? 'aria-label="Borrar"' : ''}>${k === '⌫' ? fm3Ic('borrar') : k}</button>` : '<span></span>').join('')}</div>`;
+  }
+  if (p.tipo === 'texto') { const sug = p.sug ? p.sug(FM3.v) : [];
+    return `<input class="fm3-campo" type="${p.tel ? 'tel' : 'text'}" ${p.tel ? 'inputmode="tel"' : p.cedula ? 'inputmode="numeric"' : ''} autocomplete="off" autocapitalize="${p.mayus ? 'words' : 'sentences'}" value="${fm3e(v || '')}" placeholder="${fm3e(p.ph || '')}" oninput="FM3.v['${p.k}']=this.value;vivoFM3()" onblur="FM3.v['${p.k}']=this.value.trim();pasoFM3()._tocado=1;vivoFM3()" onkeydown="if(event.key==='Enter'){event.preventDefault();sigFM3()}">
+      ${sug.length ? `<div class="fm3-sug">${sug.map(x => `<button type="button" onclick="sugFM3('${p.k}',this.textContent)">${fm3e(x)}</button>`).join('')}</div>` : ''}<div class="fm3-vista">${p.vista ? p.vista(FM3.v) || '' : ''}</div>`; }
+  if (p.tipo === 'sino') return `<div class="fm3-ops dos">${[[true, p.si || 'Sí'], [false, p.no || 'No']].map(([b, t]) => `<button type="button" class="fm3-op ${v === b ? 'on' : ''}" onclick="elegirFM3('${p.k}',${b})"><span><b>${fm3e(t)}</b></span><em></em></button>`).join('')}</div>`;
+  if (p.tipo === 'vista') return p.html ? p.html(FM3.v) : '';
+  return '';
+}
+function filtrarFM3(q) { const n = normalizar(q); document.querySelectorAll('#fm3 .fm3-per').forEach(b => { b.hidden = !!n && !normalizar(b.textContent).includes(n); }); }
+function elegirFM3(k, val, otra) { const p = pasoFM3(); if (!p) return; if (val === 'true') val = true; else if (val === 'false') val = false; FM3.v[k] = val; p._tocado = 1; toque3(6);
+  if (p.al) try { p.al(val, FM3.v); } catch (e) {}
+  pintarFM3(); if (!errorFM3(p) && !p.sinAvance) setTimeout(() => { if (pasoFM3() === p) sigFM3(); }, otra ? 120 : 200); }
+function sugFM3(k, t) { FM3.v[k] = t; const i = document.querySelector('#fm3 .fm3-campo'); if (i) i.value = t; pasoFM3()._tocado = 1; vivoFM3(); toque3(6); }
+function rapidoFM3(k, n) { FM3.v[k] = n; FM3.txt = null; pasoFM3()._tocado = 1; toque3(6); pintarFM3(); }
+function teclaFM3(k) { const p = pasoFM3(); if (!p) return; let s = FM3.txt != null && FM3.txtK === p.k ? FM3.txt : (FM3.v[p.k] == null || FM3.v[p.k] === '' ? '' : String(FM3.v[p.k]).replace('.', ','));
+  if (k === '⌫') s = s.slice(0, -1); else if (k === ',') { if (!s.includes(',')) s = (s || '0') + ','; } else if (k === '000') { if (s) s += '000'; } else { if (s === '0') s = ''; const [e, d] = s.split(','); if (d != null && d.length >= (p.dec || 1)) return; if ((e || '').length >= (p.max || 9) && d == null) return; s += k; }
+  FM3.txt = s; FM3.txtK = p.k; const n = s === '' || s === ',' ? '' : Number(s.replace(',', '.')); FM3.v[p.k] = n; toque3(4);
+  if (p.completo && String(Math.trunc(n)).length >= p.completo) p._tocado = 1;
+  const el = document.querySelector('#fm3 .fm3-cifra'); if (el) { el.classList.toggle('vacia', !s); el.querySelector('b').textContent = p.tipo === 'dinero' ? (s ? '$' + Number(s.replace(',', '.')).toLocaleString('es-CO', { maximumFractionDigits: 0 }) : '$0') : (s || '0'); }
+  document.querySelectorAll('#fm3 .fm3-rap button').forEach(b => b.classList.remove('on')); vivoFM3(); }
+function sigFM3() { const p = pasoFM3(); if (!p) return; const c = document.querySelector('#fm3 .fm3-campo'); if (c) FM3.v[p.k] = c.value.trim();
+  const err = errorFM3(p); if (err) { FM3.intento = true; p._tocado = 1; vivoFM3(); toque3(20); const e = document.querySelector('#fm3 .fm3-error'); if (e) { e.classList.remove('sacude'); void e.offsetWidth; e.classList.add('sacude'); } return; }
+  FM3.intento = false; FM3.txt = null; if (p.al) try { p.al(FM3.v[p.k], FM3.v); } catch (e) {}
+  const L = pasosFM3(); if (FM3.vuelta) { FM3.i = L.length; FM3.vuelta = false; } else { let j = FM3.i + 1; while (j < L.length && L[j].saltar && L[j].saltar(FM3.v)) j++; FM3.i = j; }
+  pintarFM3('adelante'); try { document.querySelector('#fm3 .fm3-cuerpo').scrollTop = 0; } catch (e) {} }
+function atrasFM3() { FM3.txt = null; FM3.intento = false; if (FM3.i <= 0) return cerrarFM3(); FM3.vuelta = false; FM3.i--; const L = pasosFM3(); while (FM3.i > 0 && L[FM3.i].saltar && L[FM3.i].saltar(FM3.v)) FM3.i--; pintarFM3('atras'); }
+function cambiarFM3(k) { const L = pasosFM3(); const j = L.findIndex(p => p.k === k); if (j < 0) return; FM3.i = j; FM3.vuelta = true; FM3.txt = null; pintarFM3('atras'); }
+
+/* ---------- revisar y guardar ---------- */
+function resumenFM3() { const S = FM3.spec, v = FM3.v; const R = S.resumen(v);
+  const filas = pasosFM3().filter(p => !p.noResumen).map(p => { const val = v[p.k]; const t = p.fmt ? p.fmt(val, v) : (val == null || val === '' ? '' : String(val)); return `<div class="fm3-fila"><span>${fm3e(p.n)}</span><b class="${t ? '' : 'nada'}">${fm3e(t || 'Sin este dato')}</b><button type="button" onclick="cambiarFM3('${p.k}')">Cambiar</button></div>`; }).join('');
+  return `<div class="fm3-res"><p class="fm3-pre">${fm3e(R.pre || 'Revise antes de guardar')}</p><div class="fm3-cifra grande ${/[a-zñáéíóú]{3}/i.test(String(R.grande)) && !/\d/.test(String(R.grande)) ? 'texto' : String(R.grande).length > 8 ? 'larga' : ''}"><b>${fm3e(R.grande)}</b>${R.unidad ? `<span>${fm3e(R.unidad)}</span>` : ''}</div>${R.frase ? `<p class="fm3-frase">${fm3e(R.frase)}</p>` : ''}
+    ${S.lote3D && v[S.lote3D] ? `<div class="mq3 fm3-mq" data-lote="${fm3e(v[S.lote3D])}"></div>` : ''}${R.extra || ''}<div class="fm3-filas vidrio3">${filas}</div>${R.nota ? `<p class="fm3-nota">${fm3e(R.nota)}</p>` : ''}<p class="fm3-error" role="alert" hidden>${fm3Ic('aviso')}<span></span></p></div>`; }
+function guardarFM3() { const S = FM3.spec; if (!S) return; const v = FM3.v; const errs = []; const _a = window.alert, _t = window.toast;
+  FM3.piloto = true; document.documentElement.classList.add('fm3-piloto');
+  window.alert = m => errs.push(String(m)); try { toast = function (m, t) { if (t === 'err') errs.push(String(m).replace(/<[^>]+>/g, '')); else return _t.apply(this, arguments); }; } catch (e) {}
+  let ok = false; try { ok = S.guardar(v) !== false; } catch (e) { errs.push('No se pudo guardar: ' + e.message); }
+  window.alert = _a; try { toast = _t; } catch (e) {} FM3.piloto = false;
+  if (errs.length || !ok) { try { if (!S.dejarAbierto) closeModal(); } catch (e) {} document.documentElement.classList.remove('fm3-piloto'); const e = document.querySelector('#fm3 .fm3-res .fm3-error'); if (e) { e.hidden = false; e.querySelector('span').textContent = errs[0] || 'No se pudo guardar.'; } toque3(30); return; }
+  try { const mo = document.querySelector('.modal-overlay.open'); if (mo && !S.dejarAbierto) closeModal(); } catch (e) {}
+  document.documentElement.classList.remove('fm3-piloto'); fm3Recordar(S.id, v, S.recordar || []); toque3([12, 40, 12]);
+  if (S.despues === 'cerrar') return cerrarFM3(); hechoFM3(); }
+function hechoFM3() { const S = FM3.spec, el = document.getElementById('fm3'); const R = S.hecho ? S.hecho(FM3.v) : { t: 'Guardado', s: '' };
+  el.className = 'fm3 fm3-hecho'; el.innerHTML = `<div class="fm3-fin"><div class="fm3-visto">${fm3Ic('ok')}</div><h2>${fm3e(R.t)}</h2>${R.s ? `<p>${fm3e(R.s)}</p>` : ''}</div>
+    <div class="fm3-pie"><button type="button" class="fm3-sig fm3-otro" onclick="otroFM3()"><b>${fm3e(S.otro || 'Registrar otro')}</b></button><button type="button" class="fm3-sig" onclick="cerrarFM3()"><b>Listo</b></button></div>`;
+  try { if (typeof pintar3 === 'function') pintar3(); } catch (e) {} }
+function otroFM3() { const S = FM3.spec; const guardo = {}; (S.repetir || []).forEach(k => guardo[k] = FM3.v[k]); abrirFM3(S, guardo); }
+function llenarFM3(mapa) { Object.entries(mapa).forEach(([id, val]) => { const e = document.getElementById(id); if (!e || val === undefined) return; if (e.type === 'checkbox') e.checked = !!val; else e.value = val == null ? '' : val; ['input', 'change'].forEach(t => { try { e.dispatchEvent(new Event(t, { bubbles: true })); } catch (x) {} }); }); }
+addEventListener('keydown', ev => { if (!document.documentElement.classList.contains('fm3-abierto') || !FM3.spec) return; const p = pasoFM3();
+  if (ev.key === 'Escape') { ev.preventDefault(); return atrasFM3(); }
+  if (p && (p.tipo === 'num' || p.tipo === 'dinero')) { if (/^[0-9]$/.test(ev.key)) { ev.preventDefault(); teclaFM3(ev.key); } else if (ev.key === 'Backspace') { ev.preventDefault(); teclaFM3('⌫'); } else if (ev.key === ',' || ev.key === '.') { ev.preventDefault(); if (p.dec) teclaFM3(','); } else if (ev.key === 'Enter') { ev.preventDefault(); sigFM3(); } }
+  else if (!p && ev.key === 'Enter' && ev.target.tagName !== 'BUTTON') { ev.preventDefault(); guardarFM3(); } });
+
+/* ---------- piezas comunes ---------- */
+const fm3Lotes = conGen => { let L = []; try { L = lotesActivos(); } catch (e) {} const vs = {}; try { (variedades || []).forEach(x => vs[x.id] = x.nombre); } catch (e) {}
+  const o = L.map(l => ({ v: l.id, c: corto152(l), mq: true, s: [vs[l.variedadId], n0(l.hectareas) ? fm3Num(n0(l.hectareas), 2).replace(/^0/, '0') + ' ha' : '', n0(l.plantas) ? fm3Num(l.plantas, 0) + ' plantas' : ''].filter(Boolean).join(' · ') }));
+  return conGen ? [{ v: '', c: 'Toda la finca', s: 'Sin lote: se reparte entre todos', mq: false }].concat(o) : o; };
+const fm3NomLote = id => { if (!id) return 'Toda la finca'; try { const l = lotes.find(x => x.id === id); return l ? corto152(l) + ' · ' + l.nombre : id; } catch (e) { return id; } };
+const fm3LoteDef = mem => { try { const L = lotesActivos(); if (mem && mem.lote && L.some(l => l.id === mem.lote)) return mem.lote; return L.length === 1 ? L[0].id : undefined; } catch (e) { return undefined; } };
+const pasoFecha3 = (q, n) => ({ k: 'fecha', n: n || 'Fecha', tipo: 'fecha', q: q || '¿Qué día?', def: () => fm3Iso(0), fmt: x => x === fm3Iso(0) ? 'Hoy · ' + fm3Dia(x) : fm3Dia(x) });
+const pasoLote3 = (q, conGen) => ({ k: 'lote', n: 'Lote', tipo: 'lote', q: q || '¿En qué lote?', opts: () => fm3Lotes(conGen), def: (v, m) => fm3LoteDef(m), fmt: fm3NomLote, opcional: !!conGen, cero: !!conGen });
+
+/* ---------- los formularios ---------- */
+const FORMAS3 = {};
+FORMAS3.anticipo = {
+  id: 'anticipo', titulo: 'Anticipo o descuento', recordar: ['medio'], repetir: ['tipo', 'fecha'],
+  pasos: [
+    { k: 'tid', n: 'Persona', tipo: 'persona', q: '¿A quién?', opts: () => trabajadores.filter(t => t.activo !== false).map(t => { let d = 0; try { d = deudaPrestamos(t.id); } catch (e) {} return { v: t.id, t: t.nombre, s: d > 0.5 ? 'Debe ' + fm3Pesos(d) + ' de préstamos' : (t.codigo || '') }; }), fmt: x => nombreTrabajador(x) },
+    { k: 'tipo', n: 'Tipo', tipo: 'opcion', q: '¿Qué le va a registrar?', def: () => 'Anticipo', fmt: x => x,
+      opts: () => [{ v: 'Anticipo', t: 'Anticipo', s: 'Plata que se le entrega hoy y se resta del próximo pago' }, { v: 'Préstamo', t: 'Préstamo', s: 'Se cobra en cuotas que la liquidación propone cada semana' }, { v: 'Cuota préstamo', t: 'Cuota de un préstamo', s: 'Abono de lo que ya debe' }, { v: 'Descuento', t: 'Descuento', s: 'Se resta del próximo pago' }, { v: 'Bonificación', t: 'Bonificación', s: 'Se suma al próximo pago' }] },
+    { k: 'valor', n: 'Valor', tipo: 'dinero', q: v => v.tipo === 'Bonificación' ? '¿De cuánto es la bonificación?' : '¿Por cuánto?', max: 9, falta: 'Escriba el valor.',
+      rapido: () => [20000, 50000, 100000, 200000].map(x => ({ v: x })),
+      val: (x, v) => { if (v.tipo === 'Cuota préstamo') { let d = 0; try { d = deudaPrestamos(v.tid); } catch (e) {} if (x > d + 0.5) return 'La cuota supera lo que debe: ' + fm3Pesos(d) + '.'; } return ''; },
+      vista: v => { if (v.tipo === 'Cuota préstamo') { let d = 0; try { d = deudaPrestamos(v.tid); } catch (e) {} return 'Debe ' + fm3Pesos(d); } return ''; }, fmt: x => fm3Pesos(x) },
+    { k: 'cuotas', n: 'Cuotas', tipo: 'num', q: '¿En cuántas semanas lo paga?', unidad: 'semanas', cuando: v => v.tipo === 'Préstamo', def: () => 2, max: 2, rapido: () => [1, 2, 3, 4, 6, 8].map(x => ({ v: x, t: x + (x === 1 ? ' semana' : ' sem') })),
+      vista: v => v.valor && v.cuotas ? 'Cuota semanal de ' + fm3Pesos(v.valor / v.cuotas) : '', fmt: x => x + (x == 1 ? ' semana' : ' semanas') },
+    { k: 'medio', n: 'Se entregó por', tipo: 'opcion', q: '¿De dónde salió la plata?', cuando: v => ['Anticipo', 'Préstamo'].includes(v.tipo), def: (v, m) => m.medio || 'Caja', opts: () => MEDIOS_PAGO.map(x => ({ v: x, t: x, s: x === 'Caja' ? 'Efectivo de la finca' : 'Transferencia o consignación' })), fmt: x => x },
+    pasoFecha3('¿Qué día?'),
+    { k: 'motivo', n: 'Concepto', tipo: 'texto', q: '¿Por qué?', ayuda: 'Queda en el comprobante y en la tirilla de la persona.', opcional: true, sug: v => ({ Anticipo: ['A cuenta de la semana', 'Para el mercado', 'Para el transporte'], Préstamo: ['Calamidad', 'Arreglo de la casa'], Descuento: ['Herramienta perdida', 'Comida'], Bonificación: ['Buena calidad de cereza', 'Meta de la semana'] }[v.tipo] || []), ph: 'Escriba o toque una idea' }
+  ],
+  resumen: v => ({ pre: v.tipo === 'Bonificación' ? 'Se suma al próximo pago' : v.tipo === 'Préstamo' ? 'Préstamo en ' + v.cuotas + ' cuotas' : 'Se resta del próximo pago', grande: fm3Pesos(v.valor), frase: v.tipo + ' para ' + nombreTrabajador(v.tid) + (v.tipo === 'Préstamo' ? ', cuota de ' + fm3Pesos(v.valor / (v.cuotas || 1)) + ' cada semana' : '') + '.' }),
+  accion: v => 'Guardar ' + v.tipo.toLowerCase() + ' de ' + fm3Pesos(v.valor),
+  guardar: v => { abrirMovimiento22(v.tid); llenarFM3({ 'mv-p': v.tid, 'mv-f': v.fecha, 'mv-t': v.tipo }); llenarFM3({ 'mv-v': v.valor, 'mv-c': v.cuotas || 1, 'mv-m': v.medio || 'Caja', 'mv-o': v.motivo || '' }); guardarMov22(); return !document.querySelector('.modal-overlay.open'); },
+  hecho: v => ({ t: v.tipo + ' guardado', s: fm3Pesos(v.valor) + ' · ' + nombreTrabajador(v.tid) + '. Ya aparece en su próxima liquidación.' }), otro: 'Registrar otro'
+};
+const fm3Cat = c => { try { return [...CATEG_EGRESO, ...CATEG_INGRESO, ['1520', 'Maquinaria y equipo'], ['1516', 'Construcciones'], ['1540', 'Vehículos'], ['1580', 'Siembra o renovación'], ['1504', 'Terrenos']].find(x => x[0] === c)[1]; } catch (e) { return c; } };
+const fm3Adivina = t => { const s = normalizar(t || ''); const R = [[/(fertiliz|abono|urea|dap|17-6|kcl|cal |agricola|fungicid|insectic|herbicid|glifos|bulto)/, '1405'], [/(jornal|guadan|plateo|limpia|desyerb)/, '7210'], [/(gasolin|acpm|combust|machete|guadana|herramient|repuesto|mantenim)/, '7315'], [/(secad|lena|energia del beneficio|despulp|tolva)/, '7320'], [/(predial|impuesto|industria y comercio)/, '5115'], [/(energia|luz|agua|internet|contador|celular)/, '5135'], [/(flete|transporte|acarreo|viaje)/, '5235'], [/(banco|4x1000|cuota de manejo|comision)/, '5305'], [/(salud|pension|arl|prestacion)/, '2610'], [/(casa|pintura|techo)/, '5145']];
+  const r = R.find(x => x[0].test(s)); return r ? r[1] : null; };
+FORMAS3.gasto = {
+  id: 'gasto', titulo: 'Compra o gasto', recordar: ['medio', 'cuenta'], repetir: ['tipo', 'fecha', 'medio'],
+  pasos: [
+    { k: 'tipo', n: 'Movimiento', tipo: 'opcion', q: '¿Qué va a registrar?', def: () => 'egreso', fmt: x => TIPOS_MOV[x], opts: () => [['egreso', 'Compra o gasto', 'Insumos, jornales, servicios, impuestos'], ['ingreso', 'Otro ingreso', 'Subsidios, arriendos, venta de pasilla'], ['inversion', 'Inversión o siembra', 'Maquinaria, construcción, renovación'], ['traslado', 'Traslado entre caja y banco', 'Plata que cambia de lugar'], ['prestamo', 'Préstamo recibido', 'Plata que entra y se debe'], ['abono', 'Abono a un préstamo', 'Con los intereses que tenga'], ['aporte', 'Aporte del propietario', 'Plata suya que entra a la finca'], ['retiro', 'Retiro del propietario', 'Plata de la finca para usted']].map(([v, t, s]) => ({ v, t, s })) },
+    { k: 'valor', n: 'Valor', tipo: 'dinero', q: '¿Cuánto fue?', falta: 'Escriba el valor.', rapido: () => [50000, 100000, 200000, 500000].map(x => ({ v: x })), fmt: x => fm3Pesos(x) },
+    { k: 'concepto', n: 'Concepto', tipo: 'texto', q: v => v.tipo === 'traslado' ? '¿Por qué se movió?' : '¿En qué se gastó?', ph: 'Ej. 4 bultos de 17-6-18-2', opcional: true,
+      sug: v => { try { return [...new Set(movimientos.filter(m => m.tipo === v.tipo && m.concepto).slice(-30).reverse().map(m => m.concepto))].slice(0, 5); } catch (e) { return []; } },
+      al: (t, v) => { if (v.tipo === 'egreso') { const c = fm3Adivina(t); if (c) v.cuenta = c; } }, vista: v => { const c = v.tipo === 'egreso' && fm3Adivina(v.concepto); return c ? 'Lo guardo en ' + fm3Cat(c).split(' (')[0].toLowerCase() : ''; } },
+    { k: 'cuenta', n: 'Categoría', tipo: 'opcion', q: '¿En qué categoría?', cuando: v => ['egreso', 'ingreso', 'inversion'].includes(v.tipo), def: (v, m) => m.cuenta || '1405', fmt: x => fm3Cat(x).split(' (')[0],
+      opts: v => (v.tipo === 'ingreso' ? CATEG_INGRESO : v.tipo === 'inversion' ? [['1520', 'Maquinaria y equipo'], ['1516', 'Construcciones (marquesina, beneficiadero, casa)'], ['1540', 'Vehículos'], ['1580', 'Siembra o renovación de café'], ['1504', 'Terrenos']] : CATEG_EGRESO).map(([c, t]) => { const m = t.match(/^(.*?)\s*\((.*)\)$/); return { v: c, t: m ? m[1] : t, s: m ? m[2] : '' }; }),
+      al: (x, v) => {} },
+    Object.assign(pasoLote3('¿A qué lote se le carga?', true), { cuando: v => ['egreso', 'inversion'].includes(v.tipo), ayuda: 'Así el costo por lote y por kilo sale solo.' }),
+    { k: 'medio', n: 'Pagado con', tipo: 'opcion', q: v => v.tipo === 'ingreso' ? '¿Dónde entró?' : '¿Con qué se pagó?', cuando: v => !['traslado'].includes(v.tipo), def: (v, m) => m.medio || 'Caja', fmt: x => x, opts: v => ['Caja', 'Banco'].concat(v.tipo === 'egreso' || v.tipo === 'inversion' ? ['Crédito'] : []).map(x => ({ v: x, t: x === 'Crédito' ? 'A crédito' : x, s: { Caja: 'Efectivo de la finca', Banco: 'Transferencia o tarjeta', Crédito: 'Se paga después al proveedor' }[x] })) },
+    Object.assign(pasoFecha3('¿Cuándo vence?', 'Vence'), { k: 'vence', futuro: true, def: () => { const d = new Date(); d.setDate(d.getDate() + 30); return d.toISOString().slice(0, 10); }, cuando: v => v.medio === 'Crédito' }),
+    { k: 'destino', n: 'Hacia', tipo: 'opcion', q: '¿Hacia dónde va?', cuando: v => v.tipo === 'traslado', def: () => 'Banco', opts: () => [{ v: 'Banco', t: 'De caja a banco' }, { v: 'Caja', t: 'De banco a caja' }], fmt: x => x === 'Banco' ? 'De caja a banco' : 'De banco a caja' },
+    { k: 'vida', n: 'Vida útil', tipo: 'num', q: '¿Cuántos años le va a servir?', unidad: 'años', cuando: v => v.tipo === 'inversion' && v.cuenta !== '1504', def: () => 10, max: 2, rapido: () => [3, 5, 10, 20].map(x => ({ v: x, t: x + ' años' })), fmt: x => x + ' años' },
+    pasoFecha3('¿Qué día?'),
+    { k: 'doc', n: 'Soporte', tipo: 'texto', q: '¿Tiene factura o recibo?', ayuda: 'El número queda como soporte del gasto.', opcional: true, ph: 'Número de la factura' }
+  ],
+  resumen: v => ({ pre: TIPOS_MOV[v.tipo], grande: fm3Pesos(v.valor), frase: [v.concepto, v.cuenta && ['egreso', 'ingreso', 'inversion'].includes(v.tipo) ? fm3Cat(v.cuenta).split(' (')[0] : '', ['egreso', 'inversion'].includes(v.tipo) ? fm3NomLote(v.lote) : ''].filter(Boolean).join(' · ') }),
+  accion: v => 'Guardar ' + fm3Pesos(v.valor),
+  guardar: v => { abrirMovimiento(); _mvDraft.tipo = v.tipo; _mvDraft.cuenta = v.cuenta || (v.tipo === 'ingreso' ? '4295' : v.tipo === 'inversion' ? '1520' : '1405'); pintarMovimiento();
+    llenarFM3({ 'mv-fecha': v.fecha, 'mv-con': v.concepto || '', 'mv-val': v.valor, 'mv-med': v.medio || 'Caja', 'mv-vence': v.medio === 'Crédito' ? v.vence : '', 'mv-doc': v.doc || '', 'mv-cta': v.cuenta, 'mv-lote': v.lote || '', 'mv-dest': v.destino, 'mv-vida': v.vida });
+    guardarMovimiento(); return !document.querySelector('.modal-overlay.open'); },
+  hecho: v => ({ t: 'Movimiento guardado', s: fm3Pesos(v.valor) + (v.concepto ? ' · ' + v.concepto : '') + '. Ya cuenta en la caja, los costos y los informes.' })
+};
+FORMAS3.flor = {
+  id: 'flor', titulo: 'Floración', recordar: ['lote'], lote3D: 'lote',
+  pasos: [pasoLote3('¿En qué lote floreció?'), pasoFecha3('¿Qué día abrió la mayoría de flores?'),
+    { k: 'int', n: 'Intensidad', tipo: 'opcion', q: '¿Qué tanta flor hay?', def: () => 'Alta', fmt: x => x, opts: () => [['Baja', 'Pocas ramas con flor'], ['Media', 'La mitad de las ramas'], ['Alta', 'Casi todas las ramas florecidas'], ['Muy alta', 'Todo el árbol blanco']].map(([v, s]) => ({ v, t: v, s })) },
+    { k: 'principal', n: 'Principal', tipo: 'sino', q: '¿Es la floración principal de la cosecha?', si: 'Sí, la principal', no: 'No, es una traviesa', def: () => true, fmt: x => x ? 'Sí' : 'No' },
+    { k: 'obs', n: 'Observación', tipo: 'texto', q: '¿Algo para recordar?', opcional: true, sug: () => ['Después de varios días de lluvia', 'Floración pareja', 'Floración dispareja'] }],
+  resumen: v => { let t = ''; try { t = fechaCorta(sumarDias(v.fecha, diasFlorCosecha() - cfgCampo().ventanaCosecha)) + ' a ' + fechaCorta(sumarDias(v.fecha, diasFlorCosecha() + cfgCampo().ventanaCosecha)); } catch (e) {} return { pre: 'La cosecha de esta flor', grande: t || fm3Dia(v.fecha), frase: 'Flor ' + String(v.int).toLowerCase() + ' en ' + fm3NomLote(v.lote) + '. El plan de recolección y el flujo de caja se ajustan solos.' }; },
+  accion: () => 'Guardar floración',
+  guardar: v => { abrirFloracion(); llenarFM3({ 'fl-l': v.lote, 'fl-f': v.fecha, 'fl-i': v.int, 'fl-p': v.principal !== false, 'fl-o': v.obs || '' }); guardarFloracion(); return !document.querySelector('.modal-overlay.open'); },
+  hecho: v => ({ t: 'Floración guardada', s: fm3NomLote(v.lote) + ' · ' + fm3Dia(v.fecha) + '.' })
+};
+const fm3Conteo = v => { try { return estimarConteo({ loteId: v.lote, fecha: v.fecha, arboles: n0(v.arb), ramas: n0(v.ramas), frutos: n0(v.frutos), perdidas: n0(v.perd) }); } catch (e) { return null; } };
+FORMAS3.frutos = {
+  id: 'frutos', titulo: 'Conteo de frutos', recordar: ['lote', 'arb', 'perd'], lote3D: 'lote',
+  pasos: [pasoLote3('¿Qué lote contó?'), pasoFecha3(),
+    { k: 'arb', n: 'Árboles', tipo: 'num', q: '¿Cuántos árboles contó?', unidad: 'árboles', def: (v, m) => m.arb || 30, max: 4, rapido: () => [10, 20, 30, 50].map(x => ({ v: x })), fmt: x => fm3Num(x, 0) + ' árboles' },
+    { k: 'ramas', n: 'Ramas', tipo: 'num', q: '¿Cuántas ramas con fruto tiene un árbol?', ayuda: 'El promedio de los árboles que contó.', unidad: 'ramas', dec: 1, max: 3, falta: 'Escriba el promedio de ramas.', val: x => x > 200 ? 'Son muchas ramas para un árbol: revise el número.' : '', fmt: x => fm3Num(x) + ' por árbol' },
+    { k: 'frutos', n: 'Frutos', tipo: 'num', q: '¿Cuántos frutos tiene una rama?', ayuda: 'Una rama del tercio medio del árbol.', unidad: 'frutos', dec: 1, max: 3, falta: 'Escriba el promedio de frutos.', val: x => x > 400 ? 'Son muchos frutos para una rama: revise el número.' : '',
+      vista: v => { const e = fm3Conteo(v); return e && e.kgCereza ? '≈ ' + fm3Num(Math.round(e.kgCereza), 0) + ' kg de cereza en el lote' : e && e.kgArb ? '≈ ' + fm3Num(e.kgArb, 2) + ' kg de cereza por árbol' : ''; }, fmt: x => fm3Num(x) + ' por rama' },
+    { k: 'perd', n: 'Pérdidas', tipo: 'num', q: '¿Cuánto espera perder?', ayuda: 'Por broca, caída o lo que no se alcance a recoger.', unidad: '%', def: (v, m) => m.perd != null ? m.perd : 10, cero: true, max: 2, rapido: () => [5, 10, 15, 20].map(x => ({ v: x, t: x + ' %' })), val: x => x > 90 ? 'No puede perder más del 90 %.' : '', fmt: x => x + ' %' },
+    { k: 'obs', n: 'Observación', tipo: 'texto', q: '¿Algo para recordar?', opcional: true, sug: () => ['Buena carga en la parte alta', 'Carga dispareja'] }],
+  resumen: v => { const e = fm3Conteo(v) || {}; if (!(e.kgCereza > 0)) return { pre: 'Carga por árbol en ' + fm3NomLote(v.lote), grande: fm3Num(e.kgArb || 0, 2), unidad: 'kg de cereza', frase: 'Para el total del lote falta saber cuántas plantas vivas tiene: un recorrido de censo lo completa.' };
+    return { pre: 'Cosecha estimada de ' + fm3NomLote(v.lote), grande: fm3Num(Math.round(e.kgCereza || 0), 0), unidad: 'kg de cereza', frase: fm3Num(e.kgArb || 0, 2) + ' kg por árbol en ' + fm3Num(e.arboles, 0) + ' plantas · ' + fm3Num(e.cargas || 0, 1) + ' cargas de pergamino.' }; },
+  accion: () => 'Guardar conteo',
+  guardar: v => { abrirConteo(); llenarFM3({ 'co-l': v.lote, 'co-f': v.fecha, 'co-a': v.arb, 'co-r': v.ramas, 'co-fr': v.frutos, 'co-p': v.perd, 'co-o': v.obs || '' }); guardarConteo(); return !document.querySelector('.modal-overlay.open'); },
+  hecho: v => { const e = fm3Conteo(v) || {}; return { t: 'Conteo guardado', s: e.kgCereza > 0 ? '≈ ' + fm3Num(Math.round(e.kgCereza), 0) + ' kg de cereza en ' + fm3NomLote(v.lote) + '.' : fm3Num(e.kgArb || 0, 2) + ' kg por árbol en ' + fm3NomLote(v.lote) + '.' }; }
+};
+FORMAS3.arvenses = {
+  id: 'arvenses', titulo: 'Arvenses', recordar: ['lote'], lote3D: 'lote',
+  pasos: [pasoLote3('¿Qué lote revisó?'), pasoFecha3(),
+    { k: 'agr', n: 'Agresivas', tipo: 'num', q: '¿Qué tanto cubren las malezas agresivas?', ayuda: 'Pasto, coquito, bejuco: las que compiten con el café.', unidad: '%', cero: true, max: 3, rapido: () => [0, 10, 25, 50].map(x => ({ v: x, t: x + ' %' })), val: x => x > 100 ? 'No puede pasar del 100 %.' : '', fmt: x => x + ' %' },
+    { k: 'nob', n: 'Nobles', tipo: 'num', q: '¿Y las nobles?', ayuda: 'Las de porte bajo que protegen el suelo.', unidad: '%', cero: true, max: 3, rapido: v => [10, 25, 50, 75].filter(x => x + n0(v.agr) <= 100).map(x => ({ v: x, t: x + ' %' })), val: (x, v) => x + n0(v.agr) > 100 ? 'Agresivas y nobles suman más de 100 %.' : '',
+      vista: v => { try { return decisionArvenses({ agresivas: n0(v.agr), nobles: n0(v.nob) }).t; } catch (e) { return ''; } }, fmt: x => x + ' %' },
+    { k: 'esp', n: 'Especies', tipo: 'texto', q: '¿Cuáles dominan?', opcional: true, sug: () => ['Pasto', 'Coquito', 'Bejuco', 'Helecho', 'Siempreviva'], ph: 'Ej. pasto y coquito' },
+    { k: 'zona', n: 'Zona', tipo: 'texto', q: '¿En qué parte del lote?', opcional: true, sug: () => ['Parte alta', 'Parte baja', 'Calles', 'Borde del lote'] }],
+  resumen: v => { let d = ''; try { d = decisionArvenses({ agresivas: n0(v.agr), nobles: n0(v.nob) }).t; } catch (e) {} return { pre: 'Lo que toca hacer', grande: n0(v.agr) + ' %', unidad: 'agresivas', frase: d }; },
+  accion: () => 'Guardar evaluación',
+  guardar: v => { abrirArvenses(); llenarFM3({ 'ar-l': v.lote, 'ar-f': v.fecha, 'ar-z': v.zona || '', 'ar-e': v.esp || '', 'ar-a': v.agr, 'ar-n': v.nob }); guardarArvenses(); return !document.querySelector('.modal-overlay.open'); },
+  hecho: v => ({ t: 'Evaluación guardada', s: fm3NomLote(v.lote) + ' · ' + n0(v.agr) + ' % agresivas.' })
+};
+const fm3ClimaAuto = f => { try { const d = (climaDiario || []).find(x => x.fecha === f); return d || null; } catch (e) { return null; } };
+FORMAS3.lluvia = {
+  id: 'lluvia', titulo: 'Lluvia y temperatura', repetir: [],
+  pasos: [pasoFecha3('¿De qué día es la lectura?'),
+    { k: 'mm', n: 'Lluvia', tipo: 'num', q: '¿Cuánto llovió?', ayuda: 'Lo que marca el pluviómetro. Cero si no llovió.', unidad: 'mm', dec: 1, cero: true, max: 3, rapido: () => [0, 5, 10, 20, 40].map(x => ({ v: x, t: x + ' mm' })), val: x => x > 400 ? 'Más de 400 mm en un día: revise la lectura.' : '',
+      vista: v => { const a = fm3ClimaAuto(v.fecha); return a && a.lluvia != null ? 'El clima automático marcó ' + fm3Num(a.lluvia) + ' mm ese día' : ''; }, fmt: x => fm3Num(x) + ' mm' },
+    { k: 'tmax', n: 'Máxima', tipo: 'num', q: '¿Temperatura máxima?', unidad: '°C', dec: 1, max: 2, opcional: true, fmt: x => x === '' || x == null ? '' : fm3Num(x) + ' °C', def: v => { const a = fm3ClimaAuto(fm3Iso(0)); return a && a.tmax != null ? Math.round(a.tmax) : undefined; } },
+    { k: 'tmin', n: 'Mínima', tipo: 'num', q: '¿Y la mínima?', unidad: '°C', dec: 1, max: 2, opcional: true, val: (x, v) => v.tmax !== '' && v.tmax != null && x > v.tmax ? 'La mínima no puede ser mayor que la máxima.' : '', fmt: x => x === '' || x == null ? '' : fm3Num(x) + ' °C', def: () => { const a = fm3ClimaAuto(fm3Iso(0)); return a && a.tmin != null ? Math.round(a.tmin) : undefined; } },
+    { k: 'hr', n: 'Humedad', tipo: 'num', q: '¿Humedad relativa?', unidad: '%', max: 3, opcional: true, val: x => x > 100 ? 'No pasa del 100 %.' : '', fmt: x => x === '' || x == null ? '' : x + ' %' }],
+  resumen: v => ({ pre: fm3Dia(v.fecha), grande: fm3Num(v.mm), unidad: 'mm de lluvia', frase: [v.tmax !== '' && v.tmax != null ? 'Máxima ' + fm3Num(v.tmax) + ' °C' : '', v.tmin !== '' && v.tmin != null ? 'mínima ' + fm3Num(v.tmin) + ' °C' : ''].filter(Boolean).join(', ') }),
+  accion: () => 'Guardar lectura',
+  guardar: v => { abrirRegistroClima(); const f = document.getElementById('cl-finca'); llenarFM3({ 'cl-fecha': v.fecha, 'cl-lluvia': v.mm, 'cl-tmax': v.tmax == null ? '' : v.tmax, 'cl-tmin': v.tmin == null ? '' : v.tmin, 'cl-hr': v.hr == null ? '' : v.hr }); guardarRegistroClima(); return !document.querySelector('.modal-overlay.open'); },
+  hecho: v => ({ t: 'Lectura guardada', s: fm3Num(v.mm) + ' mm · ' + fm3Dia(v.fecha) + '.' }), otro: 'Registrar otro día'
+};
+const fm3Disp = () => { try { return partidas.map(p => ({ p, d: disponiblePartida(p) })).filter(x => x.d > 0.5); } catch (e) { return []; } };
+const fm3Ref = () => { try { return Math.round(precioRefCarga().v); } catch (e) { return 0; } };
+const fm3Venta = v => { const kg = n0(v.kg), pc = n0(v.precio); const bruto = kg / 125 * pc; let ret = 0; try { ret = Math.round(bruto * n0(contaConfig.retencionVentaPct) / 100); } catch (e) {} return { bruto, ret, neto: bruto + n0(v.bon) - n0(v.des) - ret }; };
+FORMAS3.venta = {
+  id: 'venta', titulo: 'Venta de café', recordar: ['tercero', 'cuenta'],
+  pasos: [
+    { k: 'como', n: 'Recibo', tipo: 'opcion', q: '¿Tiene el recibo del comprador?', noResumen: true, def: () => undefined, opts: () => [{ v: 'leer', t: 'Sí, leerlo con la cámara', s: 'Foto o PDF de la liquidación: se llena solo y usted revisa' }, { v: 'mano', t: 'No, lo escribo', s: 'Cinco datos y listo' }], al: x => { if (x === 'leer') { cerrarFM3(); setTimeout(() => { try { ir('comercial'); leerRecibo165(); } catch (e) {} }, 60); } } },
+    { k: 'tercero', n: 'Comprador', tipo: 'opcion', q: '¿A quién le vendió?', def: (v, m) => m.tercero, fmt: (x, v) => x === 'nuevo' ? v.nuevo : String(x).startsWith('nom:') ? x.slice(4) : terceroNombre(x),
+      opts: () => { const T = terceros.filter(t => t.tipo !== 'Proveedor'); const ya = new Set(T.map(t => normalizar(t.nombre))); const V = [...new Set(ventas.filter(x => !x.terceroId && x.comprador).map(x => x.comprador))].filter(n => !ya.has(normalizar(n))); return T.map(t => ({ v: t.id, t: t.nombre, s: t.tipo || 'Comprador' })).concat(V.map(n => ({ v: 'nom:' + n, t: n, s: 'Le ha vendido antes' }))).concat([{ v: 'nuevo', t: 'Otro comprador', s: 'Escribir el nombre' }]); } },
+    { k: 'nuevo', n: 'Comprador', tipo: 'texto', noResumen: true, q: '¿Cómo se llama el comprador?', mayus: true, cuando: v => v.tercero === 'nuevo', ph: 'Cooperativa, trilladora…', falta: 'Escriba el nombre del comprador.' },
+    { k: 'kg', n: 'Kilos', tipo: 'num', q: '¿Cuántos kilos vendió?', unidad: 'kg', dec: 1, max: 5, falta: 'Escriba los kilos.', ayuda: () => { const d = fm3Disp(); return d.length ? 'Hay ' + fm3Num(Math.round(d.reduce((s, x) => s + x.d, 0)), 0) + ' kg en bodega, en ' + d.length + (d.length === 1 ? ' partida' : ' partidas') + '.' : ''; },
+      val: x => { const d = fm3Disp(); const t = d.reduce((s, y) => s + y.d, 0); return d.length && x > t + 0.05 ? 'En bodega solo hay ' + fm3Num(Math.round(t), 0) + ' kg.' : ''; }, rapido: () => { const d = fm3Disp(); const t = Math.floor(d.reduce((s, y) => s + y.d, 0)); return t > 0 ? [{ v: t, t: 'Todo · ' + fm3Num(t, 0) + ' kg' }, { v: 125, t: '1 carga' }, { v: 250, t: '2 cargas' }].filter(x => x.v <= t) : [{ v: 125, t: '1 carga' }, { v: 250, t: '2 cargas' }]; },
+      vista: v => n0(v.kg) ? fm3Num(n0(v.kg) / 125, 2) + ' cargas de 125 kg' : '', fmt: x => fm3Num(x) + ' kg' },
+    { k: 'precio', n: 'Precio por carga', tipo: 'dinero', q: '¿A cómo le pagaron la carga?', ayuda: () => { const r = fm3Ref(); return r ? 'El precio de referencia de hoy es ' + fm3Pesos(r) + ' la carga.' : ''; }, def: () => fm3Ref() || undefined, falta: 'Escriba el precio de la carga.',
+      val: x => { const r = fm3Ref(); return r && (x < r * .4 || x > r * 1.8) ? 'Está muy lejos del precio de referencia: revise.' : ''; }, rapido: () => { const r = fm3Ref(); return r ? [{ v: r, t: 'Referencia' }, { v: Math.round(r * 1.03 / 1000) * 1000, t: '+3 %' }, { v: Math.round(r * 1.05 / 1000) * 1000, t: '+5 %' }] : []; },
+      vista: v => n0(v.kg) && n0(v.precio) ? 'Valor bruto ' + fm3Pesos(fm3Venta(v).bruto) : '', fmt: x => fm3Pesos(x) },
+    { k: 'des', n: 'Descuentos', tipo: 'dinero', q: '¿Le descontaron algo?', ayuda: 'Por humedad, pasilla, broca o flete.', opcional: true, cero: true, fmt: x => x ? fm3Pesos(x) : '' },
+    { k: 'bon', n: 'Bonificaciones', tipo: 'dinero', q: '¿Le reconocieron algo más?', ayuda: 'Prima por calidad, por certificación o por factor.', opcional: true, cero: true, fmt: x => x ? fm3Pesos(x) : '' },
+    { k: 'pago', n: 'Forma de pago', tipo: 'opcion', q: '¿Cómo le pagaron?', def: () => 'Contado', fmt: x => x, opts: () => [{ v: 'Contado', t: 'De contado', s: 'La plata ya entró' }, { v: 'Crédito', t: 'A crédito', s: 'Queda por cobrar' }] },
+    { k: 'cuenta', n: 'Recibido en', tipo: 'opcion', q: '¿Dónde entró la plata?', cuando: v => v.pago === 'Contado', def: (v, m) => m.cuenta || 'Caja', fmt: x => x, opts: () => [{ v: 'Caja', t: 'Caja', s: 'Efectivo' }, { v: 'Banco', t: 'Banco', s: 'Transferencia o consignación' }] },
+    Object.assign(pasoFecha3('¿Cuándo le pagan?', 'Vence'), { k: 'vence', futuro: true, cuando: v => v.pago === 'Crédito', def: () => { const d = new Date(); d.setDate(d.getDate() + 15); return d.toISOString().slice(0, 10); } }),
+    pasoFecha3('¿Qué día vendió?'),
+    { k: 'doc', n: 'Liquidación', tipo: 'texto', q: '¿Número de la liquidación?', opcional: true, ph: 'El número del recibo del comprador' }
+  ],
+  resumen: v => { const x = fm3Venta(v); return { pre: v.pago === 'Crédito' ? 'Por cobrar' : 'Neto recibido', grande: fm3Pesos(x.neto), frase: fm3Num(v.kg) + ' kg a ' + fm3Pesos(v.precio) + ' la carga' + (x.ret ? ' · retención ' + fm3Pesos(x.ret) : '') + '.', nota: fm3Disp().length ? 'Los kilos salen de las partidas más antiguas de la bodega, así queda la trazabilidad del lote a la taza.' : '' }; },
+  accion: v => 'Guardar venta de ' + fm3Pesos(fm3Venta(v).neto),
+  guardar: v => { abrirVenta(); let falta = n0(v.kg); const pk = [...document.querySelectorAll('.vt-pk')];
+    pk.forEach(e => { const mx = n0(e.max); const k = Math.min(mx, falta); if (k > 0) { e.value = redondear(k, 1); falta -= k; } });
+    llenarFM3({ 'vt-fecha': v.fecha, 'vt-ter': v.tercero && v.tercero !== 'nuevo' && !String(v.tercero).startsWith('nom:') ? v.tercero : '', 'vt-comp': v.tercero === 'nuevo' ? v.nuevo : String(v.tercero || '').startsWith('nom:') ? v.tercero.slice(4) : '', 'vt-doc': v.doc || '', 'vt-kg': pk.length ? undefined : v.kg, 'vt-pc': v.precio, 'vt-bon': v.bon || 0, 'vt-des': v.des || 0, 'vt-fp': v.pago, 'vt-cta': v.cuenta || 'Caja', 'vt-vence': v.pago === 'Crédito' ? v.vence : '' });
+    try { totVenta(); } catch (e) {} const b = [...document.querySelectorAll('.modal-overlay.open .modal-actions .btn.primary')].pop(); const n = ventas.length; if (b) b.click(); else guardarVenta(); return ventas.length > n; },
+  hecho: v => ({ t: 'Venta guardada', s: fm3Pesos(fm3Venta(v).neto) + ' · ' + fm3Num(v.kg) + ' kg. La bodega, la caja y la trazabilidad ya la tienen.' })
+};
+const fm3Tarifa = () => { try { const t = trabajadores.map(x => n0(x.tarifaPorKg)).filter(Boolean).sort((a, b) => a - b); return t.length ? t[Math.floor(t.length / 2)] : undefined; } catch (e) { return undefined; } };
+FORMAS3.persona = {
+  id: 'persona', titulo: 'Persona nueva', despues: 'hecho', repetir: [],
+  pasos: [
+    { k: 'nombre', n: 'Nombre', tipo: 'texto', q: '¿Cómo se llama?', ph: 'Nombre y apellido', mayus: true, falta: 'Escriba el nombre.', val: x => { const n = normalizar(x); return trabajadores.some(t => normalizar(t.nombre) === n) ? 'Ya hay alguien con ese nombre.' : ''; } },
+    { k: 'doc', n: 'Cédula', tipo: 'texto', q: '¿Número de cédula?', ayuda: 'Con ella se arma su código en la planilla y en la tirilla.', cedula: true, opcional: true, ph: 'Solo números', val: x => x && !/^\d{5,11}$/.test(String(x).replace(/\D/g, '') ) ? 'Revise el número: son de 5 a 11 dígitos.' : '', fmt: x => x },
+    { k: 'tel', n: 'Celular', tipo: 'texto', q: '¿Número de celular?', ayuda: 'Para enviarle la tirilla de pago por WhatsApp.', tel: true, opcional: true, ph: '300 000 0000', val: x => x && String(x).replace(/\D/g, '').length !== 10 ? 'Un celular tiene 10 dígitos.' : '', fmt: x => x },
+    { k: 'tarifa', n: 'Tarifa', tipo: 'dinero', q: '¿Cuánto le paga por kilo?', unidad: 'por kg', def: () => fm3Tarifa(), rapido: () => { const t = fm3Tarifa(); return t ? [{ v: t, t: 'La de todos · ' + fm3Pesos(t) }] : [600, 700, 800].map(x => ({ v: x })); }, val: x => x > 5000 ? 'Revise la tarifa: es por kilo de cereza.' : '', fmt: x => fm3Pesos(x) + ' por kg' }
+  ],
+  resumen: v => ({ pre: 'Recolector nuevo', grande: v.nombre, frase: 'Gana ' + fm3Pesos(v.tarifa) + ' por kilo. Queda en la báscula, en Pagar y en la planilla.' }),
+  accion: v => 'Agregar a ' + String(v.nombre).split(' ')[0],
+  guardar: v => { const n = trabajadores.length; llenarFM3({ 'nt-nombre': v.nombre, 'nt-documento': v.doc ? String(v.doc).replace(/\D/g, '') : '', 'nt-telefono': v.tel || '', 'nt-tarifa': v.tarifa }); crearTrabajador(); return trabajadores.length > n; },
+  hecho: v => ({ t: String(v.nombre).split(' ')[0] + ' ya está en la finca', s: 'Aparece en la báscula y en Pagar.' }), otro: 'Agregar otra persona'
+};
+
+/* ---------- conectar: lo que abría el formulario de antes ahora abre el nuevo ---------- */
+(function () {
+  const en = () => { try { return O3 && O3.montado; } catch (e) { return false; } };
+  const envolver = (nombre, forma, prueba) => { try { const f = window[nombre]; if (typeof f !== 'function' || f._fm3) return; const g = function () { if (!FM3.piloto && en() && (!prueba || prueba.apply(this, arguments))) return abrirFM3(FORMAS3[forma], forma === 'anticipo' && arguments[0] ? { tid: arguments[0] } : null); return f.apply(this, arguments); }; g._fm3 = 1; window[nombre] = g; (0, eval)(nombre + ' = window.' + nombre); } catch (e) {} };
+  envolver('abrirMovimiento22', 'anticipo'); envolver('abrirMovimiento', 'gasto', id => !id); envolver('abrirFloracion', 'flor'); envolver('abrirConteo', 'frutos'); envolver('abrirArvenses', 'arvenses');
+  envolver('abrirRegistroClima', 'lluvia'); envolver('abrirVenta', 'venta', id => !id);
+  try { const h = hacer57; hacer57 = function (k) { if (en() && k === 'persona') { try { const u = usos57(); u[k] = (u[k] || 0) + 1; localStorage.setItem('so-acc57', JSON.stringify(u)); } catch (e) {} return abrirFM3(FORMAS3.persona); } return h.apply(this, arguments); }; window.hacer57 = hacer57; } catch (e) {}
+})();
+
+/* ---------- v169 · Las pantallas de detalle con su objeto ----------
+   Cada pantalla de detalle abre con su cifra protagonista; ahora el objeto 3D de lo que cuenta va delante del número
+   (la maqueta de la finca en las de campo, el montón de cereza en las de cosecha, las monedas en las de plata),
+   como en las portadas. La maqueta sale de la misma foto aérea de El Tesoro. */
+function objetos3() { try { maqueta3({ luz: 'noche' }).then(v => { if (v && v.url) document.documentElement.style.setProperty('--o3-mq', `url("${v.url}")`); }); } catch (e) {} }
+(function () { const go = () => setTimeout(objetos3, 1800); if (document.readyState === 'complete') go(); else addEventListener('load', go); })();
+/* Ajustes: la paleta de la app se escoge aquí, con las seis muestras reales */
+(function () { try { const _h = htmlAp95; htmlAp95 = function (corto) { const h = _h.apply(this, arguments); if (typeof PALETAS3 === 'undefined') return h;
+  const act = (typeof PAL3 !== 'undefined' && PAL3.actual) || 'tostado';
+  const fila = `<div class="ap95-f pal3-f"><div><b>Paleta</b><small>60 % fondo, 30 % superficies, 10 % acento. Se guarda en este dispositivo.</small></div><div class="pal3">${Object.entries(PALETAS3).map(([k, P]) => `<button type="button" class="${k === act ? 'on' : ''}" onclick="aplicarPaleta3('${k}');document.querySelectorAll('.pal3 button').forEach(b=>b.classList.toggle('on',b.dataset.k==='${k}'))" data-k="${k}" aria-label="Paleta ${e169(P.nombre)}"><i data-pal3="1" style="--f:${P.fondo};--s:${P.sup};--t:${P.tinta};--a:${P.acento}"><em></em><em></em><em></em></i><b>${e169(P.nombre)}</b><small>${e169(P.desc)}</small></button>`).join('')}</div></div>`;
+  return h.replace('<div class="ap95-f">', fila + '<div class="ap95-f">'); }; window.htmlAp95 = htmlAp95; } catch (e) {} })();
+
+/* ---------- v169 · Paletas 60·30·10 ----------
+   Cada paleta dice qué ocupa el 60 % (fondo), el 30 % (superficies y vidrio), la tinta y el 10 % (el acento).
+   La app entera se traduce a la paleta elegida en un solo punto: cada color de las hojas de estilo, de los estilos
+   escritos en la página y de los dibujos SVG pasa por la misma regla (los neutros siguen la escala de la paleta por su
+   claridad; los rojos y naranjas pasan al acento; los verdes y azules de pantallas viejas pasan a neutros). */
+const PALETAS3 = {
+  tostado: { nombre: 'Tostado', modo: 'noche', fondo: '#110E0B', sup: '#2A211B', tinta: '#F6EFE4', acento: '#E4583B', desc: 'La actual: penumbra de tostión y Cereza' },
+  laguna: { nombre: 'Laguna', modo: 'noche', fondo: '#0F2A2E', sup: '#1C4A50', tinta: '#F8F1E5', acento: '#DE794C', desc: 'Verde azulado profundo, blanco roto y naranja óxido' },
+  campana: { nombre: 'Campaña', modo: 'noche', fondo: '#262A18', sup: '#4A3422', tinta: '#E8D3B0', acento: '#C98A3E', desc: 'Verde militar, cuero y beige' },
+  grafito: { nombre: 'Grafito', modo: 'noche', fondo: '#141416', sup: '#26262A', tinta: '#FFFFFF', acento: '#A56A43', desc: 'Negro, blanco y café' },
+  cafetal: { nombre: 'Cafetal', modo: 'noche', fondo: '#12261F', sup: '#1E3932', tinta: '#F2F0EB', acento: '#CBA258', desc: 'Verde de cafetal, crema y oro viejo' },
+  niebla: { nombre: 'Niebla', modo: 'dia', fondo: '#F4F0E8', sup: '#E6DFD2', tinta: '#163E43', acento: '#D2693A', desc: 'Clara: papel de niebla, tinta verde azulada y óxido' }
+};
+const hex3 = h => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
+function hslDe3(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0; const l = (mx + mn) / 2;
+  if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; }
+const mez3 = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * Math.max(0, Math.min(1, t))));
+function colorPaleta3(rgb, P) {
+  const F = hex3(P.fondo), S = hex3(P.sup), T = hex3(P.tinta), A = hex3(P.acento); const [h, s, l] = hslDe3(...rgb);
+  const esAcento = s > .35 && (h <= 32 || h >= 335) && l > .2 && l < .9;
+  const claro = P.modo === 'dia';
+  if (esAcento) { if (l > .72) return mez3(A, claro ? F : T, (l - .72) / .28 * .7); if (l < .32) return mez3(A, F, (.32 - l) / .32 * .6); return A; }
+  const L = l; const M = mez3(S, T, .45);
+  if (L <= .07) return mez3(F, F, 0); if (L <= .22) return mez3(F, S, (L - .07) / .15); if (L <= .6) return mez3(S, M, (L - .22) / .38); return mez3(M, T, (L - .6) / .4);
+}
+const reColor3 = /(?<!url\(\s*["']?)#[0-9a-fA-F]{6}\b|(?<!url\(\s*["']?)#[0-9a-fA-F]{3}\b|rgba?\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*(?:,\s*[\d.]+\s*)?\)/g;
+function traducir3(txt, P) { return String(txt).replace(reColor3, m => { let c, a = null; if (m[0] === '#') c = hex3(m); else { const n = m.match(/[\d.]+/g).map(Number); c = n.slice(0, 3); a = n.length > 3 ? n[3] : null; }
+  const o = colorPaleta3(c, P); return a == null ? '#' + o.map(v => v.toString(16).padStart(2, '0')).join('') : `rgba(${o.join(',')},${a})`; }); }
+const PAL3 = { actual: 'tostado', hechas: new WeakSet() };
+function paletaReglas3(P) { for (const sh of [...document.styleSheets]) { let rs; try { rs = sh.cssRules; } catch (e) { continue; } const paso = lista => { for (const r of [...lista]) { if (r.cssRules && !r.style) { paso(r.cssRules); continue; } if (r.cssRules) paso(r.cssRules); if (!r.style) continue;
+      if (!r.__o3orig) { const o = {}; for (let i = 0; i < r.style.length; i++) { const k = r.style[i]; const v = r.style.getPropertyValue(k); if (reColor3.test(v)) o[k] = [v, r.style.getPropertyPriority(k)]; reColor3.lastIndex = 0; } r.__o3orig = o; }
+      for (const [k, [v, pr]] of Object.entries(r.__o3orig)) r.style.setProperty(k, P === null ? v : traducir3(v, P), pr); } }; paso(rs); } }
+function paletaDOM3(raiz, P) { (raiz || document).querySelectorAll('[style],[fill],[stroke],stop').forEach(el => { if (el.dataset && el.dataset.pal3) return; ['style', 'fill', 'stroke', 'stop-color'].forEach(at => { if (!el.hasAttribute(at)) return; const k = '__o3' + at; if (el[k] == null) el[k] = el.getAttribute(at); const v = el[k]; if (!reColor3.test(v)) { reColor3.lastIndex = 0; return; } reColor3.lastIndex = 0; el.setAttribute(at, P === null ? v : traducir3(v, P)); }); }); }
+let obs3 = null;
+function aplicarPaleta3(id) { const P = PALETAS3[id]; if (!P) return; PAL3.actual = id; const nada = id === 'tostado' ? null : P; paletaReglas3(nada); paletaDOM3(document, nada);
+  document.documentElement.dataset.paleta = id; document.documentElement.classList.toggle('o3-claro', P.modo === 'dia'); try { localStorage.setItem('so-paleta', id); } catch (e) {}
+  try { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = P.fondo; } catch (e) {}
+  if (obs3) obs3.disconnect(); if (nada) { let t = 0; obs3 = new MutationObserver(ms => { clearTimeout(t); t = setTimeout(() => { paletaDOM3(document, nada); }, 30); }); obs3.observe(document.body, { subtree: true, childList: true }); } }
+(function () { try { const id = localStorage.getItem('so-paleta'); if (id && id !== 'tostado' && PALETAS3[id]) { const go = () => setTimeout(() => aplicarPaleta3(id), 0); if (document.readyState === 'complete') go(); else addEventListener('load', go); } } catch (e) {} })();
 
 try { if (typeof NOV162 !== 'undefined') { const i = NOV162.findIndex(n => n.v === '169'); if (i > 0) NOV162.unshift(NOV162.splice(i, 1)[0]); } } catch (e) {}
 </script>

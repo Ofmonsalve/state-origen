@@ -119,10 +119,10 @@ O3 = os.path.join(B, 'parts', 'v169', 'o3')
 if os.path.isdir(O3):
     O_ = 'html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6)'
     OD_ = 'html.o3[data-dia="1"]:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6)'
-    c3 = open(os.path.join(O3, 'app3.css'), encoding='utf-8').read() + '\n' + open(os.path.join(O3, 'inmersivo3.css'), encoding='utf-8').read() + '\n' + open(os.path.join(O3, 'reglas3.css'), encoding='utf-8').read()
+    c3 = open(os.path.join(O3, 'app3.css'), encoding='utf-8').read() + '\n' + open(os.path.join(O3, 'inmersivo3.css'), encoding='utf-8').read() + '\n' + open(os.path.join(O3, 'forma3.css'), encoding='utf-8').read() + '\n' + open(os.path.join(O3, 'pantallas3.css'), encoding='utf-8').read() + '\n' + open(os.path.join(O3, 'reglas3.css'), encoding='utf-8').read()
     c3 = re.sub(r'(^|[\s,(}])OD(?=[\s{.:#\[])', lambda m: m.group(1) + OD_, c3, flags=re.M)
     c3 = re.sub(r'(^|[\s,(}])O(?=[\s{.:#\[,])', lambda m: m.group(1) + O_, c3, flags=re.M)
-    j3 = '\n'.join(open(os.path.join(O3, n), encoding='utf-8').read() for n in ['app3.js', 'maqueta3.js', 'hoy3.js', 'cosecha3.js', 'finca3.js', 'negocio3.js', 'registrar3.js', 'bascula3.js', 'pdf3.js'] if os.path.exists(os.path.join(O3, n)))
+    j3 = '\n'.join(open(os.path.join(O3, n), encoding='utf-8').read() for n in ['app3.js', 'maqueta3.js', 'hoy3.js', 'cosecha3.js', 'finca3.js', 'negocio3.js', 'registrar3.js', 'bascula3.js', 'pdf3.js', 'forma3.js', 'pantallas3.js', 'paleta3.js'] if os.path.exists(os.path.join(O3, n)))
     # regla de espacios: todo relleno, margen y separación de la app en la escala de 8 (líneas de 1 a 3 px quedan igual)
     def r8(n):
         v = float(n); sg = -1 if v < 0 else 1; a = abs(v)

@@ -1,0 +1,27 @@
+/* ---------- v169 · objeto 3D delante de la cifra en cada pantalla de detalle ---------- */
+O.o3-pag section.or2 { position:relative; isolation:isolate; overflow:visible !important; }
+O.o3-pag section.or2 .or2-cifra { position:relative; z-index:1; max-width:100%; }
+O.o3-pag section.or2:is(.or2-cos,.or2-pro,.or2-tab,.or2-per,.or2-taza,.or2-lab,.or2-plan,.or2-seg,.or2-sue,.or2-eudr,.or2-ven,.or2-fin,.or2-bod) .or2-cifra { flex-direction:column !important; align-items:flex-start !important; gap:8px !important; }
+O.o3-pag section.or2:is(.or2-cos,.or2-pro,.or2-tab,.or2-per,.or2-taza,.or2-lab,.or2-plan,.or2-seg,.or2-sue,.or2-eudr,.or2-ven,.or2-fin,.or2-bod) .or2-cifra span { max-width:52% !important; }
+O.o3-pag section.or2::before { content:'' !important; display:block !important; position:absolute; z-index:2; pointer-events:none; right:-24px; top:16px; width:50%; height:176px; background:var(--o3-obj, none) right center / contain no-repeat; filter:drop-shadow(0 24px 32px rgba(0,0,0,.55)); }
+O.o3-pag section.or2::after { content:'' !important; display:block !important; position:absolute; z-index:0; pointer-events:none; right:-24px; top:0; width:72%; height:232px; background:radial-gradient(50% 50% at 60% 50%, rgba(255,170,120,.14), transparent 70%); }
+O.o3-pag section.or2 > *:not(.or2-cifra):not(.or2-linea) { position:relative; z-index:3; }
+O.o3-pag section.or2:not(.or2-cos):not(.or2-pro):not(.or2-tab):not(.or2-per):not(.or2-taza):not(.or2-lab):not(.or2-plan):not(.or2-seg):not(.or2-sue):not(.or2-eudr):not(.or2-ven):not(.or2-fin):not(.or2-bod)::before, O.o3-pag section.or2:not(.or2-cos):not(.or2-pro):not(.or2-tab):not(.or2-per):not(.or2-taza):not(.or2-lab):not(.or2-plan):not(.or2-seg):not(.or2-sue):not(.or2-eudr):not(.or2-ven):not(.or2-fin):not(.or2-bod)::after { display:none !important; }
+O.o3-pag section.or2-cos, O.o3-pag section.or2-pro, O.o3-pag section.or2-tab { --o3-obj:url("neblina3d/o3/monton.webp"); }
+O.o3-pag section.or2-per, O.o3-pag section.or2-taza { --o3-obj:url("neblina3d/o3/rama.webp"); }
+O.o3-pag section.or2-lab, O.o3-pag section.or2-plan, O.o3-pag section.or2-seg, O.o3-pag section.or2-sue, O.o3-pag section.or2-eudr { --o3-obj:var(--o3-mq, none); }
+O.o3-pag section.or2-lab::before, O.o3-pag section.or2-plan::before, O.o3-pag section.or2-seg::before, O.o3-pag section.or2-sue::before, O.o3-pag section.or2-eudr::before { width:64%; right:-40px; top:0; height:216px; }
+O.o3-pag section.or2-ven::before, O.o3-pag section.or2-fin::before, O.o3-pag section.or2-bod::before { width:40%; right:8px; top:24px; height:152px;
+  background:url("neblina3d/o3/moneda-cereza.webp") center 100% / 100% auto no-repeat, url("neblina3d/o3/moneda-cereza.webp") center 86% / 100% auto no-repeat, url("neblina3d/o3/moneda-cereza.webp") center 72% / 100% auto no-repeat, url("neblina3d/o3/moneda-cereza.webp") center 58% / 100% auto no-repeat, url("neblina3d/o3/moneda-cereza.webp") center 44% / 100% auto no-repeat; }
+@media (min-width:900px) { O.o3-pag section.or2::before { width:36%; height:240px; } }
+/* un solo acento por pantalla: las acciones pequeñas de las pantallas viejas pasan a vidrio, con el texto en el color de la acción */
+O.o3-pag .view.active .btn.primary.small:not(.pl167-sv) { background:linear-gradient(160deg, rgba(255,246,236,.12), rgba(255,246,236,.04)) !important; border:1px solid rgba(255,246,236,.16) !important; color:#FF8A63 !important; box-shadow:none !important; }
+/* Ajustes: muestras de paleta */
+O .pal3-f { flex-direction:column; align-items:stretch !important; gap:16px; }
+O .pal3 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+O .pal3 button { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:16px; border-radius:24px; border:1px solid rgba(255,246,236,.14); background:linear-gradient(160deg, rgba(255,246,236,.11), rgba(255,246,236,.035)); color:#F6EFE4; text-align:left; cursor:pointer; }
+O .pal3 button.on { border-color:#E4583B; box-shadow:0 0 0 1px #E4583B inset; }
+O .pal3 button i { display:flex; width:100%; height:48px; border-radius:8px; overflow:hidden; }
+O .pal3 button i em:nth-child(1) { flex:6; background:var(--f); } O .pal3 button i em:nth-child(2) { flex:3; background:var(--s); } O .pal3 button i em:nth-child(3) { flex:1; background:var(--a); }
+O .pal3 button b { font:600 16px/24px var(--f-t); }
+O .pal3 button small { font:400 13px/16px var(--f-t); color:#A69C8C; }
