@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pasaporte del café</title>
 <meta name="description" content="El recorrido completo de este café, de la planta a su bolsa.">
-<meta name="theme-color" content="#F4EEE2">
+<meta name="theme-color" content="#110E0B">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root { --bg:#F4EEE2; --paper:#FBF7EF; --ink:#16120D; --soft:#5E5446; --faint:#8C8170; --line:#E3D8C3; --gold:#A87A34; --leaf:#2F5D3A; --cherry:#9E2F24;
   --serif:'Fraunces', Georgia, serif; --sans:'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; --mono:'Geist Mono', ui-monospace, Menlo, monospace; }
@@ -52,6 +52,28 @@ footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--line); co
 .err { padding:80px 0; text-align:center; color:var(--soft); }
 .err h1 { font-size:34px; }
 @media (min-width:640px) { .facts { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+
+/* v169 · Inmersivo 3D: luz de estudio, la cereza en 3D arriba, Funnel Display, un acento (Cereza) */
+:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#110E0B;--paper:rgba(39,32,27,.74);--ink:#F6EFE4;--soft:rgba(246,239,228,.72);--faint:rgba(246,239,228,.5);--line:rgba(246,239,228,.12);--gold:#E4583B;--leaf:#F6EFE4;--cherry:#E4583B;--serif:"Funnel Display",Geist,system-ui,sans-serif}
+:root[data-theme="light"]{--bg:#F5F0E8;--paper:rgba(255,252,246,.82);--ink:#17130F;--soft:rgba(23,19,15,.72);--faint:rgba(23,19,15,.52);--line:rgba(23,19,15,.12);--gold:#CD482C;--leaf:#17130F;--cherry:#CD482C}
+body{background:radial-gradient(120% 50% at 56% 0%,rgba(92,62,42,.55),transparent 62%),var(--bg);min-height:100vh}
+:root[data-theme="light"] body{background:radial-gradient(120% 50% at 56% 0%,#fffaf2,transparent 62%),var(--bg)}
+main{padding:0 24px 64px}
+.hero{position:relative;padding:48px 0 32px;border-bottom:1px solid var(--line)}
+.hero:before{content:"";display:block;height:min(56vw,320px);margin:0 -24px 8px;background:url(neblina3d/o3/monton.webp) center/contain no-repeat}
+.ey{font:500 11px var(--mono);letter-spacing:.2em;gap:16px}
+h1{font:800 clamp(40px,11vw,64px)/.95 var(--serif);letter-spacing:-.045em;margin:16px 0 8px}
+.score{gap:16px;margin:32px 0 8px}.score b{font:700 64px/.9 var(--serif);letter-spacing:-.05em}.score span{padding-bottom:8px}
+.notes{font:500 18px/1.45 var(--sans);font-style:normal;margin:16px 0 0}
+.attrs{gap:8px;margin-top:16px}.attrs span{padding:8px 16px;background:transparent}
+.facts{gap:0;border-radius:24px;margin:32px 0 8px;background:transparent}.facts div{padding:16px;background:var(--paper);box-shadow:inset 0 0 0 .5px var(--line)}
+h2{font:700 24px/1.15 var(--serif);letter-spacing:-.03em;margin:48px 0 8px}.lead{margin:0 0 24px}
+.tl li{padding:0 0 24px 48px}.tl li>i{width:24px;height:24px;border-color:var(--gold)}
+.kv{gap:8px 16px}
+.seal{gap:16px;padding:16px;border-radius:24px}.seal i{width:40px;height:40px;background:rgba(228,88,59,.14);color:var(--gold)}
+.msg{font:500 18px/1.45 var(--sans);font-style:normal;padding:8px 0 8px 16px;margin:32px 0 0}
+a{color:var(--gold)}
+footer{margin-top:48px;padding-top:16px;gap:16px}
 </style>
 </head>
 <body>

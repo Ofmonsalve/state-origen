@@ -40,8 +40,9 @@ export function escena(o) {
   const pinta = () => { R.render(E, cam); };
   const rotulos = () => (o.lotes || []).map(l => { let sx = 0, sy = 0; l.poly.forEach(p => { sx += p[0]; sy += p[1]; }); const v = V([sx / l.poly.length, sy / l.poly.length]);
     const p = new THREE.Vector3(v.x, alto + .05, -v.y).project(cam); return { id: l.id, x: (p.x + 1) / 2, y: (1 - p.y) / 2 }; });
-  return { R, E, cam, vista, apunta, pinta, rotulos, lienzo: R.domElement, fin: () => { try { R.dispose(); tex.dispose(); R.forceContextLoss(); } catch (e) {} } };
+  const techo = () => { let mn = 1; P.forEach(v => { const q = new THREE.Vector3(v.x, alto, -v.y).project(cam); mn = Math.min(mn, (1 - q.y) / 2); }); return mn; };
+  return { R, E, cam, vista, apunta, pinta, rotulos, techo, lienzo: R.domElement, fin: () => { try { R.dispose(); tex.dispose(); R.forceContextLoss(); } catch (e) {} } };
 }
 
 /* una imagen fija para poner en la portada: se pinta una vez y se suelta la GPU */
-export async function imagen(o) { const s = escena(o); if (!s) return null; s.pinta(); const url = s.lienzo.toDataURL(o.tipo || 'image/webp', .86); const rot = s.rotulos(); s.fin(); return { url, rot }; }
+export async function imagen(o) { const s = escena(o); if (!s) return null; s.pinta(); const url = s.lienzo.toDataURL(o.tipo || 'image/webp', .86); const rot = s.rotulos(); const techo = s.techo(); s.fin(); return { url, rot, techo }; }

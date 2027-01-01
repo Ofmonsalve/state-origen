@@ -122,7 +122,7 @@ if os.path.isdir(O3):
     c3 = open(os.path.join(O3, 'app3.css'), encoding='utf-8').read() + '\n' + open(os.path.join(O3, 'inmersivo3.css'), encoding='utf-8').read() + '\n' + open(os.path.join(O3, 'reglas3.css'), encoding='utf-8').read()
     c3 = re.sub(r'(^|[\s,(}])OD(?=[\s{.:#\[])', lambda m: m.group(1) + OD_, c3, flags=re.M)
     c3 = re.sub(r'(^|[\s,(}])O(?=[\s{.:#\[,])', lambda m: m.group(1) + O_, c3, flags=re.M)
-    j3 = '\n'.join(open(os.path.join(O3, n), encoding='utf-8').read() for n in ['app3.js', 'maqueta3.js', 'hoy3.js', 'cosecha3.js', 'finca3.js', 'negocio3.js', 'registrar3.js', 'bascula3.js'] if os.path.exists(os.path.join(O3, n)))
+    j3 = '\n'.join(open(os.path.join(O3, n), encoding='utf-8').read() for n in ['app3.js', 'maqueta3.js', 'hoy3.js', 'cosecha3.js', 'finca3.js', 'negocio3.js', 'registrar3.js', 'bascula3.js', 'pdf3.js'] if os.path.exists(os.path.join(O3, n)))
     # regla de espacios: todo relleno, margen y separación de la app en la escala de 8 (líneas de 1 a 3 px quedan igual)
     def r8(n):
         v = float(n); sg = -1 if v < 0 else 1; a = abs(v)
@@ -133,6 +133,8 @@ if os.path.isdir(O3):
         return re.sub(r'(?<![\w-])(padding(?:-top|-right|-bottom|-left|-inline|-block)?|margin(?:-top|-right|-bottom|-left|-inline|-block)?|gap|row-gap|column-gap)\s*:\s*([^;{}"]+)', decl, txt)
     n0 = len(s)
     s = re.sub(r'(<style[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + espacios8(m.group(2)) + m.group(3), s, flags=re.S)
+    # también los estilos escritos dentro de las plantillas de cada pantalla
+    s = re.sub(r'style=(\\?["\'])(.*?)\1', lambda m: 'style=' + m.group(1) + espacios8(m.group(2)) + m.group(1), s)
     css = espacios8(css + '\n' + c3)
     js = js + '\n' + j3
 s = s.rstrip() + '\n<style id="css-v169">\n' + css + '\n</style>\n<script id="js-v169">\n' + fuentes + js + "\ntry { if (typeof NOV162 !== 'undefined') { const i = NOV162.findIndex(n => n.v === '169'); if (i > 0) NOV162.unshift(NOV162.splice(i, 1)[0]); } } catch (e) {}\n</script>\n"

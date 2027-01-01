@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0D1A13">
+<meta name="theme-color" content="#110E0B">
 <title>Su liquidación del día</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Su liquidación del día">
@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://ofmonsalve.github.io/state-origen/recibo-portada.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700;800&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{--fondo:#0D1A13;--fondo2:#0A140F;--vidrio:rgba(20,38,28,.78);--tinta:#F7F0E3;--suave:rgba(246,239,226,.72);--tenue:rgba(246,239,226,.50);--oro:#E3B967;--o1:#FBE7B4;--o2:#E3B967;--o3:#A8772C;--fil:rgba(241,213,154,.42);--fil2:rgba(241,213,154,.16);--lin:rgba(246,239,226,.09);--bien:#9ED0A8;--mal:#EE8A74;--btn:linear-gradient(180deg,#F1D59A,#C9973F);--btnT:#1A140B;--sombra:0 30px 80px rgba(0,0,0,.45);color-scheme:dark}
 html[data-t=dia]{--fondo:#F6F0E4;--fondo2:#EFE6D3;--vidrio:rgba(255,253,247,.86);--tinta:#1B2A20;--suave:rgba(27,42,32,.72);--tenue:rgba(27,42,32,.52);--oro:#8A5E18;--o1:#D9B062;--o2:#A8772C;--o3:#6E4A12;--fil:rgba(138,94,24,.45);--fil2:rgba(138,94,24,.18);--lin:rgba(27,42,32,.10);--bien:#2F7D4A;--mal:#B23A2E;--btn:linear-gradient(180deg,#2E5A40,#1B3A28);--btnT:#F6EFE2;--sombra:0 26px 70px rgba(70,50,20,.18);color-scheme:light}
@@ -68,6 +68,40 @@ blockquote{margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--oro);ba
 html[data-t=dia] .quien h1,html[data-t=dia] .quien .ojo{text-shadow:0 0 22px rgba(250,245,234,.95),0 0 6px rgba(250,245,234,.9)}
 .barra button.b:not(.si){font-size:14px}
 @media (prefers-reduced-motion:reduce){.niebla,.val,.sello{animation:none}}
+
+/* v169 · Inmersivo 3D: luz de estudio, el montón de cereza en 3D como protagonista, un acento (Cereza), Funnel Display y espacios de 8 */
+:root{--fondo:#110E0B;--fondo2:#0B0907;--vidrio:rgba(39,32,27,.74);--tinta:#F6EFE4;--suave:rgba(246,239,228,.72);--tenue:rgba(246,239,228,.5);--oro:#E4583B;--o1:#F6EFE4;--o2:#F6EFE4;--o3:#F6EFE4;--fil:rgba(246,239,228,.14);--fil2:rgba(246,239,228,.06);--lin:rgba(246,239,228,.1);--bien:#F6EFE4;--mal:#E4583B;--btn:#E4583B;--btnT:#F6EFE4;--sombra:0 32px 80px rgba(0,0,0,.5);--disp:"Funnel Display",Geist,system-ui,sans-serif}
+html[data-t=dia]{--fondo:#F5F0E8;--fondo2:#ECE4D7;--vidrio:rgba(255,252,246,.82);--tinta:#17130F;--suave:rgba(23,19,15,.72);--tenue:rgba(23,19,15,.52);--oro:#CD482C;--o1:#17130F;--o2:#17130F;--o3:#17130F;--fil:rgba(23,19,15,.14);--fil2:rgba(23,19,15,.05);--lin:rgba(23,19,15,.1);--bien:#17130F;--mal:#CD482C;--btn:#CD482C;--btnT:#FFF8F0;--sombra:0 24px 64px rgba(70,50,30,.16)}
+body{background:radial-gradient(120% 60% at 56% 0%,rgba(92,62,42,.55),transparent 62%),linear-gradient(180deg,var(--fondo),var(--fondo2))}
+html[data-t=dia] body{background:radial-gradient(120% 60% at 56% 0%,#fffaf2,transparent 62%),linear-gradient(180deg,var(--fondo),var(--fondo2))}
+.niebla,.adorno,.esq,.tarjeta:before{display:none!important}.hero canvas{visibility:hidden}
+.hero{height:min(120vw,600px);background:url(neblina3d/o3/monton.webp) center 88%/min(104%,560px) auto no-repeat}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:32%;background:linear-gradient(rgba(17,14,11,0),var(--fondo));pointer-events:none}
+html[data-t=dia] .hero:after{background:linear-gradient(rgba(245,240,232,0),var(--fondo))}
+.marca{top:calc(16px + env(safe-area-inset-top));left:24px;right:24px;gap:8px}.marca b{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.24em;color:var(--oro)}
+.tema{border-color:var(--fil);background:var(--fil2)}
+.quien{top:calc(88px + env(safe-area-inset-top));bottom:auto;padding:0 24px}
+.ojo{font:500 11px/1.3 "Geist Mono",monospace;letter-spacing:.2em;color:var(--tenue)}
+h1{font:800 clamp(48px,15vw,80px)/.92 var(--disp);letter-spacing:-.045em;margin:8px 0 0;text-shadow:none}
+html[data-t=dia] .quien h1,html[data-t=dia] .quien .ojo{text-shadow:none}
+main{padding-bottom:112px}
+.tarjeta{margin:-48px 16px 0;padding:32px 24px 24px;border-radius:32px;border-color:var(--fil);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.val{font:700 clamp(64px,20vw,96px)/1 var(--disp);letter-spacing:-.05em;margin:16px 0 8px;background:none;color:var(--tinta);-webkit-text-fill-color:currentColor;animation:none}
+.eq{font:400 16px/1.4 Geist;gap:8px}.eq i{font:600 20px/1 var(--disp);font-style:normal;color:var(--oro)}
+.lect{margin:24px 0 0}.lect div{padding:16px 8px}.lect span{font:500 10px/1.3 "Geist Mono",monospace;letter-spacing:.12em}.lect b{font:700 24px/1.15 var(--disp);font-style:normal;letter-spacing:-.03em;margin-top:8px}
+.bl{margin-top:32px}.bl h2{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.2em;color:var(--tenue);gap:16px;margin:0 0 8px}.bl h2 em{font:500 11px "Geist Mono",monospace;font-style:normal;letter-spacing:.08em}
+.fila{padding:16px 0}.libro .fila{padding:8px 0}.libro .fila i{border-bottom:1px dotted var(--tenue);opacity:.6}
+.libro .neto{margin-top:8px;padding-top:16px;border-top:1px solid var(--tinta)}.libro .neto b{font:700 32px/1 var(--disp);letter-spacing:-.04em;background:none;color:var(--oro);-webkit-text-fill-color:currentColor}
+.resp{margin-top:32px;padding:24px 16px 16px;border-radius:32px;background:var(--fil2);border-color:var(--fil)}
+.resp h3{font:700 24px/1.15 var(--disp);letter-spacing:-.03em;margin:0 0 8px}.resp p{margin:0 0 16px}
+.btns{gap:8px}button.b{font:600 16px/1 Geist;border-radius:16px;min-height:56px;padding:0 16px;gap:8px}button.si{box-shadow:0 16px 32px rgba(228,88,59,.28)}
+.chips{gap:8px;margin:0 0 16px}.chips button{padding:8px 16px}.chips button.on{background:var(--oro);border-color:var(--oro);color:#F6EFE4}
+textarea{border-radius:16px;padding:16px;margin:0 0 16px}
+.hecho{gap:16px}.sello{border-color:var(--tinta);color:var(--tinta);box-shadow:inset 0 0 0 5px var(--tinta);font:500 9px/1.2 "Geist Mono",monospace}
+blockquote{margin:16px 0 0;padding:16px;border-left:2px solid var(--oro);border-radius:0 16px 16px 0;font:500 17px/1.4 Geist;font-style:normal}
+.pie{margin-top:24px}.pie b{font:700 20px var(--disp);font-style:normal;letter-spacing:-.02em;color:var(--tinta);margin-top:8px}
+.barra{padding:16px 16px calc(16px + env(safe-area-inset-bottom));gap:8px}.barra button.b{min-height:56px}
+.vista{margin:-16px 0 16px;padding:16px;border-radius:16px}
 </style>
 </head>
 
@@ -127,17 +161,21 @@ html[data-t=dia] .quien h1,html[data-t=dia] .quien .ojo{text-shadow:0 0 22px rgb
     g.restore(); }
   function pintarCielo() { const cv = $('#cielo'); if (!cv) return; const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
     const g = cv.getContext('2d'), k = cv.width / 1080, H = cv.height / k; g.setTransform(k, 0, 0, k, 0, 0); escena(g, H, H - 980); }
-  if (Q.has('og')) { document.body.innerHTML = '<canvas id="og" width="1200" height="630" style="display:block"></canvas>'; document.fonts.ready.then(() => { const cv = $('#og'), g = cv.getContext('2d'), k = 1200 / 1080; g.setTransform(k, 0, 0, k, 0, 0); escena(g, 630 / k, -250); g.setTransform(1, 0, 0, 1, 0, 0);
-      const dk = raiz.dataset.t !== 'dia'; g.textAlign = 'center'; g.shadowColor = dk ? 'rgba(0,0,0,.6)' : 'rgba(255,250,240,.8)'; g.shadowBlur = 24; g.fillStyle = dk ? '#F7F0E3' : '#1B2A20'; g.font = 'italic 400 92px "Instrument Serif"'; g.fillText('Su liquidación del día', 600, 300);
-      g.font = '600 22px Geist'; if ('letterSpacing' in g) g.letterSpacing = '9px'; g.fillStyle = dk ? '#F1D59A' : '#8A5E18'; g.fillText('STATE ORIGEN', 600, 360); document.title = 'og-listo'; }); return; }
+  if (Q.has('og')) { document.body.innerHTML = '<canvas id="og" width="1200" height="630" style="display:block"></canvas>'; const mt = new Image(); mt.src = 'neblina3d/o3/monton.webp';
+    Promise.all([document.fonts.load('800 118px "Funnel Display"').catch(() => 0), document.fonts.load('600 20px "Funnel Display"').catch(() => 0), new Promise(ok => { mt.onload = ok; mt.onerror = ok; })]).then(() => { const cv = $('#og'), g = cv.getContext('2d'); const W = 1200, H = 630;
+      g.fillStyle = '#110E0B'; g.fillRect(0, 0, W, H); const l = g.createRadialGradient(W * .56, -40, 10, W * .5, 40, 900); l.addColorStop(0, 'rgba(92,62,42,.75)'); l.addColorStop(.45, 'rgba(44,32,24,.4)'); l.addColorStop(1, 'rgba(17,14,11,0)'); g.fillStyle = l; g.fillRect(0, 0, W, H);
+      g.textAlign = 'center'; g.fillStyle = '#F6EFE4'; g.font = '800 118px "Funnel Display"'; if ('letterSpacing' in g) g.letterSpacing = '-5px'; g.fillText('Su liquidación', W / 2, 176);
+      if (mt.naturalWidth) { const w = 700, h = w * mt.naturalHeight / mt.naturalWidth; g.drawImage(mt, (W - w) / 2, 212, w, h); }
+      const f = g.createLinearGradient(0, H * .8, 0, H); f.addColorStop(0, 'rgba(17,14,11,0)'); f.addColorStop(1, 'rgba(17,14,11,.96)'); g.fillStyle = f; g.fillRect(0, H * .8, W, H * .2);
+      if ('letterSpacing' in g) g.letterSpacing = '7px'; g.font = '600 20px "Funnel Display"'; g.fillStyle = '#E4583B'; g.fillText('STATE ORIGEN', W / 2, 64); document.title = 'og-listo'; }); return; }
   const cfg = window.SO_FIREBASE || {}, nube = !!cfg.apiKey && !Q.has('local'); let db = null;
   const carga = src => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
   async function base() { if (!nube) return null; if (db) return db; const SDK = 'https://www.gstatic.com/firebasejs/10.14.1/'; await carga(SDK + 'firebase-app-compat.js'); await carga(SDK + 'firebase-firestore-compat.js'); firebase.initializeApp(cfg); db = firebase.firestore(); return db; }
   async function leer() { const b = await base(); if (!b) { const L = JSON.parse(localStorage.getItem('so-recibos115') || '{}'); return L[t] || null; } const s = await b.collection('recibos').doc(t).get(); return s.exists ? s.data() : null; }
   async function responder(estado, texto) { const b = await base(); if (!b) { const L = JSON.parse(localStorage.getItem('so-recibos115') || '{}'); Object.assign(L[t], { estado, respuesta: texto || null, respondidoEn: new Date().toISOString() }); localStorage.setItem('so-recibos115', JSON.stringify(L)); return; }
     await b.collection('recibos').doc(t).update({ estado, respuesta: texto || null, respondidoEn: firebase.firestore.FieldValue.serverTimestamp() }); }
-  const grano = '<svg width="22" height="28" viewBox="-12 -16 24 32" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D693"/><stop offset="1" stop-color="#A87A2F"/></linearGradient></defs><g transform="rotate(28)"><ellipse rx="10" ry="14" fill="url(#gg)"/><path d="M1 -12 C-5 -4 5 4 -1 12" stroke="rgba(0,0,0,.35)" stroke-width="2.2" fill="none"/></g></svg>';
-  const solLuna = () => raiz.dataset.t === 'dia' ? '<svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const grano = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--oro)"><circle cx="12" cy="14" r="6.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 7.5c0-2.5 1.5-4 4-4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>';
+  const solLuna = () => raiz.dataset.t === 'dia' ? '<svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   function svgPesadas(R) { const hm = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; }; const P = R.pesadas.filter(p => hm(p.h) != null); if (P.length < 2) return '';
     const t0 = Math.min(hm(R.ini) ?? 1e9, ...P.map(p => hm(p.h))), t1 = Math.max(hm(R.fin) ?? 0, ...P.map(p => hm(p.h))), X = m => 14 + (m - t0) / ((t1 - t0) || 1) * 312, mk = Math.max(...P.map(p => p.kg), 1); let s = '', prev = -99;
     for (let h = Math.ceil(t0 / 60) * 60; h <= t1; h += 60) s += `<line x1="${X(h)}" y1="100" x2="${X(h)}" y2="104" stroke="var(--tenue)"/><text x="${X(h)}" y="118" font-size="10" fill="var(--tenue)" text-anchor="middle">${String(h / 60).padStart(2, '0')}</text>`;

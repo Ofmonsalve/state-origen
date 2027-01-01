@@ -7,7 +7,7 @@ function datosMaqueta3(S, loteId) { const f = finca145(); const F = foto145(f); 
   const cv = document.createElement('canvas'); cv.width = S; cv.height = S; const c = cv.getContext('2d'); const a = T.aP(F.a[0], F.a[1]), b = T.aP(F.b[0], F.b[1]); c.fillStyle = '#2d3a26'; c.fillRect(0, 0, S, S); c.drawImage(F.im, a[0], a[1], b[0] - a[0], b[1] - a[1]);
   let lindero = T.fp.map(p => T.aP(p[0], p[1])); let lotes = (T.polys || []).map(([l, o]) => ({ id: l.id, poly: o.poly.map(p => T.aP(p[0], p[1])) }));
   if (loteId) { const x = lotes.find(l => l.id === loteId); if (!x) return null; lindero = x.poly; lotes = []; }
-  const clave = ['mq3', loteId || '', f.id, (f.forma && f.forma.actualizada) || '', F.im.src.length, lindero.length, lotes.map(l => l.id + l.poly.length).join(',')].join('|');
+  const clave = ['mq4', loteId || '', f.id, (f.forma && f.forma.actualizada) || '', F.im.src.length, lindero.length, lotes.map(l => l.id + l.poly.length).join(',')].join('|');
   return { foto: cv, lindero, lotes, lado: S, clave }; }
 /* devuelve { url, rot } con la imagen de la maqueta y dónde cae cada lote; null si todavía no hay foto o lindero */
 function maqueta3(o) { o = o || {}; const luz = o.luz || 'noche'; const D = (() => { try { return datosMaqueta3(1024, o.lote); } catch (e) { return null; } })(); if (!D) return Promise.resolve(null);
@@ -23,10 +23,20 @@ function maqueta3(o) { o = o || {}; const luz = o.luz || 'noche'; const D = (() 
 function ponerMaqueta3(el, rot, opc) { if (!el) return; const f = finca145(); const ls = (() => { try { return lotes145(f); } catch (e) { return []; } })();
   maqueta3(opc).then(v => { if (!v || !el.isConnected) { if (!v) esperaFoto3(); return; }
     let im = el.querySelector('img'); if (!im) { im = new Image(); im.alt = ''; im.decoding = 'async'; el.prepend(im); } if (im.src !== v.url) im.src = v.url; el.classList.add('listo');
-    if (rot === false) return; el.querySelectorAll('.mq3-tag').forEach(x => x.remove());
-    const A = String(hoy169()).slice(0, 4); v.rot.forEach((r, i) => { const l = ls.find(x => x.id === r.id); if (!l) return; const kg = (registros || []).filter(x => x.loteId === l.id && String(x.fecha || '').startsWith(A)).reduce((s, x) => s + n169(x.kg), 0);
-      const t = document.createElement('button'); t.type = 'button'; t.className = 'mq3-tag vidrio3' + (r.x > .55 ? ' der' : ''); t.style.left = (r.x * 100).toFixed(1) + '%'; t.style.top = (r.y * 100).toFixed(1) + '%'; t.style.setProperty('--i', i);
-      t.innerHTML = `<b>${e169(corto152(l))}</b><span>${e169([variedad152(l), num169(kg) + ' kg'].filter(Boolean).join(' · '))}</span>`; t.onclick = ev => { ev.stopPropagation(); loteFinca3(l.id); }; el.appendChild(t); }); }); }
+    if (rot === false) return; el.querySelectorAll('.mq3-tag, .mq3-guias').forEach(x => x.remove());
+    /* rótulos en una franja por encima del terreno: el primero a la izquierda, el último a la derecha; cada uno con su línea hasta el centro del lote */
+    const A = String(hoy169()).slice(0, 4); const W = el.clientWidth, H = el.clientHeight; const vis = el.getBoundingClientRect(); const vw = Math.min(innerWidth, document.documentElement.clientWidth);
+    const x0 = Math.max(0, -vis.left) + 16, x1 = Math.min(W, vw - vis.left) - 16; const techo = (v.techo != null ? v.techo : .3) * H;
+    const R = v.rot.map(r => ({ r, l: ls.find(x => x.id === r.id) })).filter(x => x.l).sort((a, b) => a.r.x - b.r.x);
+    const filas = Math.ceil(R.length / 2); const alto = 56, sep = 8; const y0 = Math.max(8, techo - 24 - filas * (alto + sep));
+    const svgNS = 'http://www.w3.org/2000/svg'; const g = document.createElementNS(svgNS, 'svg'); g.setAttribute('class', 'mq3-guias'); g.setAttribute('viewBox', `0 0 ${W} ${H}`); g.setAttribute('aria-hidden', 'true'); el.appendChild(g);
+    R.forEach(({ r, l }, i) => { const izq = i % 2 === 0 && !(i === R.length - 1 && R.length > 1 && i % 2 === 0 && r.x > .5); const fila = Math.floor(i / 2); const y = y0 + fila * (alto + sep);
+      const kg = (registros || []).filter(x => x.loteId === l.id && String(x.fecha || '').startsWith(A)).reduce((s, x) => s + n169(x.kg), 0);
+      const t = document.createElement('button'); t.type = 'button'; t.className = 'mq3-tag vidrio3'; t.style.top = y + 'px'; if (izq) t.style.left = x0 + 'px'; else t.style.right = (W - x1) + 'px'; t.style.setProperty('--i', i);
+      t.innerHTML = `<b>${e169(corto152(l))}</b><span>${e169([variedad152(l), num169(kg) + ' kg'].filter(Boolean).join(' · '))}</span>`; t.onclick = ev => { ev.stopPropagation(); loteFinca3(l.id); }; el.appendChild(t);
+      requestAnimationFrame(() => { const tb = t.getBoundingClientRect(), eb = el.getBoundingClientRect(); const ax = (izq ? tb.left + 24 : tb.right - 24) - eb.left, ay = tb.bottom - eb.top; const px = r.x * W, py = r.y * H;
+        const path = document.createElementNS(svgNS, 'path'); path.setAttribute('d', `M${ax} ${ay} L${ax} ${Math.max(ay + 8, py - 24)} L${px} ${py}`); g.appendChild(path);
+        const c = document.createElementNS(svgNS, 'circle'); c.setAttribute('cx', px); c.setAttribute('cy', py); c.setAttribute('r', 4); g.appendChild(c); }); }); }); }
 /* en la Finca, la maqueta se puede girar con el dedo: se enciende el 3D solo mientras se toca */
 function maquetaViva3(el) { if (!el || el._vivo) return; el._vivo = 1; let s = null, x0 = 0, y0 = 0, az = 0, elv = 0, qued = 0;
   const encender = async () => { if (s) return s; const D = datosMaqueta3(1024); if (!D) return null; const m = await import('./neblina3d/diorama3.js'); const r = el.getBoundingClientRect(); const d = Math.min(2, devicePixelRatio || 1);

@@ -48,7 +48,7 @@ O :where(#o3, #o3-pag, #o3-bandeja, #b3, #o3-dock) :where(p, h1, h2, h3, ol, ul,
 O :where(#o3, #o3-pag, #o3-bandeja, #b3, #o3-dock) :where(button) { padding:0; }
 O { --marg:24px; }
 O .h3i .mq3 { width:calc(100% + 112px) !important; margin:-56px 0 0 -56px !important; }
-O .mq3.grande { width:calc(100% + 112px) !important; margin:-64px 0 -32px -56px !important; }
+O .mq3.grande { width:calc(100% + 112px) !important; margin:16px 0 -32px -56px !important; }
 O .mq3-tag { gap:0 !important; }
 O .h3-sal p.o3-m { margin:0 !important; } O .h3-sal h1 { margin-top:8px !important; }
 O .av3 { width:40px !important; height:40px !important; }
@@ -60,3 +60,63 @@ O svg[viewBox="0 0 24 24"] :is(path, circle, rect, line, polyline, polygon, elli
 O .wa32-i { background:rgba(246,239,228,.14) !important; color:#F6EFE4 !important; }
 O #o3-bandeja .b3-grid button:not(:first-child) { background:#2a211b !important; background-image:linear-gradient(180deg, rgba(255,246,236,.06), rgba(255,246,236,0)) !important; }
 O #o3-bandeja { box-shadow:inset 0 1px 0 rgba(255,255,255,.1) !important; }
+/* rótulos de la maqueta: una franja por encima del terreno, con su línea guía */
+O .mq3-tag { transform:none !important; animation:o3-tag .6s var(--r-hoja) backwards !important; animation-delay:calc(300ms + var(--i) * 120ms) !important; opacity:1 !important; max-width:calc(50% - 24px); }
+O .mq3-tag::before, O .mq3-tag::after { display:none !important; }
+O .mq3-guias { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; overflow:visible; }
+O .mq3-guias path { fill:none; stroke:rgba(246,239,228,.6); stroke-width:1; }
+O .mq3-guias circle { fill:#F6EFE4; stroke:rgba(246,239,228,.25); stroke-width:8; paint-order:stroke; }
+/* nada asoma bajo la barra flotante: el contenido se funde antes de llegar a ella */
+O body::after { content:""; position:fixed; left:0; right:0; bottom:0; height:calc(env(safe-area-inset-bottom) + 120px); z-index:8999; pointer-events:none; background:linear-gradient(rgba(13,11,9,0), rgba(13,11,9,.92) 56%, #0d0b09); }
+O.o3-bas body::after, O:has(.pl159, .pl-w, #modal-overlay.open) body::after { display:none; }
+O #o3-casa { padding-bottom:160px !important; }
+@media (min-width:1000px) { O body::after { display:none; } }
+/* ficha del lote: la maqueta sube hasta el título */
+O .mq3.ficha3 { margin:-96px -24px -24px !important; aspect-ratio:1.2 !important; }
+/* normalización de pantallas antiguas: rellenos del navegador, segmentados, tarjetas y bordes concéntricos */
+:where(html.o3) :where(button) { padding:0; }
+O .capas.seg, O .pl-seg, O .vv-seg { border:0 !important; box-shadow:inset 0 0 0 1px var(--or-line-2) !important; padding:8px !important; border-radius:16px !important; gap:0 !important; }
+O .capas.seg > button, O .pl-seg > button, O .vv-seg > button { border-radius:8px !important; }
+O .vv-cockpit { border:0 !important; padding:16px !important; border-radius:32px !important; background:linear-gradient(160deg, var(--vid-1), var(--vid-2)) !important; box-shadow:inset 0 0 0 1px var(--vid-b) !important; }
+O .vv-cockpit > .vv-card, O .vv-cockpit > .vv-map, O .vv-cockpit > article, O .vv-cockpit > div { border-radius:16px !important; }
+O .vv-layers { padding:8px !important; border-radius:24px !important; }
+O .vv-layer { border-radius:16px !important; padding:8px !important; } O .vv-sw { border-radius:8px !important; }
+O .vv-zoom { padding:8px !important; border-radius:16px !important; } O .vv-zoom button { border-radius:8px !important; }
+O .m156-door-ic { border-radius:8px !important; }
+O .wa32-c, O .w115-card, O .lb166-reg, O .pl-res { border:0 !important; box-shadow:inset 0 0 0 1px var(--vid-b) !important; border-radius:32px !important; padding:16px !important; }
+O .wa32-c .wa32-i, O .wa32-c .btn, O .lb166-reg .lb166-i, O .pl-res .pl167-rk { border-radius:16px !important; }
+O .vv-go, O .vv-3d, O .pl-cl { padding:0 !important; }
+O .vv-id { margin-right:48px !important; } O #view-reportes u { margin-top:8px !important; } O #view-lote .nota { margin-left:48px !important; }
+/* un acento: los estados y las muestras de color de las pantallas antiguas pasan a neutro o a Cereza */
+O .vv-pulse { color:#F6EFE4 !important; background:#F6EFE4 !important; } O .vv-state.good, O .vv-state.good ~ b, O #view-vivo b { color:var(--e-t1, #F6EFE4) !important; }
+O *:has(> .ap95-acc) { display:none !important; }
+O .fl-cv-wrap { background-color:#1d1713 !important; }
+O .vv-north svg *, O .wa32-i svg * { fill:none !important; stroke:currentColor !important; stroke-width:1.75 !important; }
+/* últimos sueltos de la medición */
+O .c3-pila { margin-right:-32px !important; } O .c3-concl { margin:16px 0 0 !important; padding:0 32px !important; max-width:none !important; }
+O .vv-cockpit > #vv-map, O #vv-map.vv-map { border-radius:16px !important; } O .vv-layers { border-radius:8px !important; padding:0 !important; } O .vv-layer { border-radius:8px !important; }
+O #view-vivo i.mi { background-color:rgba(246,239,228,.55) !important; }
+O .ver162 { border:0 !important; box-shadow:inset 0 0 0 1px var(--vid-b, rgba(246,239,228,.12)) !important; border-radius:24px !important; padding:16px !important; } O .ver162 .btn { border-radius:8px !important; }
+O #view-finanzas p.hint { margin-top:8px !important; }
+O .c3-pila { margin-left:0 !important; } O .vv-cockpit button.pri { border-radius:8px !important; }
+O .vv-cockpit .m156-door { border-radius:8px !important; } O .vv-cockpit .m156-door-ic { border-radius:4px !important; }
+O .vv-cockpit button.ed-ent, O .vv-cockpit button.rz-ent { border-radius:8px !important; }
+/* pantallas de gestión, mando, mapa, planeación, poscosecha, sostenibilidad y tablero */
+O input[type=checkbox], O input[type=radio] { margin:0 8px 0 0 !important; } O input[type=range] { margin:0 !important; }
+O i.av60 { background-color:#3a2f27 !important; }
+O .md24-hero { border-radius:16px !important; } O .md24-hero .md24-g { border-radius:16px !important; }
+O .md24-al { border-radius:16px !important; } O .md24-al .btn { border-radius:16px !important; }
+O .seg.mq137-t { border:0 !important; box-shadow:inset 0 0 0 1px var(--or-line-2) !important; padding:8px !important; border-radius:16px !important; gap:0 !important; } O .seg.mq137-t > button { border-radius:8px !important; }
+O #mapa-wrap { border-radius:32px !important; }
+O #mapa-wrap .hud-tl { top:16px !important; left:16px !important; } O #mapa-wrap .hud-r { top:16px !important; right:16px !important; } O #mapa-wrap .hud-b { left:16px !important; right:16px !important; bottom:16px !important; }
+O #mapa-wrap .glass { border:0 !important; box-shadow:inset 0 0 0 1px var(--vid-b, rgba(246,239,228,.12)) !important; border-radius:16px !important; padding:8px !important; }
+O #mapa-wrap .glass .hi, O #mapa-wrap .glass .hb, O #mapa-wrap .glass input, O #mapa-wrap .glass button { border-radius:8px !important; margin:0 !important; }
+O #nb113-comp * { fill:none !important; stroke:currentColor !important; stroke-width:1.75 !important; }
+O .c85-col, O .day-col { border:0 !important; box-shadow:inset 0 0 0 1px var(--vid-b, rgba(246,239,228,.12)) !important; padding:8px !important; border-radius:16px !important; } O .c85-col .c85-o, O .day-col .ot-card { border-radius:8px !important; }
+O .z160-hero, O .z160-espera, O .z160-hechos, O .z160-bal { border:0 !important; box-shadow:inset 0 0 0 1px var(--vid-b, rgba(246,239,228,.12)) !important; padding:16px !important; border-radius:24px !important; }
+O .z160-hero .z160-bt, O .z160-espera .z160-eg, O .z160-hechos .z160-q, O .z160-hechos select, O .z160-hechos .z160-vac, O .z160-bal .z160-bl { border-radius:8px !important; }
+O #view-poscosecha em.mono { color:var(--e-t1, #F6EFE4) !important; }
+O p.hint { margin-top:8px !important; }
+O #tb-kpis { border-radius:16px !important; } O #tb-kpis .kpi { border-radius:16px !important; }
+O .z160-q input { border-radius:8px !important; }
+O #vv-map .vv-layers { left:8px !important; right:8px !important; top:64px !important; }
