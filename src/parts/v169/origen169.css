@@ -482,3 +482,13 @@ Z #cr57.or2-cr .or2-h, Z #cr57.or2-cr .cr57-g > h3 { text-transform:none !import
 Z #cr57.or2-cr .cr57-g > h3::after, Z #cr57.or2-cr .cr57-g > h3::before { display:none !important; }
 Z .pl-w .pl166-proc { border-style:solid !important; border-color:var(--or-line) !important; background:var(--or-fill) !important; }
 Z #cr57.or2-cr .cr57-l { background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; border-radius:0 !important; }
+/* rótulos completos: las métricas nunca se cortan, pasan a dos líneas; las cifras se ajustan al ancho */
+Z .or2-met small { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; }
+Z .or2-met b { font-size:clamp(17px, 5vw, 22px) !important; }
+Z .or2-fila .t small, Z .or2-fila .t b { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; }
+Z .or2-chip small, Z .or2-chip b { white-space:nowrap; }
+Z .rep29-t small { -webkit-line-clamp:unset !important; line-clamp:unset !important; display:block !important; overflow:visible !important; max-height:none !important; }
+Z .h46-ot b, Z .vv-mlist b, Z .pl-w .pl-h span { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; overflow-wrap:anywhere; }
+Z .c85-o b, Z .c85-o span, Z .c85-o small { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; overflow-wrap:anywhere; }
+Z .rep29-t small { white-space:normal !important; text-overflow:clip !important; }
+Z .h46-kg span, Z .h46-ot span, Z .h46-ot b { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; overflow-wrap:anywhere; }

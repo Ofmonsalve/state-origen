@@ -76,7 +76,7 @@ function cabCosecha169() {
   const sel = gente.map(([id, p], i) => chip169(ini169(p.nom), p.nom.split(' ')[0], num169(p.kg) + ' kg', `ir('personal')`, i === 0)).join('');
   return cab169({ cls: 'or2-cos', linea: [tipo ? 'Cosecha ' + tipo.toLowerCase() : 'Cosecha', pasada ? 'pase ' + pasada : '', 'última pesada ' + fcorta169(ult)].filter(Boolean).join(' · '),
     cifra: num169(kSem || S.v.slice(-7).reduce((a, b) => a + b, 0)), unidad: 'kg de cereza esta semana', delta: delta169(kSem, kSemA, 'frente a la semana pasada'),
-    graf: barras169(S.v, S.et), met: [[num169(h ? kg / h : 0, 1) + ' <small>kg/h</small>', 'Rendimiento del año'], [n169(C.rec) ? platax169(C.rec) : '$0', n169(C.nRec) ? 'Por pagar a ' + C.nRec + (C.nRec === 1 ? ' persona' : ' personas') : 'Por pagar', n169(C.rec) ? 'warn' : ''], [num169(kg) + ' <small>kg</small>', 'Cereza en ' + A]],
+    graf: barras169(S.v, S.et), met: [[num169(h ? kg / h : 0, 1) + ' <small>kg/h</small>', 'Kg por hora en el año'], [n169(C.rec) ? platax169(C.rec) : '$0', n169(C.nRec) ? 'Por pagar a ' + C.nRec + (C.nRec === 1 ? ' persona' : ' personas') : 'Por pagar', n169(C.rec) ? 'warn' : ''], [num169(kg) + ' <small>kg</small>', 'Cereza en ' + A]],
     sel, accion: n169(C.rec) ? ['Pagar ' + platax169(C.rec), 'abrirPagar164()', 'pago'] : ['Registrar la cosecha de hoy', 'openWizard()', 'peso'] });
 }
 /* ---------- Personal ---------- */

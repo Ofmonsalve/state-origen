@@ -54391,6 +54391,16 @@ html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) #cr57.or2-cr .or2-h, htm
 html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) #cr57.or2-cr .cr57-g > h3::after, html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) #cr57.or2-cr .cr57-g > h3::before { display:none !important; }
 html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .pl-w .pl166-proc { border-style:solid !important; border-color:var(--or-line) !important; background:var(--or-fill) !important; }
 html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) #cr57.or2-cr .cr57-l { background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; border-radius:0 !important; }
+/* rótulos completos: las métricas nunca se cortan, pasan a dos líneas; las cifras se ajustan al ancho */
+html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .or2-met small { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; }
+html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .or2-met b { font-size:clamp(17px, 5vw, 22px) !important; }
+html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .or2-fila .t small, html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .or2-fila .t b { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; }
+html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .or2-chip small, html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .or2-chip b { white-space:nowrap; }
+html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .rep29-t small { -webkit-line-clamp:unset !important; line-clamp:unset !important; display:block !important; overflow:visible !important; max-height:none !important; }
+html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .h46-ot b, html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .vv-mlist b, html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .pl-w .pl-h span { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; overflow-wrap:anywhere; }
+html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .c85-o b, html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .c85-o span, html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .c85-o small { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; overflow-wrap:anywhere; }
+html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .rep29-t small { white-space:normal !important; text-overflow:clip !important; }
+html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .h46-kg span, html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .h46-ot span, html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .h46-ot b { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; overflow-wrap:anywhere; }
 
 </style>
 <script id="js-v169">
@@ -54621,7 +54631,7 @@ function cabCosecha169() {
   const sel = gente.map(([id, p], i) => chip169(ini169(p.nom), p.nom.split(' ')[0], num169(p.kg) + ' kg', `ir('personal')`, i === 0)).join('');
   return cab169({ cls: 'or2-cos', linea: [tipo ? 'Cosecha ' + tipo.toLowerCase() : 'Cosecha', pasada ? 'pase ' + pasada : '', 'última pesada ' + fcorta169(ult)].filter(Boolean).join(' · '),
     cifra: num169(kSem || S.v.slice(-7).reduce((a, b) => a + b, 0)), unidad: 'kg de cereza esta semana', delta: delta169(kSem, kSemA, 'frente a la semana pasada'),
-    graf: barras169(S.v, S.et), met: [[num169(h ? kg / h : 0, 1) + ' <small>kg/h</small>', 'Rendimiento del año'], [n169(C.rec) ? platax169(C.rec) : '$0', n169(C.nRec) ? 'Por pagar a ' + C.nRec + (C.nRec === 1 ? ' persona' : ' personas') : 'Por pagar', n169(C.rec) ? 'warn' : ''], [num169(kg) + ' <small>kg</small>', 'Cereza en ' + A]],
+    graf: barras169(S.v, S.et), met: [[num169(h ? kg / h : 0, 1) + ' <small>kg/h</small>', 'Kg por hora en el año'], [n169(C.rec) ? platax169(C.rec) : '$0', n169(C.nRec) ? 'Por pagar a ' + C.nRec + (C.nRec === 1 ? ' persona' : ' personas') : 'Por pagar', n169(C.rec) ? 'warn' : ''], [num169(kg) + ' <small>kg</small>', 'Cereza en ' + A]],
     sel, accion: n169(C.rec) ? ['Pagar ' + platax169(C.rec), 'abrirPagar164()', 'pago'] : ['Registrar la cosecha de hoy', 'openWizard()', 'peso'] });
 }
 /* ---------- Personal ---------- */
