@@ -54402,6 +54402,316 @@ html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .c85-o b, html.or169:not
 html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .rep29-t small { white-space:normal !important; text-overflow:clip !important; }
 html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .h46-kg span, html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .h46-ot span, html.or169:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5) .h46-ot b { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; overflow-wrap:anywhere; }
 
+/* ================= Origen III · interfaz nueva =================
+   Una capa propia sobre los mismos datos. Dos registros: expresión (Funnel Display grande, foto real de El Tesoro, lámina)
+   e información (Geist y Geist Mono, filas de una línea como la planilla del pase y el tablero de aeropuerto).
+   Cuatro espacios con su propio fondo (como los espacios de Arc): Hoy sobre la foto, Finca en papel, Cosecha en tostado,
+   Negocio en cafetal. Un solo acento, Cereza, solo para lo que se toca o está en curso.
+   Todas las reglas llevan el prefijo html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) (html.o3 con seis :not) para ganarle a las capas anteriores. */
+
+@font-face { font-family:'O3 Mono'; font-style:normal; font-weight:400 600; font-display:swap; src:url(https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2) format('woff2'); }
+
+/* ---------- tokens: primitivos con nombre de la finca y del café ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  --p-tostado:#12100E; --p-tostado-2:#1A1714; --p-tostado-3:#24201C;
+  --p-cafetal:#15211A; --p-cafetal-2:#1C2B22; --p-cafetal-3:#26382D;
+  --p-pergamino:#EFE6D5; --p-pergamino-2:#E5DAC5; --p-pergamino-3:#D7C9AF;
+  --p-tinta:#1B1F1A; --p-tinta-2:#4A4A40; --p-tinta-3:#716C60;
+  --p-cereza:#E4583B; --p-cereza-hondo:#B9432B; --p-cereza-suave:rgba(228,88,59,.14);
+  --p-hoja:#8CCB8F; --p-miel:#E7B35A; --p-vino:#E27D6B;
+  --p-leche:#F4EDE1; --p-leche-2:#C7BEAF; --p-leche-3:#A69C8C;
+  /* semánticos (noche por defecto) */
+  --s-fondo:var(--p-tostado); --s-sup:var(--p-tostado-2); --s-sup-2:var(--p-tostado-3);
+  --s-t1:var(--p-leche); --s-t2:var(--p-leche-2); --s-t3:var(--p-leche-3);
+  --s-linea:rgba(244,237,225,.12); --s-linea-2:rgba(244,237,225,.22);
+  --s-accion:var(--p-cereza); --s-accion-t:#FFF6EE;
+  /* letra */
+  --f-d:"Funnel Display", Geist, system-ui, sans-serif; --f-t:Geist, system-ui, sans-serif; --f-m:"O3 Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* movimiento */
+  --d-r:90ms; --d-p:160ms; --d-m:240ms; --d-g:380ms; --d-l:700ms;
+  --c-std:cubic-bezier(.2,0,0,1); --c-ent:cubic-bezier(.05,.7,.1,1); --c-sal:cubic-bezier(.3,0,.8,.15);
+  --r-hoja:cubic-bezier(.2,.9,.25,1.02); --r-vivo:cubic-bezier(.2,1.3,.35,1);
+  /* espacio */
+  --e1:8px; --e2:16px; --e3:24px; --e4:32px; --e6:48px; --e8:64px; --marg:20px;
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { --r-hoja:linear(0, 0.005 1.2%, 0.024 2.8%, 0.053 4.2%, 0.098 6%, 0.201 9.2%, 0.532 18.8%, 0.631 22%, 0.718 25.2%, 0.785 28.2%, 0.846 31.5%, 0.894 34.8%, 0.932 38%, 0.964 41.8%, 0.987 45.8%, 1.003 50.2%, 1.012 55.2%, 1.015 64.5%, 1);
+      --r-vivo:linear(0, 0.008 1.2%, 0.029 2.5%, 0.07 4%, 0.123 5.5%, 0.244 8.2%, 0.532 14%, 0.65 16.5%, 0.756 19%, 0.849 21.5%, 0.918 23.8%, 0.98 26.2%, 1.027 28.7%, 1.062 31.5%, 1.088 35.2%, 1.094 39.8%, 1.081 44.8%, 1.019 58.8%, 0.998 67%, 0.991 77.5%, 1); }
+}
+html.o3[data-dia="1"]:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { --s-fondo:var(--p-pergamino); --s-sup:#F6F0E4; --s-sup-2:var(--p-pergamino-2); --s-t1:var(--p-tinta); --s-t2:var(--p-tinta-2); --s-t3:var(--p-tinta-3); --s-linea:rgba(27,31,26,.12); --s-linea-2:rgba(27,31,26,.24); }
+
+/* cada espacio trae su fondo (60), su superficie (30) y comparte el acento (10) */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-esp-hoy { --e-fondo:#0E0C0A; --e-sup:#1A1714; --e-t1:var(--p-leche); --e-t2:var(--p-leche-2); --e-t3:var(--p-leche-3); --e-linea:rgba(244,237,225,.13); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-esp-cosecha { --e-fondo:#160F0C; --e-sup:#231914; --e-t1:var(--p-leche); --e-t2:var(--p-leche-2); --e-t3:var(--p-leche-3); --e-linea:rgba(244,237,225,.13); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-esp-finca { --e-fondo:var(--p-pergamino); --e-sup:#F7F1E6; --e-t1:var(--p-tinta); --e-t2:var(--p-tinta-2); --e-t3:var(--p-tinta-3); --e-linea:rgba(27,31,26,.14); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-esp-negocio { --e-fondo:#0F1812; --e-sup:#17241B; --e-t1:var(--p-leche); --e-t2:var(--p-leche-2); --e-t3:var(--p-leche-3); --e-linea:rgba(244,237,225,.13); }
+html.o3[data-dia="1"]:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-esp-cosecha { --e-fondo:#F3EADB; --e-sup:#FBF6EE; --e-t1:#1E1A16; --e-t2:#4D463D; --e-t3:#766D60; --e-linea:rgba(30,26,22,.13); }
+html.o3[data-dia="1"]:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-esp-negocio { --e-fondo:#E8ECE2; --e-sup:#F4F6F0; --e-t1:#15211A; --e-t2:#3F4A41; --e-t3:#66705F; --e-linea:rgba(21,33,26,.13); }
+
+/* ---------- la app vieja se esconde; su contenido vive dentro de las páginas ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .tabbar, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #topbar, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .sidebar, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #subnav27, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .tip58 { display:none !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .shell { display:block !important; grid-template-columns:none !important; min-height:100vh; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .main { display:block !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-casa .shell { display:none !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag .shell { padding-top:calc(env(safe-area-inset-top) + 104px) !important; padding-bottom:120px !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag #content { padding-top:0 !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag #content > h1, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag .page-head { display:none !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) body { background:var(--s-fondo) !important; }
+
+/* ---------- raíz ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3 { position:relative; color:var(--e-t1); font-family:var(--f-t); -webkit-font-smoothing:antialiased; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3 * { box-sizing:border-box; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-casa { min-height:100vh; background:var(--e-fondo); color:var(--e-t1); padding-bottom:140px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag #o3-casa { display:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) :where(#o3 button, #o3-pag button, #o3-bandeja button) { font:inherit; color:inherit; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-m { font-family:var(--f-m); font-variant-numeric:tabular-nums; letter-spacing:0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-num { font-variant-numeric:tabular-nums; }
+
+/* ---------- navegación: una cápsula con cuatro palabras y el orbe de Registrar aparte ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-dock { position:fixed; z-index:9000; left:16px; bottom:calc(env(safe-area-inset-bottom) + 16px); right:88px; height:60px; border-radius:30px; display:flex; align-items:stretch; padding:6px;
+  background:rgba(20,18,16,.78); -webkit-backdrop-filter:blur(22px) saturate(1.4); backdrop-filter:blur(22px) saturate(1.4); box-shadow:0 12px 32px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.07); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-dock button { flex:1; position:relative; z-index:1; border:0; background:none; font:600 14px/1 var(--f-t); color:rgba(244,237,225,.66); border-radius:24px; cursor:pointer; letter-spacing:-.01em; transition:color var(--d-p) var(--c-std); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-dock button[aria-current="page"] { color:#14110F; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-dock i.o3-ind { position:absolute; z-index:0; top:6px; bottom:6px; left:6px; border-radius:24px; background:var(--p-leche); transition:transform var(--d-g) var(--r-hoja), width var(--d-g) var(--r-hoja); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-orb { position:fixed; z-index:9001; right:16px; bottom:calc(env(safe-area-inset-bottom) + 16px); width:60px; height:60px; border-radius:50%; border:0; background:var(--p-cereza); color:#FFF6EE; display:grid; place-items:center; cursor:pointer;
+  box-shadow:0 12px 28px rgba(228,88,59,.35), 0 2px 0 rgba(255,255,255,.18) inset; transition:transform var(--d-m) var(--r-hoja); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-orb svg { width:26px; height:26px; stroke:currentColor; stroke-width:2.2; fill:none; stroke-linecap:round; transition:transform var(--d-g) var(--r-hoja); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-orb:active { transform:scale(.94); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-bandeja #o3-orb svg { transform:rotate(45deg); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-esp-finca #o3-dock { background:rgba(239,230,213,.82); box-shadow:0 12px 32px rgba(40,30,10,.18), inset 0 0 0 1px rgba(27,31,26,.08); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-esp-finca #o3-dock button { color:rgba(27,31,26,.6); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-esp-finca #o3-dock button[aria-current="page"] { color:#F4EDE1; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-esp-finca #o3-dock i.o3-ind { background:var(--p-tinta); }
+
+/* cabecera de las páginas internas: volver, el espacio y el título grande */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-pag { display:none; position:fixed; z-index:8990; top:0; left:0; right:0; padding:calc(env(safe-area-inset-top) + 12px) var(--marg) 12px; background:linear-gradient(var(--s-fondo) 72%, transparent); color:var(--s-t1); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag #o3-pag { display:block; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-pag .o3-vol { display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 14px 0 8px; border:0; border-radius:18px; background:var(--s-sup-2); color:var(--s-t1); font:500 14px var(--f-t); cursor:pointer; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-pag .o3-vol svg { width:18px; height:18px; stroke:currentColor; stroke-width:2; fill:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-pag h1 { margin:10px 0 0; font:800 34px/1 var(--f-d); letter-spacing:-.04em; }
+
+/* ---------- componentes compartidos ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-sec { padding:var(--e6) var(--marg) 0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-sec > h2, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-h2 { margin:0 0 var(--e2); font:700 26px/1.05 var(--f-d); letter-spacing:-.035em; color:var(--e-t1); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-lectura { margin:0 0 var(--e3); font:400 17px/1.45 var(--f-t); color:var(--e-t2); max-width:34ch; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-lectura b { color:var(--e-t1); font-weight:600; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-pri { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:60px; padding:0 8px 0 24px; border:0; border-radius:30px; background:var(--p-cereza); color:#FFF6EE; font:600 17px var(--f-t); cursor:pointer; text-align:left; transition:transform var(--d-r) var(--c-std); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-pri:active { transform:scale(.985); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-pri u { width:44px; height:44px; border-radius:50%; background:rgba(255,246,238,.18); display:grid; place-items:center; text-decoration:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-pri u svg, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-sec2 svg { width:20px; height:20px; stroke:currentColor; stroke-width:2; fill:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-sec2 { display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 20px; border-radius:24px; border:1px solid var(--e-linea); background:none; color:var(--e-t1); font:600 15px var(--f-t); cursor:pointer; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-acciones { display:flex; flex-direction:column; gap:10px; margin-top:var(--e3); }
+
+/* la tabla de una línea por dato (el tablero de aeropuerto y la planilla del pase) */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-tabla { border-top:1px solid var(--e-linea); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-fila { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:4px 16px; width:100%; padding:16px 0; border:0; border-bottom:1px solid var(--e-linea); background:none; text-align:left; cursor:pointer; color:var(--e-t1); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-fila .l { font:500 15px/1.3 var(--f-t); color:var(--e-t2); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-fila .v { font:500 22px/1 var(--f-m); font-variant-numeric:tabular-nums; letter-spacing:-.02em; color:var(--e-t1); text-align:right; white-space:nowrap; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-fila .s { grid-column:1 / -1; font:400 13px/1.35 var(--f-t); color:var(--e-t3); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-fila .v small { font-size:13px; color:var(--e-t2); margin-left:4px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-fila .up { color:var(--p-hoja); } html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-fila .dn { color:var(--p-vino); } html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-fila .aviso { color:var(--p-miel); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-fila:active { background:rgba(127,127,127,.06); }
+
+/* píldora de estado: siempre con palabra */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-pill { display:inline-flex; align-items:center; gap:6px; height:26px; padding:0 10px; border-radius:13px; font:600 12px/1 var(--f-t); background:rgba(127,127,127,.14); color:var(--e-t2); white-space:nowrap; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-pill.aviso { background:rgba(231,179,90,.16); color:var(--p-miel); } html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-pill.mal { background:rgba(226,125,107,.16); color:var(--p-vino); } html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-pill.ok { background:rgba(140,203,143,.16); color:var(--p-hoja); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-pill.vivo::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; animation:o3-late 1.6s ease-in-out infinite; }
+@keyframes o3-late { 50% { opacity:.25; } }
+
+/* índice de cada espacio: todo lo que vive ahí, numerado como un índice de revista */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-indice { list-style:none; margin:0; padding:0; border-top:1px solid var(--e-linea); counter-reset:o3i; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-indice li { counter-increment:o3i; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-indice button { display:grid; grid-template-columns:40px 1fr auto; align-items:center; gap:12px; width:100%; padding:18px 0; border:0; border-bottom:1px solid var(--e-linea); background:none; text-align:left; cursor:pointer; color:var(--e-t1); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-indice button::before { content:counter(o3i, decimal-leading-zero); font:500 13px var(--f-m); color:var(--e-t3); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-indice b { display:block; font:600 19px/1.15 var(--f-d); letter-spacing:-.02em; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-indice span { display:block; margin-top:4px; font:400 14px/1.35 var(--f-t); color:var(--e-t3); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-indice svg { width:20px; height:20px; stroke:var(--e-t3); stroke-width:1.8; fill:none; }
+
+/* ---------- HOY: la foto de la finca a todo lo alto, el día en una frase ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-hero { position:relative; height:calc(92svh); min-height:560px; overflow:hidden; background:#0B0A09; isolation:isolate; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-hero canvas { position:absolute; inset:0; width:100%; height:100%; display:block; will-change:transform; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-hero .h3-grad { position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,7,6,.58) 0%, rgba(8,7,6,0) 24%, rgba(8,7,6,0) 46%, rgba(8,7,6,.86) 82%, #0E0C0A 100%); pointer-events:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-meta { position:absolute; z-index:3; top:calc(env(safe-area-inset-top) + 18px); left:var(--marg); right:var(--marg); display:flex; justify-content:space-between; gap:12px; font:500 12px/1.4 var(--f-m); color:rgba(244,237,225,.82); letter-spacing:.02em; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-meta b { font-weight:500; color:#F4EDE1; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-pie { position:absolute; z-index:3; left:var(--marg); right:var(--marg); bottom:28px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-fase { display:inline-flex; align-items:center; gap:8px; margin:0 0 16px; font:500 13px var(--f-m); color:rgba(244,237,225,.86); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-fase::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--p-cereza); box-shadow:0 0 0 4px rgba(228,88,59,.22); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-titular { margin:0; font:800 clamp(48px, 14.5vw, 96px)/.9 var(--f-d); letter-spacing:-.055em; color:#F6EFE3; text-wrap:balance; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-titular .l { display:block; overflow:hidden; padding-bottom:.06em; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-titular .l > span { display:block; animation:o3-sube var(--d-l) var(--c-ent) both; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-titular .l:nth-child(2) > span { animation-delay:80ms; } html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-titular .l:nth-child(3) > span { animation-delay:160ms; }
+@keyframes o3-sube { from { transform:translateY(105%); } }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-bajada { margin:18px 0 0; font:400 17px/1.45 var(--f-t); color:rgba(244,237,225,.84); max-width:32ch; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-bajada b { color:#F6EFE3; font-weight:600; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-lotes { display:flex; gap:8px; margin-top:20px; overflow-x:auto; scrollbar-width:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-lotes button { flex:none; height:40px; padding:0 16px; border-radius:20px; border:1px solid rgba(244,237,225,.28); background:rgba(14,12,10,.32); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:#F4EDE1; font:600 14px var(--f-t); cursor:pointer; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-lotes button span { font-weight:400; color:rgba(244,237,225,.7); margin-left:6px; }
+
+/* año cafetero: doce meses en círculo, la aguja en hoy */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-anio { display:grid; place-items:center; padding:8px 0 0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-anio svg { width:min(100%, 360px); height:auto; overflow:visible; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-anio .mes { font:500 11px var(--f-m); fill:var(--e-t3); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-anio .mes.hoy { fill:var(--p-cereza); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-anio .barra { fill:var(--e-t2); opacity:.55; transform-box:fill-box; transform-origin:center; animation:o3-aparece var(--d-l) var(--c-ent) both; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-anio .barra.hoy { fill:var(--p-cereza); opacity:1; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-anio .aro { fill:none; stroke:var(--e-linea); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-anio .aguja { stroke:var(--p-cereza); stroke-width:2; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-anio .c1 { font:800 44px var(--f-d); fill:var(--e-t1); letter-spacing:-.04em; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-anio .c2 { font:400 13px var(--f-t); fill:var(--e-t2); }
+@keyframes o3-aparece { from { opacity:0; transform:scale(.6); } }
+
+/* lo que pide atención: una fila por asunto, con su única acción */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-aviso { display:grid; grid-template-columns:1fr auto; gap:6px 16px; align-items:center; padding:20px 0; border-bottom:1px solid var(--e-linea); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-aviso:first-child { border-top:1px solid var(--e-linea); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-aviso b { font:600 18px/1.2 var(--f-d); letter-spacing:-.02em; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-aviso span { grid-column:1; font:400 14px/1.4 var(--f-t); color:var(--e-t3); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-aviso button { grid-row:1 / span 2; grid-column:2; height:44px; padding:0 18px; border-radius:22px; border:0; background:var(--p-cereza); color:#FFF6EE; font:600 14px var(--f-t); cursor:pointer; white-space:nowrap; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-aviso button.sec { background:none; border:1px solid var(--e-linea); color:var(--e-t1); }
+
+/* ---------- COSECHA ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-cab { padding:calc(env(safe-area-inset-top) + 28px) var(--marg) 0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-esp { margin:0 0 28px; font:500 12px/1.4 var(--f-m); color:var(--e-t3); display:flex; justify-content:space-between; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-cifra { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-cifra b { font:800 clamp(88px, 27vw, 160px)/.82 var(--f-d); letter-spacing:-.065em; color:var(--e-t1); font-variant-numeric:tabular-nums; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-cifra span { font:500 20px/1 var(--f-d); color:var(--e-t2); letter-spacing:-.02em; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-concl { margin:20px 0 0; font:400 18px/1.4 var(--f-t); color:var(--e-t2); max-width:30ch; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-concl b { color:var(--e-t1); font-weight:600; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-rangos { display:flex; gap:6px; margin:28px 0 12px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-rangos button { height:36px; padding:0 14px; border-radius:18px; border:1px solid var(--e-linea); background:none; color:var(--e-t2); font:500 13px var(--f-m); cursor:pointer; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-rangos button[aria-pressed="true"] { background:var(--e-t1); color:var(--e-fondo); border-color:transparent; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-graf { position:relative; height:180px; margin:0 calc(var(--marg) * -1); padding:0 var(--marg); touch-action:pan-y; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-graf svg { width:100%; height:100%; display:block; overflow:visible; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-graf rect { fill:var(--e-t2); opacity:.38; transition:opacity var(--d-p); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-graf rect.hoy { fill:var(--p-cereza); opacity:1; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-graf rect.sel { opacity:1; fill:var(--e-t1); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-graf .ritmo { stroke:var(--e-t1); stroke-width:1.5; stroke-dasharray:4 5; opacity:.5; fill:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-graf .eje { font:500 11px var(--f-m); fill:var(--e-t3); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-lee { min-height:22px; margin:12px 0 0; font:500 13px var(--f-m); color:var(--e-t2); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-gente .o3-fila { grid-template-columns:44px 1fr auto; align-items:center; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-gente .av { grid-row:1 / span 2; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font:600 14px var(--f-t); background:rgba(244,237,225,.08); color:var(--e-t1); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-gente .av.top { background:var(--p-cereza); color:#FFF6EE; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-gente .n { font:600 17px/1.2 var(--f-t); color:var(--e-t1); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-gente .s { grid-column:2 / -1; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-gente .mini { display:inline-flex; align-items:flex-end; gap:2px; height:16px; margin-right:8px; vertical-align:middle; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-gente .mini i { width:4px; border-radius:1px; background:var(--e-t3); opacity:.7; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-gente .mini i.h { background:var(--p-cereza); opacity:1; }
+
+/* ---------- FINCA: papel, lámina y ficha técnica ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-lam { position:relative; margin:0; background:var(--p-pergamino); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-lam canvas { display:block; width:100%; height:min(72svh, 620px); min-height:460px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-titulo { padding:24px var(--marg) 0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-titulo p { margin:0; font:500 12px var(--f-m); color:var(--e-t3); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-titulo h1 { margin:8px 0 0; font:700 26px/1.1 var(--f-d); letter-spacing:-.03em; color:var(--e-t1); max-width:22ch; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-spec { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--e-t1); border:1px solid var(--e-t1); margin:var(--e3) var(--marg) 0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-spec > div { background:var(--e-fondo); padding:14px 12px 16px; min-height:84px; display:flex; flex-direction:column; justify-content:space-between; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-spec small { font:500 11px var(--f-m); color:var(--e-t3); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-spec b { font:600 22px/1.05 var(--f-d); letter-spacing:-.03em; color:var(--e-t1); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-spec b em { font:500 13px var(--f-t); font-style:normal; color:var(--e-t2); margin-left:3px; letter-spacing:0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-lotes { display:flex; gap:12px; overflow-x:auto; padding:0 var(--marg) 4px; margin:0 calc(var(--marg) * -1); scroll-snap-type:x mandatory; scrollbar-width:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-lote { flex:none; width:72%; max-width:300px; scroll-snap-align:start; border:1px solid var(--e-t1); background:var(--e-sup); padding:16px; text-align:left; cursor:pointer; color:var(--e-t1); display:flex; flex-direction:column; gap:12px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-lote canvas { display:block; width:100%; height:170px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-lote .cod { font:800 44px/.9 var(--f-d); letter-spacing:-.05em; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-lote .dat { display:flex; justify-content:space-between; font:500 12px var(--f-m); color:var(--e-t2); border-top:1px solid var(--e-linea); padding-top:10px; }
+
+/* ---------- NEGOCIO: el precio que se lee con el dedo ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-cab { padding:calc(env(safe-area-inset-top) + 28px) var(--marg) 0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-precio { margin:0; font:800 clamp(52px, 15vw, 96px)/.9 var(--f-d); letter-spacing:-.055em; font-variant-numeric:tabular-nums; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-cambio { display:inline-flex; gap:8px; align-items:center; margin:14px 0 0; font:500 14px var(--f-m); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-cambio.up { color:var(--p-hoja); } html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-cambio.dn { color:var(--p-vino); } html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-cambio.gris { color:var(--e-t3); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-graf { position:relative; height:220px; margin:24px calc(var(--marg) * -1) 0; touch-action:pan-y; cursor:crosshair; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-graf svg { width:100%; height:100%; display:block; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-graf .area { opacity:.18; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-graf .lin { fill:none; stroke-width:2; stroke-linejoin:round; stroke-dasharray:var(--len); stroke-dashoffset:var(--len); animation:o3-dibuja 1.1s var(--c-ent) forwards; }
+@keyframes o3-dibuja { to { stroke-dashoffset:0; } }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-graf .cursor { stroke:var(--e-t1); stroke-width:1; opacity:0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-graf .pto { opacity:0; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-graf.leyendo .cursor, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-graf.leyendo .pto { opacity:1; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-res { display:grid; gap:1px; background:var(--e-linea); border:1px solid var(--e-linea); margin-top:8px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-res > div { background:var(--e-fondo); padding:16px; display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-res i { display:block; height:8px; border-radius:4px; background:var(--e-t2); grid-column:1 / -1; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-res i.mas { background:var(--p-hoja); } html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-res i.menos { background:var(--p-vino); opacity:.8; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-res span { font:500 15px var(--f-t); color:var(--e-t2); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-res b { font:500 18px var(--f-m); font-variant-numeric:tabular-nums; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-res .tot b { font:700 26px var(--f-d); letter-spacing:-.03em; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-portadas { display:flex; align-items:flex-start; gap:14px; overflow-x:auto; padding:0 var(--marg) 8px; margin:0 calc(var(--marg) * -1); scrollbar-width:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-portadas button { flex:none; width:148px; border:0; background:none; padding:0; text-align:left; cursor:pointer; color:var(--e-t1); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-portadas canvas { width:148px; height:209px; display:block; border-radius:3px; box-shadow:0 18px 36px rgba(0,0,0,.45); margin-bottom:10px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-portadas b { display:block; font:600 15px/1.2 var(--f-t); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-portadas span { font:400 13px var(--f-t); color:var(--e-t3); }
+
+/* ---------- Registrar: una bandeja que crece por pasos ---------- */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-velo { position:fixed; inset:0; z-index:9100; background:rgba(6,5,4,.52); opacity:0; pointer-events:none; transition:opacity var(--d-g) var(--c-std); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-bandeja #o3-velo { opacity:1; pointer-events:auto; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja { position:fixed; z-index:9101; left:8px; right:8px; bottom:calc(env(safe-area-inset-bottom) + 8px); max-height:calc(100svh - 48px); overflow:hidden; border-radius:32px; background:#F3ECDF; color:#1B1F1A;
+  transform:translateY(calc(100% + 24px)); transition:transform var(--d-g) var(--r-hoja), height var(--d-g) var(--r-hoja); box-shadow:0 -20px 60px rgba(0,0,0,.35); display:flex; flex-direction:column; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-bandeja #o3-bandeja { transform:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-cab { display:flex; justify-content:space-between; align-items:center; padding:22px 24px 8px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-cab small { font:500 12px var(--f-m); color:#716C60; display:block; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-cab h2 { margin:6px 0 0; font:800 32px/1 var(--f-d); letter-spacing:-.045em; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-x { width:44px; height:44px; border-radius:50%; border:0; background:rgba(27,31,26,.08); font-size:22px; cursor:pointer; color:#1B1F1A; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-cuerpo { overflow-y:auto; padding:8px 16px 20px; -webkit-overflow-scrolling:touch; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-grid button { display:flex; flex-direction:column; justify-content:space-between; gap:20px; min-height:132px; padding:16px; border:0; border-radius:22px; background:#E7DDCB; color:#1B1F1A; text-align:left; cursor:pointer; transition:transform var(--d-r) var(--c-std); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-grid button:first-child { grid-column:1 / -1; min-height:150px; background:var(--p-cereza); color:#FFF6EE; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-grid button:active { transform:scale(.98); }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-grid i svg { width:26px; height:26px; stroke:currentColor; stroke-width:1.6; fill:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-grid b { display:block; font:700 20px/1.1 var(--f-d); letter-spacing:-.025em; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-grid button:first-child b { font-size:28px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-grid small { display:block; margin-top:6px; font:500 12px/1.35 var(--f-m); opacity:.74; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-mas { width:100%; margin-top:8px; height:56px; border-radius:28px; border:1px solid rgba(27,31,26,.16); background:none; font:600 15px var(--f-t); color:#1B1F1A; cursor:pointer; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-todo { display:none; margin-top:16px; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja.todo .b3-todo { display:block; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja.todo .b3-mas { display:none; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-todo h3 { margin:20px 8px 4px; font:500 12px var(--f-m); color:#716C60; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-todo button { display:grid; grid-template-columns:1fr auto; gap:2px; width:100%; padding:14px 8px; border:0; border-bottom:1px solid rgba(27,31,26,.1); background:none; text-align:left; cursor:pointer; color:#1B1F1A; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-todo b { font:600 16px var(--f-t); } html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja .b3-todo span { grid-column:1; font:400 13px var(--f-t); color:#716C60; }
+
+/* ---------- transiciones entre espacios y páginas ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:380ms; animation-timing-function:cubic-bezier(.2,0,0,1); }
+html.o3[data-dir="adelante"]::view-transition-old(root) { animation-name:o3-sale-izq; }
+html.o3[data-dir="adelante"]::view-transition-new(root) { animation-name:o3-entra-der; }
+html.o3[data-dir="atras"]::view-transition-old(root) { animation-name:o3-sale-der; }
+html.o3[data-dir="atras"]::view-transition-new(root) { animation-name:o3-entra-izq; }
+html.o3[data-dir="hondo"]::view-transition-old(root) { animation-name:o3-hunde; }
+html.o3[data-dir="hondo"]::view-transition-new(root) { animation-name:o3-emerge; }
+::view-transition-old(o3-dock), ::view-transition-new(o3-dock), ::view-transition-old(o3-orb), ::view-transition-new(o3-orb) { animation:none; }
+@keyframes o3-sale-izq { to { transform:translateX(-18%); opacity:0; } }
+@keyframes o3-entra-der { from { transform:translateX(18%); opacity:0; } }
+@keyframes o3-sale-der { to { transform:translateX(18%); opacity:0; } }
+@keyframes o3-entra-izq { from { transform:translateX(-18%); opacity:0; } }
+@keyframes o3-hunde { to { transform:scale(.96); opacity:0; } }
+@keyframes o3-emerge { from { transform:translateY(32px); opacity:0; } }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-dock { view-transition-name:o3-dock; } html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-orb { view-transition-name:o3-orb; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none !important; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-titular .l > span, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-anio .barra, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-graf .lin { animation:none !important; stroke-dashoffset:0 !important; }
+}
+
+/* ---------- computador: riel a la izquierda con los cuatro espacios ---------- */
+@media (min-width:1000px) {
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-dock { left:24px; top:24px; bottom:24px; right:auto; width:216px; height:auto; flex-direction:column; justify-content:flex-start; gap:4px; padding:88px 10px 10px; border-radius:28px; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-dock::before { content:"State Origen"; position:absolute; top:28px; left:24px; font:800 20px var(--f-d); letter-spacing:-.03em; color:#F4EDE1; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-esp-finca #o3-dock::before { color:#1B1F1A; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-dock button { flex:none; height:48px; text-align:left; padding:0 18px; font-size:16px; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-dock i.o3-ind { left:10px; right:10px; top:0; height:48px; width:auto !important; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-orb { right:auto; left:40px; bottom:40px; width:184px; height:56px; border-radius:28px; gap:10px; display:flex; justify-content:center; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-orb::after { content:"Registrar"; font:600 16px var(--f-t); }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-casa, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag .shell, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-pag { margin-left:264px; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-pag { left:264px; margin-left:0; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-hero { height:88vh; margin:16px 16px 0 0; border-radius:28px; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-titular { font-size:clamp(72px, 8vw, 132px); max-width:11ch; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .h3-pie { left:48px; bottom:48px; right:40%; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-sec { padding-left:48px; padding-right:48px; max-width:1180px; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-cols { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .c3-cab, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .n3-cab { padding-left:48px; padding-right:48px; max-width:1180px; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .f3-lam canvas { height:78vh; }
+  html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja { left:auto; right:24px; width:440px; }
+}
+
+/* en el detalle, la portada del espacio ya hizo de protagonista: la página va directo a su contenido */
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag #view-panel > .p149, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag #view-comercial > .p149, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag #view-finanzas > .p149, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6).o3-pag #view-gestion > .p149 { display:none !important; }
+html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-bandeja button:focus-visible, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) #o3-dock button:focus-visible, html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) .o3-pri:focus-visible { outline:2px solid var(--p-cereza); outline-offset:3px; }
+
 </style>
 <script id="js-v169">
 const FUNNEL169 = {"sb": "AAEAAAAQAQAABAAAR0RFRhibE2IAAAIkAAAAyEdQT1NsJ4lYAAAdQAAAHFpHU1VCXgFPbwAACDgAAAO4T1MvMlnkLw0AAAHEAAAAYFNUQVR5k2rlAAABYAAAACpjbWFwu88WiAAAC/AAAAQUZ2FzcAAAABAAAAEUAAAACGdseWZ7XGwoAAA5nAAARsJoZWFkKW/2ygAAAYwAAAA2aGhlYQmNCM0AAAE8AAAAJGhtdHiemkoRAAAQBAAABbBsb2Nhk6qCBAAABVAAAALmbWF4cAGCAI0AAAEcAAAAIG5hbWUzn1wSAAAC7AAAAmRwb3N0hkgGtwAAFbQAAAeKcHJlcGgGjIUAAAEMAAAAB7gB/4WwBI0AAAEAAf//AA8AAQAAAXIASAAHAEMABAABAAAAAAAAAAAAAAAAAAQAAQABAAAEsP7UAAAGAf8E/eIF1gSwAAAAAAAAAAAAAAAAAAABZgABAAEACAABAAAAFAABAAAAHAACd2dodAEAAAAAAgABAAAAAAEEAlgAAAAAAAEAAAABAAC4TvxtXw889QADBLAAAAAA4mTW4wAAAADjGdsl/wT+pAXWBHMAAAAGAAIAAAAAAAAABAK4AlgABQAAAwwC0AAAAFoDDALQAAABpABOAWgAAAAAAAAAAAAAAACgAADvQAAASgAAAAAAAAAARElDTwDAACD7AgSw/tQAAASwAUoAAACTAAAAAAJYAyoAAAAgAAMAAQACADIAAAAOAAAAigAKAAMAHAAUABQAAQADAOcA6ADpAAEABAABAW4AAQAEAAEBsgACAA4AAQATAAEAFgAkAAEAJgA2AAEAOABUAAEAVgCFAAEAhwCWAAEAmACqAAEArADIAAEAygDmAAEA5wDpAAIBQAFAAAEBUQFVAAMBVwFhAAMBZQFwAAEAAQADAAAALgAAACYAAAAQAAIAAwFRAVUAAAFXAV0ABQFhAWEADAABAAIBXgFfAAIAAgFRAVUAAAFXAV0ABQAAAAwAlgADAAEECQAAAJwBMgADAAEECQABAC4BBAADAAEECQACAA4A9gADAAEECQADAEIAtAADAAEECQAEAC4BBAADAAEECQAFABoAmgADAAEECQAGACwAbgADAAEECQAOADYAOAADAAEECQAQABwAHAADAAEECQARABAADAADAAEECQEAAAwAAAADAAEECQEEABAADABXAGUAaQBnAGgAdABTAGUAbQBpAEIAbwBsAGQARgB1AG4AbgBlAGwAIABEAGkAcwBwAGwAYQB5AGgAdAB0AHAAcwA6AC8ALwBvAHAAZQBuAGYAbwBuAHQAbABpAGMAZQBuAHMAZQAuAG8AcgBnAEYAdQBuAG4AZQBsAEQAaQBzAHAAbABhAHkALQBTAGUAbQBpAEIAbwBsAGQAVgBlAHIAcwBpAG8AbgAgADEALgAwADAAMAAxAC4AMAAwADAAOwBEAEkAQwBPADsARgB1AG4AbgBlAGwARABpAHMAcABsAGEAeQAtAFMAZQBtAGkAQgBvAGwAZABSAGUAZwB1AGwAYQByAEYAdQBuAG4AZQBsACAARABpAHMAcABsAGEAeQAgAFMAZQBtAGkAQgBvAGwAZABDAG8AcAB5AHIAaQBnAGgAdAAgADIAMAAyADMAIABUAGgAZQAgAEYAdQBuAG4AZQBsACAAUAByAG8AagBlAGMAdAAgAEEAdQB0AGgAbwByAHMAIAAoAGgAdAB0AHAAcwA6AC8ALwBnAGkAdABoAHUAYgAuAGMAbwBtAC8ARABpAGMAbwB0AHkAcABlAC8ARgB1AG4AbgBlAGwAKQAAABUAMAA8AEgAVABgAGwAeACEAJAAnADDAPkBJwEzAT8BSwFXAXgBhAGMAbUBzAHYAeQB8AH8AggCFAIgAiwCQAJ8AogClAKgArcC3ALoAvQDAAMMAxgDJAMwAzwDSANaA2YDggONA5wDqAOzA74D1wP0BAwEGAQkBDAEPARcBIgElASgBKwEuATEBNAFEwUfBWIFggWjBdkGAwYPBhsGIwZbBmcGcwZ+BokGuAbKBtYG4QcBBw0HGQclBzEHPQdJB1UHYQdtB4IHogeuB7oHxgfSB/EICQgVCCEILQg5CE8IWwhnCHMIqQi0CL8IygjVCOAI6wj3CQIJDQlsCaEJywnWCeEJ7An3CiwKOApxCrYK6ArzCv4LCQsUCx8LKgs1C0ELWwucC6cLsgu9C94MBwwTDB8MKgw2DEIMTgxaDGYMdgyKDJYMqAyzDM0M2AzkDPAM+w0HDR4NTw1yDX4NiQ2UDZ8NyA30Df8OCg4VDiAOKw42DnYOgQ7VDwoPPQ9zD44PmQ+kD7AP6A/zD/4QCRAUEFAQahB1EIAQpBCvELoQxRDQENsQ5hDxEP0RCBEdETwRSBFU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AKcArACtALMAvQC/AMAAxADKAM0A1wDYAN0A3gDjASEBOgEiAUwBCQEQAT4BQgE/AUMBOwE1AWUBNgDqASsBTQE3AW8BOQFLAQYBBwFoATQBEwFwAQUA6wEsAQMBAgEEARIABgACAAQACgAFAAkACwAQABwAFwAZABoALAAoACkAKgAVAD0AQwBAAEEARwBCAUYARgBeAFoAXABdAGsASgDJAHgAdAB2AHwAdwB7AH0AggCOAIkAiwCMAJ4AmgCbAJwAhwCxALcAtAC1ALsAtgFHALoA0gDOANAA0QDfAL4A4QAHAHkAAwB1AAgAegAOAIAAEQCDAA8AgQATAIUAFACGAB0AjwAbAI0AHgCQABgAigAhAJMAIwCVACIAlAAlAJcALQCfAC4AoAArAJkAJwChADIApgA0AKgANgCqADUAqQA3AKsAOgCuADwAsAA7AK8APgCyAEUAuQBEALgASAC8AE0AwQBPAMMATgDCAFEAxQBTAMcAUgDGAFcAywBgANQAWwDPAGIA1gBfANMAYQDVAGYA2gBsAOAAbQBwAOQAcgDmAHEA5QBUAMgAWADMAWwBZgFtAXEBbgFpAVMBVAFXAVsBXAFZAVIBUQFaAVUBWABoANwAZQDZAGcA2wBuAOIBKQEqASUBJwEoASYBPAE9ARQC0ABsA1kABgNZAAYDWQAGA1kABgNZAAYDWQAGA1kABgNZAAYDWQAGA1kABgSsAAYDNgBZA0QAMANEADADRAAwA0QAMANEADADbABZA2wAWQN+AB4DfgAeAtIAWQLSAFkC0gBZAtIAWQLSAFkC0gBZAtIAWQLSAFkC0gBZAqoAWQN4ADEDeAAxA3gAMQN4ADEDhgBZA8gAHgFVAF4DIQBeAVUAUwFV/9oBVf/ZAVUAVgFV//MBVf/gAVUAJQHNABYBzQAWAzEAWQMxAFkCsABZArAATgKwAFkCsABZAswAFARUAFkDqABZA6gAWQOoAFkDqABZA6gAWQOoAFkDmAAxA5gAMQOYADEDmAAxA5gAMQOYADEDmAAxA5gAMQOYADEFIgAxAw4AWQMOAFkDmAAxA1AAWQNQAFkDUABZA1AAWQMEACgDBAAoAwQAKAMEACgDBAAoA3wAWQLkABgC5AAYAuQAGANoAFADaABQA2gAUANoAFADaABQA2gAUANoAFADaABQA2gAUANoAFADWQAMBK4AHgSuAB4ErgAeBK4AHgSuAB4DLQAKAwkADAMJAAwDCQAMAwkADAMJAAwCygAgAsoAIALKACACygAgAr0AJAK9ACQCvQAkAr0AJAK9ACQCvQAkAr0AJAK9ACQCvQAkAr0AJAQ8ACQC/AAiAooAJQKKACUCigAlAooAJQKKACUC/AAlA2sAJQLWACUCygAlAqgAJQKoACUCqAAlAqgAJQKoACUCqAAlAqgAJQKoACUCqAAlAbIAEgMDACYDAwAmAwMAJgMDACYC3ABGAtwADAEqAEEBKgBLASoAPgEq/8UBKv/3ASoAQQEq/94BKgAHASoADwJQAEEBJv/iASb/4gEm/+ICrwBGAq8ARgEqAEsBKgA+AbkASwEqADkBZgAUBIsAIgMDACIDAwAiAwMAIgMDACIDAwAiAvcAIgLGACUCxgAlAsYAJQLGACUCxgAlAsYAJQLGACUCxgAlAsYAJQSEACUC/AAiAtYARgL8ACUB/AAsAfwALAH8ACwB/AAsAmYAJgJmACYCZgAmAmYAJgJmACYC1gBGAcYAEgHGABIBxgASAwMAQgMDAEIDAwBCAwMAQgMDAEIDAwBCAwMAQgMDAEIDAwBCAwMAQgKnAAYEEQASBBEAEgQRABIEEQASBBEAEgKnABICpwAGAqcABgKnAAYCpwAGAqcABgJKACECSgAhAkoAIQJKACEDZQASAt0AEgLdABIBpgAbAbAAHALcAEYCsgApArIAUQKyAC8CsgAjArIADQKyACMCsgAqArIAIwKyACYCsgAiAtoAKQIWAC4CjAAhArIAIwLWAB8CsgAjArwALAKeAB8CsgAmArwAKwBh/wQEdQBgBIwAYAQvADoB4ABgAeAAQwHgADoBIAAAASAAAAEcADABHAAlAVgATgFYAEMEsABtAUQASQFEAEkCXAAVAlwAIgEcADABpAAzAmsAKAKUAAsB1QASAdUAEgDrACIA8wAmAYAAKgJYADAEsAAwAlj/+gFvACkBbwAdAckAKQHJAB4BlwBTAZcAHgEcACUCOQAlAjkAOgI5ACUBHAA6ARwAJQLIAB8CyAAfAZEAHwGRAB8B7ABAAPYAQAKyAFoEdAA3AzgAKwKUABgCsgAhBDgAPwQ4ADkEDQAOAeAAOwJYAPQCWAD0AmwAQQJsAEECsgAzAqYASwKyAB8CsgAIArIACAKyAAgCsgA/ArIASwKyAFACsgBLArIASwKyAFQCsgBUArIAPwKyAEsCsgBLArIAQAQhACsGAQArAAAAWgAAANgAAAClAAAApQAAADoAAADHAAAAXAAAAFwAAABoAAAApgAAAFkAAABiAAAA5AAAAM8AAACmAAAAugAAAJcAAAC6AAAAjgAAAJ4CWABaANgApQClADoAXABcAGgApgBZAGIApgC6AAIAAAAAAAD/iABOAAAAAAAAAAAAAAAAAAAAAAAAAAABcgAAACQAyQECAMcAYgCtAQMBBABjAK4AkAAlACYA/QD/AGQBBQAnAQYBBwDpACgAZQEIAMgAygEJAMsBCgELACkAKgD4AQwBDQArAQ4ALAEPAMwAzQDOAPoAzwEQAREALQESAC4BEwAvARQBFQEWAOIAMAAxARcBGAEZAGYBGgAyANAA0QBnANMBGwEcAJEArwCwADMA7QA0ADUBHQEeAR8ANgEgAOQA+wEhASIANwEjASQAOADUASUA1QBoANYBJgEnASgBKQA5ADoBKgErASwBLQA7ADwA6wEuALsBLwA9ATAA5gExAEQAaQEyAGsAbABqATMBNABuAG0AoABFAEYA/gEAAG8BNQBHATYBAQDqAEgAcAE3AHIAcwE4AHEBOQE6AEkASgD5ATsBPABLAT0ATADXAHQAdgB3AT4AdQE/AUABQQBNAUIBQwBOAUQATwFFAUYBRwDjAFAAUQFIAUkBSgB4AUsAUgB5AHsAfAB6AUwBTQChAH0AsQBTAO4AVABVAU4BTwFQAFYBUQDlAPwBUgCJAFcBUwFUAFgAfgFVAIAAgQB/AVYBVwFYAVkAWQBaAVoBWwFcAV0AWwBcAOwBXgC6AV8AXQFgAOcBYQFiAMAAwQCdAJ4BYwATABQAFQAWABcAGAAZABoAGwAcAWQBZQFmAWcBaAFpAWoBawFsAW0AvAD0APUA9gFuAW8BcAADAXEAEQAPAB0AHgCrAAQAowAiAKIAwwCHAA0ABgASAD8BcgFzABAAsgCzAEIACwAMAF4AYAA+AEAAxADFALQAtQC2ALcAqQCqAL4AvwAFAAoApgAjAAkAiACGAIsAigCMAIMAXwDoAIIAwgCEAL0ABwF0AIUAlgAOAO8A8AC4ACAAIQAfAJMAYQCkAEEACADGAXUBdgF3AXgBeQF6AXsBfAF9AX4BfwGAAYEBggGDAYQBhQGGAYcBiACOANwAQwCNAN8A2ADhANsA3QDZANoA3gDgBkFicmV2ZQdBbWFjcm9uB0FvZ29uZWsKQ2RvdGFjY2VudAZEY2Fyb24GRGNyb2F0BkVjYXJvbgpFZG90YWNjZW50B0VtYWNyb24HRW9nb25lawd1bmkwMTIyCkdkb3RhY2NlbnQESGJhcgJJSgdJbWFjcm9uB0lvZ29uZWsLdW5pMDA0QTAzMDEHdW5pMDEzNgZMYWN1dGUGTGNhcm9uB3VuaTAxM0IGTmFjdXRlBk5jYXJvbgd1bmkwMTQ1A0VuZw1PaHVuZ2FydW1sYXV0B09tYWNyb24GUmFjdXRlBlJjYXJvbgd1bmkwMTU2BlNhY3V0ZQd1bmkwMjE4B3VuaTFFOUUGVGNhcm9uB3VuaTAyMUEGVWJyZXZlDVVodW5nYXJ1bWxhdXQHVW1hY3JvbgdVb2dvbmVrBVVyaW5nBldhY3V0ZQtXY2lyY3VtZmxleAlXZGllcmVzaXMGV2dyYXZlC1ljaXJjdW1mbGV4BllncmF2ZQZaYWN1dGUKWmRvdGFjY2VudAZhYnJldmUHYW1hY3Jvbgdhb2dvbmVrCmNkb3RhY2NlbnQGZGNhcm9uBmVjYXJvbgplZG90YWNjZW50B2VtYWNyb24HZW9nb25lawd1bmkwMTIzCmdkb3RhY2NlbnQEaGJhcglpLmxvY2xUUksHaW1hY3Jvbgdpb2dvbmVrAmlqB3VuaTAyMzcLdW5pMDA2QTAzMDEHdW5pMDEzNwZsYWN1dGUGbGNhcm9uB3VuaTAxM0MGbmFjdXRlBm5jYXJvbgd1bmkwMTQ2A2VuZw1vaHVuZ2FydW1sYXV0B29tYWNyb24GcmFjdXRlBnJjYXJvbgd1bmkwMTU3BnNhY3V0ZQd1bmkwMjE5BnRjYXJvbgd1bmkwMjFCBnVicmV2ZQ11aHVuZ2FydW1sYXV0B3VtYWNyb24HdW9nb25lawV1cmluZwZ3YWN1dGULd2NpcmN1bWZsZXgJd2RpZXJlc2lzBndncmF2ZQt5Y2lyY3VtZmxleAZ5Z3JhdmUGemFjdXRlCnpkb3RhY2NlbnQDZl9mB3VuaTAzQkMHemVyby5sZgZvbmUubGYGdHdvLmxmCHRocmVlLmxmB2ZvdXIubGYHZml2ZS5sZgZzaXgubGYIc2V2ZW4ubGYIZWlnaHQubGYHbmluZS5sZgd1bmkwMEI5B3VuaTAwQjIHdW5pMDBCMwd1bmkwMEEwFnBlcmlvZGNlbnRlcmVkLmxvY2xDQVQbcGVyaW9kY2VudGVyZWQubG9jbENBVC5jYXNlBEV1cm8HdW5pMDMwOAd1bmkwMzA3CWdyYXZlY29tYglhY3V0ZWNvbWIHdW5pMDMwQgt1bmkwMzBDLmFsdAd1bmkwMzAyB3VuaTAzMEMHdW5pMDMwNgd1bmkwMzBBCXRpbGRlY29tYgd1bmkwMzA0B3VuaTAzMTIHdW5pMDMyNgd1bmkwMzI3B3VuaTAzMjgMdW5pMDMwQS5jYXNlCXVuaTAzMjguZQ51bmkwMzA4Lm5hcnJvdw51bmkwMzA0Lm5hcnJvdwAAAAEAAAAKACgAXAACREZMVAAObGF0bgAOAAQAAAAA//8AAwAAAAEAAgADa2VybgAsbWFyawAcbWttawAUAAAAAgAIAAkAAAAGAAIAAwAEAAUABgAHAAAAAgABAAAACg62DUwJZgf0APoA0gCoAHYAVAAWAAYAEAABAAoAAgABB74HvgABB2QADAANAtoC1ALOAs4CzgLOAs4CyALCArwCtgAiABwAAQEsBHMAAQE2A7wABgAQAAEACgABAAEM5gzmAAEM1gAMAAIABgrOAAEBJv6ZAAUAAAABAAgAAQdgAGgAAQcGAAwAAgASAAYAAgP8AAYAAQJIA0gAAgPwAAYAAQJIA0IABQAAAAEACAABCLAADAABCKQAEgABAAEA6AABAAQAAgAAAAYAAQKRAAAABQAAAAEACAABDGoADAABDFoAFAABAAIA6ADpAAIABgAGAAIK7AfqAAQAAAABAAgAAQbcBjwAAQaCAAwA6QYqBiQGHgYYBhIGDAYGBioGAAX6BfQF7gXoBeIF3AXoBdYF0AXKBcQFvgW4BbgFsgWsBaYFoAWaBZQFjgWIBY4FggV8BXYFcAVqBWQFXgVYBVIFTAV2BUYFQAU6BToFNAUuBTQFNAUoBSIFHAUWBSIFEAUKBQQE/gT4BPIE7ATmBOAFBATaBNQFxATOBMgEwgS8BLYEwgXEBb4FuAXEBcQEsASqBLAEpASeBJgEkgSMBIYGJASABKQEegR0BG4EaARiBFwEVgRQBEoERAQ+BDgEMgQsBCYEIAQaBBQEDgQIBAID/AP2A/AEFAPqA+QD3gPYA9IDzAPGA9IDwAO6A7oDtAOuA6gDogOiA5wDlgOQA4oDhAN+A3gDcgNsA2YDYANaA1QDTgNIA0IDWgM8AzYDWgMwAyoDJAMeAxgDGAMSAwwDEgMSAwYDAAL6AvQDAALuAugC4gLcAtYC0ALKAsQCvgLiArgCsgKsAqYCoAKaApQCjgKaAogC1gLKAogCiAKCAoICggJ8AnYCcAJqAmQCXgJYAlICfAJMAkYCQAI6AjQCLgIoAkYCRgIiAhwCFgIQAgoCHAIQAgQB/gH4AfIB7AHsAewB7AHsAeYB4AHaAdQAAQEsAyEAAQErAzYAAQEsA6EAAQEsA0kAAQEsA1sAAQEsA0IAAQEsAz8AAQFWAyoAAQEjA0IAAQEjAlgAAQEjA1sAAQFTAz8AAQFTA1sAAQGDA1sAAQHZA1sAAQIJAz8AAQIJA1sAAQI5A1sAAQIJAlgAAQFTAlgAAQFtA6EAAQFtAyEAAQGXA1sAAQE9A1sAAQFtAz8AAQFtA1sAAQFtA0kAAQGdA1sAAQFtAlgAAQDGAwwAAQEyAlgAAQEuA1sAAQFeA1sAAQEuAlgAAQFqAlgAAQFkAlgAAQFsAlgAAQLNAlgAAQFiAzYAAQFiAyEAAQGNA1sAAQEyA1sAAQFiAz8AAQFiA1sAAQGSA1sAAQFiAlgAAQGFAlgAAQGHAzYAAQGHA1sAAQG3A1sAAQGHAlgAAQJBAlgAAQDFBEsAAQCVA0gAAQFOA8AAAQDIA1sAAQCYAlgAAQCYA0IAAQHCA0IAAQCVAyEAAQBlA1sAAQCVAz8AAQCVA1sAAQDFA1sAAQCVAlgAAQCVA0IAAQFsA8AAAQFuA0IAAQF5A7wAAQFuA0kAAQFuAlgAAQDZA8AAAQFLAlgAAQFUAyEAAQEkA1sAAQFUA0IAAQFUAz8AAQFUA1sAAQGEA1sAAQFUAlgAAQFgA8AAAQJGA0gAAQFfA0IAAQFfA1sAAQGPA1sAAQFfAlgAAQFrAlgAAQIDAlgAAQFJAzYAAQFJA6EAAQFJAyEAAQEZA1sAAQFJAz8AAQFJA1sAAQFJA0kAAQF5A1sAAQFJAlgAAQFjBBQAAQFjBC0AAQGTBC0AAQFjAyoAAQFVBC0AAQGFBBEAAQGFBC0AAQG1BC0AAQGFAyoAAQGYAyoAAQIlBC0AAQJVBBEAAQJVBC0AAQKFBC0AAQJVAyoAAQGsAyoAAQG0BHMAAQG0A/MAAQGEBC0AAQG0BBEAAQG0BC0AAQG0BBsAAQHkBC0AAQG0AyoAAQFyBC0AAQFyAyoAAQGRBC0AAQHBBC0AAQGRAyoAAQHNAyoAAQFzAyoAAQNHAyoAAQHMBAgAAQHMA/MAAQH2BC0AAQGcBC0AAQHMBBEAAQHMBC0AAQH8BC0AAQHMAyoAAQHTAyoAAQHeBAgAAQHeBC0AAQIOBC0AAQHeAyoAAQIrAyoAAQDVBC0AAQClAyoAAQGjAyoAAQFSBC0AAQEiAyoAAQCqA/MAAQB6BC0AAQCqBBQAAQCqBBEAAQCqBC0AAQDaBC0AAQJ2AyoAAQCqAyoAAQHEAyoAAQHABBQAAQHABBsAAQHAAyoAAQFkAyoAAQFaAyoAAQF9A/MAAQFNBC0AAQF9BBQAAQF9BBEAAQF9BC0AAQGtBC0AAQF9AyoAAQGBBC0AAQGBAyoAAQHJBBQAAQHJBC0AAQH5BC0AAQHJAyoAAQGZAyoAAQJQAyoAAQGvBAgAAQGvBHMAAQGvA/MAAQF/BC0AAQGvBBEAAQGvBC0AAQGvBBsAAQHfBC0AAQGvAyoAAgALAAEAEwAAABYAJAATACYANgAiADgAVAAzAFYAhQBQAIcAlgCAAJgAqgCQAKwAyACjAMoA5gDAAUABQADdAWUBbwDeAA0AAABUAAAAVAAAAE4AAABIAAAAQgAAAFQAAABUAAAAVAAAAFQAAAA8AAAAVAAAAFQAAAA2AAEBLAMqAAEBKwJYAAEBAgJYAAEA/AJYAAEBXAJYAAEBLAJYAAIAAwFRAVUAAAFXAV0ABQFhAWEADAAEAAAAAQAIAAEBZAEMAAEBWAAMAF4A+gD6APoA+gD6APoA+gD6APoA+gD0APQA9AD0APQA9AD0APQA9ADuAO4A7gDuAO4A7gDuAO4A7gDoAOgA6ADoAOgA6ADoAOgA4gDiAOIA4gDiAOIA4gDiAOIA4gDcANwA3ADcANwA3ADcANwA3ADcANYA0ADQANAA0ADQANAA0ADQANAAygDKAMoAygDKAMoAygDKAMoAygDEAMQAxADEAMQAxADEAMQAvgC+AL4AvgC+AL4AvgC+AL4AvgABAuEAAAABAo4ACgABAN8AAAABAgwAAAABAkgAAAABApsAAAABAh4AAAABAqgABgABAPUAAAABAp8AAAABA1MAAAACAAwAAQAKAAAAFgAeAAoAJgAuABMAPwBFABwARwBHACMAWQBiACQAcwB9AC4AiACQADkAmAChAEIAswC5AEwAuwC7AFMAzQDWAFQAAQAAAAYAAQGKAAAAAQABAWAABAAAAAEACAABA9YDegABA8YADADeA2gDaANoA2gDaANoA2gDaANoA2gDYgNcA1YDVgNWA1ADVgNKA0oDRANEA0QDRANEA0QDRANEA0QDPgM4AzgDMgM4AywDJgMgAyYDJgMmAyYDJgMmAyYDGgMaAxQDDgMIAwgDCAMCAvwDVgNWA1YC9gNWAvAC6gLqAuoC6gLqAuoC6gLqAuoC5ALeAtgC0gNoA2gDaANoAswCzALMAsYCwAK6AroCtAKuAq4CrgKuAq4CrgKuAq4CrgKuA2gCqAKoAqgCqAKoAswCogKiAqICogKiApwCnAKcApwClgKWApYClgKWApYClgKWApYClgKQAooChAKEAoQCfgKEAngCeAJyAmwCbAJsAmwCbAJsAmwCbAJsAmYCYAJgAmACYAJaAlQCVAJUAlQCVAJUAlQCVAJUAk4CSAJIAkgCQgI8AlQCVAJUAjYCMAIqAioCKgIkAioCHgIYAhgCGAIYAhgCGAIYAhgCEgJaAgwCBgIAAgACAAH6AfQB9AH0Ae4B6AHiAeIB3AHWAdYB1gHWAdYB1gHWAdYB1gHWAdABygHKAcoBygHKAdAB0AHQAdAB0AHQAcQBxAHEAcQB1gG+AAEBIv7zAAEBIwAAAAECCQAAAAEBUwAAAAEBbQAAAAEBEf6ZAAEBFwAAAAEBN/6ZAAEBM/7zAAEBPQAAAAEAuv6ZAAEAwAAAAAEBagAAAAEBZAAAAAECzQAAAAEBYgAAAAEBhv8QAAEBgf6ZAAEBhwAAAAECQQAAAAEAj/6ZAAEBSf6ZAAEBTgAAAAEAXf8QAAEBiP8QAAEAlQAAAAEBbAAAAAEBbv8QAAEA2QAAAAEBVAAAAAEBYAAAAAEBVwAAAAEBVf7zAAEBXwAAAAEBawAAAAECBgAAAAEBUQAAAAEBYwAAAAEBhAAAAAECVgAAAAEBtAAAAAEBbP6ZAAEBcgAAAAEBj/6ZAAEBiv7zAAEBlAAAAAEB6P+6AAEBcwAAAAEBCgAAAAEDRwAAAAEBzAAAAAEBxP+6AAEBxP6ZAAECKQAAAAEBdP6ZAAEBegAAAAEBof6ZAAEBpwAAAAEA3AAAAAECMAAAAAEAqgAAAAEBxAAAAAEBzf6ZAAEB0gAAAAEA6gAAAAEBfQAAAAEBgQAAAAEBv/7zAAEByQAAAAEBmQAAAAECRgAAAAEBrAAAAAIADAABABMAAAAWACQAEwAmADYAIgA4AFQAMwBWAIUAUACHAJYAgACYAKoAkACsALkAowC7AMgAsQDKAOYAvwFAAUAA3AFwAXAA3QACAAAACgAAAAoAAQEsAAAAAQACAV4BXwACAAgAAgBKAAoAAgAcAAQAAAA0ACYAAgADAAD/pgAAAAAAAP+mAAIAAQErAS4AAAABASsABAABAAIAAQACAAEBLAADAAEAAAABAAEAIAAEAAAACwEaAQgA/gDoANoAvACaAHQAagBUADoAAQALAO8A9wD5APoA+wD8AP0A/gD/AQABDwAGAQoAHgELAB4BDgAeAQ8APAElAB4BJgAeAAUA9wAKAPn/7AD6/+wA/QAKAP7/2AACAPj/7AD+/9gACQD3/+IA+P/sAPn/4gD6/+IA+/+cAPz/2AD9/+IA///iAQD/4gAIAO//9gD3//YA+f/2APr/7AD7AAoA/P/2AP7/2AEA/+wABwDv/+wA+P/YAPn/7AD6/+wA/P/2AP7/2AEA//YAAwD4/+wA/QAKAP7/2AAFAPj/7AD6/+wA+wAKAP0ACgD+/+wAAgD8//YA/v/2AAQA+v/sAP0ACgD+/84BAP/2AAEA/v/YAAIACAADDIoMGAAMAAII0AAEAAAKZAkcACgAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/sAAAAAAAAAAAAAAAA/9gAAAAAAAAAAP/O/+IAAP/O/9gAAP/YAAAAAAAA/8QAAAAAAAAAAP+w/+IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/7AAAAAAAAAAAAAAAAAAAAAD/7AAAAAD/pv/OAAD/nP/sAAD/7AAAAAAAAP+SAAAAAAAAAAD/2P/iAAAAAAAAAAAABv/sAAAAAAAAAAAAAP+6AAAAAP+wAAAAAAAAAAAAAAAA/5wAAAAAAAAAAAAA/+wAAAAA//b/2AAAAAAAAAAA/87/7AAA/4j/iP/2/4gAFAAAAAAAAAAAAAD/dAAA/+IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/7AAAAAD/nP/OAAD/nAAAAAD/7AAAAAAAAP+cAAAAAAAAAAD/2P/iAAAAAP/sAAAAAAAA/87/7AAAAAAAAP/YAAAAAP/E/7D/2P/OAAD/4gAA/5wAAP/YAAAAAP/E/+wAAAAAAAD/7AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+IAAAAAAAAAAAAAAAAAAAAAAAAAAP/sAAAAAAAAAAAAAAAAAAAAAP/iAAAAAAAAAAAAAAAAAAAAAAAAAAD/4gAAAAAAAAAAAAAABv/sAAAAAP/iAAAAAP+w/7oAAP+cAAAAAAAAAAAAAAAA/5wAAAAAAAAAAAAA/+IAAAAAAAAAAAAAAAAAAAAA/+wAAAAA/6b/xAAA/5wAAAAAAAAAAAAAAAD/nAAAAAAAAAAAAAD/7AAAAAD/pv/OAAD/uv+I/7D/2AAA/6YAAAAA/9gAAP+c/6YAAAAA/6b/xAAAAAD/pgAAAAAAAP+mAAAAAP/O/+wAAAAA/4j/4gAAAAAAAAAAAAD/7AAAAAD/zgAAAAr/zgAAABQAAAAAABQAAP/s/+wAAAAAAAAAAAAAAAD/7AAAAAAAAAAA/+wAHgAA/9j/7AAA/+wAAAAAAAD/4gAAAAAAAAAA/9gAAAAAAAD/7P/YAAAAAAAAAAD/xP/s/+L/iP+I/+L/agAUAAAAAP/s/+wAAP9qAAD/4v/YAAAAAAAAAAAAAAAAAAAAAAAA/+wAAAAAAAAAAP/i//YAAP/OAAAAAAAAAAAAAAAA/+IAAAAAAAAAAP/i/+wAAAAA/5z/zgAA/7D/iP+c/8QAAP+6AAAAAP/OAAD/av+SAAD/7P+c/6YAAAAA/4gAAAAAAAD/nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/uv/iAAD/nAAAAAAAAAAAAAAAAP+cAAAAAAAAAAD/4gAAAAAAEv/s/9gAAAAAABQAAP+w/+L/7P+cAAD/7P9qAAAAAAAUAAD/7AAU/4gAAAAA/+IAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAA/6b/7AAA/5wAAAAAAAAAAAAAAAD/nAAAAAAAAAAAAAD/7AAAAAAAAAAAAAAAAAAAAAD/2AAAAAD/pv/YAAD/pgAAAAAAAAAAAAAAAP+cAAAAAAAAAAD/7AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/E/+wAAP+mABQAAAAAAAAAAAAA/8QAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//YAAAAA/+L/4gAA/8QAAP/2AAAAAAAAAAD/2AAAAAAAAAAAAAD/7AAAAAD/7P/YAAAAAAAAAAD/zgAA/+wAAAAAAAAAAAAUAAAAAAAA/+wAAAAAAAD/4v/sAAAAAAAAAAAAAP/iAAAAAAAAAAD/7AAAAAAAAAAAAAAAAAAA/7D/7AAAAAD/4gAAAAAAAAAAAAAAAAAAAAAAAAAA/+wAAAAAAAAAAAAAAAAAAAAA/8QAAAAA/7oAFAAAAAAAAAAAAAD/nAAA/9gAAAAAAAAAAAAAAAD/2P+wAAAAAAAA/+z/xP/i/+L/4v/s/8QAAAAA/+IAAAAA/9gAAP/sAAD/uv/iAAAAAAAAAAAAAP+c/8QAAP+m/3T/nP+cAAD/nAAAABT/7AAA/4j/nAAA/+z/nP+cAAAAAP9qAAAAAAAA/5wAAAAXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/iAAD/2AAAAAD/pgAAAAD/iAAAAAAAAP/sAAD/4v9qAAAAAAAAAAD/uv+6AAD/7P/i/+L/7P/sAAD/7P/sAAD/4v+m/+z/7P+cAAD/2AAA/+z/zgAA/5wAAP+6AAAAAAAAAAAAAAAAAAD/7AAAAAD/7AAAAAAAAAAA/+L/4gAA/8QAAAAAAAAAAAAAAAD/4gAAAAAAAAAA/9gAAAAAAAD/mwAAAAD/xAAA/6QAAAAA/8QAAAAAAAAAAP9q/64AAAAA/4gAAAAAAAAAAAAA/8QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/7AAAAAAAAAAAAAAAAAAAAAD/7AAAAAD/7AAAAAAAAAAUAAAACgAAAAAAMgAAAAD/2AAAAAAACgAAAAAAAAAA//YAAAAA/6YAAAAAAAAAAAAAAAAAAAAA/5z/7AAAAAAAAAAAAAAAAP/sAAAAAAAA/+wAAAAA/+IAAAAAAAD/sP/sAAAAAAAA/+wAAAAA/9j/kv/iAAAAAP/iAAAAAAAA/9gAAAAA/8T/7AAAAAD/4gAAAAD/4gAA/+IAAAAA/+IAAAAUAAAAAAAA/+MAAAAAAAAAAAAAADL/xAAA/+IAAAAAAAIADAABAC8AAAAxAJ8ALwChAKMAngClAOkAoQEKAQsA5gEOAQ4A6AEbAR0A6QEfAR8A7AEhASEA7QEjASMA7gElASoA7wEvATAA9QACADYAAQALAAYADAAMAAEADQARAAMAEgAfAAEAIAAjAAMAJAAvAAEAMQA+AAEAPwBIAAMASQBKAAEASwBLAAMATABPAAEAUABUAA0AVgBYABUAWQBiAAkAYwBoAAsAaQBpABoAagBuAA4AbwByABEAcwB9AAcAfgB+AAQAfwCQAAIAkQCRABIAkgCVABMAlgCYAAQAmQCZAAUAmgCfAAQAoQChAAQAowCjAAUApQCrAAQArACyAAUAswC8AAIAvQC9AAUAvgC+AAQAvwC/AAIAwADDAAUAxADIABAAyQDJAAQAygDMABgAzQDWAAoA1wDcAAgA3QDdABsA3gDiAAgA4wDmABQA5wDpABIBCgELAA8BDAENABkBDgEOAA8BGwEdABcBIAEgABYBIgEiABYBJAEkABYBJQEmAA8BJwEqAAwBLwEwAAwAAgBGAAEACwAFAAwADAAgAA0AEQAOABIAFQABABYAHgAIAB8AHwAlACAAIwAWADEAMgAbADMANwAPAD8ARwABAEgASAAIAEkASQAmAEoASwABAEwATwAXAFAAVAAQAFUAVQAgAFYAWAAcAFkAYgAJAGMAaAAMAGkAaQAbAGoAbgARAG8AcgAYAHMAfAAKAH0AfQAGAH4AfgADAH8AgwASAIQAhAACAIUAhQAhAIYAhgACAIcAhwADAIgAkAAGAJEAkQAiAJIAlQAUAJYAlwALAJgAmAACAJkAmQAEAJoAnwACAKEAogAjAKMAowAEAKUApgAfAKcAqAACAKkAqQAhAKoAqwACAKwAsgALALMAuwADALwAvAAGAL0AvgADAL8AvwAUAMAAwwAZAMQAyAAVAMkAyQADAMoAygAkAMsAywAnAMwAzAAkAM0A1gAEANcA3AAHAN0A3QAfAN4A4gAHAOMA5gAaAOcA5wAiAOgA6QACAQoBCwATAQ4BDgATARsBHQAeAR8BHwAdASEBIQAdASMBIwAdASUBJgATAScBKgANAS8BMAANAAEAJAAEAAAADQBoAGgAaABoAGgAYgBiAGIAYgBiAFgAWABCAAEADQAzADQANQA2ADcAagBrAGwAbQBuAIUAqQC2AAUAav+oAGv/qABs/6gAbf+oAG7/qAACAIH/wADG/94AAQC2/6gAAgET/6kBGv8YAAEAMAAEAAAAEwB8AHYAdgBoAHYAdgB2AHYAdgB2AHYAdgB2AHYAdgBoAHYAdgBaAAEAEwB/AIQAhgCRAJgAmgCbAJwAnQCeAJ8ApwCoAKoAqwDnAOgA6QEIAAMAygAAAMsAAADMAAAAAwEPAB4BEQAeARUAHgABARkAAAAQANf/9gDY//YA2f/2ANr/9gDb//YA3P/2AN3/4gDe//YA3//2AOD/9gDh//YA4v/2AOP/9gDk//YA5f/2AOb/9gAAAAIAbP9MAmQDKgADAAcAABcRIRElIREhbAH4/lYBXP6ktAPe/CJIA04AAAIABgAAA1MDKgAHAAsAADMBMwEjJyEHEyEDIwYBWJ8BVpxZ/plaigEMgwUDKvzW1NQBVAE6//8ABgAAA1MELQImAAEAAAAHAVQAswDS//8ABgAAA1MEGwImAAEAAAAHAVkAggDS//8ABgAAA1MELQImAAEAAAAHAVcAgwDS//8ABgAAA1MEEgImAAEAAAAHAVEAgwDS//8ABgAAA1MELQImAAEAAAAHAVMAUwDS//8ABgAAA1MD8wImAAEAAAAHAVwAgwDS//8ABv8QA2oDKgImAAEAAAAHAWAByQAA//8ABgAAA1MEcwImAAEAAAAHAWEAgwAA//8ABgAAA1MEGgImAAEAAAAHAVsAgwDSAAIABgAABMQDKgAPABMAADMBIRchFyEXIRchFyEnIQcTIQMjBgFYAkEw/mZSAXIv/pVfAXgw/fNZ/plaigEMgwUDKoTCgOCE1NQBVAE6AAMAWQAAAwwDKgASABsAJAAAMxEhMhYWFRQGBxUeAhUUBgYjJTMyNjU0JiMjNTMyNjU0JiMjWQGZSWw9RjctSy1Dd07+7vZDSEhC9+s1OTk16wMqM10+P1cSBAo2UjhFZzqEOzg3OXozLzEyAAEAMP/yAzMDNgAdAAAFIiYmNTQ2NjMyFhYXIyYmIyIGFRQWMzI2NzMOAgHJe7llZbl7Y5diDp0Oa1R4iop4VGsOnQ5ilw5nvH9/vGdCfVdETJeFhZdLRVd9QgD//wAw//IDMwQtAiYADQAAAAcBVADNANL//wAw//IDMwQtAiYADQAAAAcBWACdANL//wAw/vQDMwM2AiYADQAAAAcBXwCdAAD//wAw//IDMwQUAiYADQAAAAcBUgCdANIAAgBZAAADOwMqAAoAEwAAMxEhMhYWFRQGBiMnMzI2NTQmIyNZATeEwGdowIOenoWNjYWeAypitn18tmOClX5/lAD//wBZAAADOwQtAiYAEgAAAAcBWABVANL//wAeAAADWQMqAgYAFQAAAAIAHgAAA1kDKgAOABsAADMRIzUzESEyFhYVFAYGIyczMjY1NCYjIxUzFSN3WVkBN4TAZ2jAg56ehY2NhZ7p6QFoeAFKYrZ9fLZjgpV+f5TIeAABAFkAAAKgAyoACwAAISERIRUhFSEVIRUhAqD9uQJH/lIBkP5wAa4DKoTCgOD//wBZAAACoAQtAiYAFgAAAAcBVACBANL//wBZAAACoAQtAiYAFgAAAAcBWABRANL//wBZAAACoAQtAiYAFgAAAAcBVwBRANL//wBZAAACoAQSAiYAFgAAAAcBUQBRANL//wBZAAACoAQUAiYAFgAAAAcBUgBRANL//wBZAAACoAQtAiYAFgAAAAcBUwAhANL//wBZAAACoAPzAiYAFgAAAAcBXABRANL//wBZ/xACtgMqAiYAFgAAAAcBYAEVAAAAAQBZAAAClgMqAAkAADMjESEVIRUhFSHymQI9/lwBhf57AyqEzIQAAAEAMf/0AzgDNgApAAAFIiYmNTQ2NjMyFhYXIyYmIyIGBhUUFhYzMjY2NTUjNSEyFhURIzUjBgYBvXazY2e7fGOYYQ2eDWlVT3ZAQXZOPWA34QEAOjyNBRt7DGm8e368aEJ9V0VLRoBXV4JIKEYsJXc5N/7IZjc7//8AMf/0AzgEGwImACAAAAAHAVkAlADS//8AMf6kAzgDNgImACAAAAAHAV4ApgAA//8AMf/0AzgEFAImACAAAAAHAVIAlADSAAEAWQAAAy0DKgALAAAzETMRIREzESMRIRFZmQGjmJj+XQMq/rwBRPzWAWL+ngACAB4AAAOqAyoAEwAXAAAzESM1MzUzFSE1MxUzFSMRIxEhEREhNSF3WVmZAaOYX1+Y/l0Bo/5dAmRgZmZmZmD9nAFE/rwByJwAAAEAXgAAAPYDKgADAAAzETMRXpgDKvzW//8AXgAAAsMDKgAmACYAAAAHAC8BVQAA//8AUwAAAWIELQImACYAAAAHAVT/rgDS////2gAAAXsELQImACYAAAAHAVf/fgDS////2QAAAXwEEgImACYAAAAHAVH/fgDS//8AVgAAAP4EFAImACYAAAAHAVL/fgDS////8wAAAQIELQImACYAAAAHAVP/TgDS////4AAAAXUD8wImACYAAAAHAVz/fgDS//8AJf8QAQ0DKgImACYAAAAHAWD/bAAAAAEAFgAAAW4DKgAIAAAzNTMRMxEUBiMWwJhCPYQCpv1RPj0A//8AFgAAAdkELQImAC8AAAAHAVQAJgDSAAEAWQAAAykDKgAMAAAzETMRMwEzAQEjAQcRWZkEAW68/pkBcLf+2loDKv6kAVz+rv4oAXtI/s3//wBZ/qQDKQMqAiYAMQAAAAYBXnsAAAEAWQAAApoDKgAFAAAzETMRIRVZmQGoAyr9WoQA//8ATgAAApoELQImADMAAAAHAVT/qQDS//8AWQAAApoDKgImADMAAAAGAVZX4v//AFn+pAKaAyoCJgAzAAAABgFeTgAAAQAUAAACuAMqAA0AADMRBzU3ETMRNxUHFSEVd2Njme3tAagBHDCAMQGN/r11gXTihQABAFkAAAP7AyoADwAAMxEzEzMTMxEjESMDIwMjEVnT/QT80pgE+YH5BAMq/asCVfzWAlz9pAJd/aMAAQBZAAADTwMqAAsAACEjASMRIxEzATMRMwNPpf5EBJGhAcAEkQJR/a8DKv2mAlr//wBZAAADTwQtAiYAOQAAAAcBVADiANL//wBZAAADTwQtAiYAOQAAAAcBWACyANL//wBZ/qQDTwMqAiYAOQAAAAcBXgCdAAD//wBZAAADTwQaAiYAOQAAAAcBWwCyANIAAQBZ/zoDTwMqABEAAAU1MzUBIxEjETMBMxEzERQGIwIcpP4uBJGhAcAEkUA7xnpMAlH9rwMq/cQCPPyLPj0AAAIAMf/0A2cDNgAPABsAAAUiJiY1NDY2MzIWFhUUBgYnMjY1NCYjIgYVFBYBzHy5Zma5fH25ZWa5fHqIh3t6iIgMZ7t/gLtmZruAf7xmhZmDhJiYhIOZAP//ADH/9ANnBC0CJgA/AAAABwFUANAA0v//ADH/9ANnBC0CJgA/AAAABwFXAKAA0v//ADH/9ANnBBICJgA/AAAABwFRAKAA0v//ADH/9ANnBC0CJgA/AAAABwFTAHAA0v//ADH/9ANnBC0CJgA/AAAABwFVAMoA0v//ADH/9ANnA/MCJgA/AAAABwFcAKAA0gADADH/1gNnA1QAFwAgACkAABcnNyYmNTQ2NjMyFzcXBxYWFRQGBiMiJzcBJiMiBhUUFhcyNjU0JicBFshQNTtBZrl8dVk1UTU8QGa5fHRZBQFENUd6iB7keogdHf68Nio5SzefZYC7Zi5MOUo3n2Z/vGYusQHEGpiEPGJ+mYM8YyP+PRsA//8AMf/0A2cEGgImAD8AAAAHAVsAoQDSAAIAMf/0BPADNQAcAC0AAAUiJiY1NDY2MzIWFzM1IRUhFSEVIRUhFSE1IwYGJzI2NjU1NCYmIyIGBhUUFhYBvnS0ZWW0dFh9HAQCPf5TAZH+bwGt/cMEHH1FPmI6OmI+TXdDQ3cMa7x5e7trPjRnhMKA4IRmND5+Kk816TZNK0qCVVeESQAAAgBZAAAC8gMqAAoAEwAAMxEhMhYVFAYjIxERMzI2NTQmIyNZAXuIlpeH4tlGSUlG2QMqiHd2if7UAa9COjpCAAIAWQAAAvIDKgAMABUAADMRMxUzMhYVFAYjIxURMzI2NTQmIyNZmeKIlpeH4tlGSUlG2QMqjYh3domfASJCOjtBAAIAMf86A2cDNgAXACMAAAUiJjU1LgI1NDY2MzIWFhUUBgYHFTMVATI2NTQmIyIGFRQWAgM9QmmYUma5fH25ZVGYad/+2HqIh3t6iIjGPT5GEG2tcIC7Zma7gHCubBBFfAE+moOEmZmEg5oAAAIAWQAAAwQDKgARABoAADMRITIWFRQGBxUyFhURIxEhEREzMjY1NCYjI1kBmoCROTY1Opj+hvZARkZA9gMqdWg+WhYEOTf+1QE8/sQBvj03OD0A//8AWQAAAwQELQImAEwAAAAHAVQAlQDS//8AWQAAAwQELQImAEwAAAAHAVgAZQDS//8AWQAAAwQDKgIGAEwAAAABACj/9ALXAzYAJQAABSImJzMWFjMyNjU0JicnJiY1NDYzMhYXIyYjIgYVFBcXFhYVFAYBkaG/CZ0Ia19UVzk9pG5vppCRswydHp5HUW6qcm2rDI19Rkg5Nys0DSEXblduf4V2gjUxTRYjF3FddYP//wAo//QC1wQtAiYAUAAAAAcBVACBANL//wAo//QC1wQtAiYAUAAAAAcBWABRANL//wAo/vQC1wM2AiYAUAAAAAYBX2gA//8AKP6kAtcDNgImAFAAAAAGAV5oAAABAFn//wNXAyoAHwAABTUzMjY1NCYjIzU3NSERIxE0NjMhFQcVHgIVFAYGBwFG2kdYV0duwf5+mTw5AmXLRmw9S4JSAYQ/Ozo8Ys0E/VoCujc5a9YFBz9mQktuPAEAAQAYAAACzAMqAAcAACEjESE1IRUhAb2W/vECtP7xAqaEhAD//wAYAAACzAQtAiYAVgAAAAcBWABGANL//wAY/qQCzAMqAiYAVgAAAAYBXkYAAAEAUP/0AxgDKgASAAAFIiYmNREzERQWMzI2NREzERQGAbFsoFWaYmpqYZe9DEOKaQIA/hNbYWVWAe79/pmbAP//AFD/9AMYBC0CJgBZAAAABwFUALkA0v//AFD/9AMYBBsCJgBZAAAABwFZAIgA0v//AFD/9AMYBC0CJgBZAAAABwFXAIkA0v//AFD/9AMYBBICJgBZAAAABwFRAIkA0v//AFD/9AMYBC0CJgBZAAAABwFTAFkA0v//AFD/9AMYBC0CJgBZAAAABwFVALMA0v//AFD/9AMYA/MCJgBZAAAABwFcAIkA0v//AFD/EAMYAyoCJgBZAAAABwFgAJQAAP//AFD/9AMYBHMCJgBZAAAABwFhAIkAAAABAAwAAANNAyoABwAAIQEzEzMTMwEBU/65p/oF+KP+uQMq/X8CgfzWAAABAB4AAASQAyoADwAAIQMzEzMTMxMzEzMDIwMjAwEI6p+eBa+IuQScoOmauQSvAyr9ugJG/boCRvzWAlX9qwD//wAeAAAEkAQtAiYAZAAAAAcBVAFZANL//wAeAAAEkAQtAiYAZAAAAAcBVwEpANL//wAeAAAEkAQSAiYAZAAAAAcBUQEpANL//wAeAAAEkAQtAiYAZAAAAAcBUwD5ANIAAQAKAAADIwMqAA0AADMBATMTMxMzAQEjAyMDCgEx/uWuyQXJqP7lATGx3ATdAaYBhP7mARr+fv5YATf+yQABAAwAAAL9AyoACQAAIREBMxMzEzMBEQE4/tStzATPpf7TAS4B/P6eAWL+Bv7QAP//AAwAAAL9BC0CJgBqAAAABwFUAIoA0v//AAwAAAL9BC0CJgBqAAAABwFXAFoA0v//AAwAAAL9BBICJgBqAAAABwFRAFoA0v//AAwAAAL9BC0CJgBqAAAABwFTACoA0gABACAAAAKqAyoACQAAMzUBITUhFQEhFSABuv5YAmz+RwHFaAI+hGj9woQA//8AIAAAAqoELQImAG8AAAAHAVQAZwDS//8AIAAAAqoELQImAG8AAAAHAVgANwDS//8AIAAAAqoEFAImAG8AAAAHAVIANwDSAAIAJP/1ApsCZAAbACYAAAUiJjU0NjMzNTQjIgcjNjYzMhYVFTMVIzUjBgYnMjY2NTUjIhUUFgEEaXd5creAbBeVEpF1hIpHmSofaTYxTi2vZTcLZlRYYBhuTmBld3LmlWAzOHMlPycOSyUp//8AJP/1ApsDWwImAHMAAAAGAVRNAP//ACT/9QKbA0kCJgBzAAAABgFZHAD//wAk//UCmwNbAiYAcwAAAAYBVx0A//8AJP/1ApsDQAImAHMAAAAGAVEdAP//ACT/9QKbA1sCJgBzAAAABgFT7QD//wAk//UCmwMhAiYAcwAAAAYBXB0A//8AJP8QArICZAImAHMAAAAHAWABEQAA//8AJP/1ApsDoQImAHMAAAAGAVodAP//ACT/9QKbA0gCJgBzAAAABgFbHQAAAwAk//QEFwJkADAAOwBCAAAFIiYnIwYjIiYmNTQ2MzM1NCYjIgYHIzY2MzIWFzM2NjMyFhYVFSEWFjMyNjczDgIlMjY1NSMiBhUUFgEhJiYjIgYC/E9/JwVPo0hqOoF0rEc/MkEJlRKQcEpwIAQnbURWgUr+OghbRzFHDJcNT3b910lhrS83OwFpATIJTT09VAw5MmovVDtZYhE0OiklXmcsLSovSYVYNUpTLCY9WzJ0Tj0WKiUmLAEGPENDAAIAIv/0AtcDSAAWACMAAAUiJicjFSM1MxEzETM2NjMyFhYVFAYGJzI2NTQmIyIGFRUUFgG5S2ofKplKlQQbYkRWekFCf3hRU1NRR1ZWDDg0YJUCs/65MDNNjF9ejU2BYVZWYVFGQEZRAAABACX/9AKAAmQAGgAABSImJjU0NjYzMhYXIyYmIyIGFRQWMzI3MwYGAVxdjE5NjF50mBSVD0Y2SlhYSnQalhOYDE2MX1+MTXVoLS5fV1dfZG15AP//ACX/9AKAA1sCJgB/AAAABgFUYwD//wAl//QCgANbAiYAfwAAAAYBWDMA//8AJf70AoACZAImAH8AAAAGAV8zAP//ACX/9AKAA0ICJgB/AAAABgFSMwAAAgAl//QC2gNIABYAIwAABSImJjU0NjYzMhYXMxEzETMVIzUjBgYnMjY1NTQmIyIGFRQWAURcgENBe1ZEYhoElUqYKiBqMEhVVUhQVFQMTY1eX4xNMzABR/1NlWA0OIFRRkBGUWFWVmEA//8AJf/0A4cDSAAmAIQAAAAHAVYB9gAAAAIAJf/0AsoDSAAbACgAAAUiJiY1NDY2MzIWFzM1IzUzNTMVMxUjESM1IwYnMjY1NTQmIyIGFRQWATVVeUJCelVFYhoE0dGVOjqRBTljSFVVSFBUVAxMhldYhUwzMLtkRkZk/WJaZoFRRiJGUV1LSl4AAAMAJf/0AqUDWQAZACgALAAABSImJjU0NjYzMhczLgInNzMeAxUUBgYnMjY2NTQmIyIGBhUUFhYDJyUXAWJejlFNh1heOwUgeqRhAcVZkmo6UpFiN1IuV004VjErT5ckAZAlDEyHWFiGTS8uZmcuBCdyjJtOYZNSfi9TN0xWLlE0MksrAd1CyEIAAAIAJf/0AoMCZAAXAB4AAAUiJiY1NDY2MzIWFhUVIRYWMzI2NzMGBgEhJiYjIgYBYWGOTUyMXlyESP4yCFlKN0UOlhWX/uQBPAlOQkFUDE2NYGCLS0eFWzRMUSkpX2sBej5BQv//ACX/9AKDA1sCJgCIAAAABgFUWAD//wAl//QCgwNbAiYAiAAAAAYBWCgA//8AJf/0AoMDWwImAIgAAAAGAVcoAP//ACX/9AKDA0ACJgCIAAAABgFRKAD//wAl//QCgwNCAiYAiAAAAAYBUigA//8AJf/0AoMDWwImAIgAAAAGAVP4AP//ACX/9AKDAyECJgCIAAAABgFcKAD//wAl/xACgwJkAiYAiAAAAAcBYgCDAAAAAQASAAABrANIABAAADMRIzUzNTQ2MzMVIxUzFSMRgnBxQzyql4uJAeR0dT88dHx0/hwAAAIAJv8EAuECZAAgAC0AAAUiJiczFjMyNjU1IwYGIyImJjU0NjMyFhczNTMVIxEUBgMyNjU1NCYjIgYVFBYBXoSlD50ZfVNZBRpiRFR+RJmHSmogKplLoo9IVFVHT1dX/GxfU01HVjI0S4pdjKY4NGCV/kt/iwF+UUU2RFBdVFRbAP//ACb/BALhA0kCJgCSAAAABgFZQgD//wAm/wQC4QO0AiYAkgAAAAYBXUIA//8AJv8EAuEDQgImAJIAAAAGAVJCAAABAEYAAAKaA0gAFAAAMxEzETM2NjMyFhURIxE0JiMiBhURRpUEHWREcYWVTElJTANI/rcxM4hx/pYBTkdKSkf+sgABAAwAAAKaA0gAHAAAMxEjNTM1MxUzFSMVMzY2MzIWFREjETQmIyIGFRFGOjqV0tIEHWREcYWVTElJTAKeZEZGZL0xM4hx/rQBMEdKSkf+0AD//wBBAAAA6QNCAiYAmQAAAAcBUv9pAAAAAQBLAAAA4AJYAAMAADMRMxFLlQJY/aj//wA+AAABTQNbAiYAmQAAAAYBVJkA////xQAAAWYDWwImAJkAAAAHAVf/aQAA////9wAAATMDPAImAJkAAAAHAWP/aQAA//8AQQAAAOkDQgImAJkAAAAHAVL/aQAA////3gAAAO0DWwImAJkAAAAHAVP/OQAA//8ABwAAASQDIQImAJkAAAAHAWT/aQAA//8AD/8QAPYDQgImAJkAAAAnAVL/aQAAAAcBYP9VAAD//wBB/xACFgNCACYAmQAAACcBUv9pAAAAJwCjASoAAAAHAVIAlgAA////4v8QAOwDQgImAKMAAAAHAVL/bAAAAAH/4v8QAOICWAAIAAAHNTMRMxEUBiMebJRDPPB0AtT9Mz49////4v8QAU8DWwImAKMAAAAGAVScAAABAEYAAAKjA0gADAAAMxEzETM3MwUBIwMHFUaVBP2y/vsBGrDSRgNI/ijo7P6UARE52AD//wBG/qQCowNIAiYApQAAAAYBXiIAAAEASwAAAOADSAADAAAzETMRS5UDSPy4//8APgAAAU0ESwImAKcAAAAHAVT/mQDw//8ASwAAAdgDSAAmAKcAAAAGAVZHAP//ADn+pADgA0gCJgCnAAAABwFe/2kAAAABABQAAAFSA0gACwAAMxEHNTcRMxE3FQcRaVVVlVRUASItfC0Bqv6iLXwt/pIAAQAiAAAESQJjACIAADMRIzUzFTM2NjMyFhczNjMyFhURIxE0IyIVESMRNCMiBhURbEqZLR5lSkhlHwNEinOElYiHlYlCRAHDlWAzODQ1aYVy/pQBUY6O/q8BUY5HR/6vAAABACIAAALAAmMAFgAAMxEjNTMVMzY2MzIWFREjETQmIyIGFRFsSpkqImpNe4eVS0pITQHDlWAzOIhx/pYBTkdKSkf+sgD//wAiAAACwANbAiYArQAAAAcBVACLAAD//wAiAAACwANbAiYArQAAAAYBWFsA//8AIv6kAsACYwImAK0AAAAGAV5bAP//ACIAAALAA0gCJgCtAAAABgFbWwAAAQAi/xACwAJjABsAAAU1MxE0JiMiBhURIxEjNTMVMzY2MzIWFREUBiMBtnVLSkhNlUqZKiJqTXuHPzzwdAHKR0pKR/6yAcOVYDM4iHH+IT49AAIAJf/0AqECZAAPABsAAAUiJiY1NDY2MzIWFhUUBgYnMjY1NCYjIgYVFBYBZGGPT0+QYGKNTk6OYVBYWFBRWVkMTYxfYIxMTIxgX41MgmFVVmBgVVZhAP//ACX/9AKhA1sCJgCzAAAABgFUZgD//wAl//QCoQNbAiYAswAAAAYBVzYA//8AJf/0AqEDQAImALMAAAAGAVE2AP//ACX/9AKhA1sCJgCzAAAABgFTBgD//wAl//QCoQNbAiYAswAAAAYBVWEA//8AJf/0AqEDIQImALMAAAAGAVw2AAADACX/2wKhAnoAFgAfACgAABcnNyYmNTQ2NjMyFzcXBxYVFAYGIyInNxMmJiMiBhUUFzI2NTQmJwMWeT44JSlPj2FnSjg+NkxOjmFnSR7uFDAZT2OxUWISDu4oJTZBKW5EX4xMK0E2PlOHX41MK5sBGAsKZFdDeGVWIjsV/ukW//8AJf/0AqEDSAImALMAAAAGAVs3AAADACX/9AReAmQAJgAyADkAAAUiJiY1NDY2MzIWFzM2NjMyFhYVFSEWFjMyNjczDgIjIiYnIwYGJzI2NTQmIyIGFRQWJSEmJiMiBgFgWY9TU49ZTH0nBSh3SFODTP46CFtGL0gNmA1RdkZIfSkFKHxMS1tbS0dfXwGEATEIUTo7VQxNjF9gjEw0NjY0RYRdNUtSLCY/WzA1ODc2gmNTVGJiVFNj+D5BQAACACL/EALXAmQAFgAjAAAXESM1MxUzNjYzMhYWFRQGBiMiJicjERMyNjU0JiMiBhUVFBZsSpkqH2pLXX9CQXpWRGIbBJ1RU1NRR1ZW8AKzlWA0OE2MX1+MTTQv/rkBZWFWVmFRRkBGUQAAAgBG/xACsQNIABQAIQAAFxEzETM2NjMyFhYVFAYGIyImJyMREzI2NTQmIyIGFRUUFkaVBRthQ1d6QUF6V0NiGwSdUFRUUEhVVfAEOP62MjRNjF9fjE00L/65AWVhVlZhUUZARlEAAgAl/xAC2gJkABYAIwAABREjBgYjIiYmNTQ2NjMyFhczNTMVIxEBMjY1NTQmIyIGFRQWAfsEGmJEVntBQ4BcSmogKphK/s5IVVVIUFRU8AFHLzRNjF9fjE04NGCV/U0BZVFGQEZRYVZWYQAAAQAsAAAB5AJeABAAADMRIzUzFTM2NjMzFSMiBhURdkqYKhloQzI5UVEBw5V0PD6AXk7+zgD//wAsAAAB5QNbAiYAwAAAAAYBVDIA//8ALAAAAf4DWwImAMAAAAAGAVgCAP//ACz+pAHkAl4CJgDAAAAABwFe/5QAAAABACb/9AJIAmQAJQAABSImJzMWFjMyNTQmJycmNTQ2MzIWFyMmJiMiBhUUFhcXFhYVFAYBRIKWBpEHSERzIymEsIZ2dosIkAs9OTM2IiWHXFaGDG1iLy1DGx4IGSKEVWVnXi0pIB8XHAcaElRHW2b//wAm//QCSANbAiYAxAAAAAYBVDYA//8AJv/0AkgDWwImAMQAAAAGAVgGAP//ACb+9AJIAmQCJgDEAAAABgFfEQD//wAm/qQCSAJkAiYAxAAAAAYBXhEAAAEARv//ArADVAAqAAAFNTMyNjU0JiMjNTMyNjU0JiMiBhURIxE0NjYzMhYVFAYHFR4CFRQGBgcBMjtUWllUPC88S0Q9RkaVQYNhg4xRPDZZNEqEWAF6RkJBRXs3NjY3RUn9sgJUS3NCdl5IWQ4EBDReQ05sOQEAAAEAEgAAAa4DDAAQAAAzIiY1ESM1MzUzFTMVIxEzFfg7QWprkpGPnTw9AWt0tLR0/pF1AP//ABIAAAH9A8ACJgDKAAAABgFWbHj//wAS/qQBrgMMAiYAygAAAAYBXusAAAEAQv/1AuECWAAWAAAFIiY1ETMRFBYzMjY1ETMRMxUjNSMGBgFCe4WVSEdLUJVLmSojaQuDcAFw/q5GR0xFAU7+PZVgNDcA//8AQv/1AuEDWwImAM0AAAAGAVRxAP//AEL/9QLhA0kCJgDNAAAABgFZQQD//wBC//UC4QNbAiYAzQAAAAYBV0EA//8AQv/1AuEDQAImAM0AAAAGAVFBAP//AEL/9QLhA1sCJgDNAAAABgFTEQD//wBC//UC4QNbAiYAzQAAAAYBVWsA//8AQv/1AuEDIQImAM0AAAAGAVxBAP//AEL/EAL4AlgCJgDNAAAABwFgAVcAAP//AEL/9QLhA6ECJgDNAAAABgFaQQAAAQAGAAACoQJYAAcAACEBMxMzEzMBAQf+/52yBK+Z/v8CWP5QAbD9qAAAAQASAAAD/wJYAA8AADMDMxMzEzMTMxMzAyMDIwPTwZl+BZSPlAV+l8CglASUAlj+YQGf/mEBn/2oAZf+af//ABIAAAP/A1sCJgDYAAAABwFUAQ0AAP//ABIAAAP/A1sCJgDYAAAABwFXAN0AAP//ABIAAAP/A0ACJgDYAAAABwFRAN0AAP//ABIAAAP/A1sCJgDYAAAABwFTAK0AAAABABIAAAKVAlgACwAAMxMDMxc3MwMTIycHEuvfppCRpN/rp5ucATMBJb29/tv+zc3NAAEABv8QAqECWAAOAAAXNTM3ATMTMxMzAQcGBiNRiDP++p20Ba6X/v80GDk+8Hd8AlX+VwGp/ah8Nz0A//8ABv8QAqEDWwImAN4AAAAGAVRXAP//AAb/EAKhA1sCJgDeAAAABgFXJwD//wAG/xACoQNAAiYA3gAAAAYBUScA//8ABv8QAqEDWwImAN4AAAAGAVP3AAABACEAAAIpAlgACQAAMzUBITUhFQEhFSEBSP7KAfD+uAFOXAGFd1z+e3cA//8AIQAAAikDWwImAOMAAAAGAVQnAP//ACEAAAIpA1sCJgDjAAAABgFY9wD//wAhAAACKQNCAiYA4wAAAAYBUvcAAAEAEgAAA18DSAAdAAAzESM1MzU0NjMzFSMVITU0NjMzFSMVMxUjESMRIRGCcHFDPKqXASFDPKqXi4qV/uMB5HR1Pzx0fHU/PHR8dP4cAeT+HP//ABIAAAKbA0gAJgCRAAAAJwCZAbIAAAAHAVIBHAAA//8AEgAAApIDSAAmAJEAAAAHAKcBsgAAAAIAGwGAAY8C3AAdACcAABMiJjU0NjMzNTQmIyIGByM2NjMyFhUVMxUjNSMGBicyNjU1IyIVFBaZOUVKRFsiHRclBWQLWkBKUi5hHhE8FCQxVzYeAYA6LzI2DRcdExU5OUU/dF48HyNKJh0HJBIUAAACABwBegGUAtwACwAXAAATIiY1NDYzMhYVFAYnMjY1NCYjIgYVFBbZUmtrUlNoaVInMDAnJTMzAXphUFFgX1JSX1YyKSoxMSopMgAAAQBG/xAClgJYABcAABcRMxEUFjMyNjURMxEjNSMGBiMiJicjEUaVS0JFVJWSBBtgNyM5FgTwA0j+rkJLT0IBTv2oYTMyEA/+9QACACn/9AKJAzYACwAXAAAFIiY1NDYzMhYVFAYnMjY1NCYjIgYVFBYBWZaampaWmpqWUE1NUE9OTgzVzMzV1czM1X6PlJWOjZaWjQAAAQBRAAACeAMqAAsAADM1MxEHIzU3MxEzFWPP3QT3gLB3Ag6Ylqf9TXcAAQAvAAACfwM2ABkAADM1ATY2NTQmIyIHIzY2MzIWFhUUBgcHFyEVLwFOOylIP4sRjwifhlV+RUNJ4wEBeWUBQjdEJTY9jn6MOmpIPXBF1QR/AAEAI//0AogDNgAsAAAFIiYnMxYWMzI2NTQmIyM1MzI2NTQmIyIGByM+AjMyFhYVFAYHFRYWFRQGBgFWip4LlQZQRktUUEOAgzlESj5BTQqPBU2DV1N9REM9SE9MiQx5cDY3RDw4QnY7MTQ9OThHajk1YUE4XBoFFWZHSm89AAIADQAAAqUDKgAKAA4AACE1ITUBMxEzFSMVASERIwGo/mUBpIhsbP51AQAEtmQCEP4AdLYBKgE9AAABACP/9AKIAyoAHgAABSImJzMWFjMyNjU0JiMiBgcjEyEVIQczNjMyFhUUBgFTh58KlQVVRU9RV0ovTheBOgHg/pgYBTpffJOgDHtuNThRR0pNIR4ByoDCL4x9gpgAAgAq//QCkwM2ABsAJwAABSImNTQ2MzIWFyMmJiMiBgczNjYzMhYWFRQGBicyNjU0JiMiBhUUFgFvnqern3SRFJcNQTVUWAUEH2Y9UnhBSINdRlJaS0JWXAzOwdHibWUuLIOHLTFAdlBVfkV4UUZGUkk6Tl4AAAEAIwAAAo8DKgAGAAAzASE1IRUBeAFo/kMCbP6PAqOHZ/09AAMAJv/0AowDNgAdACkANQAABSImJjU0Njc1JiY1NDY2MzIWFhUUBgcVFhYVFAYGJzI2NTQmIyIGFRQWEzI2NTQmIyIGFRQWAVlcik1SQjhDRX9WV39EQjpCU02KXEhXV0hIV1dIQEpKQEBJSQw7bEhIYRoEGV46QWI4OGNAOlgZBBpnSEdsPHtFOjpFRTo6RQF2OjIyOzsyMjoAAAIAIv/0AoQDNgAbACcAAAUiJiczFhYzMjY3IwYGIyImJjU0NjYzMhYVFAYDMjYnJiYjIgYVFBYBRnqTE5gOQjhVUQIFHmM/UHZBSIJYm6WikENTAQFYRkVRVgxvajIvh5IwMj9zTVJ9RdDE09sBpkk7SFhQRUJNAAIAKf/0ArEDNgALABcAAAUiJjU0NjMyFhUUBicyNjU0JiMiBhUUFgFtn6Wln6CkpKBZWFhZWFlZDNXMzNXVzMzVfo+UlY6NlpaNAAABAC4AAAGeAyoABwAAIREHIzU3MxEBCdcE8n4ChZiWp/zWAAABACEAAAJnAzYAGgAAMzUBNjY1NCYjIgYHIzY2MzIWFhUUBgcHFyEVIQFJOSdFPkBOCY8InIRUfERBSdwBAW9lAUI4RCQ2PUVJfY06akg8cEbVBH8AAAEAI//0AogDNgAsAAAFIiYnMxYWMzI2NTQmIyM1MzI2NTQmIyIGByM+AjMyFhYVFAYHFRYWFRQGBgFWip4LlQZQRktUUEOAgzlESj5BTQqPBU2DV1N9REM9SE9MiQx5cDY3RDw4QnY7MTQ9OThHajk1YUE4XBoFFWZHSm89AAIAHwAAArcDKgAKAA4AACE1ITUBMxEzFSMVASERIwG6/mUBpIhsbP51AQAEtmQCEP4AdLYBKgE9AAABACP/9AKIAyoAHgAABSImJzMWFjMyNjU0JiMiBgcjEyEVIQczNjMyFhUUBgFTh58KlQVVRU9RV0ovTheBOgHg/pgYBTpffJOgDHtuNThRR0pNIR4ByoDCL4x9gpgAAgAs//QClQM2ABsAJwAABSImNTQ2MzIWFyMmJiMiBgczNjYzMhYWFRQGBicyNjU0JiMiBhUUFgFxnqern3SRFJcOQTRUWAUEH2Y9UnhBSINdRlJaS0JWXAzOwdHibWUuLIOHLTFAdlBVfkV4UUZGUkk6Tl4AAAEAHwAAAn8DKgAGAAAzASE1IRUBaAFo/k8CYP6PAqOHZ/09AAMAJv/0AowDNgAdACkANQAABSImJjU0Njc1JiY1NDY2MzIWFhUUBgcVFhYVFAYGJzI2NTQmIyIGFRQWEzI2NTQmIyIGFRQWAVlcik1SQjhDRX9WV39EQjpCU02KXEhXV0hIV1dIQEpKQEBJSQw7bEhIYRoEGV46QWI4OGNAOlgZBBpnSEdsPHtFOjpFRTo6RQF2OjIyOzsyMjoAAAIAK//0AowDNgAbACcAAAUiJiczFhYzMjY3IwYGIyImJjU0NjYzMhYVFAYDMjYnJiYjIgYVFBYBTnqTE5gOQjhVUQIFHmJAT3ZBR4JYm6WikENTAQFYRkVRVgxvajIvh5IwMj9zTVJ9RdDE09sBpkk7SFhQRUJNAAH/BAAAAVwDKgADAAAjATMB/AHjdf4eAyr81gADAGAAAAPdAyoABwAhACUAABMRByM1NzMRATU3NjY1NCYjIgYHIzY2MzIWFRQGBwcVMxUhATMB3nwCjFwBPL4cFSEeHygEZQRbU0xXJSxes/z9AeN1/h4BhgEzS2ZW/lz+ekOeGB4RGBwgHkROSD4mOiRMAlgDKvzWAAQAYAAAA/QDKgAHABIAFgAaAAATEQcjNTczEQE1IzUTMxEzFSMVJzM1IwEBMwHefAKMXAIM5uxdPT3cfAP9qAHjdf4dAYYBM0tmVv5c/npWQgEM/wBOVqSJ/tMDKvzWAAQAOgAAA/QDNgApADQAOAA8AAATIiYnMxYWMzI2NTQmIyM1MzI2NTQmIyIGByM2NjMyFhUUBgcVFhYVFAYBNSM1EzMRMxUjFSczNSMBATMB8lZbB2wDJSIjJyYkMjMhHSEdICMEZwNdUEtYJCAlLmMCEubsXT093HwD/a4B43X+HgF6REEVGh0ZGBtPGRMWGhsYPkc/NhsuDgMMNCQ/Sv6GVkIBDP8ATlakif7TAyr81gABAGACWAFIA/wABwAAExEHIzU3MxHefAKMXAJYATNLZlb+XAABAEMCWAGdBAgAGQAAEzU3NjY1NCYjIgYHIzY2MzIWFRQGBwcVMxVDvhwVIR4fKANmBFxSTFclLF60AlhDnhgeERgcIB5ETkg+JjokTAJYAAEAOgJMAaUECAApAAATIiYnMxYWMzI2NTQmIyM1MzI2NTQmIyIGByM2NjMyFhUUBgcVFhYVFAbyVlsHbAMlIiMnJiQyMyEdIR0gIwRnA11QS1gkICUuYwJMREEVGh0ZGBtPGRMWGhsYPkc/NhsuDgMMNCQ/SgABADD/9ADsALAACwAAFyImNTQ2MzIWFRQGjic3NycnNzcMNycnNzcnJzcAAAEAJf9VAOIApAANAAAXNTMyNjU1IzUzFRQGIyUrHBpMqENFq1YeGB+kx0BIAP//AE4AGgEKAj4AJgEKHiYABwEKAB4Bjv//AEP/ewEKAj4AJgELHiYABwEKAB4BjgADAG3/9ARDAKYACwAXACMAABciJjU0NjMyFhUUBiEiJjU0NjMyFhUUBiEiJjU0NjMyFhUUBsYlNDQlJjMzAWwlNDQlJjMzAWwlNDQlJjMzDDQlJjMzJiU0NCUmMzMmJTQ0JSYzMyYlNAAAAgBJ//QA+wMqAAUAEQAANwMRMxEDAyImNTQ2MzIWFRQGZg+XEDwlNDQlJjMz/QEfAQ7+8v7h/vc0JSYzMyYlNAAAAgBJ/y4A+wJkAAUAEQAAExMRIxETEzIWFRQGIyImNTQ23hCXDzwmMzMmJTQ0AVv+4f7yAQ4BHwEJNCUlNDQlJTQAAgAV//QCOgM2AB0AKQAANzQ2Njc3NjY1NCYjIgYHIzY2MzIWFhUUBgcHBgYHAyImNTQ2MzIWFRQGyRMpITUnJkI4N0MKlQ6TeVF4QjQ3RSQaAkIlNDQlJjMz/Sk/NxwuITIkLDIyNG10M2BCO1YuOh4qI/73NCUmMzMmJTQAAgAi/yICRwJkAB0AKQAAARQGBgcHBgYVFBYzMjY3MwYGIyImJjU0Njc3NjY3EzIWFRQGIyImNTQ2AZQTKSE2JidDODZECZUNlHlQeEM1NkYkGQJDJTQ0JSY0NAFbKT82HS4gMyQsMjI0bHUzYUE8Vi06HiojAQk0JSU0NCUlNP//ADAAzgDsAYoCBwEKAAAA2gABADMA9gFyAjUADwAANyImJjU0NjYzMhYWFRQGBtIrSSsrSSssSSsrSPYrSSssSSsrSC0rSSsAAAEAKAFHAkQDSAAYAAATJzc3Jyc3FxcnNTMVBzc3FwcHFxcHJycHyl9DNVBrJGxLB3QHS2wka1A1Q19DKSoBR0RcPhIjbyMgUXFxUSAjbyMSPltFW0ZFAAACAAsAAAKJAyoAGwAfAAAzNyM1MzcjNTM3MwczNzMHMxUjBzMVIwcjNyMHEzM3I0ArYHUfYXUrdyuIK3crYHUfYXUrdyuIKzeYIJjbbJxs29vb22ycbNvb2wFDpAAAAQAS//ABwwM6AAMAABcBMwESASqH/tYQA0r8tgAAAQAS//ABwwM6AAMAAAUjATMBw4f+1ocQA0oAAAEAIgEUAMoBvAALAAATIiY1NDYzMhYVFAZ2IzExIyMxMQEUMSMjMTEjIzEAAQAmAUEAzQHoAAsAABMiJjU0NjMyFhUUBnojMTEjIjEwAUEwIyMxMSIjMQABACoA7QFWAWsAAwAANzUhFSoBLO1+fgABADAA7gIoAWoAAwAANzUhFTAB+O58fAABADAA6wSAAW0AAwAANzUhFTAEUOuCggAB//r/WwJe/7UAAwAABSE1IQJe/ZwCZKVaAAEAKf9MAVIDKgANAAAXJiY1NDY3MwYCFRQWF79JTU1Jk0xSUky0XfySkv9iZ/7+iYj8aAABAB3/TAFGAyoADQAAFzY2NTQCJzMWFhUUBgcdTVFSTJNKTExKtGj8iIkBAmdi/5KS/F0AAQAp/0wBqwMqACEAAAUiJiY1NTQmJzU2NjU1NDY2MxUiBhUVFAYHFRYWFRUUFjMBq2F0Mj49QTozc2FLNDg+Pjg0S7QmUT6TOzABdgExOpM/Tyd2KDWPP0IKBApBQJA1JwABAB7/TAGgAyoAIQAAFzUyNjU1NDY3NSYmNTU0JiM1MhYWFRUUFhcVBgYVFRQGBh5KNTk9Pjg0S2FzMzpBQTozc7R2KDWPP0IKBApBQJA1J3YmUD+TOjEBdgEwO5M+UCcAAAEAU/9MAXkDKgAHAAAXESEVIxEzFVMBJp+ftAPec/0IcwABAB7/TQFEAyoABwAAFzUzESM1IREen58BJrNzAvdz/CP//wAl/1UA4gCkAgYBCwAA//8AJf9VAf8ApAAmAQsAAAAHAQsBHAAA//8AOgHbAhQDKgAmASkAAAAHASkBHAAA//8AJQHbAf8DKgAmASoAAAAHASoBHAAAAAEAOgHbAPcDKgANAAATNTQ2MzMVIyIGFRUzFTpFQzUrGxtMAdvHQEhXHRkepAABACUB2wDiAyoADQAAEzUzMjY1NSM1MxUUBiMlKxwaTKhDRQHbVh4YH6THQEj//wAfACsCqQItACYBLQAAAAcBLQE3AAD//wAfACsCqQItACYBLgAAAAcBLgE3AAAAAQAfACsBcgItAAUAADcDEzMDE9O0tJ+0tCsBAQEB/v/+/wAAAQAfACsBcgItAAUAADcTAzMTAx+0tJ+0tCsBAQEB/v/+/wD//wBAAfcBrAMqACYBMAAAAAcBMAD2AAAAAQBAAfcAtgMqAAMAABMRMxFAdgH3ATP+zQABAFr/TAJkAyoAEAAABREjNTM1NDYzMxUjFTMVIxEBAqiqQDvlzsLAtAIFdOo/PHTxdP37AAACADf/iARJAzYAOgBHAAAFIiYmNTQ+AjMyHgIVFAYGIyImJyMGBiMiJiY1NDY2MzIWFzM1MxEyNjY1NCYmIyIGBhUUFhYzIRUBMjY1NTQmIyIGFRQWAjeg5npMj8V6cLqGSEl/UjdBDQQWSjRBYzc3Y0EySRUEhTRMKl2sd4S/Z12ygAE2/sUyPz8yN0JCeHDPjW2xf0U9cJpeWIxQKCgnKUBxTEpxQCcmQf5zNV8/YY1OXKdzbp9VawFIPjQuNT1KPz9KAAACACsAAAMjAyoAIQAqAAAhIiYmNTQ2Njc1LgI1NDYzMxUjIgYVFBYzMzUzFTMVIxElMzUjIgYVFBYBO1N6QzJPKyU9I4d0sqA5PD82xotzc/6kzs9CTkw5aUY6UzIJBAsuQylgcYQzMC80eHl4/pmE4zk3ODsAAgAY/0wCPAMqAAkADQAAFxEmJjU0NjMzETMRMxH7anmRfEVicLQB4wyGanWK/CID3vwiAAIAIf9AApUDNgA2AEMAAAUiJiYnMxYWMzI2NTQmJycmJjU0Njc1JiY1NDY2MzIWFyMmJiMiBhUUFhcXFhYVFAYHFRYVFAYDNjY1NCcnBgYVFBYXAWJdjVIFkwheT0RLODKUZ2g4OTIuR35Tf6IJlAxSPzxJMjWXa2QvNVOcGB4ebKQiJTI1wDpqSTg9LiwkKQoeFV9GMUgYBBRLMD5fNHlnNjYtJhwpCx4VXkkuRx4EMWJkdwGeDCgZSBQfCSkdHiwLAAADAD//fAP5AzYAEwAnAEMAAAUiLgI1ND4CMzIeAhUUDgInMj4CNTQuAiMiDgIVFB4CNyImJjU0NjYzMhYXIyYmIyIGFRQWMzI2NzMGBgIcY6yESkqErGNjrIRKSoSsY02FZzk5Z4VNTIZmOjpmhk5Daj09akNUdw+BCS8hMTw8MSQwCn4NfIRKhKxjY6yESkqErGNjrIRKazpmhkxNhWc5OWeFTUyGZjp2PnJMTXE+XlknJlFBQE4nKWBeAAQAOf98A/8DNgATACcAOQBCAAAFIi4CNTQ+AjMyHgIVFA4CJzI+AjU0LgIjIg4CFRQeAicRMzIWFRQGBxUyFhUVIzUjFTUzMjY1NCYjIwIcZK+ETEyEr2Rkr4RMTISvZE2HZTk5ZYdNTYdlOTllh3v1Sl0lJCMmeaprHCUlHGuESoSsY2OshEpKhKxjY6yESms5ZYdNTYdlOTllh01Nh2U5ggHgS0IrOwsEKSiNlJT7IB0cIQAAAgAOAYYD0AMqAAcAFwAAASMRIzUhFSMTETMTMxMzESM1IwcjJyMVAQx6hAGChM+YYQRhl3MEW1lbBQGGATdtbf7JAaT++QEH/lz7+/z8AAACADsB0AGlAzoADwAbAAATIiYmNTQ2NjMyFhYVFAYGJzI2NTQmIyIGFRQW8DJSMTFSMjJSMTFSMiU0NCUkNTUB0DFSMjJSMTFSMjJSMVw1JCU0NCUkNQAAAQD0/0wBZANIAAMAABcRMxH0cLQD/PwEAAACAPT/TAFkA0gAAwAHAAATETMRAxEzEfRwcHABsAGY/mj9nAGY/mgAAQBBAAACKwNIABMAACEDEQcjNTMXJzUzFQc3MxUjJxEDAQMHSnFwUgd0B1JwcUoHAQUBGgd1B1FxcVEHdQf+5/76AAABAEEAAAIrA0gAHwAAMzU3ByM1Mxc1ByM1MxcnNTMVBzczFSMnFTczFSMnFxX8B1JwcVBQcXBSB3QHUnBxUFBxcFIHcVEHdQj4CHUHUXFxUQd1CPgIdQdRcQABADP/9AKNAyoAHgAABTUmJjU0Njc1MxUWFhcjJiYjIgYVFBYzMjczBgYHFQEzdYuLdW9deRKWD0U3SldYSXQalhB7YAxtEKOBgaMQYWEOcFstLl9XV19kX3UObQAAAgBLAI0CWwKdAB8AKwAANyc3JiY1NDcnNxc2MzIWFzcXBxYWFRQHFwcnBiMiJic3MjY1NCYjIgYVFBafVFQMDRdSV1IsMxsxFVRTUwwMGFNXUis0GjIUYCk5OSkoOjqNU1UUMhozLFJXUxgMDVRTVRQyGjMsUldTGA0MUjooKDo6KCg6AAABAB//pgKWA2YALQAABTUmJiczFhYzMjY1NCYnJyYmNTQ2NzUzFRYWFyMmJiMiBhUUFhcXFhYVFAYHFQE1fpAIlgtgUUpMNjuEbWl8b3JsgQmWC1NIQUg0OIxsaHxyWmUMhmZBQDYvJDEMHRlpTlp4DFNUDnxgOj0yKiEtDB4YbFRgew1lAAEACP/zAqgDNgArAAAFIiYmJyM1MzUjNTM+AjMyFhYXIyYmIyIGBzMVIxUzFSMWFjMyNjczDgIBhliHTwVLSkpLBU+HWEl5UQ2XC0k3RVgI8fPz8QhXRjhMDJQNUXoNR4ZbU05TXIRHN21QOzZRU1NPUlJSNkFTcDgAAQAIAAACigM2ACIAADM1NjYnJyM1MycmNjYzMhYXIyYmIyIGFxczFSMXFgYHFSEVOy42CAWKfwsIP3tRdoYNkAg8Mz1ECAvl2wYGLS0Bu2cOVFQ4bG9VdD12ZDAvREtrbDNDSBYEfQABAAgAAAKqAyoAFwAAITUjNTM1IzUzAzMTMxMzAzMVIxUzFSMVARLBwcGg6aSuBK6e6qHBwcGjU05TAZP+zgEy/m1TTlOjAAABAD8AdQJzArUACwAAJTUjNTM1MxUzFSMVARzd3Xrd3XXlduXlduUAAQBLAVgCZwHSAAMAABM1IRVLAhwBWHp6AAABAFAAjQJhAp0ACwAANyc3JzcXNxcHFwcnpFOztFeztFOzs1eyjVO0slezs1O0slezAAMASwB4AmcCsQADAA8AGwAAEzUhFQUiJjU0NjMyFhUUBgMiJjU0NjMyFhUUBksCHP7yIS8vISEvLyEhLy8hIS8vAVh6euAvICIvLyIgLwGZMCAhLy4iIS8AAAIASwDjAmcCRwADAAcAABM1IRUFNSEVSwIc/eQCHAHOeXnreXkAAQBUAHwCXgKuAAYAADc1JSU1BRVUAXX+iwIKfH6bm37gcgAAAQBUAHwCXgKuAAYAACUlNSUVBQUCXv32Agr+iwF1fOBy4H6bmwACAD8AOQJzAtMACwAPAAABNSM1MzUzFTMVIxUFNSEVARzd3Xrd3f61AhwBC6l2qal2qdJ3dwABAEsBNQJnAfUAFwAAEyM1NjYzMhYWMzI2NzMVBgYjIiYmIyIGTwQbRigzV1ItJ0McBBtFKTNWUy0nQwE1hRweISAiIIUcHiEgIgAAAQBLAK8CUwHSAAUAACU1ITUhEQHZ/nICCK+pev7dAAABAEAAkAJyApoABgAANxMzEyMDA0DgcuB+m5uQAgr99gF1/osAAAUAK//0A/YDNgALABUAIQArAC8AABMiJjU0NjMyFhUUBicyNjU0JiMiFRQBIiY1NDYzMhYVFAYnMjY1NCYjIhUUBQEzAfBZbGxZWWxsWSgrKyhSApNaa2taWWxsWSgqKihS/gUB43X+HgF6cW1tcXBubXFaQEREQISE/iBxbW1xcG5tcVpARERAhIROAyr81gAABwAr//QF1gM2AAsAFQAhACsANwBBAEUAABMiJjU0NjMyFhUUBicyNjU0JiMiFRQBIiY1NDYzMhYVFAYnMjY1NCYjIhUUBSImNTQ2MzIWFRQGJzI2NTQmIyIVFAUBMwHwWWxsWVlsbFkoKysoUgKTWmtrWllsbFkoKiooUgIyWmtrWllsbFkoKiooUvwlAeN1/h4BenFtbXFwbm1xWkBERECEhP4gcW1tcXBubXFaQEREQISEWnFtbXFwbm1xWkBERECEhE4DKvzWAAIAWgKcAf4DQAALABcAAAEiJjU0NjMyFhUUBiEiJjU0NjMyFhUUBgGsIjAwIiIwMP7eIjAwIiIwMAKcMCIiMDAiIjAwIiIwMCIiMAABANgCmgGAA0IACwAAASImNTQ2MzIWFRQGASwjMTEjIzExApoxIyMxMSMjMQAAAQClAqQBswNbAAUAAAEnNTMXFQFBnKBuAqSzBLMEAAABAKUCpAGzA1sABQAAEzU3MxUHpWyinQKkBLMEswACADoCpAIeA1sABQALAAABNTczFQchNTczFQcBJWSVkf6tYpeTAqQEswSzBLMEswABAMcCLwGRA0gABAAAExMzFQPHQIpgAi8BGQT+6wABAFwCpAH8A1sACAAAEzU3MxcVIycHXImMi3BiYAKkBLOzBFhYAAEAXAKkAfwDWwAIAAATJzUzFzczFQfminBgYW+JAqSzBFhYBLMAAQBoApwB8ANJAA8AAAEiJiYnMxYWMzI2NzMOAgEsPFUwA2gELykpLwRoAy9WApwvTy8gJycgL08vAAIApgKbAbIDoQAPABsAAAEiJiY1NDY2MzIWFhUUBgYnMjY1NCYjIgYVFBYBLCU9JCQ9JSU9JCQ9JRYhIRYWISECmyM7JSU8IiI8JSU7I0wfGBgfHxgYHwABAFkCogH/A0gAFAAAEzY2MzIWFjMyNzMGBiMiJiYjIgYHWQJCOCM6MxcqCk8CQzghOjMYFhoEAqJSVB4fPVFVHx4dIAAAAQBiArsB9gMhAAMAABM1IRViAZQCu2ZmAAABAOQCpAGJA7QADQAAEzU0NjMzFSMiBhUVMxXkOjoxJRcXQAKknDc9ThkVD4UAAQDP/qQBdP+0AA0AABM1MzI2NTUjNTMVFAYjzyUXF0CSOjr+pE4ZFQ+FnDY+AAEApv70AacAHgAPAAATNTM1NCYnNzMHFhYVFAYjpnosKz5rLSk5LzL+9F8cHRcHdFQIMTguNwAAAQC6/xABoQAcAA0AAAUiJjU0NjcXBgYVFTMVARsyL0gvWSUnY/AyLjRcHBwbNyMRagACAJcDTwHBBHMADwAbAAABIiYmNTQ2NjMyFhYVFAYGJzI2NTQmIyIGFRQWASwpRCgoRCkpRCgoRCkaJSYZGiUmA08nQikqQScnQSopQidTJBsbJCQbGyQAAQC6/xABoQAkAA0AAAUiJjU0NjczBgYVFTMVARsyL0gvWSUnY/AyLjZgHiNFLRVqAAACAI4CoAHKAzwACwAXAAABIiY1NDYzMhYVFAYjIiY1NDYzMhYVFAYBhx8kJB8eJSXUHiUlHh8kJAKgKyMjKysjIysrIyMrKyMjKwAAAQCeArsBugMhAAMAABM1IRWeARwCu2ZmAP//AFoCnAH+A0AABgFRAAD//wDYApoBgANCAAYBUgAA//8ApQKkAbMDWwAGAVMAAP//AKUCpAGzA1sABgFUAAD//wA6AqQCHgNbAAYBVQAA//8AXAKkAfwDWwAGAVcAAP//AFwCpAH8A1sABgFYAAD//wBoApwB8ANJAAYBWQAA//8ApgKbAbIDoQAGAVoAAP//AFkCogH/A0gABgFbAAD//wBiArsB9gMhAAYBXAAA//8Apv70AacAHgAGAV8AAAABALr/EAGhABwADQAABSImNTQ2NxcGBhUVMxUBGzIvSC9ZJSdj8DIuNFwcHBs3IxFqAAA="};
@@ -54992,6 +55302,388 @@ function portadaImg169(wmm, hmm, o) {
     };
   } catch (e) {}
 })();
+
+/* ================= Origen III · interfaz nueva =================
+   Un marco propio encima de los mismos datos, cálculos y Firebase. Cuatro espacios (Hoy, Cosecha, Finca, Negocio), cada uno con
+   su portada construida aquí y un índice numerado de todo lo que vive en él. Las pantallas de detalle de la app se abren dentro
+   de este marco, con su cabecera y su botón de volver. Registrar es una bandeja que sube desde el orbe. Nada de esto cambia un
+   dato: todo lee registros, trabajadores, ventas, lotes, la hoja Pagar y la serie de precios tal como están. */
+const O3 = { esp: 'hoy', modo: 'casa', vista: 'hoy', rango: 14, montado: false, pintado: {} };
+const ESP3 = [
+  { k: 'hoy', t: 'Hoy', vistas: ['hoy', 'tablero', 'analisis', 'pendientes', 'mando', 'ajustes'] },
+  { k: 'cosecha', t: 'Cosecha', vistas: ['panel', 'personal', 'planeacion', 'operacion'] },
+  { k: 'finca', t: 'Finca', vistas: ['vivo', 'mapa', 'gestion', 'lote', 'campo', 'agronomia', 'suelo', 'disenos', 'legal', 'sostenibilidad'] },
+  { k: 'negocio', t: 'Negocio', vistas: ['comercial', 'finanzas', 'inventario', 'poscosecha', 'taza', 'reportes'] }];
+/* lo que dice cada entrada del índice, en palabras de la finca */
+const IND3 = {
+  tablero: ['El año en cifras', 'Kilos, ventas y costos de cada mes'], analisis: ['Análisis', 'Rendimientos, comparaciones y tendencias'], pendientes: ['Puesta al día', 'Lo que falta por completar en sus datos'],
+  mando: ['Centro de mando', 'Todos los indicadores de la finca juntos'], ajustes: ['Ajustes', 'Finca, tarifas, copia de seguridad y apariencia'],
+  panel: ['Pases y kilos', 'Cada pase, cada día y cada recolector'], personal: ['Recolectores y trabajadores', 'Personas, tarifas, anticipos y pagos hechos'],
+  planeacion: ['Plan de labores', 'Lo que toca hacer en cada lote y cuándo'], operacion: ['Labores y órdenes', 'Jornales, órdenes de trabajo e insumos usados'],
+  vivo: ['La finca en vivo', 'Foto aérea, sanidad, clima y cosecha por lote'], mapa: ['Mapa 3D', 'El relieve de la finca y su vecindario'], gestion: ['Lotes', 'Áreas, variedades, siembras y diseño'],
+  lote: ['Ficha del lote', 'Todo lo de un lote en una página'], campo: ['Recorridos de campo', 'Surco a surco: broca, roya y conteos'], agronomia: ['Agronomía', 'Fertilización, etapas y guías'],
+  suelo: ['Suelo y clima', 'Análisis de suelo, lluvias y temperatura'], disenos: ['Diseños de siembra', 'Distancias, surcos y plantas'], legal: ['Papeles y EUDR', 'Linderos, escrituras y cumplimiento europeo'],
+  sostenibilidad: ['Sostenibilidad', 'Agua, huella y prácticas'], comercial: ['Ventas', 'Lo vendido, a quién y a qué precio'], finanzas: ['Finanzas', 'Ingresos, gastos y resultado'],
+  inventario: ['Bodega y activos', 'Insumos, herramientas y equipos'], poscosecha: ['Beneficio', 'De la cereza al pergamino seco'], taza: ['Calidad en taza', 'Catación, defectos y perfil'],
+  reportes: ['Informes y documentos', 'Todos los PDF con la portada de su finca']
+};
+const o3on = () => { try { return localStorage.getItem('so-o3') !== '0'; } catch (e) { return true; } };
+const espDe3 = v => (ESP3.find(s => s.vistas.includes(v)) || ESP3[0]).k;
+const quieto3 = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+const toque3 = ms => { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {} };
+const ic3 = k => ({
+  mas: '<path d="M12 5v14M5 12h14"/>', vol: '<path d="M15 5l-7 7 7 7"/>', fl: '<path d="M9 5l7 7-7 7"/>', pago: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
+  peso: '<path d="M6 8h12l2 12H4zM9 8a3 3 0 0 1 6 0"/>', doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>'
+}[k] || '');
+const sv3 = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ic3(k)}</svg>`;
+const DIAS3 = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const diaSem3 = d => DIAS3[new Date(d + 'T12:00:00').getDay()];
+
+/* ---------- cifras que usan varias portadas ---------- */
+function kgDia3(d) { return (registros || []).filter(r => r.fecha === d).reduce((s, r) => s + n169(r.kg), 0); }
+function gentePend3() { /* lo mismo que muestra Pagar, persona por persona */
+  const sv = typeof PG164 !== 'undefined' ? PG164 : undefined; let L = [];
+  try { PG164 = { corte: 'pendiente', ref: null, hasta: hoy169(), quitados: {}, puestos: {}, cuotas: {}, solo: null, hechos: [] };
+    L = listaPG164(defPendiente164(hoy169())).filter(x => netoPG164(x) > 0).map(x => ({ id: x.tid, nom: (typeof nombreTrabajador === 'function' ? nombreTrabajador(x.tid) : '') || '', neto: netoPG164(x) })); } catch (e) { L = []; } finally { try { PG164 = sv; } catch (e) {} }
+  return L; }
+function fase3() { const R = (registros || []).slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))); const u = R[0]; if (!u) return 'Sin cosecha registrada';
+  const d = Math.round((new Date(hoy169() + 'T12:00:00') - new Date(u.fecha + 'T12:00:00')) / 864e5);
+  if (d > 21) return 'Entre cosechas · última pesada ' + fcorta169(u.fecha);
+  return ['Cosecha ' + String(u.tipo || 'principal').toLowerCase(), u.pasada ? 'pase ' + u.pasada : '', d === 0 ? 'pesada de hoy' : 'última pesada ' + fcorta169(u.fecha)].filter(Boolean).join(' · '); }
+function nomFinca3() { try { return String(finca145().nombre || 'La finca').replace(/^finca\s+/i, ''); } catch (e) { return 'La finca'; } }
+
+/* ---------- marco ---------- */
+function montar3() {
+  if (O3.montado || !o3on()) return; O3.montado = true; const H = document.documentElement; H.classList.add('o3');
+  const r = document.createElement('div'); r.id = 'o3'; r.innerHTML = '<main id="o3-casa" tabindex="-1"></main>'; document.body.prepend(r);
+  const p = document.createElement('header'); p.id = 'o3-pag'; p.innerHTML = `<button type="button" class="o3-vol" onclick="volver3()">${sv3('vol')}<span>Hoy</span></button><h1></h1>`; document.body.appendChild(p);
+  const d = document.createElement('nav'); d.id = 'o3-dock'; d.setAttribute('aria-label', 'Espacios');
+  d.innerHTML = '<i class="o3-ind" aria-hidden="true"></i>' + ESP3.map(s => `<button type="button" data-esp="${s.k}" onclick="irEsp3('${s.k}')">${s.t}</button>`).join(''); document.body.appendChild(d);
+  const o = document.createElement('button'); o.id = 'o3-orb'; o.type = 'button'; o.setAttribute('aria-label', 'Registrar'); o.innerHTML = sv3('mas'); o.onclick = () => (H.classList.contains('o3-bandeja') ? cerrarBandeja3() : abrirBandeja3()); document.body.appendChild(o);
+  const v = document.createElement('div'); v.id = 'o3-velo'; v.onclick = cerrarBandeja3; document.body.appendChild(v);
+  const b = document.createElement('section'); b.id = 'o3-bandeja'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Registrar'); document.body.appendChild(b);
+  gestos3(); addEventListener('resize', () => { clearTimeout(O3.rz); O3.rz = setTimeout(() => { indicador3(); if (O3.modo === 'casa') pintarCasa3(true); }, 160); });
+  addEventListener('scroll', paralaje3, { passive: true });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && H.classList.contains('o3-bandeja')) cerrarBandeja3(); });
+  let v0 = 'hoy'; try { v0 = vistaActual || 'hoy'; } catch (e) {}
+  if (v0 === 'hoy') casa3('hoy', null); else pagina3(v0, null);
+}
+function transicion3(fn, dir) {
+  const H = document.documentElement; H.dataset.dir = dir || 'hondo';
+  if (document.startViewTransition && !quieto3() && !document.hidden) { try { document.startViewTransition(() => { fn(); }); return; } catch (e) {} }
+  fn();
+}
+function clases3() { const H = document.documentElement; ESP3.forEach(s => H.classList.toggle('o3-esp-' + s.k, s.k === O3.esp)); H.classList.toggle('o3-casa', O3.modo === 'casa'); H.classList.toggle('o3-pag', O3.modo === 'pag');
+  document.querySelectorAll('#o3-dock button').forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.esp === O3.esp && b.setAttribute('aria-current', 'page'))); indicador3(); }
+function indicador3() { const d = document.getElementById('o3-dock'); if (!d) return; const b = d.querySelector(`button[data-esp="${O3.esp}"]`), i = d.querySelector('.o3-ind'); if (!b || !i) return;
+  if (innerWidth >= 1000) { i.style.width = ''; i.style.transform = `translateY(${b.offsetTop}px)`; } else { i.style.width = b.offsetWidth + 'px'; i.style.transform = `translateX(${b.offsetLeft - 6}px)`; } }
+function irEsp3(k) { toque3(6); const a = ESP3.findIndex(s => s.k === O3.esp), b = ESP3.findIndex(s => s.k === k);
+  if (k === O3.esp && O3.modo === 'casa') { try { scrollTo({ top: 0, behavior: quieto3() ? 'auto' : 'smooth' }); } catch (e) { scrollTo(0, 0); } return; }
+  casa3(k, O3.modo === 'pag' && k === O3.esp ? 'atras' : b > a ? 'adelante' : 'atras'); }
+function casa3(k, dir) {
+  const hacer = () => { O3.esp = k; O3.modo = 'casa'; O3.vista = k === 'hoy' ? 'hoy' : ''; if (k === 'hoy') try { O3.sv.call(window, 'hoy'); } catch (e) {} clases3(); pintarCasa3(); scrollTo(0, 0); try { document.title = (k === 'hoy' ? '' : ESP3.find(s => s.k === k).t + ' · ') + 'State Origen'; } catch (e) {} };
+  dir ? transicion3(hacer, dir) : hacer(); }
+function pagina3(v, dir) {
+  const hacer = () => { O3.esp = espDe3(v); O3.modo = 'pag'; O3.vista = v; clases3(); const p = document.getElementById('o3-pag');
+    if (p) { p.querySelector('h1').textContent = (IND3[v] || [])[0] || (VISTAS[v] || {}).t || ''; p.querySelector('.o3-vol span').textContent = ESP3.find(s => s.k === O3.esp).t; } };
+  dir ? transicion3(hacer, dir) : hacer(); }
+function volver3() { toque3(6); casa3(O3.esp, 'atras'); }
+/* abrir una pantalla de detalle desde un índice */
+function abrir3(v) { toque3(6); transicion3(() => { O3.sv.call(window, v); pagina3(v, null); try { scrollTo(0, 0); } catch (e) {} }, 'hondo'); }
+
+/* las pantallas de siempre se abren dentro del marco; Hoy de siempre cede su lugar a la portada nueva */
+(function () { try {
+  const _sv = showView; O3.sv = _sv;
+  showView = function (name) { if (!O3.montado) return _sv.apply(this, arguments);
+    if (!VISTAS[name] || name === 'hoy') { if (!(O3.modo === 'casa' && O3.esp === 'hoy')) casa3('hoy', O3.modo === 'casa' ? 'atras' : 'atras'); return; }
+    const r = _sv.apply(this, arguments); if (O3.modo !== 'pag' || O3.vista !== name) pagina3(name, null); return r; };
+  try { window.showView = showView; } catch (e) {}
+} catch (e) { try { dlog('✗ marco o3: ' + e.message, 'err'); } catch (x) {} } })();
+
+/* ---------- gestos: deslizar entre espacios en las portadas ---------- */
+function gestos3() { let x0 = 0, y0 = 0, t0 = 0, ok = false;
+  document.addEventListener('touchstart', e => { if (O3.modo !== 'casa' || e.touches.length !== 1) { ok = false; return; } const t = e.target;
+    ok = !(t.closest && t.closest('.h3-lotes, .f3-lotes, .n3-portadas, .c3-graf, .n3-graf, #o3-bandeja, #o3-dock, input, textarea')); x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+  document.addEventListener('touchend', e => { if (!ok) return; ok = false; const t = e.changedTouches[0]; const dx = t.clientX - x0, dy = t.clientY - y0; if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - t0 > 600) return;
+    const i = ESP3.findIndex(s => s.k === O3.esp) + (dx < 0 ? 1 : -1); if (i >= 0 && i < ESP3.length) irEsp3(ESP3[i].k); }, { passive: true }); }
+function paralaje3() { if (O3.modo !== 'casa' || O3.esp !== 'hoy') return; const c = document.querySelector('.h3-hero canvas'); if (!c || quieto3()) return;
+  cancelAnimationFrame(O3.prf || 0); O3.prf = requestAnimationFrame(() => { const y = Math.min(innerHeight, scrollY); c.style.transform = `translateY(${(y * .35).toFixed(1)}px) scale(${(1 + y / innerHeight * .06).toFixed(3)})`; }); }
+
+/* ---------- portadas ---------- */
+function pintarCasa3(soloLienzos) {
+  const m = document.getElementById('o3-casa'); if (!m) return;
+  if (!soloLienzos) { let h = ''; try { h = ({ hoy: casaHoy3, cosecha: casaCosecha3, finca: casaFinca3, negocio: casaNegocio3 })[O3.esp](); } catch (e) { h = `<div class="o3-sec"><p class="o3-lectura">No se pudo armar esta portada: ${e169(e.message)}</p></div>`; try { dlog('✗ portada o3 ' + O3.esp + ': ' + e.message, 'err'); } catch (x) {} }
+    m.innerHTML = h; }
+  try { ({ hoy: lienzosHoy3, cosecha: lienzosCosecha3, finca: lienzosFinca3, negocio: lienzosNegocio3 })[O3.esp](); } catch (e) { try { dlog('✗ lienzos o3: ' + e.message, 'err'); } catch (x) {} }
+}
+function indice3(k) { const s = ESP3.find(x => x.k === k); return `<ol class="o3-indice">${s.vistas.filter(v => v !== 'hoy' && VISTAS[v]).map(v => `<li><button type="button" onclick="abrir3('${v}')"><span><b>${e169((IND3[v] || [])[0] || VISTAS[v].t)}</b><span>${e169((IND3[v] || [])[1] || VISTAS[v].s)}</span></span>${sv3('fl')}</button></li>`).join('')}</ol>`; }
+function dpr3() { return Math.min(2, window.devicePixelRatio || 1); }
+function lienzo3(cv) { const W = cv.clientWidth || 380, H = cv.clientHeight || 400, d = dpr3(); cv.width = Math.round(W * d); cv.height = Math.round(H * d); const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return { c, W, H }; }
+/* cuando la foto de la finca termina de cargar, se vuelven a pintar los lienzos */
+function esperaFoto3(n) { try { const F = foto145(finca145()); if (F && F.im && !(F.im.complete && F.im.naturalWidth)) { if (!F.im._o3) { F.im._o3 = 1; F.im.addEventListener('load', () => { O3.pintado = {}; if (O3.modo === 'casa') pintarCasa3(true); }, { once: true }); } } else if (!F && (n || 0) < 10) setTimeout(() => { esperaFoto3((n || 0) + 1); if (O3.modo === 'casa') pintarCasa3(true); }, 800); } catch (e) {} }
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(montar3, 0)); else setTimeout(montar3, 0);
+
+/* ---------- HOY: la finca a todo lo alto y el día dicho en una frase ---------- */
+function titular3() {
+  const h = hoy169(); const C = cifras169(); const kH = kgDia3(h); const kS = n169(C.kSem), kA = n169(C.kSemA); const q = porPagar169(); const f = nomFinca3();
+  const dl = kA ? Math.round((kS - kA) / kA * 100) : null; const sem = kS ? `La semana va en <b>${num169(kS)} kg</b> de cereza${dl != null && Math.abs(dl) >= 1 ? `, ${Math.abs(dl)} % ${dl >= 0 ? 'más' : 'menos'} que la anterior` : ''}.` : '';
+  if (q.n > 0) return { l: ['Hoy toca', 'pagarle a', q.n + (q.n === 1 ? ' persona.' : ' personas.')], b: `Son <b>${platax169(q.tot)}</b> de cosecha y jornales pendientes. ${sem}` };
+  if (kH > 0) return { l: ['Hoy van', num169(kH) + ' kg', 'de cereza.'], b: sem || 'Es la primera pesada de la semana.' };
+  if (kS > 0) return { l: ['La semana', 'va en', num169(kS) + ' kg.'], b: 'Hoy no hay pesadas todavía. Todo lo pendiente está pagado.' };
+  return { l: ['Buen día', 'en ' + f + '.'], b: 'No hay cosecha ni pagos pendientes. Lo que registre hoy aparece aquí.' };
+}
+function casaHoy3() {
+  const f = (() => { try { return finca145(); } catch (e) { return null; } })(); const T = titular3(); const q = porPagar169();
+  const d = new Date(); const fecha = `${DIAS3[d.getDay()]} ${d.getDate()} ${E169.MES[d.getMonth()]} · ${d.toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' })}`;
+  let ls = []; try { ls = lotes145(f); } catch (e) {}
+  const lotes = ls.map(l => `<button type="button" onclick="loteFinca3('${e169(l.id)}')">${e169(corto152(l))}<span>${e169(variedad152(l) || '')}</span></button>`).join('');
+  const lugar = f ? [nomFinca3(), f.municipio].filter(Boolean).join(' · ') : 'State Origen';
+  const acc = q.n > 0 ? `<button type="button" class="o3-pri" onclick="toque3(10);abrirPagar164()"><span>Pagar ${platax169(q.tot)}</span><u>${sv3('fl')}</u></button><button type="button" class="o3-sec2" onclick="openWizard()">${sv3('peso')}<span>Registrar la cosecha de hoy</span></button>`
+    : `<button type="button" class="o3-pri" onclick="openWizard()"><span>Registrar la cosecha de hoy</span><u>${sv3('fl')}</u></button>`;
+  return `<section class="h3-hero" aria-label="${e169(lugar)}"><canvas aria-hidden="true"></canvas><div class="h3-grad"></div>
+      <div class="h3-meta"><span><b>${e169(lugar)}</b></span><span class="o3-num">${e169(fecha)}</span></div>
+      <div class="h3-pie"><p class="h3-fase">${e169(fase3())}</p>
+        <h1 class="h3-titular">${T.l.map(x => `<span class="l"><span>${e169(x)}</span></span>`).join('')}</h1>
+        <p class="h3-bajada">${T.b}</p>${lotes ? `<div class="h3-lotes" aria-label="Lotes">${lotes}</div>` : ''}</div></section>
+    <div class="o3-sec"><div class="o3-acciones">${acc}</div></div>
+    <div class="o3-cols">
+      <section class="o3-sec"><h2>La semana en la finca</h2>${tableroHoy3()}</section>
+      <section class="o3-sec"><h2>El año cafetero</h2><p class="o3-lectura">${lecturaAnio3()}</p><div class="h3-anio">${anio3()}</div></section>
+    </div>
+    ${avisos3()}
+    <section class="o3-sec"><h2>Todo lo de Hoy</h2>${indice3('hoy')}<button type="button" class="o3-sec2" style="margin-top:24px" onclick="disenoAnterior3()">Usar el diseño anterior</button></section>`;
+}
+/* cuatro líneas, una por asunto, como el tablero de un aeropuerto */
+function tableroHoy3() {
+  const C = cifras169(); const q = porPagar169(); const kS = n169(C.kSem), kA = n169(C.kSemA); let P = null; try { P = precioRefCarga(); } catch (e) {}
+  const dl = kA ? Math.round((kS - kA) / kA * 100) : null;
+  const abiertas = (() => { try { return (ordenes || []).filter(o => !/cerr|termin|complet|anul/i.test(o.estado || '')).length; } catch (e) { return 0; } })();
+  const fila = (l, v, s, fn, cls) => `<button type="button" class="o3-fila" onclick="${fn}"><span class="l">${l}</span><span class="v ${cls || ''}">${v}</span>${s ? `<span class="s">${s}</span>` : ''}</button>`;
+  return `<div class="o3-tabla">
+    ${fila('Cereza esta semana', num169(kS) + '<small>kg</small>', dl != null ? `<span class="${dl >= 0 ? 'up' : 'dn'}">${dl >= 0 ? '▲' : '▼'} ${Math.abs(dl)} %</span> frente a la semana pasada (${num169(kA)} kg)` : 'Primera semana con pesadas', "irEsp3('cosecha')")}
+    ${fila('Por pagar', q.tot ? platax169(q.tot) : '$0', q.n ? q.n + (q.n === 1 ? ' persona espera su pago' : ' personas esperan su pago') : 'Nadie tiene pagos pendientes', 'abrirPagar164()', q.tot ? 'aviso' : '')}
+    ${fila('Carga de pergamino', P && P.v ? platax169(P.v) : '—', P && P.fecha ? 'Precio de referencia del ' + fcorta169(P.fecha) : 'Sin precio de referencia', "irEsp3('negocio')")}
+    ${fila('Órdenes abiertas', String(abiertas), abiertas ? 'Labores por hacer o por cerrar' : 'No hay órdenes sin cerrar', "abrir3('operacion')")}
+  </div>`;
+}
+/* los doce meses hasta hoy en un círculo; la aguja marca el día */
+function meses3() { const h = hoy169(); const y = +h.slice(0, 4), m = +h.slice(5, 7) - 1; const M = [];
+  for (let i = 11; i >= 0; i--) { const mm = (m - i + 12) % 12, yy = y - (m - i < 0 ? 1 : 0); const k = yy + '-' + String(mm + 1).padStart(2, '0'); M.push({ k, m: mm, kg: 0, hoy: i === 0 }); }
+  const ix = {}; M.forEach((x, i) => ix[x.k] = i); (registros || []).forEach(r => { const i = ix[String(r.fecha || '').slice(0, 7)]; if (i != null) M[i].kg += n169(r.kg); }); return M; }
+function lecturaAnio3() { const M = meses3(); const t = M.reduce((s, x) => s + x.kg, 0); if (!t) return 'Aún no hay kilos en los últimos doce meses.';
+  const top = M.slice().sort((a, b) => b.kg - a.kg)[0]; const mes = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  return `En doce meses salieron <b>${num169(t)} kg</b> de cereza. El mes más fuerte fue <b>${mes[top.m]}</b>, con ${num169(top.kg)} kg.`; }
+function anio3() {
+  const M = meses3(); const t = M.reduce((s, x) => s + x.kg, 0); const mx = Math.max(1, ...M.map(x => x.kg)); const R0 = 92, R1 = 150, S = 360, c = S / 2; const L = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+  const pol = (r, a) => [c + r * Math.sin(a), c - r * Math.cos(a)];
+  const barras = M.map((x, i) => { const a0 = (i / 12) * Math.PI * 2 + .05, a1 = ((i + 1) / 12) * Math.PI * 2 - .05; const r = R0 + (R1 - R0 - 14) * (x.kg / mx) + (x.kg ? 4 : 1.5);
+    const p = [pol(R0, a0), pol(r, a0), pol(r, a1), pol(R0, a1)]; const lb = pol(R1 + 2, (a0 + a1) / 2);
+    return `<path class="barra${x.hoy ? ' hoy' : ''}" style="animation-delay:${i * 35}ms" d="M${p[0]} L${p[1]} A${r} ${r} 0 0 1 ${p[2]} L${p[3]} A${R0} ${R0} 0 0 0 ${p[0]}Z"><title>${L[x.m]}: ${num169(x.kg)} kg</title></path><text class="mes${x.hoy ? ' hoy' : ''}" x="${lb[0].toFixed(1)}" y="${lb[1].toFixed(1)}" text-anchor="middle" dominant-baseline="middle">${L[x.m]}</text>`; }).join('');
+  const dm = +hoy169().slice(8, 10) / 31; const ag = ((11 + dm) / 12) * Math.PI * 2; const a1 = pol(R0 - 6, ag), a2 = pol(R1 - 8, ag);
+  return `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="Kilos de cereza por mes en los últimos doce meses"><circle class="aro" cx="${c}" cy="${c}" r="${R0 - 1}"/>${barras}
+    <line class="aguja" x1="${a1[0].toFixed(1)}" y1="${a1[1].toFixed(1)}" x2="${a2[0].toFixed(1)}" y2="${a2[1].toFixed(1)}"/>
+    <text class="c1" x="${c}" y="${c + 6}" text-anchor="middle">${num169(t)}</text><text class="c2" x="${c}" y="${c + 30}" text-anchor="middle">kg en 12 meses</text></svg>`;
+}
+function avisos3() { let A = []; try { A = alertasActuales() || []; } catch (e) {} if (!A.length) return '';
+  const lim = t => String(t || '').replace(/<[^>]+>/g, '').trim();
+  return `<section class="o3-sec"><h2>Pide su atención</h2><div>${A.slice(0, 5).map(a => { const tx = lim(a.html); const i = tx.indexOf('. ');
+    const ti = a.html && /<b>/.test(a.html) ? lim((a.html.match(/<b>(.*?)<\/b>/) || [])[1]) : (i > 0 ? tx.slice(0, i) : tx); const re = tx.replace(ti, '').replace(/^[\s.:,]+/, '');
+    return `<div class="o3-aviso"><b>${e169(ti)}</b>${re ? `<span>${e169(re)}</span>` : ''}${a.fn ? `<button type="button" class="${a.sev === 'info' ? 'sec' : ''}" onclick="${e169(a.fn)}">${e169(a.cta || 'Ver')}</button>` : ''}</div>`; }).join('')}</div></section>`; }
+function loteFinca3(id) { try { E169.lote = id; mapaSt.loteId = id; } catch (e) {} abrir3('lote'); }
+function disenoAnterior3() { try { localStorage.setItem('so-o3', '0'); } catch (e) {} location.reload(); }
+
+/* la foto aérea cubre todo; la finca queda arriba del centro, con su lindero en trazo fino */
+function lienzosHoy3() {
+  const cv = document.querySelector('.h3-hero canvas'); if (!cv) return; let f = null; try { f = finca145(); } catch (e) {} if (!f) return;
+  const { c, W, H } = lienzo3(cv); const pc = W > 700;
+  const pad = pc ? { t: H * .14, r: W * .08, b: H * .3, l: W * .46 } : { t: H * .13, r: W * .1, b: H * .5, l: W * .1 };
+  const T = escena145(f, W, H, 1, 0, 0, pad); if (!T) return;
+  try { fondoOr169(c, f, T, W, H); } catch (e) { c.fillStyle = '#0C0B0A'; c.fillRect(0, 0, W, H); }
+  const F = foto145(f); const im = F && F.im && F.im.complete && F.im.naturalWidth ? F.im : null;
+  if (im && T.fp) { try { const a = T.aP(F.a[0], F.a[1]), b = T.aP(F.b[0], F.b[1]); c.save(); c.beginPath(); trazar145(c, T, T.fp); c.clip(); c.filter = 'brightness(1.14) saturate(1.1) contrast(1.04)'; c.drawImage(im, a[0], a[1], b[0] - a[0], b[1] - a[1]); c.restore(); } catch (e) {} }
+  if (T.fp) { c.save(); c.beginPath(); trazar145(c, T, T.fp); c.strokeStyle = 'rgba(246,239,227,.95)'; c.lineWidth = 1.4; c.stroke(); c.restore(); }
+  (T.polys || []).forEach(([l, o]) => { c.save(); c.beginPath(); trazar145(c, T, o.poly); c.setLineDash([3, 5]); c.strokeStyle = 'rgba(246,239,227,.6)'; c.lineWidth = 1; c.stroke(); c.restore();
+    let sx = 0, sy = 0; o.poly.forEach(p => { const q = T.aP(p[0], p[1]); sx += q[0]; sy += q[1]; }); const x = sx / o.poly.length, y = sy / o.poly.length;
+    c.save(); c.font = '500 11px "O3 Mono", ui-monospace, monospace'; c.fillStyle = 'rgba(246,239,227,.92)'; c.textAlign = 'center'; c.fillText(corto152(l), x, y + 4); c.restore(); });
+  /* coordenadas y escala, pequeñas, como en un plano */
+  try { c.save(); c.font = '500 10px "O3 Mono", ui-monospace, monospace'; c.fillStyle = 'rgba(246,239,227,.62)'; const g = f.geoRef; if (g) { c.textAlign = 'right'; c.fillText(num169(g.lat, 4) + ' N  ' + num169(Math.abs(g.lon), 4) + ' O', W - 20, H * (pc ? .12 : .1) + 24); }
+    if (f.altitud) { c.fillText(num169(f.altitud) + ' msnm', W - 20, H * (pc ? .12 : .1) + 40); } c.restore(); } catch (e) {}
+  esperaFoto3(); paralaje3();
+}
+
+/* ---------- COSECHA: la cifra de la semana, la gráfica que se lee con el dedo y la gente ---------- */
+function serieCos3(n) { const h = hoy169(); const m = {}, p = {}; (registros || []).forEach(r => { m[r.fecha] = (m[r.fecha] || 0) + n169(r.kg); (p[r.fecha] = p[r.fecha] || new Set()).add(r.trabajadorId || r.recolector); });
+  const D = []; for (let i = n - 1; i >= 0; i--) { const d = dias169(h, -i); D.push({ d, kg: m[d] || 0, n: p[d] ? p[d].size : 0 }); } return D; }
+function diasTemporada3() { /* desde la primera pesada de la racha actual (sin cortes de más de 30 días) */
+  const F = [...new Set((registros || []).map(r => r.fecha))].sort(); if (!F.length) return 14; let i = F.length - 1;
+  while (i > 0 && (new Date(F[i] + 'T12:00:00') - new Date(F[i - 1] + 'T12:00:00')) / 864e5 <= 30) i--;
+  return Math.max(14, Math.min(366, Math.round((new Date(hoy169() + 'T12:00:00') - new Date(F[i] + 'T12:00:00')) / 864e5) + 1)); }
+function casaCosecha3() {
+  const C = cifras169(); const kS = n169(C.kSem), kA = n169(C.kSemA); const q = porPagar169(); const R = registros || [];
+  const lu = lunes46(hoy169()); const Rs = R.filter(r => r.fecha >= lu); const hS = Rs.reduce((s, r) => s + n169(r.horas), 0);
+  const dl = kA ? Math.round((kS - kA) / kA * 100) : null;
+  let concl = 'Aún no hay pesadas esta semana.';
+  if (kS) { const kgh = hS ? kS / hS : 0; const MT = (() => { try { return metas(); } catch (e) { return {}; } })(); const meta = n169(MT.metaKgH);
+    concl = `${dl != null ? `<b>${Math.abs(dl)} % ${dl >= 0 ? 'más' : 'menos'}</b> que la semana pasada. ` : ''}Cada persona rinde <b>${num169(kgh, 1)} kg por hora</b>${meta ? (kgh >= meta ? ', por encima de su meta de ' + num169(meta) : ', por debajo de su meta de ' + num169(meta)) : ''}.`; }
+  const P = gentePend3(); const pend = {}; P.forEach(x => pend[x.id] = x.neto);
+  const S7 = {}; const d7 = serieCos3(7).map(x => x.d); R.filter(r => r.fecha >= d7[0]).forEach(r => { const k = r.trabajadorId || r.recolector; S7[k] = S7[k] || { kg: 0, h: 0, dias: {}, nom: r.recolector || '' }; S7[k].kg += n169(r.kg); S7[k].h += n169(r.horas); S7[k].dias[r.fecha] = (S7[k].dias[r.fecha] || 0) + n169(r.kg); });
+  try { (trabajadores || []).forEach(t => { if (S7[t.id]) S7[t.id].nom = t.nombre; }); } catch (e) {}
+  const G = Object.entries(S7).sort((a, b) => b[1].kg - a[1].kg); const mx = Math.max(1, ...G.flatMap(([, g]) => Object.values(g.dias)));
+  const gente = G.map(([id, g], i) => { const mini = d7.map(d => `<i class="${d === hoy169() ? 'h' : ''}" style="height:${Math.max(2, Math.round((g.dias[d] || 0) / mx * 16))}px"></i>`).join('');
+    return `<button type="button" class="o3-fila" onclick="toque3(6);abrirPagar164({solo:'${e169(id)}'})"><span class="av${i === 0 ? ' top' : ''}">${e169(ini169(g.nom))}</span><span class="n">${e169(g.nom)}</span><span class="v">${num169(g.kg)}<small>kg</small></span>
+      <span class="s"><span class="mini" aria-hidden="true">${mini}</span>${g.h ? num169(g.kg / g.h, 1) + ' kg/h' : ''}${pend[id] ? ' · por pagar ' + platax169(pend[id]) : ' · al día'}</span></button>`; }).join('');
+  const ult = R.map(r => r.fecha).sort().pop();
+  const acc = q.n ? `<button type="button" class="o3-pri" onclick="toque3(10);abrirPagar164()"><span>Pagar ${platax169(q.tot)} a ${q.n} ${q.n === 1 ? 'persona' : 'personas'}</span><u>${sv3('fl')}</u></button><button type="button" class="o3-sec2" onclick="openWizard()">${sv3('peso')}<span>Registrar la cosecha de hoy</span></button>`
+    : `<button type="button" class="o3-pri" onclick="openWizard()"><span>Registrar la cosecha de hoy</span><u>${sv3('fl')}</u></button>`;
+  const rangos = [[7, '7 días'], [14, '14 días'], [30, '30 días'], [0, 'Temporada']].map(([n, t]) => `<button type="button" aria-pressed="${O3.rango === n}" onclick="O3.rango=${n};grafCos3()">${t}</button>`).join('');
+  return `<header class="c3-cab"><p class="c3-esp"><span>${e169(fase3())}</span><span class="o3-num">${ult ? fcorta169(ult) : ''}</span></p>
+      <p class="c3-cifra"><b class="o3-num" data-cuenta="${kS}">${num169(kS)}</b><span>kg de cereza<br>esta semana</span></p>
+      <p class="c3-concl">${concl}</p>
+      <div class="c3-rangos" role="group" aria-label="Periodo">${rangos}</div>
+      <div class="c3-graf" id="c3-graf"></div><p class="c3-lee o3-num" id="c3-lee" aria-live="polite"></p></header>
+    <div class="o3-sec"><div class="o3-acciones">${acc}</div></div>
+    <div class="o3-cols"><section class="o3-sec c3-gente"><h2>Quién recogió</h2><p class="o3-lectura">Los últimos siete días. Toque a una persona para ver y pagar lo suyo.</p><div class="o3-tabla">${gente || '<p class="o3-lectura">Nadie ha recogido en los últimos siete días.</p>'}</div></section>
+    <section class="o3-sec"><h2>Todo lo de Cosecha</h2>${indice3('cosecha')}</section></div>`;
+}
+function grafCos3() {
+  const el = document.getElementById('c3-graf'); if (!el) return; const n = O3.rango || diasTemporada3(); const D = serieCos3(n); const W = Math.max(300, el.clientWidth - 40), H = 170, top = 12, bot = 22;
+  document.querySelectorAll('.c3-rangos button').forEach(b => b.setAttribute('aria-pressed', String(+((b.getAttribute('onclick').match(/rango=(\d+)/) || [])[1]) === O3.rango)));
+  const mx = Math.max(1, ...D.map(x => x.kg)); const bw = W / D.length; const con = D.filter(x => x.kg); const prom = con.length ? con.reduce((s, x) => s + x.kg, 0) / con.length : 0;
+  const Y = v => H - bot - (H - bot - top) * v / mx;
+  const rs = D.map((x, i) => { const h = x.kg ? Math.max(3, H - bot - Y(x.kg)) : 1.5; return `<rect data-i="${i}" x="${(i * bw + bw * .14).toFixed(1)}" y="${(H - bot - h).toFixed(1)}" width="${Math.max(1, bw * .72).toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(3, bw * .2).toFixed(1)}" class="${i === D.length - 1 ? 'hoy' : ''}"/>`; }).join('');
+  const et = [0, Math.floor(D.length / 2), D.length - 1].map(i => `<text class="eje" x="${(i * bw + bw / 2).toFixed(1)}" y="${H - 4}" text-anchor="${i === 0 ? 'start' : i === D.length - 1 ? 'end' : 'middle'}">${i === D.length - 1 ? 'hoy' : fcorta169(D[i].d)}</text>`).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Kilos por día">${rs}${prom ? `<line class="ritmo" x1="0" x2="${W}" y1="${Y(prom).toFixed(1)}" y2="${Y(prom).toFixed(1)}"/>` : ''}${et}</svg>`;
+  const lee = document.getElementById('c3-lee'); const tot = D.reduce((s, x) => s + x.kg, 0);
+  const base = `${num169(tot)} kg en ${n} días · promedio ${num169(prom)} kg los días con cosecha`; if (lee) lee.textContent = base;
+  const sv = el.querySelector('svg'); let ult = -1;
+  const mover = e => { const r = sv.getBoundingClientRect(); const i = Math.max(0, Math.min(D.length - 1, Math.floor((e.clientX - r.left) / r.width * D.length))); if (i === ult) return; ult = i; toque3(3);
+    sv.querySelectorAll('rect').forEach(b => b.classList.toggle('sel', +b.dataset.i === i)); const x = D[i]; if (lee) lee.textContent = `${diaSem3(x.d)} ${fcorta169(x.d)} · ${num169(x.kg)} kg${x.n ? ' · ' + x.n + (x.n === 1 ? ' persona' : ' personas') : ' · sin cosecha'}`; };
+  const fin = () => { ult = -1; sv.querySelectorAll('rect.sel').forEach(b => b.classList.remove('sel')); if (lee) lee.textContent = base; };
+  sv.addEventListener('pointerdown', e => { mover(e); }); sv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) mover(e); }); sv.addEventListener('pointerleave', fin); sv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') setTimeout(fin, 1600); });
+}
+/* la cifra grande cuenta hasta su valor, una sola vez por apertura */
+function cuenta3(el) { if (!el || quieto3() || el.dataset.contado) return; el.dataset.contado = '1'; const v = +el.dataset.cuenta || 0; if (!v) return; const t0 = performance.now(), d = 700;
+  const paso = t => { const k = Math.min(1, (t - t0) / d); const e = 1 - Math.pow(1 - k, 3); el.textContent = num169(Math.round(v * e)); if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); }
+function lienzosCosecha3() { grafCos3(); cuenta3(document.querySelector('.c3-cifra b')); }
+
+/* ---------- FINCA: en papel, como la ficha técnica de un producto; cada lote con su silueta real ---------- */
+function casaFinca3() {
+  let f = null; try { f = finca145(); } catch (e) {} if (!f) return `<div class="o3-sec" style="padding-top:96px"><h2>Su finca</h2><p class="o3-lectura">Cuando dibuje el lindero de la finca y sus lotes, aquí aparece su ficha técnica.</p><button type="button" class="o3-pri" onclick="abrir3('gestion')"><span>Crear los lotes</span><u>${sv3('fl')}</u></button></div>`;
+  const ls = (() => { try { return lotes145(f); } catch (e) { return []; } })(); const A = String(hoy169()).slice(0, 4);
+  const ha = ls.reduce((s, l) => s + haLote145(f, l), 0); const pl = ls.reduce((s, l) => s + n169(l.plantas), 0); const vs = [...new Set(ls.map(l => variedad152(l)).filter(Boolean))];
+  const kgA = (registros || []).filter(r => String(r.fecha || '').startsWith(A)).reduce((s, r) => s + n169(r.kg), 0);
+  const spec = [['Área en café', nf145(ha, 2), 'ha'], ['Lotes', String(ls.length), ''], ['Plantas', pl ? num169(pl) : '—', ''], ['Altitud', f.altitud ? num169(f.altitud) : '—', f.altitud ? 'msnm' : ''],
+    ['Variedades', vs.join(', ') || '—', ''], ['Cereza ' + A, num169(kgA), 'kg']].map(([k, v, u]) => `<div><small>${e169(k)}</small><b>${e169(v)}${u ? `<em>${u}</em>` : ''}</b></div>`).join('');
+  const cards = ls.map(l => { const kg = (registros || []).filter(r => r.loteId === l.id && String(r.fecha || '').startsWith(A)).reduce((s, r) => s + n169(r.kg), 0); 
+    const ed = l.fechaSiembra ? Math.max(0, (new Date(hoy169()) - new Date(l.fechaSiembra)) / (365.25 * 864e5)) : null;
+    return `<button type="button" class="f3-lote" onclick="loteFinca3('${e169(l.id)}')"><span class="cod">${e169(corto152(l))}</span><canvas data-lote="${e169(l.id)}" aria-hidden="true"></canvas>
+      <span class="dat"><span>${e169(variedad152(l) || '—')}</span><span>${nf145(haLote145(f, l), 2)} ha</span></span><span class="dat"><span>${ed != null ? num169(ed, 1) + ' años' : 'Sin fecha de siembra'}</span><span>${num169(kg)} kg en ${A}</span></span></button>`; }).join('');
+  const lugar = [f.vereda, f.municipio, f.departamento].filter(Boolean).join(', ');
+  return `<figure class="f3-lam"><canvas aria-label="Plano de ${e169(f.nombre || 'la finca')}"></canvas></figure>
+    <div class="f3-titulo"><p>${e169(lugar)}</p><h1>${ls.length} ${ls.length === 1 ? 'lote' : 'lotes'} de café en ${nf145(ha, 2)} hectáreas${f.altitud ? ', a ' + num169(f.altitud) + ' metros' : ''}.</h1></div>
+    <div class="f3-spec">${spec}</div>
+    <section class="o3-sec"><h2>Los lotes</h2><p class="o3-lectura">Deslice para verlos todos. Cada uno abre su ficha.</p><div class="f3-lotes">${cards}</div></section>
+    <section class="o3-sec"><h2>Todo lo de la Finca</h2>${indice3('finca')}</section>`;
+}
+function lienzosFinca3() { const cv = document.querySelector('.f3-lam canvas'); if (!cv) return; const { c, W, H } = lienzo3(cv); const pc = W > 700;
+  try { dibujarLamina169(c, W, H, { papel: '#EFE6D5', tinta: '#1B1F1A', yLetra: H * (pc ? .46 : .45), maxLetra: pc ? 300 : 210, pad: pc ? { t: H * .22, r: W * .3, b: H * .14, l: W * .3 } : { t: H * .33, r: W * .2, b: H * .12, l: W * .2 },
+    esquinas: { tl: 'Ficha técnica', tr: (() => { try { return (finca145().sigla || '') + ''; } catch (e) { return ''; } })() } }); } catch (e) {}
+  document.querySelectorAll('.f3-lote canvas').forEach(cv => { try { loteLienzo3(cv); } catch (e) {} });
+  esperaFoto3(); }
+function loteLienzo3(cv) { const { c, W, H } = lienzo3(cv); const f = finca145(); const l = lotes145(f).find(x => x.id === cv.dataset.lote); if (!l) return;
+  const T0 = escena145(f, 600, 600, 1, 0, 0, { t: 20, r: 20, b: 20, l: 20 }); const y = T0 && T0.polys.find(([z]) => z.id === l.id); if (!y) return;
+  const P = y[1].poly.map(p => T0.aP(p[0], p[1])); const xs = P.map(p => p[0]), ys = P.map(p => p[1]); const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
+  const k = Math.min((W - 24) / w, (H - 24) / h); const ox = (W - w * k) / 2 - x0 * k, oy = (H - h * k) / 2 - y0 * k; const Q = P.map(p => [p[0] * k + ox, p[1] * k + oy]);
+  const cam = () => { c.beginPath(); Q.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); };
+  c.save(); cam(); c.shadowColor = 'rgba(27,31,26,.35)'; c.shadowBlur = 18; c.shadowOffsetY = 10; c.fillStyle = '#26382D'; c.fill(); c.restore();
+  const F = foto145(f); const im = F && F.im && F.im.complete && F.im.naturalWidth ? F.im : null;
+  if (im) { const a = T0.aP(F.a[0], F.a[1]), b = T0.aP(F.b[0], F.b[1]); c.save(); cam(); c.clip(); c.filter = 'brightness(1.08) saturate(1.06)'; c.drawImage(im, a[0] * k + ox, a[1] * k + oy, (b[0] - a[0]) * k, (b[1] - a[1]) * k); c.restore(); }
+  c.save(); cam(); c.strokeStyle = '#1B1F1A'; c.lineWidth = 1.2; c.stroke(); c.restore(); }
+
+/* ---------- NEGOCIO: el precio que se lee con el dedo, el resultado del año y los documentos ---------- */
+const vv3 = v => { try { return n169(valorVenta(v).neto); } catch (e) { return n169(v.kg) * n169(v.precio); } };
+function resultado3() { const d0 = dias169(hoy169(), -364); const A = 'los últimos doce meses'; const en = x => String(x.fecha || '') >= d0 && String(x.fecha || '') <= hoy169();
+  const ing = (ventas || []).filter(en).reduce((s, v) => s + vv3(v), 0);
+  const rec = (pagos || []).filter(en).reduce((s, p) => s + n169(p.valorNeto), 0); const ins = (insumos || []).filter(en).reduce((s, x) => s + n169(x.costo || x.valor), 0);
+  const lab = (labores || []).filter(en).filter(x => !x.pagoId).reduce((s, x) => s + n169(x.costo), 0);
+  return { A, ing, rec, ins, lab, res: ing - rec - ins - lab }; }
+function casaNegocio3() {
+  let P = null; try { P = precioRefCarga(); } catch (e) {} let S = { P: [] }; try { S = serieFNC114() || S; } catch (e) {}
+  const pts = (S.P || []).map(p => [String(p[0]).slice(0, 10), n169(p[1])]).filter(p => p[1] > 0); const v = P && P.v ? n169(P.v) : (pts.length ? pts[pts.length - 1][1] : 0);
+  const prev = pts.length > 1 ? pts[pts.length - 2][1] : 0; const dd = prev ? v - prev : 0; const uf = P && P.fecha ? P.fecha : (pts.length ? pts[pts.length - 1][0] : '');
+  const viejo = uf ? Math.round((new Date(hoy169() + 'T12:00:00') - new Date(uf + 'T12:00:00')) / 864e5) : 0;
+  const R = resultado3(); const mx = Math.max(1, R.ing, R.rec + R.ins + R.lab);
+  const fila = (t, val, cls, tot) => `<div class="${tot ? 'tot' : ''}"><span>${t}</span><b>${val < 0 ? '−' : ''}${plata169(Math.abs(val))}</b>${tot ? '' : `<i class="${cls}" style="width:${Math.max(1, Math.abs(val) / mx * 100).toFixed(1)}%"></i>`}</div>`;
+  const V = (ventas || []).slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 4);
+  const filasV = V.map(x => `<button type="button" class="o3-fila" onclick="abrir3('comercial')"><span class="l">${e169(x.comprador || 'Venta')}</span><span class="v">${plata169(vv3(x))}</span><span class="s">${e169([x.tipo, num169(x.kg) + ' kg', fcorta169(x.fecha)].filter(Boolean).join(' · '))}</span></button>`).join('');
+  const docs = [['ejecutivo', 'Informe ejecutivo', 'Resultados y decisiones'], ['cosecha', 'Informe de cosecha', 'Kilos, pases y recolectores'], ['origen', 'Ficha de origen', 'La finca y sus lotes']];
+  const portadas = docs.map(([id, t, s]) => `<button type="button" onclick="docNeg3('${id}', this)"><canvas data-t="${e169(t)}" aria-hidden="true"></canvas><b>${e169(t)}</b><span>${e169(s)}</span></button>`).join('')
+    + `<button type="button" onclick="abrir3('reportes')"><canvas data-t="Todos los informes" data-todos="1" aria-hidden="true"></canvas><b>Todos</b><span>Más de 50 documentos</span></button>`;
+  return `<header class="n3-cab"><p class="c3-esp"><span>Carga de 125 kg · pergamino seco</span><span class="o3-num">${uf ? fcorta169(uf) : ''}</span></p>
+      <p class="n3-precio o3-num" id="n3-precio">${v ? platax169(v) : '—'}</p>
+      <p class="n3-cambio ${viejo > 3 ? 'gris' : dd > 0 ? 'up' : dd < 0 ? 'dn' : 'gris'}" id="n3-cambio">${viejo > 3 ? `Precio de referencia del ${fcorta169(uf)}, hace ${viejo} días` : dd ? `${dd > 0 ? '▲' : '▼'} ${platax169(Math.abs(dd))} frente al dato anterior` : 'Sin cambio frente al dato anterior'}</p>
+      <div class="n3-graf" id="n3-graf" data-n="${pts.length}"></div></header>
+    <div class="o3-cols">
+      <section class="o3-sec"><h2>El resultado del año</h2><p class="o3-lectura">${R.ing || R.rec || R.ins || R.lab ? `En ${R.A}, con lo registrado, la finca va <b>${R.res >= 0 ? 'a favor' : 'en contra'} por ${plata169(Math.abs(R.res))}</b>.` : 'Aún no hay ventas ni gastos registrados en los últimos doce meses.'}</p>
+        <div class="n3-res">${fila('Ventas', R.ing, 'mas')}${fila('Recolección pagada', -R.rec, 'menos')}${fila('Insumos', -R.ins, 'menos')}${fila('Labores sin liquidar', -R.lab, 'menos')}${fila('Resultado', R.res, '', true)}</div></section>
+      <section class="o3-sec"><h2>Ventas</h2>${filasV ? `<div class="o3-tabla">${filasV}</div>` : '<p class="o3-lectura">Todavía no hay ventas registradas.</p>'}
+        <div class="o3-acciones"><button type="button" class="o3-sec2" onclick="try{nuevaVenta()}catch(e){try{abrirVenta()}catch(x){abrir3('comercial')}}">${sv3('mas')}<span>Registrar una venta</span></button></div></section></div>
+    <section class="o3-sec"><h2>Documentos</h2><div class="n3-portadas">${portadas}</div></section>
+    <section class="o3-sec"><h2>Todo lo de Negocio</h2>${indice3('negocio')}</section>`;
+}
+function docNeg3(id, b) { toque3(8); try { if (id === 'origen') { abrir3('reportes'); return; } generarReporte(id, b); } catch (e) { abrir3('reportes'); } }
+function grafPrecio3() {
+  const el = document.getElementById('n3-graf'); if (!el) return; let S = { P: [] }; try { S = serieFNC114() || S; } catch (e) {}
+  const pts = (S.P || []).map(p => [String(p[0]).slice(0, 10), n169(p[1])]).filter(p => p[1] > 0).slice(-90); if (pts.length < 3) { el.style.display = 'none'; return; }
+  const W = el.clientWidth || 380, H = el.clientHeight || 220, pt = 20, pb = 24; const ys = pts.map(p => p[1]); const mn = Math.min(...ys), mx = Math.max(...ys); const rg = Math.max(1, mx - mn);
+  const X = i => i * (W - 2) / (pts.length - 1) + 1, Y = v => pt + (H - pt - pb) * (1 - (v - mn) / rg);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' '); const sube = ys[ys.length - 1] >= ys[0]; const col = sube ? 'var(--p-hoja)' : 'var(--p-vino)';
+  let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(X(i) - X(i - 1), Y(pts[i][1]) - Y(pts[i - 1][1]));
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Precio de referencia de la carga">
+    <defs><linearGradient id="n3g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    <path class="area" fill="url(#n3g)" d="${d} L${X(pts.length - 1)} ${H - pb} L${X(0)} ${H - pb}Z"/><path class="lin" stroke="${col}" style="--len:${len.toFixed(0)}" d="${d}"/>
+    <line class="cursor" x1="0" x2="0" y1="${pt - 8}" y2="${H - pb}"/><circle class="pto" r="5" fill="${col}" cx="0" cy="0"/>
+    <text class="eje" x="8" y="${H - 6}" style="font:500 11px var(--f-m);fill:var(--e-t3)">${fcorta169(pts[0][0])}</text><text x="${W - 8}" y="${H - 6}" text-anchor="end" style="font:500 11px var(--f-m);fill:var(--e-t3)">${fcorta169(pts[pts.length - 1][0])}</text>
+    <text x="${W - 8}" y="${pt - 6}" text-anchor="end" style="font:500 11px var(--f-m);fill:var(--e-t3)">máx ${plata169(mx)}</text></svg>`;
+  const sv = el.querySelector('svg'), cu = sv.querySelector('.cursor'), po = sv.querySelector('.pto'); const pr = document.getElementById('n3-precio'), ca = document.getElementById('n3-cambio');
+  const t0 = pr ? pr.textContent : '', c0 = ca ? ca.textContent : '', k0 = ca ? ca.className : ''; let ult = -1;
+  const mover = e => { const r = sv.getBoundingClientRect(); const i = Math.max(0, Math.min(pts.length - 1, Math.round((e.clientX - r.left) / r.width * (pts.length - 1)))); if (i === ult) return; ult = i; toque3(3);
+    el.classList.add('leyendo'); cu.setAttribute('x1', X(i)); cu.setAttribute('x2', X(i)); po.setAttribute('cx', X(i)); po.setAttribute('cy', Y(pts[i][1]));
+    if (pr) pr.textContent = platax169(pts[i][1]); if (ca) { const dv = pts[i][1] - pts[pts.length - 1][1]; ca.className = 'n3-cambio gris'; ca.textContent = `${diaSem3(pts[i][0])} ${fcorta169(pts[i][0])} ${pts[i][0].slice(0, 4)}${dv ? ' · ' + (dv > 0 ? platax169(dv) + ' más' : platax169(-dv) + ' menos') + ' que el último' : ''}`; } };
+  const fin = () => { ult = -1; el.classList.remove('leyendo'); if (pr) pr.textContent = t0; if (ca) { ca.textContent = c0; ca.className = k0; } };
+  sv.addEventListener('pointerdown', mover); sv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) mover(e); }); sv.addEventListener('pointerleave', fin); sv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') setTimeout(fin, 1800); });
+}
+/* portadas de los documentos: la misma lámina de la finca sobre tostado, con su título */
+function portada3(cv) { const { c, W, H } = lienzo3(cv); const t = cv.dataset.t || ''; c.fillStyle = '#100D0A'; c.fillRect(0, 0, W, H); const h1 = H * .58;
+  if (!cv.dataset.todos) { c.save(); c.beginPath(); c.rect(0, 0, W, h1); c.clip(); try { dibujarLamina169(c, W, h1, { papel: '#100D0A', tinta: '#F7EEE0', u: W / 420, margen: 8, fondoFoto: true, titulo: t.split(' ').pop(), alfaLetra: .22, datos: [['', ''], ['', ''], ['', ''], ['', '']], esquinas: { tl: 'STATE ORIGEN', tr: '', bl: '', br: '' }, pad: { t: h1 * .2, r: W * .14, b: h1 * .14, l: W * .14 } }); } catch (e) {} c.restore(); }
+  else { c.fillStyle = '#E4583B'; c.font = `800 ${Math.round(W * .62)}px "Funnel Display", Geist, sans-serif`; c.fillText('52', 6, h1 - 6); }
+  const w = t.split(' '); c.fillStyle = '#F7EEE0'; c.font = `700 ${Math.round(W * .105)}px "Funnel Display", Geist, sans-serif`; c.fillText(w.slice(0, 1).join(' '), 8, h1 + W * .15); c.fillText(w.slice(1).join(' '), 8, h1 + W * .26);
+  c.fillStyle = '#E4583B'; c.fillRect(8, h1 + W * .32, W * .18, 2); c.globalAlpha = .4; c.fillStyle = '#F7EEE0'; for (let i = 0; i < 3; i++) c.fillRect(8, h1 + W * .41 + i * W * .06, W * (i % 2 ? .55 : .78), 1.5); c.globalAlpha = 1; }
+function lienzosNegocio3() { grafPrecio3(); document.querySelectorAll('.n3-portadas canvas').forEach(cv => { try { portada3(cv); } catch (e) {} }); esperaFoto3(); }
+
+/* ---------- REGISTRAR: una bandeja que sube desde el orbe. Lo que más registra arriba, grande; lo demás un toque más abajo ---------- */
+function abrirBandeja3() {
+  const b = document.getElementById('o3-bandeja'); if (!b) return; toque3(10); let top = []; try { top = masUsadas57(5); } catch (e) {}
+  if (!top.some(a => a.k === 'pago')) { const p = ACC57.find(a => a.k === 'pago'); if (p) top = [top[0], p].concat(top.slice(1, 4)).filter(Boolean); }
+  const d = new Date(); const cab = `${DIAS3[d.getDay()]} ${d.getDate()} ${E169.MES[d.getMonth()]} · ${nomFinca3()}`;
+  const ctx = k => { try { return ctxAccion169(k) || ''; } catch (e) { return ''; } };
+  const sig = (() => { try { return continuar57() || []; } catch (e) { return []; } })();
+  const grupos = [...new Set(ACC57.map(a => a.g))];
+  b.classList.remove('todo');
+  b.innerHTML = `<div class="b3-cab"><div><small>${e169(cab)}</small><h2>¿Qué pasó hoy?</h2></div><button type="button" class="b3-x" onclick="cerrarBandeja3()" aria-label="Cerrar">×</button></div>
+    <div class="b3-cuerpo">
+      <div class="b3-grid">${top.map(a => `<button type="button" onclick="hacer3('${a.k}')"><i>${svg57(a.k)}</i><span><b>${e169(a.t)}</b>${ctx(a.k) ? `<small>${e169(ctx(a.k))}</small>` : ''}</span></button>`).join('')}</div>
+      ${sig.length ? `<div class="b3-todo" style="display:block"><h3>Siga donde quedó</h3>${sig.map(c => `<button type="button" onclick="cerrarBandeja3();setTimeout(()=>{${e169(c.fn)}},40)"><b>${e169(c.t)}</b><span>${e169(c.s)}</span></button>`).join('')}</div>` : ''}
+      <button type="button" class="b3-mas" onclick="document.getElementById('o3-bandeja').classList.add('todo')">Todo lo que se puede registrar</button>
+      <div class="b3-todo">${grupos.map(g => `<h3>${e169(g)}</h3>${ACC57.filter(a => a.g === g).map(a => `<button type="button" onclick="hacer3('${a.k}')"><b>${e169(a.t)}</b><span>${e169(a.s)}</span></button>`).join('')}`).join('')}</div>
+    </div>`;
+  document.documentElement.classList.add('o3-bandeja');
+}
+function cerrarBandeja3() { document.documentElement.classList.remove('o3-bandeja'); }
+function hacer3(k) { cerrarBandeja3(); try { hacer57(k); } catch (e) { try { dlog('✗ registrar o3: ' + e.message, 'err'); } catch (x) {} } }
+(function () { try { const _c = centroRegistro57; centroRegistro57 = function () { if (O3.montado) return abrirBandeja3(); return _c.apply(this, arguments); };
+  try { window.centroRegistro57 = centroRegistro57; window.abrirRegistrar = centroRegistro57; abrirRegistrar = centroRegistro57; } catch (e) {} } catch (e) {} })();
 
 try { if (typeof NOV162 !== 'undefined') { const i = NOV162.findIndex(n => n.v === '169'); if (i > 0) NOV162.unshift(NOV162.splice(i, 1)[0]); } } catch (e) {}
 </script>

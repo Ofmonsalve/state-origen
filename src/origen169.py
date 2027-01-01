@@ -114,6 +114,17 @@ assert 'id="js-v169"' not in s
 js = '\n'.join(R(n) for n in ['origen169.js'] + [n for n in ['estructura169.js', 'informes169.js'] if os.path.exists(os.path.join(B, 'parts', 'v169', n))])
 fj = os.path.join(B, 'parts', 'v169', 'funnel169.json')
 fuentes = ('const FUNNEL169 = ' + open(fj, encoding='utf-8').read().strip() + ';\n') if os.path.exists(fj) else ''
+# ---- Origen III: la interfaz nueva, en su propia capa ----
+O3 = os.path.join(B, 'parts', 'v169', 'o3')
+if os.path.isdir(O3):
+    O_ = 'html.o3:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6)'
+    OD_ = 'html.o3[data-dia="1"]:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6)'
+    c3 = open(os.path.join(O3, 'app3.css'), encoding='utf-8').read()
+    c3 = re.sub(r'(^|[\s,(}])OD(?=[\s{.:#\[])', lambda m: m.group(1) + OD_, c3, flags=re.M)
+    c3 = re.sub(r'(^|[\s,(}])O(?=[\s{.:#\[,])', lambda m: m.group(1) + O_, c3, flags=re.M)
+    j3 = '\n'.join(open(os.path.join(O3, n), encoding='utf-8').read() for n in ['app3.js', 'hoy3.js', 'cosecha3.js', 'finca3.js', 'negocio3.js', 'registrar3.js'] if os.path.exists(os.path.join(O3, n)))
+    css = css + '\n' + c3
+    js = js + '\n' + j3
 s = s.rstrip() + '\n<style id="css-v169">\n' + css + '\n</style>\n<script id="js-v169">\n' + fuentes + js + "\ntry { if (typeof NOV162 !== 'undefined') { const i = NOV162.findIndex(n => n.v === '169'); if (i > 0) NOV162.unshift(NOV162.splice(i, 1)[0]); } } catch (e) {}\n</script>\n"
 open(p, 'w', encoding='utf-8').write(s)
 print('v169 Origen ok')
