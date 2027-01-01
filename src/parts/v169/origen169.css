@@ -481,3 +481,4 @@ Z .or2-pasoseg button.on::after { background:var(--or-cereza); }
 Z #cr57.or2-cr .or2-h, Z #cr57.or2-cr .cr57-g > h3 { text-transform:none !important; letter-spacing:-.02em !important; font:600 20px/1.1 var(--or-d) !important; color:var(--or-perg) !important; background:none !important; border:0 !important; padding:0 !important; margin:0 0 8px !important; }
 Z #cr57.or2-cr .cr57-g > h3::after, Z #cr57.or2-cr .cr57-g > h3::before { display:none !important; }
 Z .pl-w .pl166-proc { border-style:solid !important; border-color:var(--or-line) !important; background:var(--or-fill) !important; }
+Z #cr57.or2-cr .cr57-l { background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; border-radius:0 !important; }
