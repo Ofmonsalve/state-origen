@@ -111,7 +111,7 @@ css = R('origen169.css')
 css = re.sub(r'(^|[\s,(}])ZD(?=[\s{.:#\[])', lambda m: m.group(1) + ZD, css, flags=re.M)
 css = re.sub(r'(^|[\s,(}])Z(?=[\s{.:#\[,])', lambda m: m.group(1) + Z, css, flags=re.M)
 assert 'id="js-v169"' not in s
-js = '\n'.join(R(n) for n in ['origen169.js'] + [n for n in ['informes169.js'] if os.path.exists(os.path.join(B, 'parts', 'v169', n))])
+js = '\n'.join(R(n) for n in ['origen169.js'] + [n for n in ['estructura169.js', 'informes169.js'] if os.path.exists(os.path.join(B, 'parts', 'v169', n))])
 fj = os.path.join(B, 'parts', 'v169', 'funnel169.json')
 fuentes = ('const FUNNEL169 = ' + open(fj, encoding='utf-8').read().strip() + ';\n') if os.path.exists(fj) else ''
 s = s.rstrip() + '\n<style id="css-v169">\n' + css + '\n</style>\n<script id="js-v169">\n' + fuentes + js + "\ntry { if (typeof NOV162 !== 'undefined') { const i = NOV162.findIndex(n => n.v === '169'); if (i > 0) NOV162.unshift(NOV162.splice(i, 1)[0]); } } catch (e) {}\n</script>\n"

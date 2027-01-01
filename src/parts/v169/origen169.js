@@ -103,7 +103,7 @@ function ordenHoy169() {
   let d = v.querySelector('details.or-mas-dia');
   if (!d) { d = document.createElement('details'); d.className = 'or-mas-dia'; d.innerHTML = '<summary>Todo el día<span>mercado, agenda, tareas y más</span></summary><div class="or-mas-cuerpo"></div>'; v.appendChild(d); }
   const c = d.querySelector('.or-mas-cuerpo');
-  ['#hoy46-top', '.h65-grid', '#pulso60', '#h65-pie', '#perfil98'].forEach(sel => { const e = v.querySelector(':scope > ' + sel); if (e && e.parentElement !== c) c.appendChild(e); });
+  ['#hoy46-top', '.h65-grid', '#pulso60', '#h65-pie', '#perfil98'].forEach(sel => { const e = v.querySelector(':scope > ' + sel); if (!e) return; c.querySelectorAll(':scope > ' + sel).forEach(o => { if (o !== e) o.remove(); }); if (e.parentElement !== c) c.appendChild(e); });
   if (d.parentElement !== v || v.lastElementChild !== d) v.appendChild(d);
 }
 
