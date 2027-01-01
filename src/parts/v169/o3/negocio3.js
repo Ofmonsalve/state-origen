@@ -17,13 +17,13 @@ function casaNegocio3() {
   const docs = [['ejecutivo', 'Informe ejecutivo', 'Resultados y decisiones'], ['cosecha', 'Informe de cosecha', 'Kilos, pases y recolectores'], ['origen', 'Ficha de origen', 'La finca y sus lotes']];
   const portadas = docs.map(([id, t, s]) => `<button type="button" onclick="docNeg3('${id}', this)"><canvas data-t="${e169(t)}" aria-hidden="true"></canvas><b>${e169(t)}</b><span>${e169(s)}</span></button>`).join('')
     + `<button type="button" onclick="abrir3('reportes')"><canvas data-t="Todos los informes" data-todos="1" aria-hidden="true"></canvas><b>Todos</b><span>Más de 50 documentos</span></button>`;
-  return `<header class="n3-cab"><p class="c3-esp"><span>Carga de 125 kg · pergamino seco</span><span class="o3-num">${uf ? fcorta169(uf) : ''}</span></p>
+  return `<header class="n3-cab n3i"><div class="luz3"></div><img class="n3-rama" src="neblina3d/o3/rama.webp" alt="" decoding="async"><p class="c3-esp"><span>Carga de 125 kg · pergamino seco</span><span class="o3-num">${uf ? fcorta169(uf) : ''}</span></p>
       <p class="n3-precio o3-num" id="n3-precio">${v ? platax169(v) : '—'}</p>
       <p class="n3-cambio ${viejo > 3 ? 'gris' : dd > 0 ? 'up' : dd < 0 ? 'dn' : 'gris'}" id="n3-cambio">${viejo > 3 ? `Precio de referencia del ${fcorta169(uf)}, hace ${viejo} días` : dd ? `${dd > 0 ? '▲' : '▼'} ${platax169(Math.abs(dd))} frente al dato anterior` : 'Sin cambio frente al dato anterior'}</p>
-      <div class="n3-graf" id="n3-graf" data-n="${pts.length}"></div></header>
+      <div class="n3-graf vidrio3" id="n3-graf" data-n="${pts.length}"></div></header>
     <div class="o3-cols">
       <section class="o3-sec"><h2>El resultado del año</h2><p class="o3-lectura">${R.ing || R.rec || R.ins || R.lab ? `En ${R.A}, con lo registrado, la finca va <b>${R.res >= 0 ? 'a favor' : 'en contra'} por ${plata169(Math.abs(R.res))}</b>.` : 'Aún no hay ventas ni gastos registrados en los últimos doce meses.'}</p>
-        <div class="n3-res">${fila('Ventas', R.ing, 'mas')}${fila('Recolección pagada', -R.rec, 'menos')}${fila('Insumos', -R.ins, 'menos')}${fila('Labores sin liquidar', -R.lab, 'menos')}${fila('Resultado', R.res, '', true)}</div></section>
+        <div class="n3-res vidrio3">${fila('Ventas', R.ing, 'mas')}${fila('Recolección pagada', -R.rec, 'menos')}${fila('Insumos', -R.ins, 'menos')}${fila('Labores sin liquidar', -R.lab, 'menos')}${fila('Resultado', R.res, '', true)}</div></section>
       <section class="o3-sec"><h2>Ventas</h2>${filasV ? `<div class="o3-tabla">${filasV}</div>` : '<p class="o3-lectura">Todavía no hay ventas registradas.</p>'}
         <div class="o3-acciones"><button type="button" class="o3-sec2" onclick="try{nuevaVenta()}catch(e){try{abrirVenta()}catch(x){abrir3('comercial')}}">${sv3('mas')}<span>Registrar una venta</span></button></div></section></div>
     <section class="o3-sec"><h2>Documentos</h2><div class="n3-portadas">${portadas}</div></section>
@@ -35,12 +35,12 @@ function grafPrecio3() {
   const pts = (S.P || []).map(p => [String(p[0]).slice(0, 10), n169(p[1])]).filter(p => p[1] > 0).slice(-90); if (pts.length < 3) { el.style.display = 'none'; return; }
   const W = el.clientWidth || 380, H = el.clientHeight || 220, pt = 20, pb = 24; const ys = pts.map(p => p[1]); const mn = Math.min(...ys), mx = Math.max(...ys); const rg = Math.max(1, mx - mn);
   const X = i => i * (W - 2) / (pts.length - 1) + 1, Y = v => pt + (H - pt - pb) * (1 - (v - mn) / rg);
-  const d = pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' '); const sube = ys[ys.length - 1] >= ys[0]; const col = sube ? 'var(--p-hoja)' : 'var(--p-vino)';
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' '); const sube = ys[ys.length - 1] >= ys[0]; const col = '#F6EFE4';
   let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(X(i) - X(i - 1), Y(pts[i][1]) - Y(pts[i - 1][1]));
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Precio de referencia de la carga">
     <defs><linearGradient id="n3g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
     <path class="area" fill="url(#n3g)" d="${d} L${X(pts.length - 1)} ${H - pb} L${X(0)} ${H - pb}Z"/><path class="lin" stroke="${col}" style="--len:${len.toFixed(0)}" d="${d}"/>
-    <line class="cursor" x1="0" x2="0" y1="${pt - 8}" y2="${H - pb}"/><circle class="pto" r="5" fill="${col}" cx="0" cy="0"/>
+    <line class="cursor" x1="0" x2="0" y1="${pt - 8}" y2="${H - pb}"/><circle class="pto" r="6" fill="#E4583B" cx="0" cy="0"/>
     <text class="eje" x="8" y="${H - 6}" style="font:500 11px var(--f-m);fill:var(--e-t3)">${fcorta169(pts[0][0])}</text><text x="${W - 8}" y="${H - 6}" text-anchor="end" style="font:500 11px var(--f-m);fill:var(--e-t3)">${fcorta169(pts[pts.length - 1][0])}</text>
     <text x="${W - 8}" y="${pt - 6}" text-anchor="end" style="font:500 11px var(--f-m);fill:var(--e-t3)">máx ${plata169(mx)}</text></svg>`;
   const sv = el.querySelector('svg'), cu = sv.querySelector('.cursor'), po = sv.querySelector('.pto'); const pr = document.getElementById('n3-precio'), ca = document.getElementById('n3-cambio');

@@ -1,0 +1,62 @@
+/* ================= Reglas del sistema (de las capturas de Omar) =================
+   1 Espacios en múltiplos de 8: --e1 8 · --e2 16 · --e3 24 · --e4 32 · --e6 48 · --e8 64.
+   2 Radios concéntricos: radio interior = radio exterior − espacio. Tarjeta 32 con 16 de borde interno → lo de adentro 16.
+     Baldosa 24 con 16 → lo de adentro 8. Barra 32 con 8 → indicador 24. Los círculos (avatares, orbe) no cuentan.
+   3 Íconos: una sola familia (trazo, 24 × 24, puntas redondas) y un solo grosor, 1,75.
+   4 Un solo protagonista por pantalla: el objeto 3D o una cifra; ningún otro texto pasa de 40 px.
+   5 Un acento, Cereza; lo demás neutro. 60 fondo de estudio · 30 vidrio neutro · 10 Cereza. Los estados usan palabras y la
+     escala de neutros; lo urgente usa el acento.
+   6 Navegación mínima: cuatro íconos y la palabra del espacio activo; un orbe para registrar. Sin rótulos decorativos. */
+O { --r-t:32px; --r-b:24px; --r-i:16px; --r-ii:8px; --i-trazo:1.75; }
+/* 2 · radios */
+O .h3-pago, O .c3-card, O .h3-anio.vidrio3, O .n3-graf.vidrio3, O .n3-res.vidrio3, O .o3-aviso.vidrio3, O .f3-lote3, O #o3-bandeja, O .h3-pila > i { border-radius:var(--r-t) !important; }
+O .h3-pago, O .c3-card, O .o3-aviso.vidrio3, O .f3-lote3, O .h3-anio.vidrio3 { padding:16px !important; }
+O .h3-pago .btn3, O .o3-aviso button, O .f3-lote3 .dat { border-radius:var(--r-i) !important; }
+O .h3-pago .btn3 { height:48px; }
+O .h3-mini button, O .f3-spec3 > div, O .c3-per, O .mq3-tag { border-radius:var(--r-b) !important; padding:16px !important; }
+O .mq3-tag { border-radius:var(--r-i) !important; padding:8px 16px !important; }
+O #o3-dock { height:64px !important; padding:8px !important; border-radius:32px !important; }
+O #o3-dock i.o3-ind { top:8px !important; bottom:8px !important; border-radius:24px !important; }
+O #o3-dock button { border-radius:24px !important; }
+O #o3-orb { width:64px !important; height:64px !important; }
+O #o3-bandeja .b3-cuerpo { padding:8px 16px 16px !important; }
+O #o3-bandeja .b3-grid { gap:8px !important; }
+O #o3-bandeja .b3-grid button, O #o3-bandeja .b3-mas { border-radius:var(--r-i) !important; padding:16px !important; }
+O #o3-bandeja .b3-cab { padding:24px 16px 8px 24px !important; }
+O #o3-bandeja .b3-x { width:48px; height:48px; }
+O #b3 .b3-teclado button, O #b3 .b3-lotes button, O #b3 .b3-repite { border-radius:var(--r-b) !important; }
+O .c3-rangos button, O .b3-chips > button, O .b3-chips > label { height:40px !important; border-radius:20px !important; padding:0 16px !important; }
+O .o3-pri { min-height:64px !important; border-radius:32px !important; padding:0 8px 0 24px !important; }
+O .o3-pri u { width:48px !important; height:48px !important; }
+O .o3-sec2 { min-height:48px !important; border-radius:24px !important; padding:0 24px !important; }
+/* 3 · íconos */
+O #o3-dock svg *, O #o3-orb svg *, O #o3-pag svg *, O #o3-casa svg:not(.h3-anio svg):not([role="img"]) *, O #o3-bandeja svg *, O #b3 svg * { fill:none !important; stroke:currentColor !important; stroke-width:var(--i-trazo) !important; stroke-linecap:round !important; stroke-linejoin:round !important; }
+O #o3-dock svg, O #o3-bandeja .b3-grid i svg { width:24px !important; height:24px !important; }
+/* 4 · un protagonista */
+O .h3-sal h1 { font-size:32px !important; line-height:1 !important; letter-spacing:-.04em !important; }
+O .h3-pago b { font-size:40px !important; }
+O .f3-cab h1 { font-size:40px !important; }
+O .mq3-tag b { font-size:16px !important; }
+/* 5 · un acento */
+O { --or-hoja:#D4CABB; --or-miel:#F08A6E; --or-vino:#E4583B; --or-cielo:#C7BEAF; --good:#D4CABB; --warn:#F08A6E; --danger:#E4583B; --info:#C7BEAF;
+  --good-soft:rgba(246,239,228,.08); --warn-soft:rgba(228,88,59,.12); --danger-soft:rgba(228,88,59,.16); --info-soft:rgba(246,239,228,.08); --p-hoja:#D4CABB; --p-miel:#F08A6E; --p-vino:#E4583B; }
+O .up, O .dn, O .h3-mini small.up, O .h3-mini small.dn, O .c3-sub .up, O .c3-sub .dn, O .n3-cambio.up, O .n3-cambio.dn { color:var(--e-t1) !important; }
+O .n3-res i.mas { background:#F6EFE4 !important; } O .n3-res i.menos { background:rgba(246,239,228,.32) !important; opacity:1 !important; }
+O .o3-fila .v.aviso, O .or2-met > div.warn b { color:var(--p-cereza) !important; }
+/* 1 · espacios: nada hereda márgenes ni rellenos del navegador; todo sale de la escala de 8 */
+O :where(#o3, #o3-pag, #o3-bandeja, #b3, #o3-dock) :where(p, h1, h2, h3, ol, ul, figure) { margin:0; }
+O :where(#o3, #o3-pag, #o3-bandeja, #b3, #o3-dock) :where(button) { padding:0; }
+O { --marg:24px; }
+O .h3i .mq3 { width:calc(100% + 112px) !important; margin:-56px 0 0 -56px !important; }
+O .mq3.grande { width:calc(100% + 112px) !important; margin:-64px 0 -32px -56px !important; }
+O .mq3-tag { gap:0 !important; }
+O .h3-sal p.o3-m { margin:0 !important; } O .h3-sal h1 { margin-top:8px !important; }
+O .av3 { width:40px !important; height:40px !important; }
+O .h3i, O .c3i, O .f3i { padding-left:16px !important; padding-right:16px !important; }
+O #o3-orb, O #o3-dock button { padding:0 !important; }
+O .o3-aviso button { align-self:start; border-radius:16px !important; }
+/* 3 · íconos de toda la app: la misma familia y el mismo grosor */
+O svg[viewBox="0 0 24 24"] :is(path, circle, rect, line, polyline, polygon, ellipse) { stroke-width:var(--i-trazo) !important; }
+O .wa32-i { background:rgba(246,239,228,.14) !important; color:#F6EFE4 !important; }
+O #o3-bandeja .b3-grid button:not(:first-child) { background:#2a211b !important; background-image:linear-gradient(180deg, rgba(255,246,236,.06), rgba(255,246,236,0)) !important; }
+O #o3-bandeja { box-shadow:inset 0 1px 0 rgba(255,255,255,.1) !important; }

@@ -53,7 +53,8 @@ function montar3() {
   const r = document.createElement('div'); r.id = 'o3'; r.innerHTML = '<main id="o3-casa" tabindex="-1"></main>'; document.body.prepend(r);
   const p = document.createElement('header'); p.id = 'o3-pag'; p.innerHTML = `<button type="button" class="o3-vol" onclick="volver3()">${sv3('vol')}<span>Hoy</span></button><h1></h1>`; document.body.appendChild(p);
   const d = document.createElement('nav'); d.id = 'o3-dock'; d.setAttribute('aria-label', 'Espacios');
-  d.innerHTML = '<i class="o3-ind" aria-hidden="true"></i>' + ESP3.map(s => `<button type="button" data-esp="${s.k}" onclick="irEsp3('${s.k}')">${s.t}</button>`).join(''); document.body.appendChild(d);
+  const IC = { hoy: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>', cosecha: '<circle cx="9" cy="14" r="4"/><circle cx="15.5" cy="12" r="3.5"/><path d="M12 4c2 1 3 3 3 5"/>', finca: '<path d="M3 17l5-9 4 6 3-4 6 7z"/>', negocio: '<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>' };
+  d.innerHTML = '<i class="o3-ind" aria-hidden="true"></i>' + ESP3.map(s => `<button type="button" data-esp="${s.k}" aria-label="${s.t}" onclick="irEsp3('${s.k}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[s.k]}</svg><span>${s.t}</span></button>`).join(''); document.body.appendChild(d);
   const o = document.createElement('button'); o.id = 'o3-orb'; o.type = 'button'; o.setAttribute('aria-label', 'Registrar'); o.innerHTML = sv3('mas'); o.onclick = () => (H.classList.contains('o3-bandeja') ? cerrarBandeja3() : abrirBandeja3()); document.body.appendChild(o);
   const v = document.createElement('div'); v.id = 'o3-velo'; v.onclick = cerrarBandeja3; document.body.appendChild(v);
   const b = document.createElement('section'); b.id = 'o3-bandeja'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Registrar'); document.body.appendChild(b);
@@ -80,7 +81,7 @@ function casa3(k, dir) {
   dir ? transicion3(hacer, dir) : hacer(); }
 function pagina3(v, dir) {
   const hacer = () => { O3.esp = espDe3(v); O3.modo = 'pag'; O3.vista = v; clases3(); const p = document.getElementById('o3-pag');
-    if (p) { p.querySelector('h1').textContent = (IND3[v] || [])[0] || (VISTAS[v] || {}).t || ''; p.querySelector('.o3-vol span').textContent = ESP3.find(s => s.k === O3.esp).t; } };
+    if (p) { p.querySelector('h1').textContent = (IND3[v] || [])[0] || (VISTAS[v] || {}).t || ''; p.querySelector('.o3-vol span').textContent = ESP3.find(s => s.k === O3.esp).t; requestAnimationFrame(() => { try { document.documentElement.style.setProperty('--o3-ph', Math.ceil((p.getBoundingClientRect().height + 8) / 8) * 8 + 'px'); } catch (e) {} }); } };
   dir ? transicion3(hacer, dir) : hacer(); }
 function volver3() { toque3(6); casa3(O3.esp, 'atras'); }
 /* abrir una pantalla de detalle desde un índice */
